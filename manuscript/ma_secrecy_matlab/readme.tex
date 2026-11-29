@@ -139,7 +139,7 @@ accuracy\_point.m & \textbf{新增。}Fig.~3 的单个横轴点：对 \code{numD
 secrecy\_wf.m & 保密注水（式 (37)）：对网格上所有 $q$ 同时二分求水位 $\nu$（向量化）。\\
 power\_opt.m & 算法~1：固定位置下的功率分配。模式 \code{'full'}（所提：注水 + 搜索 $q$）、\code{'noan'}（$q=0$）、\code{'epa'}（等功率 + 搜索 $\alpha$）、\code{'fix'}（等功率 + 固定 $\alpha$）、\code{'eq'}（Fig.~6 的等功率基准：$p_m=q=\Ptot/N$，即 $\alpha=M/N$）。\\
 an\_highsnr.m & \textbf{新增。}AN 功率占比的高 SNR 预测 $1-\alpha^\star$：由设计位置的 $\Xi_m(\mathbf t)$ 用二分法求式 (33) 的唯一根（左右两边之差关于 $\alpha$ 严格递减）；$\Xi_m$ 相等时即 $\alpha^\star=1/(1+\sqrt\Xi)$。\\
-position\_sweep.m & 一轮逐天线位置更新（第 IV-B 节）。对每根天线：\textbf{Stage 1} 在间距 \code{gridStep} 的网格中满足最小间距的点上调用 \code{objective\_F\_n}，取最优（候选集合包含当前位置，因此目标值不下降，式 (43)）；\textbf{Stage 2} 从该点出发做至多 \code{mmMaxIter} 次 MM 迭代（梯度 \code{grad\_F\_n}、二次下界 (48)、线性化约束 (56)、投影 \code{proj\_polygon}、回溯 $\delta_n\leftarrow2\delta_n$），相对增量小于 \code{mmTol} 时停止。\code{gridStep = 0} 时跳过 Stage 1（即纯 MM，Fig.~4 中的 “MM only”）。\\
+position\_sweep.m & 一轮逐天线位置更新（第 IV-B 节）。对每根天线：\textbf{Stage 1} 在间距 \code{gridStep} 的网格中满足最小间距的点上调用 \code{objective\_F\_n}，取最优（候选集合包含当前位置，因此目标值不下降，式 (43)）；\textbf{Stage 2} 从该点出发做至多 \code{mmMaxIter} 次 MM 迭代（梯度 \code{grad\_F\_n}、二次下界 (45)、线性化约束 (46)、投影 \code{proj\_polygon}、回溯 $\delta_n\leftarrow2\delta_n$），相对增量小于 \code{mmTol} 时停止。\code{gridStep = 0} 时跳过 Stage 1（即纯 MM，Fig.~4 中的 “MM only”）。\\
 lin\_constraints.m & 子问题 (47) 的线性约束：区域盒约束 + 线性化最小间距（式 (46)）。\\
 proj\_polygon.m & 二维凸 QP 的精确解（点到凸多边形的投影：枚举各约束线上的投影与两两交点）。若舍入误差使所有候选点都不可行（天线很密、多个相邻 MA 恰好相距 $D_{\min}$ 时多边形退化为线段），返回当前位置（可行，MM 步长为零，目标值不下降）；$N=16$ 时出现过这种情况。\\
 ao\_optimize.m & 算法~2：\code{position\_sweep} 与 \code{power\_opt} 交替迭代；新功率分配只在目标值不下降时接受；相对增量小于 \code{aoTol} 或达到 \code{aoMaxIter} 时停止。返回位置、功率与目标值历史 \code{hist}。\\

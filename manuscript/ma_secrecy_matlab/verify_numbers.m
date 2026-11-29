@@ -39,37 +39,37 @@ for a = 1:size(D, 1)
 end
 show('V-A', sprintf('largest standard error of a paired ESSR difference at 20 dB, %d schemes of Figs. 5-6 (bps/Hz)', size(D, 1)), seMax, 'does not exceed 0.22');
 
-% ---------------- Section V-B 1) (Fig. 3 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
+% ---------------- Section V-B 2) (Fig. 3 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
 a = ld('fig3_accuracy');  iP = find(a.Pvec == 20);
-show('V-B1', 'max |Eve MC - closed form| versus the SNR (bps/Hz)', max(abs(a.vsP(:, 3) - a.vsP(:, 4))), '0.052');
-show('V-B1', 'max |Eve MC - closed form| versus the Rician factor (bps/Hz)', max(abs(a.vsK(:, 3) - a.vsK(:, 4))), '0.013');
-show('V-B1', 'approximate ESSR of the proposed design at 20 dB', a.vsP(iP, 6), '18.98');
-show('V-B1', 'actual (Monte Carlo) ESSR of the proposed design at 20 dB', a.vsP(iP, 5), '20.75');
+show('V-B2', 'max |Eve MC - closed form| versus the SNR (bps/Hz)', max(abs(a.vsP(:, 3) - a.vsP(:, 4))), '0.052');
+show('V-B2', 'max |Eve MC - closed form| versus the Rician factor (bps/Hz)', max(abs(a.vsK(:, 3) - a.vsK(:, 4))), '0.013');
+show('V-B2', 'approximate ESSR of the proposed design at 20 dB', a.vsP(iP, 6), '18.98');
+show('V-B2', 'actual (Monte Carlo) ESSR of the proposed design at 20 dB', a.vsP(iP, 5), '20.75');
 gLU = a.vsK(:, 1) - a.vsK(:, 2);                     % LU sum rate: Monte Carlo minus (eq:Rm), Fig. 3(b)
-show('V-B1', 'LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)', all(diff(gLU) > 0), 'grows with the Rician factor');
-show('V-B1', sprintf('LU sum-rate gap of (eq:Rm) at kappa = %d dB in Fig. 3(b) (bps/Hz)', a.Kvec(end)), gLU(end), '1.99');
-show('V-B1', 'limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
+show('V-B2', 'LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)', all(diff(gLU) > 0), 'grows with the Rician factor');
+show('V-B2', sprintf('LU sum-rate gap of (eq:Rm) at kappa = %d dB in Fig. 3(b) (bps/Hz)', a.Kvec(end)), gLU(end), '1.99');
+show('V-B2', 'limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
 withAN = main_schemes();                            % {proposed, rate-oriented MA, FPA with Eve-aware AN, FPA}
 iso = {'MA_full', 'MA_rate', 'FPA_full'};            % schemes with isotropic AN
 gap = zeros(1, numel(iso));
 for k = 1:numel(iso)
     gap(k) = val(f5, i20, iso{k}) - f5.F(i20, col(f5, iso{k}));
 end
-show('V-B1', 'actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN', min(gap), '1.57');
-show('V-B1', 'actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN', max(gap), '1.76');
-show('V-B1', 'actual minus approximate ESSR at 20 dB, FPA with Eve-aware AN', val(f5, i20, 'FPA_ean') - f5.F(i20, col(f5, 'FPA_ean')), '1.11');
+show('V-B2', 'actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN', min(gap), '1.57');
+show('V-B2', 'actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN', max(gap), '1.76');
+show('V-B2', 'actual minus approximate ESSR at 20 dB, FPA with Eve-aware AN', val(f5, i20, 'FPA_ean') - f5.F(i20, col(f5, 'FPA_ean')), '1.11');
 tm = ld('table_mechanisms');  ke = find(strcmp(tm.schemes, 'FPA_ean'), 1);
-show('V-B1', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)', mean(tm.ReApprox(:, ke)), '2.18');
-show('V-B1', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)', mean(tm.ReMC(:, ke)), '2.63');
+show('V-B2', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)', mean(tm.ReApprox(:, ke)), '2.18');
+show('V-B2', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)', mean(tm.ReMC(:, ke)), '2.63');
 for kk = {'MA_full', 'MA_rate', 'FPA_full'}
     k = find(strcmp(tm.schemes, kk{1}), 1);
-    show('V-B1', sprintf('%s at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)', kk{1}), ...
+    show('V-B2', sprintf('%s at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)', kk{1}), ...
          mean(tm.ReApprox(:, k)) - mean(tm.ReMC(:, k)), 'not quoted (isotropic AN)');
 end
 ec = ld('extra_ean_check');
 for k = 1:2
     d = ec.oracle(:, k) - ec.alg1(:, k);
-    show('V-B1', sprintf('%s: ESSR gain of the best AN power fraction (Monte Carlo search) (%%, SE %.3f%%)', ec.labels{k}, ...
+    show('V-B2', sprintf('%s: ESSR gain of the best AN power fraction (Monte Carlo search) (%%, SE %.3f%%)', ec.labels{k}, ...
          100*std(d)/sqrt(numel(d))/mean(ec.alg1(:, k))), 100*mean(d)/mean(ec.alg1(:, k)), 'Eve-aware AN: 0.09%');
 end
 jj = cellfun(@(k) col(f5, k), withAN);
@@ -77,14 +77,14 @@ for i = 1:numel(f5.values)
     [~, ia] = sort(f5.essr(i, jj), 'descend');  [~, ib] = sort(f5.F(i, jj), 'descend');
     if ~isequal(ia, ib)
         dif = find(ia ~= ib);
-        show('V-B1', sprintf('%d dB: rankings differ for %s / %s; their actual ESSR difference (bps/Hz)', f5.values(i), ...
+        show('V-B2', sprintf('%d dB: rankings differ for %s / %s; their actual ESSR difference (bps/Hz)', f5.values(i), ...
              withAN{ia(dif(1))}, withAN{ia(dif(end))}), abs(diff(f5.essr(i, jj(ia(dif([1 end])))))), 'differ by 0.01');
     else
-        show('V-B1', sprintf('%d dB: approximate and actual rankings coincide (1 = yes)', f5.values(i)), 1, 'coincide');
+        show('V-B2', sprintf('%d dB: approximate and actual rankings coincide (1 = yes)', f5.values(i)), 1, 'coincide');
     end
 end
 
-% ---------------- Section V-B 2) ----------------
+% ---------------- Section V-B 1) ----------------
 c = ld('fig4_convergence');  itMax = 0;  mono = true;  frac3 = 1;
 for i = 1:numel(c.Nlist)
     for j = 1:numel(c.Plist)
@@ -95,15 +95,15 @@ for i = 1:numel(c.Nlist)
         frac3 = min(frac3, (m(4) - m(1))/(m(end) - m(1)));   % m(1): initial value
     end
 end
-show('V-B2', 'all trajectories monotone (1 = yes)', mono, 'increases monotonically');
-show('V-B2', 'iterations for the average curves to reach 99% of their increase', itMax, '99% within 15 iterations');
-show('V-B2', 'smallest fraction of the total increase reached after three iterations', frac3, 'more than 95%');
+show('V-B1', 'all trajectories monotone (1 = yes)', mono, 'increases monotonically');
+show('V-B1', 'iterations for the average curves to reach 99% of their increase', itMax, '99% within 15 iterations');
+show('V-B1', 'smallest fraction of the total increase reached after three iterations', frac3, 'more than 95%');
 mm = ld('extra_mm_compare');  dF = mm.S1zheng.F - mm.S0.F;
-show('V-B2', sprintf('surrogate of [6] minus Stage 2: average objective (%%, %d drops, paired SE %.3f%%)', numel(dF), ...
+show('V-B1', sprintf('surrogate of [6] minus Stage 2: average objective (%%, %d drops, paired SE %.3f%%)', numel(dF), ...
      100*std(dF)/sqrt(numel(dF))/mean(mm.S0.F)), 100*mean(dF)/mean(mm.S0.F), 'within 0.1%');
-show('V-B2', 'surrogate of [6]: ratio of the numbers of MM iterations', mean(mm.S1zheng.mmIt)/mean(mm.S0.mmIt), '2.6 times');
-show('V-B2', 'surrogate of [6]: median curvature / median accepted delta_n', median(mm.S1zheng.curvEff)/median(mm.S0.curv), 'about 12 times');
-show('V-B2', 'surrogate of [6]: ratio of the run times', mean(mm.S1zheng.time)/mean(mm.S0.time), 'not quoted');
+show('V-B1', 'surrogate of [6]: ratio of the numbers of MM iterations', mean(mm.S1zheng.mmIt)/mean(mm.S0.mmIt), '2.6 times');
+show('V-B1', 'surrogate of [6]: median curvature / median accepted delta_n', median(mm.S1zheng.curvEff)/median(mm.S0.curv), 'about 12 times');
+show('V-B1', 'surrogate of [6]: ratio of the run times', mean(mm.S1zheng.time)/mean(mm.S0.time), 'not quoted');
 
 % ---------------- Section V-C (Figs. 5 and 6) ----------------
 pr = val(f5, i20, 'MA_full');
@@ -136,14 +136,14 @@ iE0 = find(ae.values == 0);  iE5 = find(abs(ae.values - 0.05) < 1e-9);  iE10 = f
 show('V-C', 'AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)', ...
      val(ae, iE0, 'MA_full') - val(f5, i20, 'MA_full'), 'consistency check (0)');
 show('V-C', 'AoD error 0.05 rad: ESSR loss of the proposed design (%)', ...
-     100*(1 - val(ae, iE5, 'MA_full')/val(ae, iE0, 'MA_full')), '2.95%');
+     100*(1 - val(ae, iE5, 'MA_full')/val(ae, iE0, 'MA_full')), '3.0%');
 show('V-C', 'AoD error 0.05 rad: gain over the rate-oriented MA (%)', ...
      100*(val(ae, iE5, 'MA_full')/val(ae, iE5, 'MA_rate') - 1), '11.7%');
 d = squeeze(ae.essrDrops(iE10, col(ae, 'MA_full'), :) - ae.essrDrops(iE10, col(ae, 'MA_rate'), :));
 show('V-C', sprintf('AoD error 0.1 rad: gain over the rate-oriented MA (%%) (paired SE %.3f of %.3f bps/Hz)', ...
      std(d)/sqrt(numel(d)), mean(d)), 100*(val(ae, iE10, 'MA_full')/val(ae, iE10, 'MA_rate') - 1), '4.4%');
 show('V-C', 'AoD error 0.1 rad: ESSR loss of the proposed design (%)', ...
-     100*(1 - val(ae, iE10, 'MA_full')/val(ae, iE0, 'MA_full')), '9.73%');
+     100*(1 - val(ae, iE10, 'MA_full')/val(ae, iE0, 'MA_full')), '9.7%');
 show('V-C', 'AN power fraction of the proposed design at 20 dB', f5.anfrac(i20, col(f5, 'MA_full')), '0.27');
 show('V-C', 'AN power fraction of the FPA at 20 dB', f5.anfrac(i20, col(f5, 'FPA_full')), '0.47');
 show('V-C', 'AN power fraction of the FPA with Eve-aware AN at 20 dB', f5.anfrac(i20, col(f5, 'FPA_ean')), '0.35');
@@ -228,6 +228,13 @@ show('V-D1', 'gain of the proposed design over the Eve-aware AN, A = 6 lambda (%
      100*(val(r7, iA(6), 'MA_full')/val(r7, iA(6), 'FPA_ean') - 1), '26.2%');
 show('V-D1', 'gain of the proposed design over the FPA, A = 1.5 / 6 lambda (%)', ...
      100*(val(r7, 1, 'MA_full')/val(r7, 1, 'FPA_full') - 1), sprintf('grows (%.1f%% at 6)', 100*(val(r7, numel(r7.values), 'MA_full')/val(r7, numel(r7.values), 'FPA_full') - 1)));
+oth = {'MA_rate', 'FPA_ean', 'FPA_full'};                     % the other schemes of Fig. 7(a)
+for v = r7.values(r7.values >= 2 - 1e-9)
+    e = r7.essr(iA(v), :);  [bo, kb] = max(cellfun(@(k) e(col(r7, k)), oth));
+    d = pdiff(r7, iA(v), 'MA_full', oth{kb});
+    show('V-D1', sprintf('A = %.1f lambda: proposed minus best other scheme (%s) (paired SE %.3f)', v, oth{kb}, std(d)/sqrt(numel(d))), ...
+         e(col(r7, 'MA_full')) - bo, '> 0: A = 2 lambda suffices');
+end
 n = ld('extra_num_antennas');  iN = @(v) find(n.values == v);
 show('V-D1', 'ESSR: proposed, N = 4 minus FPA, N = 12', val(n, iN(4), 'MA_full') - val(n, iN(12), 'FPA_full'), '> 0');
 show('V-D1', 'ESSR: proposed, N = 4 minus FPA with Eve-aware AN, N = 8', val(n, iN(4), 'MA_full') - val(n, iN(8), 'FPA_ean'), '> 0 (not quoted)');
@@ -264,6 +271,13 @@ show('V-D2', 'Fig. 8(a): Eve-aware AN over the FPA decreasing in M (1 = yes)', a
 gPE = 100*(uv('MA_full')./uv('FPA_ean') - 1);
 show('V-D2', 'Fig. 8(a): M = 1, gain of the proposed design over the Eve-aware AN (%)', gPE(iM(1)), '30.7%');
 show('V-D2', 'Fig. 8(a): M = 6, gain of the proposed design over the Eve-aware AN (%)', gPE(iM(6)), '60.1%');
+othU = {'MA_rate', 'FPA_ean', 'FPA_full'};                    % the benchmark schemes of Fig. 8(a)
+for v = u.values
+    e = u.essr(iM(v), :);  [bo, kb] = max(cellfun(@(k) e(col(u, k)), othU));
+    d = squeeze(u.essrDrops(iM(v), col(u, 'MA_full'), :) - u.essrDrops(iM(v), col(u, othU{kb}), :));
+    show('V-D2', sprintf('Fig. 8(a): M = %d, proposed minus best benchmark (%s) (paired SE %.3f)', v, othU{kb}, std(d)/sqrt(numel(d))), ...
+         e(col(u, 'MA_full')) - bo, '> 0 for all M (incl. M = 1)');
+end
 for v = u.values
     d = squeeze(u.essrDrops(iM(v), col(u, 'FPA_ean'), :) - u.essrDrops(iM(v), col(u, 'MA_rate'), :));
     show('V-D2', sprintf('Fig. 8(a): Eve-aware AN minus rate-oriented MA, M = %d (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...

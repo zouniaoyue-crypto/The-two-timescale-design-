@@ -488,3 +488,63 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | I280–I304 | review/rev12c_full_review.md (new) | Review-mode pass over the entire main.tex and main_preview.pdf covering SKILL.md §1–§5 (claims, logic, overclaims, hard grammar and notation, phrasing, LaTeX, figures, algorithm boxes, bibliography, layout); re-derived (21), (30)–(33), (36)–(38), (49)–(63); Section V numbers checked against verify_numbers; (P1) fix test-compiled in a scratch copy only. 25 new items (S23–S47: 1 Medium, 4 Low–Medium, the rest Low/optional), merged with S1–S22 into one prioritized table | the user asked for the skill to be applied to the whole latest manuscript and to all SKILL.md aspects |
 | I273 | review/ISSUES.md | S16 extended: also move the trade-off sentence before the one-dimensional search | found in the full pass |
 | — | review/rev12_revision_review.md, l. 1 | pointer added: superseded by rev12c_full_review.md as the decision list | single current report |
+
+## Round rev-13 — implementation of the rev-12c review (all Medium and Low–Medium items; Low/optional items by reviewer judgment) and of the author decisions G2 and G17; changes in red, rev-11b marks accepted
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | main.tex:39 | rev-11b red marks accepted (51 \rev{} removed); preamble comment set to rev-13 | revision-mark convention |
+| I214 (G2) | main.tex:76 | I ¶3: new sentence on the two-timescale FAS design [24] (only what its abstract states: ESSR maximization, ZF/RZF precoding, ports selected from statistical CSI); novelty sentence narrowed to "the two-timescale joint optimization of the continuous antenna positions and the power allocation among the confidential signals and AN ... for multiuser secure transmission"; ESSR acronym moved here | author decision G2; source verified with OpenAlex (title, authors, ICC 2026, pp. 1–6, DOI); full text not available, so no claim on AN or the Eve model |
+| I214 (G2) | main.tex:788 | new reference [24] (X. Zhang, J. Wang, S. Song, M. Debbah, Proc. IEEE ICC, May 2026, pp. 1–6, DOI); [25]–[33] renumbered by first citation | author decision G2 |
+| I231 (G17) | main.tex:759 | [14] → Proc. IEEE ICASSP 2025, pp. 1–5, DOI; [21] → IEEE Trans. Commun., vol. 73, no. 9, pp. 7240–7256, Sep. 2025; [22] → IEEE Trans. Commun., vol. 74, pp. 1793–1810, 2026 (no issue in the record) | author decision G17; published versions verified with OpenAlex |
+| I258 (S1) | main.tex:343 | concentration example replaced by the condition of App. A (κ_e X̄_m and κ_e Ȳ+N−M large) plus strong LoS of the LUs | logical gap (claim boundary) |
+| I259 (S2) | main.tex:60 | abstract: "requires fewer antennas to achieve a given ESSR" → "can achieve a target ESSR with fewer antennas" | overclaim |
+| I260 (S3) | main.tex:483 | tie rule after (43) stated (matches `position_sweep.m`); V-A: UPA solution retained in case of a tie among initializations (matches `evaluate_schemes.m`, `rate_oriented_positions.m`); V-D 2): "all candidate positions tie and its positions remain at the UPA initialization, i.e., the FPA" | logical gap (M = 1 claim relied on unstated tie rules) |
+| I261 (S4) | main.tex:620 | "an Eve close to LU 1" → "the case where Eve is close to LU 1" | grammar (Eve is a proper name) |
+| I262 (S5) | main.tex:466 | "causes" → "may cause" | hedging consistent with l. 461 |
+| I263 (S6) | main.tex:78 | condition moved before the regime | precision (regime) |
+| I264 (S7) | main.tex:60 | ESSR defined in the abstract and reused (2×) | skill §2.1 |
+| I265 (S8) | main.tex:505 | projection sentence states the result directly | "and" chain |
+| I266 (S9) | main.tex:592 | "which is estimated" → "as estimated" | ambiguous "which" |
+| I267 (S10) | main.tex:620 | 2.95% → 3.0%, 9.73% → 9.7% (verify_numbers strings updated; values 2.9503, 9.7340 unchanged) | consistent precision |
+| I268 (S11) | main.tex:586 | Fig. 5 caption names the predicted quantity | clarity |
+| I269 (S12) | main.tex:616 | "its positions only decorrelate the LUs" → "are optimized only to decorrelate the LUs" | claim contradicted by own data (ρ₁ 0.98 → 0.83) |
+| I270 (S13) | main.tex:638 | "this benchmark" → "the FPA with Eve-aware AN" | ambiguous reference |
+| I271 (S14) | main.tex:74 | first "However" in I ¶2 → "Nevertheless" | stacked contrast markers |
+| I272 (S15) | main.tex:646 | first "Hence" in V-D 3) → "Accordingly" | structural monotony |
+| I273 (S16) | main.tex:436 | q⋆ defined as a maximizer of F⋆(q); trade-off sentence ("Increasing q reduces …") moved before the one-dimensional search | symbol before first use; motivation before tool |
+| I274 (S17) | main.tex:74 | six "which" clauses rephrased (l. 76, 399, 416, 443, 567, 690 of rev-11b) | unambiguous antecedents |
+| I275 (S18) | main.tex:176 | "changes only the phases …, whereas … remain unchanged" → "changes the phases … but not their AoDs or amplitudes" | scope of "only" |
+| I276 (S19) | main.tex:622 | Eve-aware AN sentence moved next to the Ξ_m mechanism ("Similarly, …"), so that the paragraph ends with its takeaway | skill §2.5 |
+| I277 (S20) | main.tex:651 | conclusion in simple past (investigated, showed, developed, showed) | skill §2.6 tense convention |
+| I278 (S21) | main.tex:174 | "both conditions" made explicit | clarity |
+| I279 (S22) | main.tex:624 | second "whereas" → "while" | variety |
+| I280 (S23) | main.tex:330 | "> 0" added, as in Proposition 1 and App. B | missing condition |
+| I281 (S24) | main.tex:430 | convexity stated for the subproblem in p for a fixed q | precision of the reduction |
+| I282 (S25) | main.tex:620 | "robust to moderate errors" → "the gain … persists under small errors" | evidence boundary; consistent with future work in VI |
+| I283 (S26) | main.tex:466 | "To avoid this issue" → "To address this issue" | the grid search mitigates, not excludes |
+| I284 (S27) | main.tex:651 | conclusion scope made precise | vague/ambiguous scope |
+| I285 (S28) | main.tex:267 | (P1): power constraint and Σ ⪰ 0 on one numbered line (11b); no renumbering | cross-reference: "(16b) and (16c) guarantee (11b)" now reads correctly |
+| I286 (S29) | main.tex:580 | V-B parts swapped (1) convergence, 2) accuracy; wording unchanged), title and opening of Section V adjusted; verify_numbers tags V-B1/V-B2 swapped | figures cited in numerical order (Fig. 4 before Fig. 5) |
+| I287 (S30) | main.tex:616 | dangling participle removed | grammar |
+| I288 (S31) | main.tex:249 | "that of an Eve treating" → "the SINR of Eve when it treats" | grammar (as S4) |
+| I289 (S32) | main.tex:82 | vertical-bar notation added to the Notations | symbol definitions |
+| I290 (S33) | main.tex:78 | contributions: algorithm purpose stated; detached "whose" removed | supervisor rule; guarantee kept on the objective value |
+| I291 (S34) | main.tex:354 | two further "which" clauses rephrased (I ¶4 water-filling sentence; III-C calibration) | unambiguous antecedents |
+| I292 (S35) | main.tex:638 | takeaways added for Fig. 7(a) and Fig. 8(a); Fig. 7(b) takeaway sentences moved to the end of the paragraph (wording unchanged); new checks in verify_numbers (V-D1: proposed − best other scheme > 0 for A ≥ 2λ, smallest margin 0.71 bps/Hz, paired SE 0.12; V-D2: > 0 for every M, smallest 1.76 bps/Hz, paired SE 0.08) | skill §2.5; rule 3 |
+| I293 (S36) | main.tex:646 | overview sentence of Fig. 8(b) | an effect is isolated, not a factor |
+| I294 (S37) | main.tex:646 | "rate-oriented design" → "rate-oriented MA" | one name per benchmark |
+| I295 (S38) | main.tex:519 | Algorithm 2: Line 1 split into two lines; outer stopping rule uses "the normalized increase of F" (defined at IV-B) | one action per line; one name per quantity |
+| I296 (S39) | main.tex:565 | "by default" dropped (sentence opens with "Unless otherwise specified") | redundancy |
+| I297 (S40) | main.tex:590 | "three and 15" → "3 and 15" | uniform numbers in a series |
+| I298 (S41) | main.tex:458 | IV-B lead-in varied | skill §2.4-B |
+| I299 (S42) | main.tex:227 | "of the BS" → "at the BS" (transmit signal, maximum transmit power) | skill §3.2 |
+| I300 (S43) | main.tex:592 | parallel structure | phrasing |
+| I301 (S44) | main.tex:64 | keyword spelled out | keywords without acronyms |
+| I303 (S46) | main.tex:31 | unused lemma/remark environments removed from the preamble | LaTeX hygiene (no PDF change) |
+| I302 (S45) | — | not adopted: residual-coupling clause kept inline | concise inline; no supporting reference for a footnote |
+| I304 (S47) | — | not adopted: [6] kept without month | OpenAlex record has no issue or month (continuous publication) |
+| I305 | review/ISSUES.md | flagged only: journal versions of [18] and [19] found (author lists differ from the cited entries); [15] still a preprint | rule 4 (no reference change without approval) |
+| — | ma_secrecy_matlab/verify_numbers.m; review/verify_numbers_rev8.txt | V-B1/V-B2 tags swapped (S29); text strings 3.0% and 9.7% (S10); new V-D1 checks (A ≥ 2λ) and V-D2 checks (every M) for S35; rerun in Octave: 198 lines, all values of the previous 187 lines unchanged | rule 3 |
+| — | ma_secrecy_matlab/readme.tex (position_sweep row), readme.pdf | pre-existing equation numbers corrected: quadratic lower bound (48) → (45), linearized constraints (56) → (46); rebuilt with xelatex (no errors, no overfull boxes) | consistency with main.tex |
+| — | main_preview.pdf | rebuilt: 16 pages; 0 errors, undefined references, overfull boxes or LaTeX warnings; first-citation order = bibliography order (33 references); abstract 226 words | build check |

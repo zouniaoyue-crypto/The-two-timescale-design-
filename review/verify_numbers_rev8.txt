@@ -2,37 +2,37 @@ V-A   FPA normalized LoS correlation rho_1 (default offset 0.1 rad), min over dr
 V-A   ESSR change when the grid spacing is halved (%)                    0.0402   text: 0.04%
 V-A   standard error of the proposed average ESSR at 20 dB (%)           0.5464   text: 0.55%
 V-A   largest standard error of a paired ESSR difference at 20 dB, 8 schemes of Figs. 5-6 (bps/Hz)     0.2038   text: does not exceed 0.22
-V-B1  max |Eve MC - closed form| versus the SNR (bps/Hz)                 0.0524   text: 0.052
-V-B1  max |Eve MC - closed form| versus the Rician factor (bps/Hz)       0.0128   text: 0.013
-V-B1  approximate ESSR of the proposed design at 20 dB                  18.9848   text: 18.98
-V-B1  actual (Monte Carlo) ESSR of the proposed design at 20 dB         20.7486   text: 20.75
-V-B1  LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)     1.0000   text: grows with the Rician factor
-V-B1  LU sum-rate gap of (eq:Rm) at kappa = 20 dB in Fig. 3(b) (bps/Hz)     1.9910   text: 1.99
-V-B1  limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)     2.0342   text: 2.03
-V-B1  actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN     1.5685   text: 1.57
-V-B1  actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN     1.7616   text: 1.76
-V-B1  actual minus approximate ESSR at 20 dB, FPA with Eve-aware AN      1.1062   text: 1.11
-V-B1  FPA with Eve-aware AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)     2.1801   text: 2.18
-V-B1  FPA with Eve-aware AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)     2.6304   text: 2.63
-V-B1  MA_full at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)    -0.0071   text: not quoted (isotropic AN)
-V-B1  MA_rate at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)    -0.2001   text: not quoted (isotropic AN)
-V-B1  FPA_full at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)     0.0575   text: not quoted (isotropic AN)
-V-B1  FPA_full: ESSR gain of the best AN power fraction (Monte Carlo search) (%, SE 0.053%)     0.2648   text: Eve-aware AN: 0.09%
-V-B1  FPA_ean: ESSR gain of the best AN power fraction (Monte Carlo search) (%, SE 0.022%)     0.0925   text: Eve-aware AN: 0.09%
-V-B1  0 dB: rankings differ for FPA_full / FPA_ean; their actual ESSR difference (bps/Hz)     0.0087   text: differ by 0.01
-V-B1  5 dB: approximate and actual rankings coincide (1 = yes)           1.0000   text: coincide
-V-B1  10 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
-V-B1  15 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
-V-B1  20 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
-V-B1  25 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
-V-B1  30 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
-V-B2  all trajectories monotone (1 = yes)                                1.0000   text: increases monotonically
-V-B2  iterations for the average curves to reach 99% of their increase    15.0000   text: 99% within 15 iterations
-V-B2  smallest fraction of the total increase reached after three iterations     0.9575   text: more than 95%
-V-B2  surrogate of [6] minus Stage 2: average objective (%, 100 drops, paired SE 0.062%)    -0.0525   text: within 0.1%
-V-B2  surrogate of [6]: ratio of the numbers of MM iterations            2.6494   text: 2.6 times
-V-B2  surrogate of [6]: median curvature / median accepted delta_n      11.8740   text: about 12 times
-V-B2  surrogate of [6]: ratio of the run times                          17.4372   text: not quoted
+V-B2  max |Eve MC - closed form| versus the SNR (bps/Hz)                 0.0524   text: 0.052
+V-B2  max |Eve MC - closed form| versus the Rician factor (bps/Hz)       0.0128   text: 0.013
+V-B2  approximate ESSR of the proposed design at 20 dB                  18.9848   text: 18.98
+V-B2  actual (Monte Carlo) ESSR of the proposed design at 20 dB         20.7486   text: 20.75
+V-B2  LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)     1.0000   text: grows with the Rician factor
+V-B2  LU sum-rate gap of (eq:Rm) at kappa = 20 dB in Fig. 3(b) (bps/Hz)     1.9910   text: 1.99
+V-B2  limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)     2.0342   text: 2.03
+V-B2  actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN     1.5685   text: 1.57
+V-B2  actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN     1.7616   text: 1.76
+V-B2  actual minus approximate ESSR at 20 dB, FPA with Eve-aware AN      1.1062   text: 1.11
+V-B2  FPA with Eve-aware AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)     2.1801   text: 2.18
+V-B2  FPA with Eve-aware AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)     2.6304   text: 2.63
+V-B2  MA_full at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)    -0.0071   text: not quoted (isotropic AN)
+V-B2  MA_rate at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)    -0.2001   text: not quoted (isotropic AN)
+V-B2  FPA_full at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)     0.0575   text: not quoted (isotropic AN)
+V-B2  FPA_full: ESSR gain of the best AN power fraction (Monte Carlo search) (%, SE 0.053%)     0.2648   text: Eve-aware AN: 0.09%
+V-B2  FPA_ean: ESSR gain of the best AN power fraction (Monte Carlo search) (%, SE 0.022%)     0.0925   text: Eve-aware AN: 0.09%
+V-B2  0 dB: rankings differ for FPA_full / FPA_ean; their actual ESSR difference (bps/Hz)     0.0087   text: differ by 0.01
+V-B2  5 dB: approximate and actual rankings coincide (1 = yes)           1.0000   text: coincide
+V-B2  10 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
+V-B2  15 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
+V-B2  20 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
+V-B2  25 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
+V-B2  30 dB: approximate and actual rankings coincide (1 = yes)          1.0000   text: coincide
+V-B1  all trajectories monotone (1 = yes)                                1.0000   text: increases monotonically
+V-B1  iterations for the average curves to reach 99% of their increase    15.0000   text: 99% within 15 iterations
+V-B1  smallest fraction of the total increase reached after three iterations     0.9575   text: more than 95%
+V-B1  surrogate of [6] minus Stage 2: average objective (%, 100 drops, paired SE 0.062%)    -0.0525   text: within 0.1%
+V-B1  surrogate of [6]: ratio of the numbers of MM iterations            2.6494   text: 2.6 times
+V-B1  surrogate of [6]: median curvature / median accepted delta_n      11.8740   text: about 12 times
+V-B1  surrogate of [6]: ratio of the run times                          17.4372   text: not quoted
 V-C   gain over the rate-oriented MA at 20 dB (%)                       14.7680   text: 14.8%
 V-C   gain over the FPA with Eve-aware AN at 20 dB (%)                  19.1077   text: 19.1%
 V-C   gain over the FPA at 20 dB (%)                                    31.1315   text: 31.1%
@@ -52,10 +52,10 @@ V-C   proposed above all benchmarks of Fig. 5 at every SNR (1 = yes)     1.0000 
 V-C   random Eve (M = 3): gain over the rate-oriented MA at 20 dB (%)    10.2537   text: 10.3%
 V-C   random Eve (M = 3): gain over the FPA at 20 dB (%)                21.8024   text: 21.8%
 V-C   AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)          0.0000   text: consistency check (0)
-V-C   AoD error 0.05 rad: ESSR loss of the proposed design (%)           2.9503   text: 2.95%
+V-C   AoD error 0.05 rad: ESSR loss of the proposed design (%)           2.9503   text: 3.0%
 V-C   AoD error 0.05 rad: gain over the rate-oriented MA (%)            11.7120   text: 11.7%
 V-C   AoD error 0.1 rad: gain over the rate-oriented MA (%) (paired SE 0.129 of 0.794 bps/Hz)     4.4269   text: 4.4%
-V-C   AoD error 0.1 rad: ESSR loss of the proposed design (%)            9.7340   text: 9.73%
+V-C   AoD error 0.1 rad: ESSR loss of the proposed design (%)            9.7340   text: 9.7%
 V-C   AN power fraction of the proposed design at 20 dB                  0.2699   text: 0.27
 V-C   AN power fraction of the FPA at 20 dB                              0.4712   text: 0.47
 V-C   AN power fraction of the FPA with Eve-aware AN at 20 dB            0.3525   text: 0.35
@@ -124,6 +124,11 @@ V-D1  Eve-aware AN minus proposed, A = 1.5 lambda (paired SE 0.095) (bps/Hz)    
 V-D1  Eve-aware AN over the proposed design, A = 1.5 lambda (%)          0.8751   text: 0.9%
 V-D1  gain of the proposed design over the Eve-aware AN, A = 6 lambda (%)    26.1892   text: 26.2%
 V-D1  gain of the proposed design over the FPA, A = 1.5 / 6 lambda (%)     9.1398   text: grows (38.9% at 6)
+V-D1  A = 2.0 lambda: proposed minus best other scheme (FPA_ean) (paired SE 0.124)     0.7128   text: > 0: A = 2 lambda suffices
+V-D1  A = 3.0 lambda: proposed minus best other scheme (MA_rate) (paired SE 0.083)     2.0320   text: > 0: A = 2 lambda suffices
+V-D1  A = 4.0 lambda: proposed minus best other scheme (MA_rate) (paired SE 0.098)     2.6696   text: > 0: A = 2 lambda suffices
+V-D1  A = 5.0 lambda: proposed minus best other scheme (MA_rate) (paired SE 0.109)     3.2276   text: > 0: A = 2 lambda suffices
+V-D1  A = 6.0 lambda: proposed minus best other scheme (MA_rate) (paired SE 0.092)     3.1340   text: > 0: A = 2 lambda suffices
 V-D1  ESSR: proposed, N = 4 minus FPA, N = 12                            0.5236   text: > 0
 V-D1  ESSR: proposed, N = 4 minus FPA with Eve-aware AN, N = 8           1.0292   text: > 0 (not quoted)
 V-D1  ESSR: proposed, N = 8 minus rate-oriented MA, N = 16 (paired SE 0.081)     0.2215   text: slightly outperforms
@@ -150,6 +155,12 @@ V-D2  Fig. 8(a): M = 6, Eve-aware AN over the FPA (%)                    2.6296 
 V-D2  Fig. 8(a): Eve-aware AN over the FPA decreasing in M (1 = yes)     1.0000   text: vanishes as M grows
 V-D2  Fig. 8(a): M = 1, gain of the proposed design over the Eve-aware AN (%)    30.6870   text: 30.7%
 V-D2  Fig. 8(a): M = 6, gain of the proposed design over the Eve-aware AN (%)    60.1445   text: 60.1%
+V-D2  Fig. 8(a): M = 1, proposed minus best benchmark (FPA_ean) (paired SE 0.083)     1.7563   text: > 0 for all M (incl. M = 1)
+V-D2  Fig. 8(a): M = 2, proposed minus best benchmark (FPA_ean) (paired SE 0.103)     2.2724   text: > 0 for all M (incl. M = 1)
+V-D2  Fig. 8(a): M = 3, proposed minus best benchmark (MA_rate) (paired SE 0.098)     2.6696   text: > 0 for all M (incl. M = 1)
+V-D2  Fig. 8(a): M = 4, proposed minus best benchmark (MA_rate) (paired SE 0.108)     2.9005   text: > 0 for all M (incl. M = 1)
+V-D2  Fig. 8(a): M = 5, proposed minus best benchmark (MA_rate) (paired SE 0.131)     2.9680   text: > 0 for all M (incl. M = 1)
+V-D2  Fig. 8(a): M = 6, proposed minus best benchmark (MA_rate) (paired SE 0.167)     3.3905   text: > 0 for all M (incl. M = 1)
 V-D2  Fig. 8(a): Eve-aware AN minus rate-oriented MA, M = 1 (paired SE 0.007)     1.5015   text: > 0 for M = 1 (not quoted)
 V-D2  Fig. 8(a): Eve-aware AN minus rate-oriented MA, M = 2 (paired SE 0.109)     0.2001   text: > 0 for M = 1 (not quoted)
 V-D2  Fig. 8(a): Eve-aware AN minus rate-oriented MA, M = 3 (paired SE 0.200)    -0.6586   text: > 0 for M = 1 (not quoted)
