@@ -356,3 +356,14 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 | I256 | O6 (rev-11a) | M | V-C l. 622 | 9.7% loss at 0.1 rad unreported; FPA with Eve-aware AN not run with AoD errors | review/rev11_gpt_screening.txt | report 9.7%; optional run | fixed (rev-11b) |
 | I257 | O7 (rev-11a) | L | IV l. 416 | (P3) also not jointly concave in (p, q) | review/rev11_gpt_screening.txt | optional clause | not adopted (rev-11b, optional) |
 | — | G10, G18, G20, G21, G27, G33, G35, G47 (rev-11a) | — | — | GPT items rejected after verification (see the screening file); G16, G29, G34, G38 resolved in rev-10b | review/rev11_gpt_screening.txt | none | rejected / resolved |
+| I258 | S1 (rev-12a) | M | III-C l. 346 | concentration example 'strong LoS of the LUs and Eve' does not ensure concentration of X_m when the LoS leakage is small | review/rev12_revision_review.md | use App. A's condition (kappa_e Xbar_m, kappa_e Ybar + N - M large; strong LoS of the LUs) | needs-decision |
+| I259 | S2 (rev-12a) | M | Abstract l. 62 | 'requires fewer antennas to achieve a given ESSR' universal | review/rev12_revision_review.md | 'can achieve a target ESSR with fewer antennas' | needs-decision |
+| I260 | S3 (rev-12a) | M | V-D 2) l. 644; IV-B (43) | M = 1 claim relies on an unstated tie rule of (43) | review/rev12_revision_review.md | state the tie rule after (43); 'i.e., the FPA' | needs-decision |
+| I261 | S4 (rev-12a) | L | V-C l. 622 | 'an Eve' | review/rev12_revision_review.md | 'the case where Eve is close to LU 1' | needs-decision |
+| I262 | S5 (rev-12a) | L | IV-B l. 469 | 'causes' stronger than 'can have many local maxima' | review/rev12_revision_review.md | 'may cause' | needs-decision |
+| I263 | S6 (rev-12a) | L | contributions l. 80 | 'regime with equal power' | review/rev12_revision_review.md | 'for equal power among the LUs in the high-SNR regime' | needs-decision |
+| I264 | S7 (rev-12a) | L | Abstract l. 62 | ESSR spelled out three times | review/rev12_revision_review.md | define (ESSR) | needs-decision |
+| I265 | S8 (rev-12a) | L | IV-B l. 508 | 'and ... and' chain | review/rev12_revision_review.md | state the result directly | needs-decision |
+| I266 | S9 (rev-12a) | L | V-B 2) l. 598 | 'which' after C | review/rev12_revision_review.md | 'as estimated' | needs-decision |
+| I267 | S10 (rev-12a) | L | V-C l. 622 | 2.95% / 9.73% vs one decimal elsewhere | review/rev12_revision_review.md | 3.0% / 9.7% | needs-decision |
+| I268 | S11 (rev-12a) | L | Fig. 5 caption l. 588 | predicted quantity not named | review/rev12_revision_review.md | 'predictions 1 - alpha*' (optional) | needs-decision |

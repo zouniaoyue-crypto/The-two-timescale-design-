@@ -468,3 +468,9 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | ma_secrecy_matlab/verify_numbers.m; review/verify_numbers_rev8.txt | text strings (99% within 15, 21.8%, comparable at 1.5λ); new lines: gain ratio ≤ 0.47 for SNR ≥ 5 dB and 0.60 at 0 dB; 9.73% at 0.1 rad | rule 3 |
 | I228, I232, I234, I235, I245–I250, I257 | — | not adopted (reasons in ISSUES.md); G2, G17 (I214, I231) reserved for the author | judgment criteria: no new ambiguity, no unintroduced content, standard wording |
 | — | — | build: 0 errors, no undefined references, no overfull boxes; 16 pages (references [24]–[32] on p. 16) | — |
+
+## Round rev-12a — review of the rev-11b revisions (ieee-wireless-writing, Review mode; no manuscript changes)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I258–I268 | review/rev12_revision_review.md (new) | the 33 red passages of rev-11b checked in context (text, appendices, code, verify_numbers): 3 Medium, 1 Low–Medium, 6 Low, 1 optional item; remaining red passages verified without remarks; G2, G17 still pending | author's request (review only) |
