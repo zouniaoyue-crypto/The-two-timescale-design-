@@ -474,3 +474,9 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | ID | File:line | What | Why |
 |---|---|---|---|
 | I258–I268 | review/rev12_revision_review.md (new) | the 33 red passages of rev-11b checked in context (text, appendices, code, verify_numbers): 3 Medium, 1 Low–Medium, 6 Low, 1 optional item; remaining red passages verified without remarks; G2, G17 still pending | author's request (review only) |
+
+## Round rev-12b — full-text pass per SKILL.md (high-frequency words, logic); no manuscript changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I269–I279 | review/rev12_revision_review.md (Part 2, appended) | whole-article pass: connector and word-frequency audit (counts per paragraph, all 'only' and 'which'), hard-error scans (0 hits), equation punctuation, acronym/symbol definitions, section-by-section logic verification (α* concavity and closed form re-derived); 11 new items S12–S22 (1 Medium, 3 Low–Medium/Low logic or ambiguity, rest Low/optional) | author asked whether the whole article had been reviewed per the skill (Part 1 covered the rev-11b revisions only) |

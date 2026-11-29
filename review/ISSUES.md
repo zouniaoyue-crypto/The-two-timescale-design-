@@ -367,3 +367,14 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 | I266 | S9 (rev-12a) | L | V-B 2) l. 598 | 'which' after C | review/rev12_revision_review.md | 'as estimated' | needs-decision |
 | I267 | S10 (rev-12a) | L | V-C l. 622 | 2.95% / 9.73% vs one decimal elsewhere | review/rev12_revision_review.md | 3.0% / 9.7% | needs-decision |
 | I268 | S11 (rev-12a) | L | Fig. 5 caption l. 588 | predicted quantity not named | review/rev12_revision_review.md | 'predictions 1 - alpha*' (optional) | needs-decision |
+| I269 | S12 (rev-12b) | M | V-C l. 618 | 'its positions only decorrelate the LUs' contradicted by rho_1 0.98 -> 0.83 | review/rev12_revision_review.md (Part 2) | 'are optimized only to decorrelate' | needs-decision |
+| I270 | S13 (rev-12b) | L | V-D 1) l. 640 | 'over this benchmark' ambiguous | review/rev12_revision_review.md (Part 2) | name the FPA with Eve-aware AN | needs-decision |
+| I271 | S14 (rev-12b) | L | I l. 76 | two 'however' in one paragraph | review/rev12_revision_review.md (Part 2) | first -> 'Nevertheless' | needs-decision |
+| I272 | S15 (rev-12b) | L | V-D 3) l. 648 | 'Hence' twice in one paragraph | review/rev12_revision_review.md (Part 2) | first -> 'Accordingly' | needs-decision |
+| I273 | S16 (rev-12b) | L | IV-A l. 439 | q* used before definition | review/rev12_revision_review.md (Part 2) | define as a maximizer of F*(q) | needs-decision |
+| I274 | S17 (rev-12b) | L | l. 76, 399, 416, 443, 567, 690 | ambiguous 'which' antecedents | review/rev12_revision_review.md (Part 2) | rephrase as listed | needs-decision |
+| I275 | S18 (rev-12b) | L | II-A l. 178 | scope of 'only' | review/rev12_revision_review.md (Part 2) | 'changes the phases ... but not their AoDs and amplitudes' | needs-decision |
+| I276 | S19 (rev-12b) | L | V-C l. 624 | Fig. 5(b) paragraph ends after its takeaway | review/rev12_revision_review.md (Part 2) | move the Eve-aware AN sentence before the takeaway | needs-decision |
+| I277 | S20 (rev-12b) | L | VI l. 653 | present perfect vs. skill §2.6 simple past | review/rev12_revision_review.md (Part 2) | optional | needs-decision |
+| I278 | S21 (rev-12b) | L | II-A l. 176 | 'both conditions' | review/rev12_revision_review.md (Part 2) | optional rewording | needs-decision |
+| I279 | S22 (rev-12b) | L | V-C l. 626 | two consecutive 'whereas' | review/rev12_revision_review.md (Part 2) | optional | needs-decision |
