@@ -1,3 +1,5 @@
+> **Superseded (rev-12c):** the current decision list is `review/rev12c_full_review.md`, which merges S1–S22 below with the full-manuscript items S23–S47.
+
 # Rev-12a: Review of the rev-11b revisions (ieee-wireless-writing, Review mode)
 
 **Basis:** `manuscript/main.tex` at rev-11b (commit `cefc6e7`, 33 red `\rev{}` passages) and `manuscript/main_preview.pdf` (16 pages). Each red passage was read in its full sentence and checked against:

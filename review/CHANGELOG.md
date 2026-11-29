@@ -480,3 +480,11 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | ID | File:line | What | Why |
 |---|---|---|---|
 | I269–I279 | review/rev12_revision_review.md (Part 2, appended) | whole-article pass: connector and word-frequency audit (counts per paragraph, all 'only' and 'which'), hard-error scans (0 hits), equation punctuation, acronym/symbol definitions, section-by-section logic verification (α* concavity and closed form re-derived); 11 new items S12–S22 (1 Medium, 3 Low–Medium/Low logic or ambiguity, rest Low/optional) | author asked whether the whole article had been reviewed per the skill (Part 1 covered the rev-11b revisions only) |
+
+## Round rev-12c — full-manuscript review per SKILL.md (all sections, not only the revised parts), merged with rev-12a/12b; no manuscript changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I280–I304 | review/rev12c_full_review.md (new) | Review-mode pass over the entire main.tex and main_preview.pdf covering SKILL.md §1–§5 (claims, logic, overclaims, hard grammar and notation, phrasing, LaTeX, figures, algorithm boxes, bibliography, layout); re-derived (21), (30)–(33), (36)–(38), (49)–(63); Section V numbers checked against verify_numbers; (P1) fix test-compiled in a scratch copy only. 25 new items (S23–S47: 1 Medium, 4 Low–Medium, the rest Low/optional), merged with S1–S22 into one prioritized table | the user asked for the skill to be applied to the whole latest manuscript and to all SKILL.md aspects |
+| I273 | review/ISSUES.md | S16 extended: also move the trade-off sentence before the one-dimensional search | found in the full pass |
+| — | review/rev12_revision_review.md, l. 1 | pointer added: superseded by rev12c_full_review.md as the decision list | single current report |
