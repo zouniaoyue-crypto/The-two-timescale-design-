@@ -23,10 +23,10 @@ for dI = 1:prm.numDrops
 end
 show('V-A', 'FPA normalized LoS correlation rho_1 (default offset 0.1 rad), min over drops', min(rho), 'exceeds 0.94');
 g = ld('extra_grid_check');
-show('V-A', 'ESSR change when the grid spacing is halved (%)', 100*g.relChange, '0.04%');
+show('V-A', 'ESSR change when the grid spacing is halved (%)', 100*g.relChange, 'negligible (rev-17: not quoted)');
 f5 = ld('fig5_snr');  i20 = find(f5.values == 20);  i30 = find(f5.values == 30);
 x = squeeze(f5.essrDrops(i20, col(f5, 'MA_full'), :));
-show('V-A', 'standard error of the proposed average ESSR at 20 dB (%)', 100*std(x)/sqrt(numel(x))/mean(x), '0.55%');
+show('V-A', 'standard error of the proposed average ESSR at 20 dB (%)', 100*std(x)/sqrt(numel(x))/mean(x), 'not quoted (removed in rev-17)');
 na = ld('extra_no_an');  i20n = find(na.values == 20);
 D = [squeeze(f5.essrDrops(i20, cellfun(@(k) col(f5, k), [main_schemes(), {'MA_eq', 'FPA_eq'}]), :)); ...
      squeeze(na.essrDrops(i20n, cellfun(@(k) col(na, k), {'MA_noAN', 'FPA_noAN'}), :))];   % schemes of Figs. 5 and 6
@@ -37,7 +37,7 @@ for a = 1:size(D, 1)
         seMax = max(seMax, std(d)/sqrt(numel(d)));
     end
 end
-show('V-A', sprintf('largest standard error of a paired ESSR difference at 20 dB, %d schemes of Figs. 5-6 (bps/Hz)', size(D, 1)), seMax, 'does not exceed 0.22');
+show('V-A', sprintf('largest standard error of a paired ESSR difference at 20 dB, %d schemes of Figs. 5-6 (bps/Hz)', size(D, 1)), seMax, 'not quoted (removed in rev-17)');
 
 % ---------------- Section V-B 2) (Fig. 3 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
 a = ld('fig3_accuracy');  iP = find(a.Pvec == 20);
@@ -49,7 +49,7 @@ gLU = a.vsK(:, 1) - a.vsK(:, 2);                     % LU sum rate: Monte Carlo 
 show('V-B2', 'LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)', all(diff(gLU) > 0), 'grows with the Rician factor');
 show('V-B2', sprintf('LU sum-rate gap of (eq:Rm) at kappa = %d dB in Fig. 3(b) (bps/Hz)', a.Kvec(end)), gLU(end), '1.99');
 show('V-B2', 'limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
-withAN = main_schemes();                            % {proposed, rate-oriented MA, FPA with Eve-aware AN, FPA}
+withAN = main_schemes();                            % {proposed, rate-oriented MA, FPA with steered AN, FPA}
 iso = {'MA_full', 'MA_rate', 'FPA_full'};            % schemes with isotropic AN
 gap = zeros(1, numel(iso));
 for k = 1:numel(iso)
@@ -57,10 +57,10 @@ for k = 1:numel(iso)
 end
 show('V-B2', 'actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN', min(gap), '1.57');
 show('V-B2', 'actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN', max(gap), '1.76');
-show('V-B2', 'actual minus approximate ESSR at 20 dB, FPA with Eve-aware AN', val(f5, i20, 'FPA_ean') - f5.F(i20, col(f5, 'FPA_ean')), '1.11');
+show('V-B2', 'actual minus approximate ESSR at 20 dB, FPA with steered AN', val(f5, i20, 'FPA_ean') - f5.F(i20, col(f5, 'FPA_ean')), '1.11');
 tm = ld('table_mechanisms');  ke = find(strcmp(tm.schemes, 'FPA_ean'), 1);
-show('V-B2', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)', mean(tm.ReApprox(:, ke)), '2.18');
-show('V-B2', 'FPA with Eve-aware AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)', mean(tm.ReMC(:, ke)), '2.63');
+show('V-B2', 'FPA with steered AN at 20 dB: sum of the wiretap rates by (eq:Re) (bps/Hz)', mean(tm.ReApprox(:, ke)), '2.18');
+show('V-B2', 'FPA with steered AN at 20 dB: sum of the wiretap rates, Monte Carlo (bps/Hz)', mean(tm.ReMC(:, ke)), '2.63');
 for kk = {'MA_full', 'MA_rate', 'FPA_full'}
     k = find(strcmp(tm.schemes, kk{1}), 1);
     show('V-B2', sprintf('%s at 20 dB: wiretap sum rate by (eq:Re) minus Monte Carlo (bps/Hz)', kk{1}), ...
@@ -70,7 +70,7 @@ ec = ld('extra_ean_check');
 for k = 1:2
     d = ec.oracle(:, k) - ec.alg1(:, k);
     show('V-B2', sprintf('%s: ESSR gain of the best AN power fraction (Monte Carlo search) (%%, SE %.3f%%)', ec.labels{k}, ...
-         100*std(d)/sqrt(numel(d))/mean(ec.alg1(:, k))), 100*mean(d)/mean(ec.alg1(:, k)), 'Eve-aware AN: 0.09%');
+         100*std(d)/sqrt(numel(d))/mean(ec.alg1(:, k))), 100*mean(d)/mean(ec.alg1(:, k)), 'steered AN: only marginally (rev-17: not quoted)');
 end
 jj = cellfun(@(k) col(f5, k), withAN);
 for i = 1:numel(f5.values)
@@ -96,8 +96,16 @@ for i = 1:numel(c.Nlist)
     end
 end
 show('V-B1', 'all trajectories monotone (1 = yes)', mono, 'increases monotonically');
-show('V-B1', 'iterations for the average curves to reach 99% of their increase', itMax, '99% within 15 iterations');
-show('V-B1', 'smallest fraction of the total increase reached after three iterations', frac3, 'more than 95%');
+show('V-B1', 'iterations for the average curves to reach 99% of their increase', itMax, 'converges within about 15 iterations');
+show('V-B1', 'smallest fraction of the total increase reached after three iterations', frac3, 'most of the increase within three iterations');
+if ndims(c.histMM) == 3                                    % rev-17: MM only for both SNRs
+    for j = 1:numel(c.Plist)
+        mA = squeeze(mean(c.hist(c.Nlist == 8, j, :, :), 3)).';  mM = squeeze(mean(c.histMM(j, :, :), 2)).';
+        show('V-B1', sprintf('Fig. 4, %d dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)', c.Plist(j)), ...
+             all(mM(2:end) < mA(2:end)), 'remains lower at both SNRs');
+        show('V-B1', sprintf('Fig. 4, %d dB: final objective, Algorithm 2 minus MM only (N = 8)', c.Plist(j)), mA(end) - mM(end), 'not quoted');
+    end
+end
 mm = ld('extra_mm_compare');  dF = mm.S1zheng.F - mm.S0.F;
 show('V-B1', sprintf('surrogate of [6] minus Stage 2: average objective (%%, %d drops, paired SE %.3f%%)', numel(dF), ...
      100*std(dF)/sqrt(numel(dF))/mean(mm.S0.F)), 100*mean(dF)/mean(mm.S0.F), 'within 0.1%');
@@ -108,7 +116,7 @@ show('V-B1', 'surrogate of [6]: ratio of the run times', mean(mm.S1zheng.time)/m
 % ---------------- Section V-C (Figs. 5 and 6) ----------------
 pr = val(f5, i20, 'MA_full');
 show('V-C', 'gain over the rate-oriented MA at 20 dB (%)', 100*(pr/val(f5, i20, 'MA_rate') - 1), '14.8%');
-show('V-C', 'gain over the FPA with Eve-aware AN at 20 dB (%)', 100*(pr/val(f5, i20, 'FPA_ean') - 1), '19.1%');
+show('V-C', 'gain over the FPA with steered AN at 20 dB (%)', 100*(pr/val(f5, i20, 'FPA_ean') - 1), '19.1%');
 show('V-C', 'gain over the FPA at 20 dB (%)', 100*(pr/val(f5, i20, 'FPA_full') - 1), '31.1%');
 gFPA = @(key) f5.essr(:, col(f5, key)) - f5.essr(:, col(f5, 'FPA_full'));
 gMA = gFPA('MA_full');  gRate = gFPA('MA_rate');
@@ -117,11 +125,11 @@ show('V-C', 'gain over FPA at 20 dB: rate-oriented MA (ratio to the proposed)', 
 i5 = f5.values >= 5;
 show('V-C', 'ratio of the two gains over the FPA, largest for SNR >= 5 dB', max(gRate(i5)./gMA(i5)), '< 0.5 for SNR >= 5 dB');
 show('V-C', 'ratio of the two gains over the FPA at 0 dB', gRate(1)/gMA(1), 'not < 0.5 (hence the 5 dB bound)');
-show('V-C', 'FPA with Eve-aware AN over the FPA at 20 dB (%)', 100*(val(f5, i20, 'FPA_ean')/val(f5, i20, 'FPA_full') - 1), '10.1%');
+show('V-C', 'FPA with steered AN over the FPA at 20 dB (%)', 100*(val(f5, i20, 'FPA_ean')/val(f5, i20, 'FPA_full') - 1), 'improves (rev-17: not quoted)');
 for v = f5.values
     iv = f5.values == v;
     d = squeeze(f5.essrDrops(iv, col(f5, 'MA_rate'), :) - f5.essrDrops(iv, col(f5, 'FPA_ean'), :));
-    show('V-C', sprintf('rate-oriented MA minus FPA with Eve-aware AN at %d dB (paired SE %.3f)', v, std(d)/sqrt(numel(d))), mean(d), ...
+    show('V-C', sprintf('rate-oriented MA minus FPA with steered AN at %d dB (paired SE %.3f)', v, std(d)/sqrt(numel(d))), mean(d), ...
          'below both MA designs');
 end
 show('V-C', 'proposed above all benchmarks of Fig. 5 at every SNR (1 = yes)', ...
@@ -138,27 +146,27 @@ show('V-C', 'AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)', ...
 show('V-C', 'AoD error 0.05 rad: ESSR loss of the proposed design (%)', ...
      100*(1 - val(ae, iE5, 'MA_full')/val(ae, iE0, 'MA_full')), '3.0%');
 show('V-C', 'AoD error 0.05 rad: gain over the rate-oriented MA (%)', ...
-     100*(val(ae, iE5, 'MA_full')/val(ae, iE5, 'MA_rate') - 1), '11.7%');
+     100*(val(ae, iE5, 'MA_full')/val(ae, iE5, 'MA_rate') - 1), 'not quoted (rev-17)');
 d = squeeze(ae.essrDrops(iE10, col(ae, 'MA_full'), :) - ae.essrDrops(iE10, col(ae, 'MA_rate'), :));
 show('V-C', sprintf('AoD error 0.1 rad: gain over the rate-oriented MA (%%) (paired SE %.3f of %.3f bps/Hz)', ...
-     std(d)/sqrt(numel(d)), mean(d)), 100*(val(ae, iE10, 'MA_full')/val(ae, iE10, 'MA_rate') - 1), '4.4%');
+     std(d)/sqrt(numel(d)), mean(d)), 100*(val(ae, iE10, 'MA_full')/val(ae, iE10, 'MA_rate') - 1), 'still outperforms: > 0 (rev-17: not quoted)');
 show('V-C', 'AoD error 0.1 rad: ESSR loss of the proposed design (%)', ...
-     100*(1 - val(ae, iE10, 'MA_full')/val(ae, iE0, 'MA_full')), '9.7%');
+     100*(1 - val(ae, iE10, 'MA_full')/val(ae, iE0, 'MA_full')), 'not quoted (rev-17)');
 show('V-C', 'AN power fraction of the proposed design at 20 dB', f5.anfrac(i20, col(f5, 'MA_full')), '0.27');
 show('V-C', 'AN power fraction of the FPA at 20 dB', f5.anfrac(i20, col(f5, 'FPA_full')), '0.47');
-show('V-C', 'AN power fraction of the FPA with Eve-aware AN at 20 dB', f5.anfrac(i20, col(f5, 'FPA_ean')), '0.35');
+show('V-C', 'AN power fraction of the FPA with steered AN at 20 dB', f5.anfrac(i20, col(f5, 'FPA_ean')), '0.35');
 an = f5.anfrac(:, jj);
 lessAll = an(:, 1) < min(an(:, 2:end), [], 2);
 show('V-C', 'proposed AN fraction below all benchmarks at every SNR >= 10 dB (1 = yes)', all(lessAll(f5.values >= 10)), 'for P/sigma^2 >= 10 dB');
 show('V-C', 'proposed AN fraction below all benchmarks at 5 dB (1 = yes)', lessAll(f5.values == 5), 'not claimed below 10 dB');
 eanLess = an(:, 3) < an(:, 4);
-show('V-C', 'Eve-aware AN fraction below that of the FPA at every SNR >= 15 dB (1 = yes)', all(eanLess(f5.values >= 15)), 'for P/sigma^2 >= 15 dB');
-show('V-C', 'Eve-aware AN fraction minus that of the FPA at 10 dB', an(f5.values == 10, 3) - an(f5.values == 10, 4), 'not claimed at 10 dB');
+show('V-C', 'steered AN fraction below that of the FPA at every SNR >= 15 dB (1 = yes)', all(eanLess(f5.values >= 15)), 'for P/sigma^2 >= 15 dB');
+show('V-C', 'steered AN fraction minus that of the FPA at 10 dB', an(f5.values == 10, 3) - an(f5.values == 10, 4), 'not claimed at 10 dB');
 dPred = zeros(1, numel(withAN));                  % high-SNR limits of Fig. 5(b) (dotted lines)
 for i = 1:numel(withAN)
     k = withAN{i};
     show('V-C', sprintf('%s: AN fraction at 30 dB', k), f5.anfrac(i30, col(f5, k)), 'Fig. 5(b), curves');
-    show('V-C', sprintf('%s: high-SNR limit 1 - alpha* for the designs at 30 dB', k), f5.anpred(i30, col(f5, k)), 'Fig. 5(b), dotted lines (proposed, FPA); text: all four');
+    show('V-C', sprintf('%s: high-SNR limit 1 - alpha* for the designs at 30 dB', k), f5.anpred(i30, col(f5, k)), 'Fig. 5(b): dotted line (proposed only); text: all four');
     dPred(i) = f5.anpred(i30, col(f5, k)) - f5.anfrac(i30, col(f5, k));
 end
 show('V-C', 'largest limit - AN fraction of Algorithm 1 at 30 dB over the four schemes', max(dPred), 'exceed by at most 0.013');
@@ -190,11 +198,11 @@ ma0 = na.essr(:, col(na, 'MA_noAN'));    fp0 = na.essr(:, col(na, 'FPA_noAN'));
 lo5 = na.values <= 5;  hi5 = na.values >= 5;
 show('V-C', 'Fig. 6(b): largest |with AN - without AN| for P/sigma^2 <= 5 dB, MAs and FPA (bps/Hz)', ...
      max(abs([ma(lo5) - ma0(lo5); fp(lo5) - fp0(lo5)])), 'nearly coincide');
-show('V-C', 'Fig. 6(b): gain of the AN for the proposed design at 20 dB (%)', 100*(ma(na.values == 20)/ma0(na.values == 20) - 1), '58.9%');
-show('V-C', 'Fig. 6(b): gain of the AN for the proposed design at 30 dB (%)', 100*(ma(na.values == 30)/ma0(na.values == 30) - 1), '121.1%');
+show('V-C', 'Fig. 6(b): gain of the AN for the proposed design at 20 dB (%)', 100*(ma(na.values == 20)/ma0(na.values == 20) - 1), 'not quoted (rev-17)');
+show('V-C', 'Fig. 6(b): gain of the AN for the proposed design at 30 dB (%)', 100*(ma(na.values == 30)/ma0(na.values == 30) - 1), 'more than doubles: > 100%');
 g0 = 100*(ma0./fp0 - 1);
-show('V-C', 'Fig. 6(b): MAs over FPA without AN, smallest for P/sigma^2 >= 5 dB (%)', min(g0(hi5)), '30.5%');
-show('V-C', 'Fig. 6(b): MAs over FPA without AN, largest for P/sigma^2 >= 5 dB (%)', max(g0(hi5)), '31.2%');
+show('V-C', 'Fig. 6(b): MAs over FPA without AN, smallest for P/sigma^2 >= 5 dB (%)', min(g0(hi5)), 'clearly outperform (rev-17: not quoted)');
+show('V-C', 'Fig. 6(b): MAs over FPA without AN, largest for P/sigma^2 >= 5 dB (%)', max(g0(hi5)), 'clearly outperform (rev-17: not quoted)');
 show('V-C', 'Fig. 6(b): ESSR slope without AN, 25 -> 30 dB, proposed (bps/Hz per dB)', (ma0(end) - ma0(end-1))/5, 'saturate');
 
 % ---------------- Section V-C: mechanisms of the designs (table_mechanisms.mat, same drops) ----------------
@@ -205,7 +213,7 @@ for kk = {'FPA_full', 'MA_rate', 'MA_full', 'FPA_ean'}
     k = find(strcmp(tm.schemes, kk{1}), 1);
     show('V-C', sprintf('mechanisms %s: mean rho_1', kk{1}), mean(tm.rho1(:, k)), '0.98 / 0.83 / 0.52 / (FPA)');
     show('V-C', sprintf('mechanisms %s: mean xi_1', kk{1}), mean(tm.xi(:, k, 1)), '54.5 / 53.4 / 24.7 / 54.5');
-    show('V-C', sprintf('mechanisms %s: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))', kk{1}), mean(tm.psi(:, k)), '13.3 / 25.6 / 58.3 / 46.4');
+    show('V-C', sprintf('mechanisms %s: mean psi (steered AN: (N-M)(kappa_e d + 1))', kk{1}), mean(tm.psi(:, k)), '13.3 / 25.6 / 58.3 / 46.4');
     show('V-C', sprintf('mechanisms %s: mean Xi_1', kk{1}), mean(tm.Xi(:, k, 1)), 'not quoted');
     show('V-C', sprintf('mechanisms %s: mean eta_m / upper bound (20) (%%)', kk{1}), 100*mean(tm.etaN(:, k)), 'not quoted');
 end
@@ -213,19 +221,21 @@ end
 % ---------------- Section V-D 1) (Fig. 7) ----------------
 pdiff = @(r, row, x, y) squeeze(r.essrDrops(row, col(r, x), :) - r.essrDrops(row, col(r, y), :));
 r7 = ld('fig7_region');  iA = @(v) find(abs(r7.values - v) < 1e-9);
-show('V-D1', 'FPA with Eve-aware AN: max - min of the ESSR over A (bps/Hz)', ...
+show('V-D1', 'FPA with steered AN: max - min of the ESSR over A (bps/Hz)', ...
      max(r7.essr(:, col(r7, 'FPA_ean'))) - min(r7.essr(:, col(r7, 'FPA_ean'))), 'does not depend on A');
 for v = r7.values
     d = pdiff(r7, iA(v), 'FPA_ean', 'MA_rate');
-    show('V-D1', sprintf('Eve-aware AN minus rate-oriented MA, A = %.1f lambda (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
+    show('V-D1', sprintf('steered AN minus rate-oriented MA, A = %.1f lambda (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
          mean(d), '> 0 for small regions');
 end
 d = pdiff(r7, iA(1.5), 'FPA_ean', 'MA_full');
-show('V-D1', sprintf('Eve-aware AN minus proposed, A = 1.5 lambda (paired SE %.3f) (bps/Hz)', std(d)/sqrt(numel(d))), mean(d), 'comparable (within 2 SE)');
-show('V-D1', 'Eve-aware AN over the proposed design, A = 1.5 lambda (%)', ...
-     100*(val(r7, iA(1.5), 'FPA_ean')/val(r7, iA(1.5), 'MA_full') - 1), '0.9%');
-show('V-D1', 'gain of the proposed design over the Eve-aware AN, A = 6 lambda (%)', ...
-     100*(val(r7, iA(6), 'MA_full')/val(r7, iA(6), 'FPA_ean') - 1), '26.2%');
+show('V-D1', sprintf('steered AN minus proposed, A = 1.5 lambda (paired SE %.3f) (bps/Hz)', std(d)/sqrt(numel(d))), mean(d), 'comparable (within 2 SE)');
+show('V-D1', 'steered AN over the proposed design, A = 1.5 lambda (%)', ...
+     100*(val(r7, iA(1.5), 'FPA_ean')/val(r7, iA(1.5), 'MA_full') - 1), 'comparable (rev-17: not quoted)');
+show('V-D1', 'gain of the proposed design over the steered AN, A = 6 lambda (%)', ...
+     100*(val(r7, iA(6), 'MA_full')/val(r7, iA(6), 'FPA_ean') - 1), 'increasingly outperforms (rev-17: not quoted)');
+show('V-D1', 'proposed ESSR increasing in A, so that the gain over the steered AN grows (1 = yes)', ...
+     all(diff(r7.essr(:, col(r7, 'MA_full'))) > 0), 'increasingly outperforms the FPA with steered AN');
 show('V-D1', 'gain of the proposed design over the FPA, A = 1.5 / 6 lambda (%)', ...
      100*(val(r7, 1, 'MA_full')/val(r7, 1, 'FPA_full') - 1), sprintf('grows (%.1f%% at 6)', 100*(val(r7, numel(r7.values), 'MA_full')/val(r7, numel(r7.values), 'FPA_full') - 1)));
 oth = {'MA_rate', 'FPA_ean', 'FPA_full'};                     % the other schemes of Fig. 7(a)
@@ -237,40 +247,40 @@ for v = r7.values(r7.values >= 2 - 1e-9)
 end
 n = ld('extra_num_antennas');  iN = @(v) find(n.values == v);
 show('V-D1', 'ESSR: proposed, N = 4 minus FPA, N = 12', val(n, iN(4), 'MA_full') - val(n, iN(12), 'FPA_full'), '> 0');
-show('V-D1', 'ESSR: proposed, N = 4 minus FPA with Eve-aware AN, N = 8', val(n, iN(4), 'MA_full') - val(n, iN(8), 'FPA_ean'), '> 0 (not quoted)');
+show('V-D1', 'ESSR: proposed, N = 4 minus FPA with steered AN, N = 8', val(n, iN(4), 'MA_full') - val(n, iN(8), 'FPA_ean'), '> 0 (not quoted)');
 d = squeeze(n.essrDrops(iN(8), col(n, 'MA_full'), :) - n.essrDrops(iN(16), col(n, 'MA_rate'), :));
 show('V-D1', sprintf('ESSR: proposed, N = 8 minus rate-oriented MA, N = 16 (paired SE %.3f)', std(d)/sqrt(numel(d))), mean(d), 'slightly outperforms');
 gF = 100*(n.essr(:, col(n, 'MA_full'))./n.essr(:, col(n, 'FPA_full')) - 1);
 show('V-D1', 'gain over the FPA decreasing in N (1 = yes)', all(diff(gF) < 0), 'decreases with N');
-show('V-D1', 'N = 4: |FPA with Eve-aware AN - FPA| (bps/Hz)', abs(val(n, iN(4), 'FPA_ean') - val(n, iN(4), 'FPA_full')), 'coincide (N - M = 1)');
+show('V-D1', 'N = 4: |FPA with steered AN - FPA| (bps/Hz)', abs(val(n, iN(4), 'FPA_ean') - val(n, iN(4), 'FPA_full')), 'coincide (N - M = 1)');
 gE = n.essr(:, col(n, 'FPA_ean')) - n.essr(:, col(n, 'FPA_full'));
-show('V-D1', 'gain of the Eve-aware AN over the FPA increasing in N (1 = yes)', all(diff(gE) > 0), 'grows with N');
+show('V-D1', 'gain of the steered AN over the FPA increasing in N (1 = yes)', all(diff(gE) > 0), 'grows with N');
 for v = n.values
     d = pdiff(n, iN(v), 'FPA_ean', 'MA_rate');
-    show('V-D1', sprintf('Eve-aware AN minus rate-oriented MA, N = %d (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
+    show('V-D1', sprintf('steered AN minus rate-oriented MA, N = %d (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
          mean(d), '> 0 for N >= 10');
 end
 gE = 100*(n.essr(:, col(n, 'MA_full'))./n.essr(:, col(n, 'FPA_ean')) - 1);
-show('V-D1', 'gain of the proposed design over the Eve-aware AN, N = 4 (%)', gE(iN(4)), '70.9%');
-show('V-D1', 'gain of the proposed design over the Eve-aware AN, N = 16 (%)', gE(iN(16)), '1.5%');
-show('V-D1', 'gain over the Eve-aware AN decreasing in N (1 = yes)', all(diff(gE) < 0), 'decreases');
+show('V-D1', 'gain of the proposed design over the steered AN, N = 4 (%)', gE(iN(4)), 'decreases with N (rev-17: not quoted)');
+show('V-D1', 'gain of the proposed design over the steered AN, N = 16 (%)', gE(iN(16)), 'marginal for N = 16');
+show('V-D1', 'gain over the steered AN decreasing in N (1 = yes)', all(diff(gE) < 0), 'decreases');
 d = pdiff(n, iN(16), 'MA_full', 'FPA_ean');
-show('V-D1', sprintf('proposed minus Eve-aware AN, N = 16 (paired SE %.3f) (bps/Hz)', std(d)/sqrt(numel(d))), mean(d), 'not quoted');
+show('V-D1', sprintf('proposed minus steered AN, N = 16 (paired SE %.3f) (bps/Hz)', std(d)/sqrt(numel(d))), mean(d), 'not quoted');
 
 % ---------------- Section V-D 2) (Fig. 8(a): number of LUs, extra_num_users.mat) ----------------
 u = ld('extra_num_users');  iM = @(v) find(u.values == v);
 uv = @(key) u.essr(:, col(u, key));
 show('V-D2', 'Fig. 8(a): M = 1, rate-oriented MA minus FPA (bps/Hz)', u.essr(iM(1), col(u, 'MA_rate')) - u.essr(iM(1), col(u, 'FPA_full')), 'same ESSR');
 show('V-D2', 'Fig. 8(a): M = 1, gain of the proposed design over the FPA (%)', 100*(u.essr(iM(1), col(u, 'MA_full'))/u.essr(iM(1), col(u, 'FPA_full')) - 1), '77.2%');
-show('V-D2', 'Fig. 8(a): M = 1, AN power fraction of the FPA (%)', 100*u.anfrac(iM(1), col(u, 'FPA_full')), '84%');
-show('V-D2', 'Fig. 8(a): M = 1, AN power fraction of the proposed design (%)', 100*u.anfrac(iM(1), col(u, 'MA_full')), '50%');
+show('V-D2', 'Fig. 8(a): M = 1, AN power fraction of the FPA', u.anfrac(iM(1), col(u, 'FPA_full')), '0.84');
+show('V-D2', 'Fig. 8(a): M = 1, AN power fraction of the proposed design', u.anfrac(iM(1), col(u, 'MA_full')), '0.50');
 gEF = 100*(uv('FPA_ean')./uv('FPA_full') - 1);
-show('V-D2', 'Fig. 8(a): M = 1, Eve-aware AN over the FPA (%)', gEF(iM(1)), '35.6%');
-show('V-D2', 'Fig. 8(a): M = 6, Eve-aware AN over the FPA (%)', gEF(iM(6)), '2.6%');
-show('V-D2', 'Fig. 8(a): Eve-aware AN over the FPA decreasing in M (1 = yes)', all(diff(gEF) < 0), 'vanishes as M grows');
+show('V-D2', 'Fig. 8(a): M = 1, steered AN over the FPA (%)', gEF(iM(1)), 'improves (rev-17: not quoted)');
+show('V-D2', 'Fig. 8(a): M = 6, steered AN over the FPA (%)', gEF(iM(6)), 'decreases with M (rev-17: not quoted)');
+show('V-D2', 'Fig. 8(a): steered AN over the FPA decreasing in M (1 = yes)', all(diff(gEF) < 0), 'vanishes as M grows');
 gPE = 100*(uv('MA_full')./uv('FPA_ean') - 1);
-show('V-D2', 'Fig. 8(a): M = 1, gain of the proposed design over the Eve-aware AN (%)', gPE(iM(1)), '30.7%');
-show('V-D2', 'Fig. 8(a): M = 6, gain of the proposed design over the Eve-aware AN (%)', gPE(iM(6)), '60.1%');
+show('V-D2', 'Fig. 8(a): M = 1, gain of the proposed design over the steered AN (%)', gPE(iM(1)), 'still outperforms (rev-17: not quoted)');
+show('V-D2', 'Fig. 8(a): M = 6, gain of the proposed design over the steered AN (%)', gPE(iM(6)), 'not quoted (rev-17)');
 othU = {'MA_rate', 'FPA_ean', 'FPA_full'};                    % the benchmark schemes of Fig. 8(a)
 for v = u.values
     e = u.essr(iM(v), :);  [bo, kb] = max(cellfun(@(k) e(col(u, k)), othU));
@@ -280,15 +290,16 @@ for v = u.values
 end
 for v = u.values
     d = squeeze(u.essrDrops(iM(v), col(u, 'FPA_ean'), :) - u.essrDrops(iM(v), col(u, 'MA_rate'), :));
-    show('V-D2', sprintf('Fig. 8(a): Eve-aware AN minus rate-oriented MA, M = %d (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
+    show('V-D2', sprintf('Fig. 8(a): steered AN minus rate-oriented MA, M = %d (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
          mean(d), '> 0 for M = 1 (not quoted)');
 end
 gr = uv('MA_full') - uv('MA_rate');
 show('V-D2', 'Fig. 8(a): gain over the rate-oriented MA, smallest over M (bps/Hz)', min(gr), '2.47');
 show('V-D2', 'Fig. 8(a): gain over the rate-oriented MA, largest over M (bps/Hz)', max(gr), '3.39');
 gF = 100*(uv('MA_full')./uv('FPA_full') - 1);
-show('V-D2', 'Fig. 8(a): gains over FPA increasing for M >= 3 (1 = yes)', all(diff(gF(u.values >= 3)) > 0), 'grows for M >= 3');
-show('V-D2', 'Fig. 8(a): gain over the FPA at M = 6 (%)', gF(end), '64.4%');
+show('V-D2', 'Fig. 8(a): gain over the FPA increasing for M >= 3 (1 = yes)', all(diff(gF(u.values >= 3)) > 0), 'grows for M >= 3');
+show('V-D2', 'Fig. 8(a): gain over the FPA at M = 6 (%)', gF(end), 'not quoted (rev-17)');
+show('V-D2', 'Fig. 8(a): gain over the FPA with steered AN increasing for M >= 3 (1 = yes)', all(diff(gPE(u.values >= 3)) > 0), 'two FPA schemes: grows for M >= 3');
 for kk = {'FPA_full', 'FPA_ean'}
     d56 = squeeze(u.essrDrops(iM(6), col(u, kk{1}), :));  d55 = squeeze(u.essrDrops(iM(5), col(u, kk{1}), :));
     show('V-D2', sprintf('Fig. 8(a): %s, ESSR(M = 6) - ESSR(M = 5) (SE %.3f indep., %.3f paired)', kk{1}, ...
@@ -302,14 +313,14 @@ jb = cellfun(@(k) col(kb, k), withAN);
 lo = ka.values == min(ka.values);  hi = ka.values == max(ka.values);
 ji = cellfun(@(k) col(ka, k), iso);
 show('V-D3', 'common kappa (text): largest ESSR difference between the MA designs and the FPA at kappa = -10 dB (bps/Hz)', max(ka.essr(lo, ji)) - min(ka.essr(lo, ji)), 'less than 0.04');
-show('V-D3', 'common kappa (text): Eve-aware AN over the FPA at kappa = -10 dB (%)', 100*(ka.essr(lo, col(ka, 'FPA_ean'))/ka.essr(lo, col(ka, 'FPA_full')) - 1), '-2.8%');
+show('V-D3', 'common kappa (text): steered AN over the FPA at kappa = -10 dB (%)', 100*(ka.essr(lo, col(ka, 'FPA_ean'))/ka.essr(lo, col(ka, 'FPA_full')) - 1), 'slightly below');
 show('V-D3', 'common kappa (text): proposed increasing in kappa (1 = yes)', all(diff(kv(ka, 'MA_full')) > 0), 'increases');
 show('V-D3', 'common kappa (text): FPA decreasing in kappa (1 = yes)', all(diff(kv(ka, 'FPA_full')) < 0), 'decreases');
 show('V-D3', 'common kappa (text): gain over the rate-oriented MA at kappa = 20 dB (%)', 100*(ka.essr(hi, col(ka, 'MA_full'))/ka.essr(hi, col(ka, 'MA_rate')) - 1), '19.3%');
-show('V-D3', 'common kappa (text): gain over the Eve-aware AN at kappa = 20 dB (%)', 100*(ka.essr(hi, col(ka, 'MA_full'))/ka.essr(hi, col(ka, 'FPA_ean')) - 1), '31.5%');
+show('V-D3', 'common kappa (text): gain over the steered AN at kappa = 20 dB (%)', 100*(ka.essr(hi, col(ka, 'MA_full'))/ka.essr(hi, col(ka, 'FPA_ean')) - 1), 'not quoted (rev-17)');
 show('V-D3', 'common kappa (text): gain over the FPA at kappa = 20 dB (%)', 100*(ka.essr(hi, col(ka, 'MA_full'))/ka.essr(hi, col(ka, 'FPA_full')) - 1), '49.4%');
 lo = kb.values == min(kb.values);  hi = kb.values == max(kb.values);
-show('V-D3', 'Fig. 8(b): gain over the rate-oriented MA at kappa_e = -10 dB (%)', 100*(kb.essr(lo, jb(1))/kb.essr(lo, jb(2)) - 1), '1.0%');
+show('V-D3', 'Fig. 8(b): gain over the rate-oriented MA at kappa_e = -10 dB (%)', 100*(kb.essr(lo, jb(1))/kb.essr(lo, jb(2)) - 1), 'marginal');
 show('V-D3', 'Fig. 8(b): gain over the rate-oriented MA at kappa_e = 20 dB (%)', 100*(kb.essr(hi, jb(1))/kb.essr(hi, jb(2)) - 1), '17.0%');
 show('V-D3', 'Fig. 8(b): gain over the FPA at kappa_e = 20 dB (%)', 100*(kb.essr(hi, jb(1))/kb.essr(hi, jb(4)) - 1), 'not quoted');
 show('V-D3', 'Fig. 8(b): proposed increasing in kappa_e (1 = yes)', all(diff(kb.essr(:, jb(1))) > 0), 'increases');
@@ -317,19 +328,19 @@ show('V-D3', 'Fig. 8(b): rate-oriented MA and FPA decreasing in kappa_e (1 = yes
 for v = kb.values
     iv = kb.values == v;
     d = squeeze(kb.essrDrops(iv, jb(3), :) - kb.essrDrops(iv, jb(4), :));
-    show('V-D3', sprintf('Fig. 8(b): Eve-aware AN minus FPA, kappa_e = %d dB (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
+    show('V-D3', sprintf('Fig. 8(b): steered AN minus FPA, kappa_e = %d dB (paired SE %.3f)', v, std(d)/sqrt(numel(d))), ...
          mean(d), '< 0 for kappa_e <= 0 dB');
 end
-show('V-D3', 'Fig. 8(b): Eve-aware AN over the FPA at kappa_e = -10 dB (%)', 100*(kb.essr(lo, jb(3))/kb.essr(lo, jb(4)) - 1), '-5.2%');
+show('V-D3', 'Fig. 8(b): steered AN over the FPA at kappa_e = -10 dB (%)', 100*(kb.essr(lo, jb(3))/kb.essr(lo, jb(4)) - 1), 'falls below (rev-17: not quoted)');
 gE = 100*(kb.essr(:, jb(1))./kb.essr(:, jb(3)) - 1);
-show('V-D3', 'Fig. 8(b): gain of the proposed design over the Eve-aware AN, smallest over kappa_e (%)', min(gE), '16.6%');
-show('V-D3', 'Fig. 8(b): gain of the proposed design over the Eve-aware AN, largest over kappa_e (%)', max(gE), '20.4%');
-xe = kb.essr(:, jb(3));  [~, iMin] = min(xe);                    % FPA with Eve-aware AN (rev-14)
-show('V-D3', 'Fig. 8(b): FPA with Eve-aware AN, kappa_e of the smallest ESSR (dB)', kb.values(iMin), 'minimum at 0 dB');
+show('V-D3', 'Fig. 8(b): gain of the proposed design over the steered AN, smallest over kappa_e (%)', min(gE), 'outperforms over all kappa_e: > 0 (rev-17: not quoted)');
+show('V-D3', 'Fig. 8(b): gain of the proposed design over the steered AN, largest over kappa_e (%)', max(gE), 'not quoted (rev-17)');
+xe = kb.essr(:, jb(3));  [~, iMin] = min(xe);                    % FPA with steered AN (rev-14)
+show('V-D3', 'Fig. 8(b): FPA with steered AN, kappa_e of the smallest ESSR (dB)', kb.values(iMin), 'minimum at 0 dB');
 d1 = squeeze(kb.essrDrops(iMin, jb(3), :) - kb.essrDrops(lo, jb(3), :));
 d2 = squeeze(kb.essrDrops(hi, jb(3), :) - kb.essrDrops(iMin, jb(3), :));
-show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(minimum) - ESSR(-10 dB) (paired SE %.3f)', std(d1)/sqrt(numel(d1))), mean(d1), 'first decreases');
-show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'then increases');
+show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(minimum) - ESSR(-10 dB) (paired SE %.3f)', std(d1)/sqrt(numel(d1))), mean(d1), 'first decreases');
+show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'then increases');
 show('V-D3', 'Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)', ...
      max(abs(kb.essr(kb.values == 10, jb) - f5.essr(i20, jj))), 'consistency check');
 
@@ -348,9 +359,9 @@ kI = find(strncmp(dg.cfg, 'kappa_e', 7));  kvals = cellfun(@(c) sscanf(c, 'kappa
 eA = squeeze(mean(dg.alg1(kI, 2, :), 3));  eO = squeeze(mean(dg.oracle(kI, 2, :), 3));
 eR = squeeze(mean(dg.Re(kI, 2, :), 3));  lk = squeeze(mean(dg.leak(kI, 2, :), 3));
 [~, iA] = min(eA);  [~, iO] = min(eO);  [~, iR] = max(eR);
-show('V-D3', 'Fig. 8(b) diag: FPA with Eve-aware AN, kappa_e of the smallest ESSR, Algorithm 1 / oracle (dB)', kvals(iA), ...
+show('V-D3', 'Fig. 8(b) diag: FPA with steered AN, kappa_e of the smallest ESSR, Algorithm 1 / oracle (dB)', kvals(iA), ...
      sprintf('oracle: %d dB (not caused by Algorithm 1)', kvals(iO)));
-show('V-D3', 'Fig. 8(b) diag: largest |oracle - Algorithm 1| ESSR over kappa_e, Eve-aware AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
-show('V-D3', 'Fig. 8(b) diag: kappa_e of the largest Eve sum rate, Eve-aware AN (dB)', kvals(iR), 'wiretap rate rises, then falls');
+show('V-D3', 'Fig. 8(b) diag: largest |oracle - Algorithm 1| ESSR over kappa_e, steered AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
+show('V-D3', 'Fig. 8(b) diag: kappa_e of the largest Eve sum rate, steered AN (dB)', kvals(iR), 'wiretap rate rises, then falls');
 show('V-D3', 'Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)', all(diff(lk) > 0), 'larger leakage of LU 1');
 end

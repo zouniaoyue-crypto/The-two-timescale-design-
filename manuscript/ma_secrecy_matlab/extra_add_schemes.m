@@ -1,5 +1,5 @@
 function extra_add_schemes(prm, which, schemes)
-%EXTRA_ADD_SCHEMES  Adds benchmark schemes (default: the FPA with Eve-aware AN 'FPA_ean',
+%EXTRA_ADD_SCHEMES  Adds benchmark schemes (default: the FPA with steered AN 'FPA_ean',
 %   rev-8g; in rev-8e: 'MA_null' and 'APS') to the stored sweeps without rerunning the
 %   other schemes.
 %   sweep_schemes.m uses the same drops (seeds) for every scheme, so that the added

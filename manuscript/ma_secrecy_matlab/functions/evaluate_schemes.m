@@ -25,7 +25,7 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %     'FPA_full' - compact lambda/2 UPA + {p_m}, q optimized (Algorithm 1)
 %     'FPA_eq'   - compact lambda/2 UPA + equal power p_m = q = P_tot/N
 %     'FPA_noAN' - compact lambda/2 UPA + {p_m}, no AN (q = 0)
-%     'FPA_ean'  - compact lambda/2 UPA with Eve-aware AN (AN steered toward the LoS
+%     'FPA_ean'  - compact lambda/2 UPA with steered AN (AN steered toward the LoS
 %                  component of Eve within the null space; rate_coeffs.m, mc_rates.m),
 %                  {p_m}, q by Algorithm 1 with psi_dir
 %     'SPA_full' - sparse UPA spanning the region C + {p_m}, q optimized
@@ -93,7 +93,7 @@ for k = 1:numel(schemes)
             T = Tupa;
             [p, q] = power_opt(sc, T, prm, 'noan');
         case 'FPA_ean'
-            % FPA with Eve-aware AN: AN steered toward the LoS component of Eve (as known
+            % FPA with steered AN: AN steered toward the LoS component of Eve (as known
             % at the BS) within the null space; Algorithm 1 with psi_dir (rate_coeffs.m)
             T = Tupa;
             scObj = sc;  scObj.anDir = true;

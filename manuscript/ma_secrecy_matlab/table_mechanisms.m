@@ -11,7 +11,7 @@ function res = table_mechanisms(prm)
 %     xi     normalized information leakage xi_m(t) = kappa_e c_m(t) + 1 (per LU)
 %     psi    normalized AN power received by Eve psi(t) = kappa_e d(t) + N - M
 %     Xi     leakage-to-AN ratio Xi_m(t) = (N-M) xi_m(t) / (M psi(t)) of (eq:highsnr) (per LU)
-%     (for the FPA with Eve-aware AN, psi = psi_dir; rate_coeffs.m)
+%     (for the FPA with steered AN, psi = psi_dir; rate_coeffs.m)
 %     ReMC / ReApprox  Eve sum rate by Monte Carlo / by (eq:Re) (accuracy of the approximation)
 %   The Monte Carlo ESSR of each drop is stored as well (res.essr) and compared with
 %   fig5_snr.mat at 20 dB as a consistency check (identical designs). Saved in

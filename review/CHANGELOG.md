@@ -657,3 +657,36 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | figure/fig2_protocol.{pdf,eps,svg}, figure/src/fig2_protocol.tex | regenerated with make_figures.py (beamforming labels); Fig. 1 unchanged | Fig. 2 labels changed |
 | — | review/rev16_section3_plan.md | analysis of the 41 annotations, holistic plan P1–P4, author's decisions | workflow step 1 |
 | — | build | pdfLaTeX + BibTeX: 0 errors, 0 undefined references, 0 overfull boxes; 15 pages; citation order equals bibliography order (33/33) | CLAUDE.md rule 5 |
+
+## Round rev-17 — author's annotations on Sections III-C to V (35 items D1–D35) and macro issues M1–M3 (analysis and plan in `review/rev17_plan.md`); changes in red, rev-14 to rev-16 marks kept
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | main.tex:31, :38 | `\newtheorem{lemma}`; preamble: rounds rev-14 to rev-17 in red | Lemma 1 (M1) |
+| — | notation.tex:26 | `\bu` (bold u) for the steered-AN direction ū | one place for notation macros |
+| I437 (D1) | main.tex:279 (old) | feasibility footnote 3 deleted | redundancy |
+| I475 (S2) | main.tex:190, 200, 293, 341, 403, 410, 412, 418, 448, 454, 482, 509, 634, 673, 695, 699, 713, 723, 731 | all 21 "i.e." replaced by direct statements | author's note D7 |
+| I438–I440, I472 (D2–D4, M1) | main.tex:333–375 | III-C: β̃_e, X̄_m, Ȳ defined before the new **Lemma 1** (noncentral chi-square; conditional means (22)–(23)) with its proof (old App. A) in the main text; reason for replacing H(t) by L(t)+H̃ stated, sum unbreakable; ratio-of-means display (25) and "E{X̄_m} ≈ c_m(t) ≜ …" (26) with all arguments; identity E{H̃XH̃ᴴ} = tr(X)I_N moved here from the appendix | annotations; App. A too thin for a separate appendix; consistent presentation with (27) |
+| I453 (D17) | main.tex:392–400, 437–442 | (P3) and (P3.1) numbered as single equations (29), (35); content unchanged | "(34a)" without (34b) |
+| I441–I446 (D5–D10) | main.tex:408–416 | III-E 1)–2): reference to [17] removed; v(t) = 0 stated directly; κ_e = 0 chain explicit; "for M = 1"; single-LU mechanism and conclusion reworded | readability, logic |
+| I447–I452 (D11–D16) | main.tex:418–428 | III-E 3): α defined as the fraction for the confidential signals; (33) in the equivalent form log2(Pη_m/M) − log2(1/α + Ξ_m/(1−α)) + o(1); convexity of the rate loss via log-convexity [Boyd2004]; (34) in the equivalent form Σ(α²Ξ_m − (1−α)²)/(1−α+αΞ_m) = 0 (same root; an_highsnr.m unchanged); Ξ_m = Ξ for M = 1 or κ_e = 0; explicit monotonicity of α* | logic not understandable; coined "information–AN" |
+| I454 (D18) | main.tex:448 | "Although (P3.1) is nonconvex …, the optimal p for a given q …"; "Since t is fixed, its argument is omitted" | concession, not contrast; omission justified |
+| I473 (M2) | main.tex:460 | "By the KKT conditions" → envelope theorem (derivative of F*(q) = q-derivative of the Lagrangian); (40) unchanged | basis of (40) stated |
+| I473 (M2) | main.tex:432, 490, 511–540 | IV intro and IV-B: rank-one structure also yields the gradient; new item 3) "Gradient of F(t_n)" with (46)–(57) (old (45)–(46) and App. C (55)–(64)), ḋ without χ; τ̇_m split over two lines; Stage 2 becomes item 4) | M2: derivations moved from App. C into the main text |
+| I455–I458 (D19–D22) | main.tex:566, 576, 581, 556, 589 | N_AO and N_MM removed from Algorithm 2 (inputs, stopping rules) and from the text | iteration caps not stated in IEEE papers |
+| I459 (D23) | main.tex:590–594 | complexity as one numbered line (62) with the dominant terms; N_AO, N_MM, N_δ defined as (average) iteration counts | presentation |
+| I472 (M1) | main.tex:711–740 | old App. A and App. C deleted; old App. B is the single "Appendix: Proof of Proposition 1" (`\appendix[...]`); χ-calibration text kept, the (25) identity moved to III-C | M1, M2 |
+| I462–I464 (D26–D28) | main.tex:621 | grid paragraph reduced to one clause; N_MM, N_AO removed from the parameter list | too many details |
+| I465 (D29) | main.tex:623 | standard-error sentences deleted; evaluation by Monte Carlo stated | misread as the Fig. 3 description |
+| I466–I470 (D30–D34) | main.tex:625–637 | benchmark lead-ins split in two lists; rate-oriented MA refers to (19); "FPA with steered AN": Σ = (N−M)qūūᴴ, effect on ψ in words | readability; coined "Eve-aware" |
+| I465, I474 (D29, M3) | main.tex:645–653 | V-B: convergence without percentages ("most of the increase within three iterations, converges within about 15"); "remains lower at both SNRs" (new Fig. 4 curve); "almost the same average objective value"; accuracy paragraph LUs → Eve → ESSR with the t-independent LU bias; "only marginally" | percentages; Fig. 3 discussion |
+| I474 (M3) | main.tex:655–702 | V-C/V-D: 31 percentages rewritten qualitatively, 10 kept (14.8, 19.1, 31.1, 10.3, 21.8, 3.0, 77.2, 19.3, 49.4, 17.0%); AN power fractions 0.84/0.50; Fig. 5(b) and Fig. 6(a) sentences adapted to the single prediction line; V-D cites Lemma 1 for the relative variance | M3, D35 |
+| I468 (D32) | main.tex (17 places), :706 | "Eve-aware" → "steered" in text and conclusion | coined label |
+| I461 (D25) | ma_secrecy_matlab/fig4_convergence.m, functions/plot_fig4.m, extra_fig4_mm10.m (new) | MM-only trajectories for both SNRs (3-D `res.histMM`); legacy 2-D files handled; 10 dB added to the stored results (recomputed 20 dB drops identical to the stored ones) | Fig. 4 completeness |
+| I471 (D35) | functions/plot_fig5.m | only the proposed design's prediction line by default | clutter |
+| I468 (D32) | functions/scheme_style.m and comments in 12 .m files | legend "FPA with steered AN" | coined label |
+| — | results/fig4_convergence.{mat,png}, fig5a/b, fig7a/b, fig8a/b (.png) | regenerated with `xvfb-run -a octave --eval replot_all`; Figs. 3 and 6 byte-identical to rev-16 | figure changes above |
+| — | verify_numbers.m; review/verify_numbers_rev8.txt (214 lines) | labels of the 31 removed percentages updated; new checks: MM only below Algorithm 2 at both SNRs, proposed ESSR increasing in A, gain over the steered AN increasing for M ≥ 3; AN fractions printed as fractions; all checks pass | every Section V statement traceable |
+| — | ma_secrecy_matlab/readme.tex, readme.pdf | equation numbers remapped (31 lines, aux-based map); App. C references → Section IV-B; extra_fig4_mm10.m entry; iteration caps marked as code safeguards; steered AN; Fig. 4/5(b) descriptions | numbering and code changes |
+| — | review/rev17_plan.md | analysis of the 35 annotations and M1–M3, percentage table | workflow step 1 |
+| — | build | pdfLaTeX + BibTeX: 0 errors, 0 undefined references, 0 overfull boxes; 15 pages; xelatex readme: 0 errors | CLAUDE.md rule 5 |

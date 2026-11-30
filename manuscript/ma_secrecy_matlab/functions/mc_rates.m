@@ -7,7 +7,7 @@ function [Rb, Re, essr, stats] = mc_rates(sc, T, p, q, S, seed)
 %   stats.leak(m) = E{|g^H wbar_m|^2},  stats.an = E{g^H P_H^perp g}  (for validation)
 %   If sc.anDirG (N x 1) is given, the AN is steered toward the null-space projection of
 %   sc.anDirG (the LoS steering vector of Eve known at the BS; benchmark "FPA with
-%   Eve-aware AN"), i.e., Sigma = (N-M) q a a^H / ||a||^2 with a = P_H^perp gbar_BS, and
+%   steered AN"), i.e., Sigma = (N-M) q a a^H / ||a||^2 with a = P_H^perp gbar_BS, and
 %   g^H P_H^perp g is replaced by (N-M) |g^H a|^2 / ||a||^2 (same AN power, no
 %   interference to the LUs).
 %   stats.Re_tin, stats.essr_tin: the same rates for an eavesdropper that treats the
@@ -49,7 +49,7 @@ for m = 1:M
 end
 leak = abs(uG).^2 ./ dg;                                     % |g^H wbar_m|^2
 an   = real(reshape(sum(abs(g).^2, 1), 1, S) - sum(uG .* u, 1));   % g^H P_H^perp g
-if isfield(sc, 'anDirG') && ~isempty(sc.anDirG)                % Eve-aware (directional) AN
+if isfield(sc, 'anDirG') && ~isempty(sc.anDirG)                % steered AN (toward the LoS component of Eve)
     gb = sc.anDirG(:);
     w  = zeros(M, S);                                            % w = H^H gbar_BS
     for i = 1:M

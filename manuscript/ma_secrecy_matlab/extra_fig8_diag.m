@@ -1,6 +1,6 @@
 function out = extra_fig8_diag(Dtest)
 %EXTRA_FIG8_DIAG  Diagnostics for the trends of the FPA schemes in Fig. 8 (rev-14; about 25 min).
-%   (a) Fig. 8(a), M = 4, 5, 6: ESSR of the FPA and the FPA with Eve-aware AN with
+%   (a) Fig. 8(a), M = 4, 5, 6: ESSR of the FPA and the FPA with steered AN with
 %       the power allocation of Algorithm 1 and with the AN power fraction chosen by a
 %       Monte Carlo grid search (oracle, secrecy water-filling for each candidate), the
 %       LU and Eve sum rates, and the ergodic sum rate of the LUs with equal power and

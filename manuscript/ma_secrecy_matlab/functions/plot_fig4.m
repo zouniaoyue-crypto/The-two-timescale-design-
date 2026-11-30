@@ -7,7 +7,8 @@ function plot_fig4(res)
 %   each SNR group is labeled directly beside its curves in its own color
 %   ("P_tot/sigma^2 = ... dB"), so that the legend lists only the line styles, drawn in a
 %   neutral color: solid for N = 8, dashed for N = 12, and dotted for Algorithm 2 without
-%   the grid search of Stage 1 (pure MM updates; N = 8, 20 dB, hence red).
+%   the grid search of Stage 1 (pure MM updates; N = 8, drawn for each SNR in its color;
+%   result files before rev-17 hold only the 20 dB trajectories, which are drawn in red).
 s = fig_style();
 ax = new_figure();
 it = 0:res.nIt;
@@ -20,7 +21,13 @@ for iP = 1:numel(res.Plist)
         plot(ax, it, hm, 'LineStyle', lsN{iN}, 'Color', colP{iP}, 'LineWidth', 1.2);
     end
 end
-plot(ax, it, mean(res.histMM, 1), 'LineStyle', ':', 'Color', colP{res.Plist == 20}, 'LineWidth', 1.2);
+if ndims(res.histMM) == 3                       % numel(Plist) x drops x iterations (rev-17)
+    for iP = 1:numel(res.Plist)
+        plot(ax, it, squeeze(mean(res.histMM(iP, :, :), 2)).', 'LineStyle', ':', 'Color', colP{iP}, 'LineWidth', 1.2);
+    end
+else                                            % legacy: drops x iterations, 20 dB only
+    plot(ax, it, mean(res.histMM, 1), 'LineStyle', ':', 'Color', colP{res.Plist == 20}, 'LineWidth', 1.2);
+end
 xlim(ax, [0 30]);  set(ax, 'XTick', 0:5:30);   % converged within about 15 iterations
 set(ax, 'YLim', [0 24], 'YTick', 0:4:24);
 label_axes(ax, 'Number of iterations', 'Objective value of (P3) (bps/Hz)');

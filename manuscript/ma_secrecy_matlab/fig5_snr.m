@@ -2,7 +2,7 @@ function res = fig5_snr(prm)
 %FIG5_SNR  Figs. 5 and 6 of main.tex versus P_tot/sigma^2, averaged over prm.numDrops
 %   drops: Fig. 5 (a) ESSR (Monte Carlo) and (b) optimized AN power fraction (N-M) q / P_tot
 %   with its high-SNR prediction (an_highsnr.m) for the schemes in main_schemes.m (proposed,
-%   rate-oriented MA, FPA with Eve-aware AN, and FPA); Fig. 6(a) ESSR of the 2 x 2
+%   rate-oriented MA, FPA with steered AN, and FPA); Fig. 6(a) ESSR of the 2 x 2
 %   power-allocation design (pa_schemes.m: proposed, MA with equal power, FPA, and FPA with
 %   equal power). The benchmarks of earlier revisions stored in fig5_snr.mat (AS, SPA_full,
 %   MA_null, APS) are not plotted. For every scheme, res.essr_tin is the ESSR for an

@@ -2,12 +2,14 @@ function plot_fig5(res, limKeys)
 %PLOT_FIG5  Fig. 5: (a) ESSR and (b) optimized AN power fraction versus the transmit SNR
 %   for the schemes in main_schemes.m, each panel with a one-column legend (four rows)
 %   inside the axes (rev-14: the inset of (a) is removed). Panel (b) also shows the
-%   high-SNR predictions 1 - alpha* of the AN power fraction (eq. (33) of main.tex,
-%   an_highsnr.m) for the designs at the highest SNR, i.e., the predicted saturation
-%   levels, as thin dotted horizontal lines over the whole axis in the color of each
-%   scheme (explained in the caption, no legend entry). The equal-power schemes of Fig. 6
-%   are plotted by plot_fig6.m.
-if nargin < 2 || isempty(limKeys), limKeys = main_schemes(); end
+%   high-SNR prediction 1 - alpha* of the AN power fraction (eq. (34) of main.tex,
+%   an_highsnr.m) for the design at the highest SNR, i.e., the predicted saturation
+%   level, as a thin dotted horizontal line over the whole axis in the color of the
+%   scheme (explained in the caption, no legend entry). Since rev-17, only the prediction
+%   of the proposed design is drawn by default (limKeys = {'MA_full'}); the predictions of
+%   the other schemes are quoted in the text. The equal-power schemes of Fig. 6 are
+%   plotted by plot_fig6.m.
+if nargin < 2 || isempty(limKeys), limKeys = {'MA_full'}; end
 xl = 'Transmit SNR {\itP}_{tot}/{\it\sigma}^2 (dB)';
 keys = main_schemes();
 s = fig_style();

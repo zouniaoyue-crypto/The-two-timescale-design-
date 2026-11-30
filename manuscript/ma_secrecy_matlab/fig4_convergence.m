@@ -9,7 +9,10 @@ function res = fig4_convergence(prm)
 %                   terminates (per setting and drop);
 %     res.histRnd : trajectories from two random initializations (N = 8, 20 dB);
 %     res.histMM  : trajectories without the grid search of Stage 1, i.e., pure
-%                   element-wise MM updates (prm.gridStep = 0; N = 8, 20 dB).
+%                   element-wise MM updates (prm.gridStep = 0; N = 8), stored as
+%                   numel(res.Plist) x numDrops x (nIt + 1), i.e., for 10 and 20 dB (rev-17;
+%                   result files before rev-17 hold the 20 dB trajectories only, as a
+%                   numDrops x (nIt + 1) array; extra_fig4_mm10.m adds the 10 dB ones).
 %   (Result files of rev-7 also contain res.essrIt, the Monte Carlo ESSR of the iterates for
 %   N = 8, 20 dB, which was removed from Fig. 4 in rev-8 and is no longer computed.)
 %   For N = 12, the UPA initialization is a 3 x 4 UPA with lambda/2 spacing.
@@ -23,7 +26,7 @@ D = prm.numDrops;
 res.hist   = zeros(numel(res.Nlist), numel(res.Plist), D, res.nIt + 1);
 res.itStop = zeros(numel(res.Nlist), numel(res.Plist), D);
 res.histRnd = zeros(2, D, res.nIt + 1);
-res.histMM  = zeros(D, res.nIt + 1);
+res.histMM  = zeros(numel(res.Plist), D, res.nIt + 1);
 for iN = 1:numel(res.Nlist)
     for iP = 1:numel(res.Plist)
         pr = prm;  pr.N = res.Nlist(iN);  pr.P_dB = res.Plist(iP);
@@ -44,9 +47,11 @@ for iN = 1:numel(res.Nlist)
                     [~, ~, ~, h] = ao_optimize(sc, random_positions(sc), pr, 'full');
                     res.histRnd(i, dI, :) = h;
                 end
+            end
+            if pr.N == 8                                       % MM only (no grid search)
                 pm = pr;  pm.gridStep = 0;
                 [~, ~, ~, h] = ao_optimize(sc, T0, pm, 'full');
-                res.histMM(dI, :) = h;
+                res.histMM(iP, dI, :) = h;
             end
         end
         hm = squeeze(mean(res.hist(iN, iP, :, :), 3));

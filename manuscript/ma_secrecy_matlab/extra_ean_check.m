@@ -1,6 +1,6 @@
 function res = extra_ean_check(prm)
 %EXTRA_EAN_CHECK  Section V-B 1) of main.tex (text): power allocation of the benchmark "FPA
-%   with Eve-aware AN". Its power allocation follows Algorithm 1 with psi_dir
+%   with steered AN". Its power allocation follows Algorithm 1 with psi_dir
 %   (rate_coeffs.m), whereas (eq:Re) is less accurate for an AN concentrated in a single
 %   dimension. For each drop at the default point, the ESSR of Algorithm 1 is compared with
 %   that of the best AN power fraction on the grid 0:0.05:0.85 (with the secrecy
@@ -31,6 +31,6 @@ for dI = 1:D
     end
 end
 save(fullfile(results_dir(), 'extra_ean_check.mat'), 'res', 'prm', '-v7');
-fprintf('Algorithm 1 vs oracle AN power (Monte Carlo): FPA %.3f / %.3f, FPA with Eve-aware AN %.3f / %.3f\n', ...
+fprintf('Algorithm 1 vs oracle AN power (Monte Carlo): FPA %.3f / %.3f, FPA with steered AN %.3f / %.3f\n', ...
         mean(res.alg1(:, 1)), mean(res.oracle(:, 1)), mean(res.alg1(:, 2)), mean(res.oracle(:, 2)));
 end

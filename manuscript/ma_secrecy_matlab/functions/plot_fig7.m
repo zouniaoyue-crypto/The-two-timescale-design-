@@ -2,7 +2,7 @@ function plot_fig7(resA, resN)
 %PLOT_FIG7  Fig. 7: (a) ESSR versus the side length A of the movable region (resA,
 %   fig7_region.m); (b) ESSR versus the number of MAs N (resN, extra_num_antennas.m).
 %   Both panels show the schemes in main_schemes.m (proposed, rate-oriented MA, FPA with
-%   Eve-aware AN, and FPA), as in Figs. 5 and 8. Each panel has its own two-column legend
+%   steered AN, and FPA), as in Figs. 5 and 8. Each panel has its own two-column legend
 %   inside the axes: (a) in the upper-left area, (b) in the lower-right area, below the
 %   curves (y-axis from 6 bps/Hz).
 % ---------------- (a) region size ----------------

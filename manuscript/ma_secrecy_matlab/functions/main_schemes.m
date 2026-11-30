@@ -3,7 +3,7 @@ function s = main_schemes()
 %   The spatial information in the statistical CSI of Eve is exploited
 %     MA_full  - through the antenna positions (proposed design),
 %     MA_rate  - not at all by the MAs (rate-oriented MA [ZhengTCOM2025]),
-%     FPA_ean  - through the AN direction of a fixed array (FPA with Eve-aware AN),
+%     FPA_ean  - through the AN direction of a fixed array (FPA with steered AN),
 %     FPA_full - not at all by a fixed array (FPA with isotropic AN).
 %   All of them use the long-term power allocation of Algorithm 1 (for FPA_ean with
 %   psi_dir, rate_coeffs.m). The rev-8e benchmarks (Eve-nulling MA 'MA_null', APS) and the

@@ -8,7 +8,7 @@ function c = fig_palette()
 %   the figures remain readable in grayscale print.
 c.red    = hex('B03A2E');     % proposed design, Algorithm 2 (Fig. 4), Eve (Fig. 3)
 c.blue   = hex('2E6DB4');     % rate-oriented MA, LUs (Fig. 3)
-c.teal   = hex('2A9D8F');     % FPA with Eve-aware AN (APS, AS in the supplementary scripts)
+c.teal   = hex('2A9D8F');     % FPA with steered AN (APS, AS in the supplementary scripts)
 c.ochre  = hex('C7852B');     % supplementary scripts only (Eve-nulling MA, sparse FPA)
 c.gray   = hex('3D3D3D');     % charcoal: FPA (reference), MM only (Fig. 4)
 c.black  = [0 0 0];           % analytical marks (high-SNR prediction, Fig. 5(b))

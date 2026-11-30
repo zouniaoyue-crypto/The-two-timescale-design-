@@ -3,7 +3,7 @@ function st = scheme_style(key)
 %   scheme. The same scheme is drawn identically in all figures: the color identifies the
 %   scheme (fig_palette.m), the line style the array type (solid: MAs with continuous
 %   positions; dash-dotted: discrete positions (APS, AS; supplementary scripts only);
-%   dashed: fixed arrays, i.e., the FPA and the FPA with Eve-aware AN; dotted: equal power
+%   dashed: fixed arrays, i.e., the FPA and the FPA with steered AN; dotted: equal power
 %   or without AN), and each scheme has its own hollow marker (circle, square, triangle,
 %   diamond). The proposed design is distinguished by its color and a thicker line (1.4 pt
 %   versus 1.0 pt). The variants of Fig. 6 (with equal power p_m = q = P_tot/N; without AN)
@@ -20,7 +20,7 @@ switch key
     case 'FPA_full',  st = mk('FPA',                    c.gray,   '--', 'd', 1.0);
     case 'MA_eq',     st = mk('MA with equal power',    c.red,    ':',  'o', 1.0);  st.mfc = c.red;
     case 'FPA_eq',    st = mk('FPA with equal power',   c.gray,   ':',  'd', 1.0);  st.mfc = c.gray;
-    case 'FPA_ean',   st = mk('FPA with Eve-aware AN',  c.teal,   '--', '^', 1.0);
+    case 'FPA_ean',   st = mk('FPA with steered AN',    c.teal,   '--', '^', 1.0);
     case 'AS_region', st = mk('AS, region-wide',        c.teal,   ':',  '>', 1.2);
     case 'MA_noAN',   st = mk('MA without AN',          c.red,    ':',  'x', 1.0);
     case 'FPA_noAN',  st = mk('FPA without AN',         c.gray,   ':',  '+', 1.0);
