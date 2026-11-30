@@ -1,11 +1,11 @@
 function res = extra_fig4_mm10(prm)
-%EXTRA_FIG4_MM10  Adds the "MM only" trajectories at 10 dB to the Fig. 4 results (rev-17).
+%EXTRA_FIG4_MM10  Adds the "MM only" trajectories at 10 dB to the Fig. 3 results (rev-17).
 %   Result files of fig4_convergence.m before rev-17 contain the trajectories of Algorithm 2
 %   without the grid search of Stage 1 (prm.gridStep = 0; N = 8) only for 20 dB, as a
 %   numDrops x (nIt + 1) array res.histMM. This script computes the same trajectories for
 %   10 dB with the identical drops, UPA initialization and settings, stores res.histMM as
 %   numel(res.Plist) x numDrops x (nIt + 1) (the format of fig4_convergence.m since rev-17),
-%   and replots Fig. 4. As a check, it recomputes the 20 dB trajectories of the first drops
+%   and replots Fig. 3. As a check, it recomputes the 20 dB trajectories of the first drops
 %   and compares them with the stored ones (ao_optimize.m is deterministic).
 
 if nargin < 1, prm = default_params(); end

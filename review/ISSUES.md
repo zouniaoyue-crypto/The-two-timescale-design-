@@ -579,74 +579,74 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 
 | ID | Item | Sev | Location | Finding | Basis | Proposal | Status |
 |---|---|---|---|---|---|---|---|
-| I476 | T-01 | L | Title | optional: hyphenation; AN not in the title | review/rev18_review_report.txt | keep (optional AN-aided variant) | open (rev-18) |
-| I477 | A-01 | L | Abstract S1 l. 65 | six acronyms in S1; "ZF" not reused in the abstract | review/rev18_review_report.txt | drop "(ZF)" | open (rev-18) |
-| I478 | A-02 | L | Abstract S2 l. 65 | "the statistical CSI" does not say whose | review/rev18_review_report.txt | "of the LUs and Eve" | open (rev-18) |
-| I479 | A-03 | M | Abstract S3 l. 65; contribution 1 l. 85 | "reduce the confidential signal power" reads as the transmit power | review/rev18_review_report.txt | "... received by Eve and increase the AN power that it receives" | open (rev-18) |
-| I480 | A-04 | L | Abstract S6 l. 65 | "and" chain; "allocates" vs "can achieve" | review/rev18_review_report.txt | "... and requires fewer antennas for a target ESSR" | open (rev-18) |
-| I481 | I-01 | L | I ¶2 l. 79 | "legitimate receivers" vs LUs; "at a high complexity" vague | review/rev18_review_report.txt | "the LUs"; "which incurs a high computational complexity" | open (rev-18) |
-| I482 | I-02 | L | I ¶3 l. 81 | "and AN" lacks the article | review/rev18_review_report.txt | "and the AN" | open (rev-18) |
-| I483 | I-03 | L | I ¶4 l. 83 | "of the LUs at the base station (BS)" ambiguous; repeats the abstract | review/rev18_review_report.txt | "whereas the BS adapts ZF beamforming ... in each CI" | open (rev-18) |
-| I484 | I-04 | M | contribution 1 l. 85 | "ZF direction"/"AN subspace" (cf. C22/C23); duplicates the abstract; Lemma 1/Prop. 1 guarantees absent | review/rev18_review_report.txt | rewritten bullet in the report | open (rev-18) |
-| I485 | I-05 | L | contribution 2 l. 86 | closed-form gradient not mentioned (optional) | review/rev18_review_report.txt | "... and yields its gradient in closed form" | open (rev-18) |
-| I486 | I-06 | M | contribution 3 l. 87 | "accuracy of the derived approximations" overclaims: (19) follows [17], [18] and underestimates by about 2 bps/Hz | review/rev18_review_report.txt | "the derived wiretap-rate approximation" | open (rev-18) |
-| I487 | I-07 | L | organization l. 90 | description of Section III incomplete | review/rev18_review_report.txt | add transmission design and secrecy mechanisms | open (rev-18) |
-| I488 | I-08 | L | Notation l. 92 | Var{·} unused; ∇ undefined; "Notations" | review/rev18_review_report.txt | delete Var; define ∇; "Notation:" | open (rev-18) |
-| I489 | II-A-01 | L | II-A l. 198 | K defined far from its first use in III-B (optional) | review/rev18_review_report.txt | define with L(t) in III-B | open (rev-18) |
-| I490 | II-A-02 | L | II-A l. 200 | "Similar to [12], [17]" | review/rev18_review_report.txt | "As in [12], [17]" | open (rev-18) |
-| I491 | II-B-01 | L | (10) l. 232 | (10) restates the inline definition and is never referenced | review/rev18_review_report.txt | display R_m^sec ≜ [R_m − R_e,m]^+ instead | open (rev-18) |
-| I492 | II-C-01 | L | II-C l. 281 | "which is challenging to solve" is filler | review/rev18_review_report.txt | delete | open (rev-18) |
-| I493 | II-C-02 | L | II-C l. 281 | nonconcavity in t has no model-level cause | review/rev18_review_report.txt | "due to the phase terms in (1)" | open (rev-18) |
-| I494 | III-A-01 | M | III-A l. 299 | reason for the long-term powers is incomplete: the conditional means of Lemma 1 are computable in each CI | review/rev18_review_report.txt | "To avoid an optimization in each CI, ..."; optional footnote | open (rev-18) |
-| I495 | III-A-02 | L | III-A l. 297 | "is considered as a benchmark"; q of the isotropic AN uses Eve's statistics | review/rev18_review_report.txt | "serves as"; "the direction of the isotropic AN" | open (rev-18) |
-| I496 | III-A-03 | L | III-A l. 304 | comma before the second predicate | review/rev18_review_report.txt | "... and are thus denoted" | open (rev-18) |
-| I497 | III-B-01 | L | III-B l. 329–333 | one paragraph with five functions; "it can be verified that [29]" | review/rev18_review_report.txt | split; "it follows from [29] that" | open (rev-18) |
-| I498 | III-C-01 | M | III-C l. 337 | contrast imprecise: γ_m also varies with H(t) | review/rev18_review_report.txt | Gram-matrix dependence vs direction dependence | open (rev-18) |
-| I499 | III-C-02 | L | III-C l. 366 | bold X clashes with X_m | review/rev18_review_report.txt | S ∈ C^{M×M} | open (rev-18) |
-| I500 | III-C-03 | H | III-C l. 370–373, (27); App. l. 713 | derivation of d(t) opaque (antecedents, bare "This yields", no intermediate display) | review/rev18_review_report.txt | display E{P⊥} ≈ (1−χ(t))(I_N − Π(t)) with χ(t) in the main text | open (rev-18) |
-| I501 | III-C-04 | L | III-C l. 378 | "as the approximations in [17], [27]" ungrammatical | review/rev18_review_report.txt | "Unlike (19) and the approximations in [17], [27], which ..." | open (rev-18) |
-| I502 | III-C-05 | L | (24), (28) | arguments of R_e,m omitted on the left-hand sides (cf. D4) | review/rev18_review_report.txt | R_e,m(t,p_m,q) | open (rev-18) |
-| I503 | III-D-01 | H | III-D l. 399 | "Unlike (P2), (P3) depends only on the statistical CSI" is false: (P2) does too | review/rev18_review_report.txt | "(P3) is in closed form and can be evaluated ... without averaging over channel realizations" | open (rev-18) |
-| I504 | III-D-02 | L | III-D l. 399 | "surrogate of"; scope limited to the positions | review/rev18_review_report.txt | "surrogate for (P2) in the long-term design" | open (rev-18) |
-| I505 | III-E-01 | L | III-E 1) l. 410 | heading names one of three mechanisms (optional) | review/rev18_review_report.txt | rename | open (rev-18) |
-| I506 | III-E-02 | M | III-E 3) l. 423 | implicit step: why the optimal α minimizes the summed rate losses | review/rev18_review_report.txt | "Since the first term in (33) does not depend on α, ..." | open (rev-18) |
-| I507 | III-E-03 | M | III-E 3) l. 427 | monotonicity of α* also needs the left-hand side of (34) to increase with α | review/rev18_review_report.txt | "increases with α and with each Ξ_m(t)" | open (rev-18) |
-| I508 | IV-01 | L | IV intro l. 432; IV-B l. 482 | difficulties stated twice; no model-level cause | review/rev18_review_report.txt | tie to (30)–(31); IV-B keeps the subproblem-specific part | open (rev-18) |
-| I509 | IV-A-01 | L | IV-A l. 448, 452 | "argument omitted" notes after the use; q omitted in (38) | review/rev18_review_report.txt | move before (35); write η_e,m(q) | open (rev-18) |
-| I510 | IV-A-02 | L | IV-A l. 454 | P_s(q) used once | review/rev18_review_report.txt | q < q_max | open (rev-18) |
-| I511 | IV-A-03 | L | IV-A l. 458 | citation between a noun and an inline equation | review/rev18_review_report.txt | "... which follows from (38) and the KKT conditions [30]" | open (rev-18) |
-| I512 | IV-A-04 | L | IV-A l. 460–464 | (40) not used by Algorithm 1 (optional) | review/rev18_review_report.txt | state its interpretive role | open (rev-18) |
-| I513 | IV-B-01 | L | IV-B l. 482 | index set i, m ∈ M ∪ {e} imprecise | review/rev18_review_report.txt | m ∈ M ∪ {e}, i ∈ M | open (rev-18) |
-| I514 | IV-B-02 | L | IV-B l. 509; IV-C l. 591 | Stage 1 complexity O(\|G\|M²) vs O(\|G\|(M²+N)) | review/rev18_review_report.txt | unify | open (rev-18) |
-| I515 | IV-B-03 | L | IV-B l. 517 | "differentiating the entries of l_n, (43), and Ω = Φ⁻¹ with (42)" | review/rev18_review_report.txt | reword | open (rev-18) |
-| I516 | IV-B-04 | L | (51)–(57) | mixed dot and ∂/∂u_n notation (optional) | review/rev18_review_report.txt | s ≜ vᴴΩv; tr(Ω̇) | open (rev-18) |
-| I517 | IV-B-05 | L | IV-B l. 545 | forward reference to (60) | review/rev18_review_report.txt | "obtained below in (60)" or move | open (rev-18) |
-| I518 | IV-B-06 | L | IV-B l. 555 | 51-word projection sentence | review/rev18_review_report.txt | three sentences | open (rev-18) |
-| I519 | IV-B-07 | M | Abstract l. 65; contribution 2 l. 86 | "majorization–minimization" for a maximization with a minorizer | review/rev18_review_report.txt | "minorization–maximization (MM)" | open (rev-18) |
-| I520 | V-01 | M | Figs. 3–4; V-A l. 623; V-B l. 647, 651 | figure numbers opposite to the discussion order | review/rev18_review_report.txt | swap Figs. 3 and 4; move "(10⁴ in Fig. 3)" | open (rev-18) |
-| I521 | V-A-01 | H | V-A l. 621; Fig. 4 caption l. 612; l. 628, 699 | "UPA" undefined since footnote 3 was deleted (D1) | review/rev18_review_report.txt | define at first use and in the caption | open (rev-18) |
-| I522 | V-A-02 | L | V-A l. 619, 623 | two paragraphs open with "Unless otherwise specified" | review/rev18_review_report.txt | "All the results are averaged ..." | open (rev-18) |
-| I523 | V-A-03 | L | V-A l. 619 | φ̃ reuses the NLoS tilde | review/rev18_review_report.txt | φ₀ | open (rev-18) |
-| I524 | V-A-04 | L | V-A l. 623 | choppy sentence; (15) does not hold for the steered AN | review/rev18_review_report.txt | "While ..., ... (e.g., (14) and (15) for the isotropic AN)" | open (rev-18) |
-| I525 | V-A-05 | L | Fig. 6 caption l. 661 | "Proposed" defined only in the Fig. 6 caption | review/rev18_review_report.txt | define once in V-A | open (rev-18) |
-| I526 | V-B-01 | L | V-B 1) l. 647 | no takeaway sentence (optional) | review/rev18_review_report.txt | add one sentence | open (rev-18) |
-| I527 | V-B-02 | L | V-B 2) l. 653 | for the steered AN the approximation is (28) with a modified ψ | review/rev18_review_report.txt | refer to the approximation in Section V-A | open (rev-18) |
-| I528 | V-C-01 | L | V-C l. 673 | "Specifically" introduces a reason | review/rev18_review_report.txt | "This is because ..." | open (rev-18) |
-| I529 | V-C-02 | M | V-C l. 673 | ψ of the rate-oriented MA nearly doubles (13.3 → 25.6), not discussed | review/rev18_review_report.txt | add the by-product clause | open (rev-18) |
-| I530 | V-C-03 | M | V-C l. 677 | robustness paragraph interrupts Fig. 5(a) → 5(b) | review/rev18_review_report.txt | move to the end of V-C | open (rev-18) |
-| I531 | V-C-04 | L | V-C l. 681 | cause/effect order inverted; "the MAs" ambiguous | review/rev18_review_report.txt | reorder; "the proposed design" | open (rev-18) |
-| I532 | V-D-01 | M | V-D 2) l. 699 | 15-sentence paragraph; 47-word M = 1 sentence | review/rev18_review_report.txt | split the paragraph and the sentence | open (rev-18) |
-| I533 | V-D-02 | L | V-D 2) l. 699 | "power cost of the ZF beamforming" vague | review/rev18_review_report.txt | "effective channel gains ... decrease with M" | open (rev-18) |
-| I534 | V-D-03 | L | V-D 3) l. 703 | "spatial information" no longer in III-E | review/rev18_review_report.txt | "the Eve-related mechanisms in Section III-E vanish" | open (rev-18) |
-| I535 | V-D-04 | M | V-D 3) l. 703 | 44- and 57-word sentences with nested clauses | review/rev18_review_report.txt | split ("On the one hand ... On the other hand ...") | open (rev-18) |
-| I536 | V-D-05 | L | l. 697, 703 | "proposed positioning" vs "proposed design" | review/rev18_review_report.txt | "the proposed design" | open (rev-18) |
-| I537 | VI-01 | L | VI l. 708 | ", and its objective value"; "rate-oriented MA design" | review/rev18_review_report.txt | "whose objective value"; "rate-oriented MA" | open (rev-18) |
-| I538 | APP-01 | M | App. l. 731 | double "so that" plus a which-clause (rev-17 regression) | review/rev18_review_report.txt | three short sentences | open (rev-18) |
-| I539 | APP-02 | L | App. l. 713 | "As in Section III-C, we assume B = I_M" inaccurate pointer | review/rev18_review_report.txt | state the invariance to the column scaling | open (rev-18) |
-| I540 | APP-03 | L | App. l. 713–717 | depends on III-C-03 (I500) | review/rev18_review_report.txt | keep only the calibration of χ | open (rev-18) |
-| I541 | REF-01 | L | refs [11], [22]; I305 | issue/month missing; I305 still open | review/rev18_review_report.txt | complete the entries; decide I305 | open (rev-18) |
-| I542 | G-01 | M | 23 × "Hence," | overuse; some without causality (l. 619, 673) | review/rev18_review_report.txt | at most 10; vary the connectors | open (rev-18) |
-| I543 | G-02 | M | abstract/contributions vs body | "information leakage" (13×) vs "confidential signal power received by Eve"; first use (l. 299) before it is named | review/rev18_review_report.txt | define once at (21) | open (rev-18) |
-| I544 | G-03 | L | notation | y_n/y_m (I436), u_n/ū/U, X/X_m, tilde reuse | review/rev18_review_report.txt | keep y; optional ū → f̄ | open (rev-18) |
-| I545 | G-04 | L | (11b), (11d), (39), (61) | equation tags wrap | review/rev18_review_report.txt | shorten or split | open (rev-18) |
-| I546 | G-05 | L | (P1)–(P3.2.n) | two numbering styles; D17 accepts both (optional) | review/rev18_review_report.txt | keep | open (rev-18) |
+| I476 | T-01 | L | Title | optional: hyphenation; AN not in the title | review/rev18_review_report.txt | keep (optional AN-aided variant) | deferred (not selected by the author in rev-19) |
+| I477 | A-01 | L | Abstract S1 l. 65 | six acronyms in S1; "ZF" not reused in the abstract | review/rev18_review_report.txt | drop "(ZF)" | deferred (not selected by the author in rev-19) |
+| I478 | A-02 | L | Abstract S2 l. 65 | "the statistical CSI" does not say whose | review/rev18_review_report.txt | "of the LUs and Eve" | fixed (rev-19) |
+| I479 | A-03 | M | Abstract S3 l. 65; contribution 1 l. 85 | "reduce the confidential signal power" reads as the transmit power | review/rev18_review_report.txt | "... received by Eve and increase the AN power that it receives" | fixed (rev-19; kept as the core insight, phrasing polished) |
+| I480 | A-04 | L | Abstract S6 l. 65 | "and" chain; "allocates" vs "can achieve" | review/rev18_review_report.txt | "... and requires fewer antennas for a target ESSR" | fixed (rev-19; clause deleted) |
+| I481 | I-01 | L | I ¶2 l. 79 | "legitimate receivers" vs LUs; "at a high complexity" vague | review/rev18_review_report.txt | "the LUs"; "which incurs a high computational complexity" | fixed (rev-19) |
+| I482 | I-02 | L | I ¶3 l. 81 | "and AN" lacks the article | review/rev18_review_report.txt | "and the AN" | fixed (rev-19) |
+| I483 | I-03 | L | I ¶4 l. 83 | "of the LUs at the base station (BS)" ambiguous; repeats the abstract | review/rev18_review_report.txt | "whereas the BS adapts ZF beamforming ... in each CI" | fixed (rev-19) |
+| I484 | I-04 | M | contribution 1 l. 85 | "ZF direction"/"AN subspace" (cf. C22/C23); duplicates the abstract; Lemma 1/Prop. 1 guarantees absent | review/rev18_review_report.txt | rewritten bullet in the report | fixed (rev-19; recommendations (1) and (2) only) |
+| I485 | I-05 | L | contribution 2 l. 86 | closed-form gradient not mentioned (optional) | review/rev18_review_report.txt | "... and yields its gradient in closed form" | fixed (rev-19) |
+| I486 | I-06 | M | contribution 3 l. 87 | "accuracy of the derived approximations" overclaims: (19) follows [17], [18] and underestimates by about 2 bps/Hz | review/rev18_review_report.txt | "the derived wiretap-rate approximation" | fixed (rev-19) |
+| I487 | I-07 | L | organization l. 90 | description of Section III incomplete | review/rev18_review_report.txt | add transmission design and secrecy mechanisms | fixed (rev-19) |
+| I488 | I-08 | L | Notation l. 92 | Var{·} unused; ∇ undefined; "Notations" | review/rev18_review_report.txt | delete Var; define ∇; "Notation:" | fixed (rev-19) |
+| I489 | II-A-01 | L | II-A l. 198 | K defined far from its first use in III-B (optional) | review/rev18_review_report.txt | define with L(t) in III-B | fixed (rev-19) |
+| I490 | II-A-02 | L | II-A l. 200 | "Similar to [12], [17]" | review/rev18_review_report.txt | "As in [12], [17]" | fixed (rev-19) |
+| I491 | II-B-01 | L | (10) l. 232 | (10) restates the inline definition and is never referenced | review/rev18_review_report.txt | display R_m^sec ≜ [R_m − R_e,m]^+ instead | fixed (rev-19) |
+| I492 | II-C-01 | L | II-C l. 281 | "which is challenging to solve" is filler | review/rev18_review_report.txt | delete | fixed (rev-19) |
+| I493 | II-C-02 | L | II-C l. 281 | nonconcavity in t has no model-level cause | review/rev18_review_report.txt | "due to the phase terms in (1)" | deferred (not selected by the author in rev-19) |
+| I494 | III-A-01 | M | III-A l. 299 | reason for the long-term powers is incomplete: the conditional means of Lemma 1 are computable in each CI | review/rev18_review_report.txt | "To avoid an optimization in each CI, ..."; optional footnote | fixed (rev-19) |
+| I495 | III-A-02 | L | III-A l. 297 | "is considered as a benchmark"; q of the isotropic AN uses Eve's statistics | review/rev18_review_report.txt | "serves as"; "the direction of the isotropic AN" | fixed (rev-19) |
+| I496 | III-A-03 | L | III-A l. 304 | comma before the second predicate | review/rev18_review_report.txt | "... and are thus denoted" | fixed (rev-19) |
+| I497 | III-B-01 | L | III-B l. 329–333 | one paragraph with five functions; "it can be verified that [29]" | review/rev18_review_report.txt | split; "it follows from [29] that" | fixed (rev-19) |
+| I498 | III-C-01 | M | III-C l. 337 | contrast imprecise: γ_m also varies with H(t) | review/rev18_review_report.txt | Gram-matrix dependence vs direction dependence | fixed (rev-19) |
+| I499 | III-C-02 | L | III-C l. 366 | bold X clashes with X_m | review/rev18_review_report.txt | S ∈ C^{M×M} | deferred (not selected by the author in rev-19) |
+| I500 | III-C-03 | H | III-C l. 370–373, (27); App. l. 713 | derivation of d(t) opaque (antecedents, bare "This yields", no intermediate display) | review/rev18_review_report.txt | display E{P⊥} ≈ (1−χ(t))(I_N − Π(t)) with χ(t) in the main text | fixed (rev-19) |
+| I501 | III-C-04 | L | III-C l. 378 | "as the approximations in [17], [27]" ungrammatical | review/rev18_review_report.txt | "Unlike (19) and the approximations in [17], [27], which ..." | fixed (rev-19) |
+| I502 | III-C-05 | L | (24), (28) | arguments of R_e,m omitted on the left-hand sides (cf. D4) | review/rev18_review_report.txt | R_e,m(t,p_m,q) | fixed (rev-19) |
+| I503 | III-D-01 | H | III-D l. 399 | "Unlike (P2), (P3) depends only on the statistical CSI" is false: (P2) does too | review/rev18_review_report.txt | "(P3) is in closed form and can be evaluated ... without averaging over channel realizations" | fixed (rev-19) |
+| I504 | III-D-02 | L | III-D l. 399 | "surrogate of"; scope limited to the positions | review/rev18_review_report.txt | "surrogate for (P2) in the long-term design" | fixed (rev-19) |
+| I505 | III-E-01 | L | III-E 1) l. 410 | heading names one of three mechanisms (optional) | review/rev18_review_report.txt | rename | fixed (rev-19; author's heading) |
+| I506 | III-E-02 | M | III-E 3) l. 423 | implicit step: why the optimal α minimizes the summed rate losses | review/rev18_review_report.txt | "Since the first term in (33) does not depend on α, ..." | fixed (rev-19) |
+| I507 | III-E-03 | M | III-E 3) l. 427 | monotonicity of α* also needs the left-hand side of (34) to increase with α | review/rev18_review_report.txt | "increases with α and with each Ξ_m(t)" | fixed (rev-19) |
+| I508 | IV-01 | L | IV intro l. 432; IV-B l. 482 | difficulties stated twice; no model-level cause | review/rev18_review_report.txt | tie to (30)–(31); IV-B keeps the subproblem-specific part | fixed (rev-19; recommendation (1) only) |
+| I509 | IV-A-01 | L | IV-A l. 448, 452 | "argument omitted" notes after the use; q omitted in (38) | review/rev18_review_report.txt | move before (35); write η_e,m(q) | fixed (rev-19; t written explicitly instead of an omission note) |
+| I510 | IV-A-02 | L | IV-A l. 454 | P_s(q) used once | review/rev18_review_report.txt | q < q_max | fixed (rev-19) |
+| I511 | IV-A-03 | L | IV-A l. 458 | citation between a noun and an inline equation | review/rev18_review_report.txt | "... which follows from (38) and the KKT conditions [30]" | fixed (rev-19) |
+| I512 | IV-A-04 | L | IV-A l. 460–464 | (40) not used by Algorithm 1 (optional) | review/rev18_review_report.txt | state its interpretive role | fixed (rev-19) |
+| I513 | IV-B-01 | L | IV-B l. 482 | index set i, m ∈ M ∪ {e} imprecise | review/rev18_review_report.txt | m ∈ M ∪ {e}, i ∈ M | fixed (rev-19) |
+| I514 | IV-B-02 | L | IV-B l. 509; IV-C l. 591 | Stage 1 complexity O(\|G\|M²) vs O(\|G\|(M²+N)) | review/rev18_review_report.txt | unify | fixed (rev-19) |
+| I515 | IV-B-03 | L | IV-B l. 517 | "differentiating the entries of l_n, (43), and Ω = Φ⁻¹ with (42)" | review/rev18_review_report.txt | reword | fixed (rev-19) |
+| I516 | IV-B-04 | L | (51)–(57) | mixed dot and ∂/∂u_n notation (optional) | review/rev18_review_report.txt | s ≜ vᴴΩv; tr(Ω̇) | fixed (rev-19; dot notation for all derivatives with respect to u_n) |
+| I517 | IV-B-05 | L | IV-B l. 545 | forward reference to (60) | review/rev18_review_report.txt | "obtained below in (60)" or move | fixed (rev-19) |
+| I518 | IV-B-06 | L | IV-B l. 555 | 51-word projection sentence | review/rev18_review_report.txt | three sentences | fixed (rev-19) |
+| I519 | IV-B-07 | M | Abstract l. 65; contribution 2 l. 86 | "majorization–minimization" for a maximization with a minorizer | review/rev18_review_report.txt | "minorization–maximization (MM)" | fixed (rev-19) |
+| I520 | V-01 | M | Figs. 3–4; V-A l. 623; V-B l. 647, 651 | figure numbers opposite to the discussion order | review/rev18_review_report.txt | swap Figs. 3 and 4; move "(10⁴ in Fig. 3)" | fixed (rev-19) |
+| I521 | V-A-01 | H | V-A l. 621; Fig. 4 caption l. 612; l. 628, 699 | "UPA" undefined since footnote 3 was deleted (D1) | review/rev18_review_report.txt | define at first use and in the caption | fixed (rev-19; recommendation (1) only, caption unchanged) |
+| I522 | V-A-02 | L | V-A l. 619, 623 | two paragraphs open with "Unless otherwise specified" | review/rev18_review_report.txt | "All the results are averaged ..." | fixed (rev-19) |
+| I523 | V-A-03 | L | V-A l. 619 | φ̃ reuses the NLoS tilde | review/rev18_review_report.txt | φ₀ | fixed (rev-19) |
+| I524 | V-A-04 | L | V-A l. 623 | choppy sentence; (15) does not hold for the steered AN | review/rev18_review_report.txt | "While ..., ... (e.g., (14) and (15) for the isotropic AN)" | fixed (rev-19) |
+| I525 | V-A-05 | L | Fig. 6 caption l. 661 | "Proposed" defined only in the Fig. 6 caption | review/rev18_review_report.txt | define once in V-A | fixed (rev-19) |
+| I526 | V-B-01 | L | V-B 1) l. 647 | no takeaway sentence (optional) | review/rev18_review_report.txt | add one sentence | fixed (rev-19) |
+| I527 | V-B-02 | L | V-B 2) l. 653 | for the steered AN the approximation is (28) with a modified ψ | review/rev18_review_report.txt | refer to the approximation in Section V-A | fixed (rev-19) |
+| I528 | V-C-01 | L | V-C l. 673 | "Specifically" introduces a reason | review/rev18_review_report.txt | "This is because ..." | fixed (rev-19) |
+| I529 | V-C-02 | M | V-C l. 673 | ψ of the rate-oriented MA nearly doubles (13.3 → 25.6), not discussed | review/rev18_review_report.txt | add the by-product clause | fixed (rev-19) |
+| I530 | V-C-03 | M | V-C l. 677 | robustness paragraph interrupts Fig. 5(a) → 5(b) | review/rev18_review_report.txt | move to the end of V-C | fixed (rev-19; robustness paragraph deleted) |
+| I531 | V-C-04 | L | V-C l. 681 | cause/effect order inverted; "the MAs" ambiguous | review/rev18_review_report.txt | reorder; "the proposed design" | fixed (rev-19) |
+| I532 | V-D-01 | M | V-D 2) l. 699 | 15-sentence paragraph; 47-word M = 1 sentence | review/rev18_review_report.txt | split the paragraph and the sentence | fixed (rev-19) |
+| I533 | V-D-02 | L | V-D 2) l. 699 | "power cost of the ZF beamforming" vague | review/rev18_review_report.txt | "effective channel gains ... decrease with M" | fixed (rev-19) |
+| I534 | V-D-03 | L | V-D 3) l. 703 | "spatial information" no longer in III-E | review/rev18_review_report.txt | "the Eve-related mechanisms in Section III-E vanish" | fixed (rev-19) |
+| I535 | V-D-04 | M | V-D 3) l. 703 | 44- and 57-word sentences with nested clauses | review/rev18_review_report.txt | split ("On the one hand ... On the other hand ...") | fixed (rev-19) |
+| I536 | V-D-05 | L | l. 697, 703 | "proposed positioning" vs "proposed design" | review/rev18_review_report.txt | "the proposed design" | fixed (rev-19) |
+| I537 | VI-01 | L | VI l. 708 | ", and its objective value"; "rate-oriented MA design" | review/rev18_review_report.txt | "whose objective value"; "rate-oriented MA" | fixed (rev-19) |
+| I538 | APP-01 | M | App. l. 731 | double "so that" plus a which-clause (rev-17 regression) | review/rev18_review_report.txt | three short sentences | fixed (rev-19) |
+| I539 | APP-02 | L | App. l. 713 | "As in Section III-C, we assume B = I_M" inaccurate pointer | review/rev18_review_report.txt | state the invariance to the column scaling | fixed (rev-19) |
+| I540 | APP-03 | L | App. l. 713–717 | depends on III-C-03 (I500) | review/rev18_review_report.txt | keep only the calibration of χ | fixed (rev-19) |
+| I541 | REF-01 | L | refs [11], [22]; I305 | issue/month missing; I305 still open | review/rev18_review_report.txt | complete the entries; decide I305 | checked (rev-19): Crossref lists no issue or month for either article, entries unchanged; I305 still needs the author's decision |
+| I542 | G-01 | M | 23 × "Hence," | overuse; some without causality (l. 619, 673) | review/rev18_review_report.txt | at most 10; vary the connectors | fixed (rev-19) |
+| I543 | G-02 | M | abstract/contributions vs body | "information leakage" (13×) vs "confidential signal power received by Eve"; first use (l. 299) before it is named | review/rev18_review_report.txt | define once at (21) | fixed (rev-19; recommendation (2) only) |
+| I544 | G-03 | L | notation | y_n/y_m (I436), u_n/ū/U, X/X_m, tilde reuse | review/rev18_review_report.txt | keep y; optional ū → f̄ | deferred (not selected by the author in rev-19) |
+| I545 | G-04 | L | (11b), (11d), (39), (61) | equation tags wrap | review/rev18_review_report.txt | shorten or split | fixed (rev-19) |
+| I546 | G-05 | L | (P1)–(P3.2.n) | two numbering styles; D17 accepts both (optional) | review/rev18_review_report.txt | keep | deferred (not selected by the author in rev-19) |

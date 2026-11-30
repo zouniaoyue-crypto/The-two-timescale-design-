@@ -16,8 +16,8 @@ for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig7_region', ...
          'extra_num_users', 'extra_eve_aod_error', 'extra_eve_beta', 'extra_no_an'}
     R.(f{1}) = load_results(f{1});
 end
-if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    close all; disp('replotted Fig. 3'); end
-if ~isempty(R.fig4_convergence), plot_fig4(R.fig4_convergence); close all; disp('replotted Fig. 4'); end
+if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    close all; disp('replotted Fig. 4'); end
+if ~isempty(R.fig4_convergence), plot_fig4(R.fig4_convergence); close all; disp('replotted Fig. 3'); end
 if ~isempty(R.fig5_snr)
     plot_fig5(R.fig5_snr);  plot_fig6(R.fig5_snr, R.extra_no_an);  close all;  disp('replotted Figs. 5 and 6');
 end

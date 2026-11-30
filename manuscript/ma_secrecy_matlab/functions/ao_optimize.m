@@ -5,7 +5,7 @@ function [T, p, q, hist, iters] = ao_optimize(sc, T0, prm, mode)
 %   Returns the optimized positions T (N x 2), powers p (M x 1), AN power per dimension q,
 %   and the objective history hist. The optional output iters(k) holds the iterate
 %   (T, p, q) after k - 1 AO iterations (iters(1): initialization), e.g., for the Monte
-%   Carlo ESSR along the iterations in Fig. 4.
+%   Carlo ESSR along the iterations in Fig. 3.
 
 if nargin < 4, mode = 'full'; end
 % With equal user power ('epa', 'fix', 'eq'), an LU cannot be switched off, so that the

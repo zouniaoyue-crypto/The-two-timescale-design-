@@ -6,8 +6,8 @@ V-B2  max |Eve MC - closed form| versus the SNR (bps/Hz)                 0.0524 
 V-B2  max |Eve MC - closed form| versus the Rician factor (bps/Hz)       0.0128   text: 0.013
 V-B2  approximate ESSR of the proposed design at 20 dB                  18.9848   text: 18.98
 V-B2  actual (Monte Carlo) ESSR of the proposed design at 20 dB         20.7486   text: 20.75
-V-B2  LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)     1.0000   text: grows with the Rician factor
-V-B2  LU sum-rate gap of (eq:Rm) at kappa = 20 dB in Fig. 3(b) (bps/Hz)     1.9910   text: 1.99
+V-B2  LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 4(b) (1 = yes)     1.0000   text: grows with the Rician factor
+V-B2  LU sum-rate gap of (eq:Rm) at kappa = 20 dB in Fig. 4(b) (bps/Hz)     1.9910   text: 1.99
 V-B2  limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)     2.0342   text: 2.03
 V-B2  actual minus approximate ESSR at 20 dB, smallest over the schemes with isotropic AN     1.5685   text: 1.57
 V-B2  actual minus approximate ESSR at 20 dB, largest over the schemes with isotropic AN     1.7616   text: 1.76
@@ -29,10 +29,10 @@ V-B2  30 dB: approximate and actual rankings coincide (1 = yes)          1.0000 
 V-B1  all trajectories monotone (1 = yes)                                1.0000   text: increases monotonically
 V-B1  iterations for the average curves to reach 99% of their increase    15.0000   text: converges within about 15 iterations
 V-B1  smallest fraction of the total increase reached after three iterations     0.9575   text: most of the increase within three iterations
-V-B1  Fig. 4, 10 dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)     1.0000   text: remains lower at both SNRs
-V-B1  Fig. 4, 10 dB: final objective, Algorithm 2 minus MM only (N = 8)     0.7626   text: not quoted
-V-B1  Fig. 4, 20 dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)     1.0000   text: remains lower at both SNRs
-V-B1  Fig. 4, 20 dB: final objective, Algorithm 2 minus MM only (N = 8)     0.7695   text: not quoted
+V-B1  Fig. 3, 10 dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)     1.0000   text: remains lower at both SNRs
+V-B1  Fig. 3, 10 dB: final objective, Algorithm 2 minus MM only (N = 8)     0.7626   text: not quoted
+V-B1  Fig. 3, 20 dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)     1.0000   text: remains lower at both SNRs
+V-B1  Fig. 3, 20 dB: final objective, Algorithm 2 minus MM only (N = 8)     0.7695   text: not quoted
 V-B1  surrogate of [6] minus Stage 2: average objective (%, 100 drops, paired SE 0.062%)    -0.0525   text: within 0.1%
 V-B1  surrogate of [6]: ratio of the numbers of MM iterations            2.6494   text: 2.6 times
 V-B1  surrogate of [6]: median curvature / median accepted delta_n      11.8740   text: about 12 times
@@ -53,13 +53,13 @@ V-C   rate-oriented MA minus FPA with steered AN at 20 dB (paired SE 0.200)     
 V-C   rate-oriented MA minus FPA with steered AN at 25 dB (paired SE 0.202)     0.7013   text: below both MA designs
 V-C   rate-oriented MA minus FPA with steered AN at 30 dB (paired SE 0.204)     0.6593   text: below both MA designs
 V-C   proposed above all benchmarks of Fig. 5 at every SNR (1 = yes)     1.0000   text: highest ESSR
-V-C   random Eve (M = 3): gain over the rate-oriented MA at 20 dB (%)    10.2537   text: 10.3%
-V-C   random Eve (M = 3): gain over the FPA at 20 dB (%)                21.8024   text: 21.8%
-V-C   AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)          0.0000   text: consistency check (0)
-V-C   AoD error 0.05 rad: ESSR loss of the proposed design (%)           2.9503   text: 3.0%
-V-C   AoD error 0.05 rad: gain over the rate-oriented MA (%)            11.7120   text: not quoted (rev-17)
-V-C   AoD error 0.1 rad: gain over the rate-oriented MA (%) (paired SE 0.129 of 0.794 bps/Hz)     4.4269   text: still outperforms: > 0 (rev-17: not quoted)
-V-C   AoD error 0.1 rad: ESSR loss of the proposed design (%)            9.7340   text: not quoted (rev-17)
+suppl. random Eve (M = 3): gain over the rate-oriented MA at 20 dB (%)    10.2537   text: removed from the paper (rev-19, V-C-03)
+suppl. random Eve (M = 3): gain over the FPA at 20 dB (%)                21.8024   text: removed from the paper (rev-19, V-C-03)
+suppl. AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)          0.0000   text: consistency check (0)
+suppl. AoD error 0.05 rad: ESSR loss of the proposed design (%)           2.9503   text: removed from the paper (rev-19, V-C-03)
+suppl. AoD error 0.05 rad: gain over the rate-oriented MA (%)            11.7120   text: not quoted (rev-17)
+suppl. AoD error 0.1 rad: gain over the rate-oriented MA (%) (paired SE 0.129 of 0.794 bps/Hz)     4.4269   text: removed from the paper (rev-19, V-C-03)
+suppl. AoD error 0.1 rad: ESSR loss of the proposed design (%)            9.7340   text: not quoted (rev-17)
 V-C   AN power fraction of the proposed design at 20 dB                  0.2699   text: 0.27
 V-C   AN power fraction of the FPA at 20 dB                              0.4712   text: 0.47
 V-C   AN power fraction of the FPA with steered AN at 20 dB              0.3525   text: 0.35

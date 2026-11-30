@@ -1,6 +1,6 @@
 function r = accuracy_point(pr, D, S, seed0)
 %ACCURACY_POINT  Accuracy of the closed-form rates at the designs of the proposed scheme
-%   (Fig. 3 of main.tex) for one parameter setting pr, averaged over the drops 1, ..., D
+%   (Fig. 4 of main.tex) for one parameter setting pr, averaged over the drops 1, ..., D
 %   (the same drops as in Figs. 5-7). For each drop, the proposed design (t, p, q) is
 %   obtained by Algorithm 2 ('MA_full' in evaluate_schemes.m), and its rates are computed
 %   (i) by Monte Carlo simulation of the exact ZF precoding and null-space AN with S channel

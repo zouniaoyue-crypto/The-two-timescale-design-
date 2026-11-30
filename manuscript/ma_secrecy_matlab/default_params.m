@@ -47,7 +47,7 @@ prm.asSwapMaxIter = 100; % AS swap search: maximum number of exchanges per start
 prm.alphaFix   = 0.5;    % fixed power-splitting factor of the 'fix' benchmark (supplementary only)
 
 % ---------------- evaluation ----------------
-prm.S          = 1000;   % Monte Carlo channel realizations per evaluation (Fig. 3: 10^4)
+prm.S          = 1000;   % Monte Carlo channel realizations per evaluation (Fig. 4: 10^4)
 prm.numDrops   = 100;    % random user/Eve drops per point
 prm.seed       = 2026;   % base random seed
 end

@@ -1,5 +1,5 @@
 function plot_fig4(res)
-%PLOT_FIG4  Fig. 4: convergence of Algorithm 2. Objective value of (P3) versus the number
+%PLOT_FIG4  Fig. 3: convergence of Algorithm 2. Objective value of (P3) versus the number
 %   of AO iterations, averaged over the drops, for (N, P_tot/sigma^2) in {8, 12} x {10, 20} dB
 %   (UPA initialization), drawn as continuous lines without markers; the x-axis shows the
 %   first 30 of the res.nIt iterations, since all the curves converge within about 15

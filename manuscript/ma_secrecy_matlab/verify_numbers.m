@@ -39,15 +39,15 @@ for a = 1:size(D, 1)
 end
 show('V-A', sprintf('largest standard error of a paired ESSR difference at 20 dB, %d schemes of Figs. 5-6 (bps/Hz)', size(D, 1)), seMax, 'not quoted (removed in rev-17)');
 
-% ---------------- Section V-B 2) (Fig. 3 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
+% ---------------- Section V-B 2) (Fig. 4 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
 a = ld('fig3_accuracy');  iP = find(a.Pvec == 20);
 show('V-B2', 'max |Eve MC - closed form| versus the SNR (bps/Hz)', max(abs(a.vsP(:, 3) - a.vsP(:, 4))), '0.052');
 show('V-B2', 'max |Eve MC - closed form| versus the Rician factor (bps/Hz)', max(abs(a.vsK(:, 3) - a.vsK(:, 4))), '0.013');
 show('V-B2', 'approximate ESSR of the proposed design at 20 dB', a.vsP(iP, 6), '18.98');
 show('V-B2', 'actual (Monte Carlo) ESSR of the proposed design at 20 dB', a.vsP(iP, 5), '20.75');
-gLU = a.vsK(:, 1) - a.vsK(:, 2);                     % LU sum rate: Monte Carlo minus (eq:Rm), Fig. 3(b)
-show('V-B2', 'LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 3(b) (1 = yes)', all(diff(gLU) > 0), 'grows with the Rician factor');
-show('V-B2', sprintf('LU sum-rate gap of (eq:Rm) at kappa = %d dB in Fig. 3(b) (bps/Hz)', a.Kvec(end)), gLU(end), '1.99');
+gLU = a.vsK(:, 1) - a.vsK(:, 2);                     % LU sum rate: Monte Carlo minus (eq:Rm), Fig. 4(b)
+show('V-B2', 'LU sum-rate gap of (eq:Rm) increasing in kappa in Fig. 4(b) (1 = yes)', all(diff(gLU) > 0), 'grows with the Rician factor');
+show('V-B2', sprintf('LU sum-rate gap of (eq:Rm) at kappa = %d dB in Fig. 4(b) (bps/Hz)', a.Kvec(end)), gLU(end), '1.99');
 show('V-B2', 'limit M log2(N/(N-M)) of this gap (LoS-dominant, high SNR; Section III-B)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
 withAN = main_schemes();                            % {proposed, rate-oriented MA, FPA with steered AN, FPA}
 iso = {'MA_full', 'MA_rate', 'FPA_full'};            % schemes with isotropic AN
@@ -101,9 +101,9 @@ show('V-B1', 'smallest fraction of the total increase reached after three iterat
 if ndims(c.histMM) == 3                                    % rev-17: MM only for both SNRs
     for j = 1:numel(c.Plist)
         mA = squeeze(mean(c.hist(c.Nlist == 8, j, :, :), 3)).';  mM = squeeze(mean(c.histMM(j, :, :), 2)).';
-        show('V-B1', sprintf('Fig. 4, %d dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)', c.Plist(j)), ...
+        show('V-B1', sprintf('Fig. 3, %d dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)', c.Plist(j)), ...
              all(mM(2:end) < mA(2:end)), 'remains lower at both SNRs');
-        show('V-B1', sprintf('Fig. 4, %d dB: final objective, Algorithm 2 minus MM only (N = 8)', c.Plist(j)), mA(end) - mM(end), 'not quoted');
+        show('V-B1', sprintf('Fig. 3, %d dB: final objective, Algorithm 2 minus MM only (N = 8)', c.Plist(j)), mA(end) - mM(end), 'not quoted');
     end
 end
 mm = ld('extra_mm_compare');  dF = mm.S1zheng.F - mm.S0.F;
@@ -134,23 +134,25 @@ for v = f5.values
 end
 show('V-C', 'proposed above all benchmarks of Fig. 5 at every SNR (1 = yes)', ...
      all(f5.essr(:, jj(1)) > max(f5.essr(:, jj(2:end)), [], 2)), 'highest ESSR');
+% Supplementary checks: the robustness paragraph of Section V-C was deleted in rev-19 (author's
+% item V-C-03); these results are no longer quoted in main.tex.
 re = ld('extra_random_eve_M3');
-show('V-C', 'random Eve (M = 3): gain over the rate-oriented MA at 20 dB (%)', ...
-     100*(val(re, 1, 'MA_full')/val(re, 1, 'MA_rate') - 1), '10.3%');
-show('V-C', 'random Eve (M = 3): gain over the FPA at 20 dB (%)', ...
-     100*(val(re, 1, 'MA_full')/val(re, 1, 'FPA_full') - 1), '21.8%');
+show('suppl.', 'random Eve (M = 3): gain over the rate-oriented MA at 20 dB (%)', ...
+     100*(val(re, 1, 'MA_full')/val(re, 1, 'MA_rate') - 1), 'removed from the paper (rev-19, V-C-03)');
+show('suppl.', 'random Eve (M = 3): gain over the FPA at 20 dB (%)', ...
+     100*(val(re, 1, 'MA_full')/val(re, 1, 'FPA_full') - 1), 'removed from the paper (rev-19, V-C-03)');
 ae = ld('extra_eve_aod_error');                      % designs with an erroneous AoD of Eve (20 dB)
 iE0 = find(ae.values == 0);  iE5 = find(abs(ae.values - 0.05) < 1e-9);  iE10 = find(abs(ae.values - 0.1) < 1e-9);
-show('V-C', 'AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)', ...
+show('suppl.', 'AoD error 0: proposed ESSR minus Fig. 5 at 20 dB (bps/Hz)', ...
      val(ae, iE0, 'MA_full') - val(f5, i20, 'MA_full'), 'consistency check (0)');
-show('V-C', 'AoD error 0.05 rad: ESSR loss of the proposed design (%)', ...
-     100*(1 - val(ae, iE5, 'MA_full')/val(ae, iE0, 'MA_full')), '3.0%');
-show('V-C', 'AoD error 0.05 rad: gain over the rate-oriented MA (%)', ...
+show('suppl.', 'AoD error 0.05 rad: ESSR loss of the proposed design (%)', ...
+     100*(1 - val(ae, iE5, 'MA_full')/val(ae, iE0, 'MA_full')), 'removed from the paper (rev-19, V-C-03)');
+show('suppl.', 'AoD error 0.05 rad: gain over the rate-oriented MA (%)', ...
      100*(val(ae, iE5, 'MA_full')/val(ae, iE5, 'MA_rate') - 1), 'not quoted (rev-17)');
 d = squeeze(ae.essrDrops(iE10, col(ae, 'MA_full'), :) - ae.essrDrops(iE10, col(ae, 'MA_rate'), :));
-show('V-C', sprintf('AoD error 0.1 rad: gain over the rate-oriented MA (%%) (paired SE %.3f of %.3f bps/Hz)', ...
-     std(d)/sqrt(numel(d)), mean(d)), 100*(val(ae, iE10, 'MA_full')/val(ae, iE10, 'MA_rate') - 1), 'still outperforms: > 0 (rev-17: not quoted)');
-show('V-C', 'AoD error 0.1 rad: ESSR loss of the proposed design (%)', ...
+show('suppl.', sprintf('AoD error 0.1 rad: gain over the rate-oriented MA (%%) (paired SE %.3f of %.3f bps/Hz)', ...
+     std(d)/sqrt(numel(d)), mean(d)), 100*(val(ae, iE10, 'MA_full')/val(ae, iE10, 'MA_rate') - 1), 'removed from the paper (rev-19, V-C-03)');
+show('suppl.', 'AoD error 0.1 rad: ESSR loss of the proposed design (%)', ...
      100*(1 - val(ae, iE10, 'MA_full')/val(ae, iE0, 'MA_full')), 'not quoted (rev-17)');
 show('V-C', 'AN power fraction of the proposed design at 20 dB', f5.anfrac(i20, col(f5, 'MA_full')), '0.27');
 show('V-C', 'AN power fraction of the FPA at 20 dB', f5.anfrac(i20, col(f5, 'FPA_full')), '0.47');

@@ -1,5 +1,5 @@
 function plot_fig3(res)
-%PLOT_FIG3  Fig. 3: accuracy of the closed-form ergodic rates at the designs of the proposed
+%PLOT_FIG3  Fig. 4: accuracy of the closed-form ergodic rates at the designs of the proposed
 %   scheme, (a) versus the transmit SNR and (b) versus the Rician factor. Each panel shows
 %   the ergodic sum rate of the LUs (blue, main.tex eq:Rm) and the ergodic wiretap sum rate of Eve
 %   (red, eq:Re); hollow markers without lines: Monte Carlo; lines: closed forms.

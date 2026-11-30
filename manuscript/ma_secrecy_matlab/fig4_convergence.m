@@ -1,5 +1,5 @@
 function res = fig4_convergence(prm)
-%FIG4_CONVERGENCE  Fig. 4 of main.tex: convergence of Algorithm 2.
+%FIG4_CONVERGENCE  Fig. 3 of main.tex: convergence of Algorithm 2.
 %   Objective value of (P3) versus the number of AO iterations, averaged over
 %   prm.numDrops random drops (the same drops as in Figs. 5-7), for four settings
 %   (N, P_tot/sigma^2) in {8, 12} x {10, 20} dB, with the UPA initialization. To show the
@@ -14,7 +14,7 @@ function res = fig4_convergence(prm)
 %                   result files before rev-17 hold the 20 dB trajectories only, as a
 %                   numDrops x (nIt + 1) array; extra_fig4_mm10.m adds the 10 dB ones).
 %   (Result files of rev-7 also contain res.essrIt, the Monte Carlo ESSR of the iterates for
-%   N = 8, 20 dB, which was removed from Fig. 4 in rev-8 and is no longer computed.)
+%   N = 8, 20 dB, which was removed from Fig. 3 in rev-8 and is no longer computed.)
 %   For N = 12, the UPA initialization is a 3 x 4 UPA with lambda/2 spacing.
 
 if nargin < 1, prm = default_params(); end
