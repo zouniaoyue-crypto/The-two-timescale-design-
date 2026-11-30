@@ -14,7 +14,7 @@ for k = numel(keys):-1:1                       % reverse order: the proposed des
 end
 label_axes(ax, 'Side length of the movable region {\itA}/{\it\lambda}', 'ESSR (bps/Hz)');
 set(ax, 'XLim', [resA.values(1) resA.values(end)], 'XTick', resA.values, 'YLim', [14 26], 'YTick', 14:2:26);
-place_legend(ax, legend_rows(items, 2), 'nw');
+place_legend(ax, legend_rows(items, 1), 'nw');
 save_figure('fig7a_essr_region');
 if nargin < 2 || isempty(resN), return; end
 % ---------------- (b) number of MAs ----------------
@@ -26,6 +26,6 @@ for k = numel(keys):-1:1                       % reverse order: the proposed des
 end
 label_axes(ax, 'Number of MAs {\itN}', 'ESSR (bps/Hz)');
 set(ax, 'XLim', [resN.values(1) resN.values(end)], 'XTick', resN.values, 'YLim', [6 24], 'YTick', 6:2:24);
-place_legend(ax, legend_rows(items, 2), 'se');
+place_legend(ax, legend_rows(items, 1), 'se');
 save_figure('fig7b_essr_antennas');
 end

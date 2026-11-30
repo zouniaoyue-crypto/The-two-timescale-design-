@@ -20,10 +20,10 @@ for sweep = 1:2
     plot_curve(ax, X, Y(:,4), evA);  plot_curve(ax, X, Y(:,3), ev);
     set(ax, 'XLim', [X(1) X(end)], 'XTick', X, 'YLim', ylims{sweep}, 'YTick', yt{sweep});
     label_axes(ax, xl{sweep}, 'Ergodic sum rate (bps/Hz)');
-    if sweep == 1                                  % legend in the empty area of each panel
-        place_legend(ax, {{lu, luA}, {ev, evA}}, 'nw');
+    if sweep == 1                                  % one-column legend in the empty upper-left area
+        place_legend(ax, {{lu}, {luA}, {ev}, {evA}}, 'nw');
     else                                           % between the curves of the LUs and Eve
-        place_legend(ax, {{lu, luA}, {ev, evA}}, 'sc', 0, 0.60);
+        place_legend(ax, {{lu}, {luA}, {ev}, {evA}}, 'sw', 0.05, 0.42);
     end
     save_figure(files{sweep});
 end

@@ -13,16 +13,16 @@ if nargin >= 1 && ~isempty(resU)
     label_axes(ax, 'Number of LUs {\itM}', 'ESSR (bps/Hz)');
     set(ax, 'XLim', resU.values([1 end]), 'XTick', resU.values, 'YLim', [0 45], 'YTick', 0:5:45);
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-    place_legend(ax, legend_rows(items, 2), 'nw');
+    place_legend(ax, legend_rows(items, 1), 'nw');
     save_figure('fig8a_essr_users');
 end
 if nargin >= 2 && ~isempty(resB)
     [Y, keys] = pick_schemes(resB, 'essr');
     ax = plot_schemes(resB.values, Y, keys);
     label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'ESSR (bps/Hz)');
-    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 22], 'YTick', 12:2:22);
+    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [10 22], 'YTick', 10:2:22);
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-    place_legend(ax, legend_rows(items, 2), 'sw');
+    place_legend(ax, legend_rows(items, 1), 'sw');
     save_figure('fig8b_essr_kappae');
 end
 end

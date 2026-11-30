@@ -324,6 +324,12 @@ show('V-D3', 'Fig. 8(b): Eve-aware AN over the FPA at kappa_e = -10 dB (%)', 100
 gE = 100*(kb.essr(:, jb(1))./kb.essr(:, jb(3)) - 1);
 show('V-D3', 'Fig. 8(b): gain of the proposed design over the Eve-aware AN, smallest over kappa_e (%)', min(gE), '16.6%');
 show('V-D3', 'Fig. 8(b): gain of the proposed design over the Eve-aware AN, largest over kappa_e (%)', max(gE), '20.4%');
+xe = kb.essr(:, jb(3));  [~, iMin] = min(xe);                    % FPA with Eve-aware AN (rev-14)
+show('V-D3', 'Fig. 8(b): FPA with Eve-aware AN, kappa_e of the smallest ESSR (dB)', kb.values(iMin), 'minimum at 0 dB');
+d1 = squeeze(kb.essrDrops(iMin, jb(3), :) - kb.essrDrops(lo, jb(3), :));
+d2 = squeeze(kb.essrDrops(hi, jb(3), :) - kb.essrDrops(iMin, jb(3), :));
+show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(minimum) - ESSR(-10 dB) (paired SE %.3f)', std(d1)/sqrt(numel(d1))), mean(d1), 'first decreases');
+show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'then increases');
 show('V-D3', 'Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)', ...
      max(abs(kb.essr(kb.values == 10, jb) - f5.essr(i20, jj))), 'consistency check');
 end

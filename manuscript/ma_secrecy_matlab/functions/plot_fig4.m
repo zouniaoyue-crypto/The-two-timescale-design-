@@ -36,6 +36,6 @@ k = c.gray;
 a8  = struct('color', k, 'ls', '-',  'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 2, {\itN} = 8');
 a12 = struct('color', k, 'ls', '--', 'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 2, {\itN} = 12');
 mm  = struct('color', k, 'ls', ':',  'marker', 'none', 'lw', 1.2, 'name', 'MM only, {\itN} = 8');
-place_legend(ax, {{a8, a12}, {mm, []}}, 'se');
+place_legend(ax, {{a8}, {a12}, {mm}}, 'se');
 save_figure('fig4_convergence');
 end

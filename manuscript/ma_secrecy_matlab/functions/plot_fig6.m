@@ -33,6 +33,6 @@ ax = plot_schemes(x, Y, keys);
 label_axes(ax, xl, 'ESSR (bps/Hz)');
 set(ax, 'XLim', [x(1) x(end)], 'XTick', x, 'YLim', [0 40], 'YTick', 0:5:40);
 items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-place_legend(ax, legend_rows(items, 2), 'nw');
+place_legend(ax, legend_rows(items, 1), 'nw');
 save_figure(name);
 end
