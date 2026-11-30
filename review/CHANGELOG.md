@@ -690,3 +690,11 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | ma_secrecy_matlab/readme.tex, readme.pdf | equation numbers remapped (31 lines, aux-based map); App. C references → Section IV-B; extra_fig4_mm10.m entry; iteration caps marked as code safeguards; steered AN; Fig. 4/5(b) descriptions | numbering and code changes |
 | — | review/rev17_plan.md | analysis of the 35 annotations and M1–M3, percentage table | workflow step 1 |
 | — | build | pdfLaTeX + BibTeX: 0 errors, 0 undefined references, 0 overfull boxes; 15 pages; xelatex readme: 0 errors | CLAUDE.md rule 5 |
+
+## Round rev-18 — full-manuscript review (report only; no manuscript changes; see `review/rev18_review_report.txt`)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I476–I546 | review/rev18_review_report.txt (new) | Chinese review report in section order: 71 items (3 high, 16 medium, 52 low including 8 optional), each with location (PDF page/column, equation, main.tex line), quote, problem, English rewrite and priority; quotes, line numbers, reference numbers and Section V values checked against main.tex | author's rev-18 request (review only) |
+| I476–I546 | review/ISSUES.md | rows added with status open (rev-18), awaiting the author's item-by-item confirmation | CLAUDE.md rule 1 |
+| — | manuscript/ | no changes; build state unchanged from rev-17 | review only |
