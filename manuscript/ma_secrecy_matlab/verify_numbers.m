@@ -207,7 +207,7 @@ for kk = {'FPA_full', 'MA_rate', 'MA_full', 'FPA_ean'}
     show('V-C', sprintf('mechanisms %s: mean xi_1', kk{1}), mean(tm.xi(:, k, 1)), '54.5 / 53.4 / 24.7 / 54.5');
     show('V-C', sprintf('mechanisms %s: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))', kk{1}), mean(tm.psi(:, k)), '13.3 / 25.6 / 58.3 / 46.4');
     show('V-C', sprintf('mechanisms %s: mean Xi_1', kk{1}), mean(tm.Xi(:, k, 1)), 'not quoted');
-    show('V-C', sprintf('mechanisms %s: mean eta_m / upper bound (21) (%%)', kk{1}), 100*mean(tm.etaN(:, k)), 'not quoted');
+    show('V-C', sprintf('mechanisms %s: mean eta_m / upper bound (20) (%%)', kk{1}), 100*mean(tm.etaN(:, k)), 'not quoted');
 end
 
 % ---------------- Section V-D 1) (Fig. 7) ----------------

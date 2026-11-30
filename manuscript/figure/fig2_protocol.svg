@@ -22,7 +22,7 @@
 <g>
   <path d="M 167.295 33.032 C 167.295 32.765 167.075 32.592 166.855 32.592 C 166.604 32.592 166.416 32.796 166.416 33.016 C 166.416 33.298 166.635 33.471 166.855 33.471 C 167.106 33.471 167.295 33.267 167.295 33.032 Z" fill="#000000"/>
   <path d="M 171.057 33.032 C 171.057 32.765 170.838 32.592 170.618 32.592 C 170.367 32.592 170.178 32.796 170.178 33.016 C 170.178 33.298 170.398 33.471 170.618 33.471 C 170.869 33.471 171.057 33.267 171.057 33.032 Z" fill="#000000"/>
-  <path d="M 174.82 33.032 C 174.82 32.765 174.6 32.592 174.38 32.592 C 174.129 32.592 173.941 32.796 173.941 33.016 C 173.941 33.298 174.161 33.471 174.38 33.471 C 174.632 33.471 174.82 33.267 174.82 33.032 Z" fill="#000000"/>
+  <path d="M 174.82 33.032 C 174.82 32.765 174.6 32.592 174.38 32.592 C 174.129 32.592 173.941 32.796 173.941 33.016 C 173.941 33.298 174.161 33.471 174.381 33.471 C 174.632 33.471 174.82 33.267 174.82 33.032 Z" fill="#000000"/>
 </g>
 <line x1="213.844" y1="33.204" x2="223.278" y2="33.204" fill="none" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
 <polygon points="225.891,33.204 222.175,31.803 223.399,33.204 222.175,34.609" fill="#4C4C4C" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
@@ -45,9 +45,9 @@
 </g>
 <rect x="79.2" y="62.971" width="134.645" height="22.676" fill="#F5E9D9" stroke="#956420" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="103.156" y="72.487" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Precoding and AN design;</text>
+  <text x="97.178" y="72.487" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Beamforming and AN design;</text>
   <text x="101.988" y="81.454" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">downlink data transmission</text>
 </g>
 <path d="M 16.837 88.48 C 17.433 89.677 18.83 90.474 20.82 90.474 L 111.356 90.474 C 113.349 90.474 114.742 91.27 115.343 92.467 C 115.939 91.27 117.332 90.474 119.325 90.474 L 209.862 90.474 C 211.855 90.474 213.248 89.677 213.845 88.48" fill="none" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="14.598" y="101.472" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One CI (small timescale): precoding vectors and AN updated</text>
+<text x="9.063" y="101.472" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One CI (small timescale): beamforming vectors and AN updated</text>
 </svg>

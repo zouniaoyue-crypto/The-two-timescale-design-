@@ -97,22 +97,22 @@ V-C   mechanisms FPA_full: mean rho_1                                    0.9777 
 V-C   mechanisms FPA_full: mean xi_1                                    54.4904   text: 54.5 / 53.4 / 24.7 / 54.5
 V-C   mechanisms FPA_full: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))    13.2879   text: 13.3 / 25.6 / 58.3 / 46.4
 V-C   mechanisms FPA_full: mean Xi_1                                     6.7187   text: not quoted
-V-C   mechanisms FPA_full: mean eta_m / upper bound (21) (%)            76.6943   text: not quoted
+V-C   mechanisms FPA_full: mean eta_m / upper bound (20) (%)            76.6943   text: not quoted
 V-C   mechanisms MA_rate: mean rho_1                                     0.8333   text: 0.98 / 0.83 / 0.52 / (FPA)
 V-C   mechanisms MA_rate: mean xi_1                                     53.3633   text: 54.5 / 53.4 / 24.7 / 54.5
 V-C   mechanisms MA_rate: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))    25.6410   text: 13.3 / 25.6 / 58.3 / 46.4
 V-C   mechanisms MA_rate: mean Xi_1                                      4.1437   text: not quoted
-V-C   mechanisms MA_rate: mean eta_m / upper bound (21) (%)             99.6284   text: not quoted
+V-C   mechanisms MA_rate: mean eta_m / upper bound (20) (%)             99.6284   text: not quoted
 V-C   mechanisms MA_full: mean rho_1                                     0.5231   text: 0.98 / 0.83 / 0.52 / (FPA)
 V-C   mechanisms MA_full: mean xi_1                                     24.7040   text: 54.5 / 53.4 / 24.7 / 54.5
 V-C   mechanisms MA_full: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))    58.3372   text: 13.3 / 25.6 / 58.3 / 46.4
 V-C   mechanisms MA_full: mean Xi_1                                      1.0096   text: not quoted
-V-C   mechanisms MA_full: mean eta_m / upper bound (21) (%)             98.4492   text: not quoted
+V-C   mechanisms MA_full: mean eta_m / upper bound (20) (%)             98.4492   text: not quoted
 V-C   mechanisms FPA_ean: mean rho_1                                     0.9777   text: 0.98 / 0.83 / 0.52 / (FPA)
 V-C   mechanisms FPA_ean: mean xi_1                                     54.4904   text: 54.5 / 53.4 / 24.7 / 54.5
 V-C   mechanisms FPA_ean: mean psi (Eve-aware AN: (N-M)(kappa_e d + 1))    46.4394   text: 13.3 / 25.6 / 58.3 / 46.4
 V-C   mechanisms FPA_ean: mean Xi_1                                      1.9288   text: not quoted
-V-C   mechanisms FPA_ean: mean eta_m / upper bound (21) (%)             76.6943   text: not quoted
+V-C   mechanisms FPA_ean: mean eta_m / upper bound (20) (%)             76.6943   text: not quoted
 V-D1  FPA with Eve-aware AN: max - min of the ESSR over A (bps/Hz)       0.0000   text: does not depend on A
 V-D1  Eve-aware AN minus rate-oriented MA, A = 1.5 lambda (paired SE 0.109)     0.5990   text: > 0 for small regions
 V-D1  Eve-aware AN minus rate-oriented MA, A = 2.0 lambda (paired SE 0.146)     0.2886   text: > 0 for small regions
