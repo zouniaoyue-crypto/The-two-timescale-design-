@@ -34,7 +34,7 @@
 \input{notation}
 
 % ------------------------------ revision marks ------------------------------
-% Text revised in the current round (rev-14) is typeset in red; earlier rounds are accepted.
+% Text revised in rounds rev-14 and rev-15 is typeset in red; earlier rounds are accepted.
 % Replace \revisionmarktrue by \revisionmarkfalse for the clean version.
 \newif\ifrevisionmark
 \revisionmarktrue
@@ -176,56 +176,23 @@ The rest of this paper is organized as follows: Section~\ref{sec:model} presents
 \label{fig:system}
 \end{figure}
 
-As illustrated in Fig.~\ref{fig:system}, we consider the downlink of a multiuser system, where a BS equipped with $N$ MAs serves $M$ single-antenna LUs in the presence of a single-antenna passive Eve. Let $\mathcal M\triangleq\{1,\ldots,M\}$ and $\mathcal N\triangleq\{1,\ldots,N\}$ denote the index sets of the LUs and the MAs, respectively. To transmit AN in the null space of the channels of the LUs, we assume $N\ge M+1$. The MAs are connected to the RF chains via flexible cables and can move within a two-dimensional square region $\mathcal C\triangleq[-A/2,A/2]\times[-A/2,A/2]$ of side length $A$~\cite{ZhuMag2024,ZhuTWC2024Model}. In the local Cartesian coordinate system of $\mathcal C$, the position of the $n$-th MA is denoted by $\bt_n\triangleq[x_n,y_n]^{\mathrm T}\in\mathcal C$, and the positions of all MAs are collected in $\bt\triangleq[\bt_1^{\mathrm T},\ldots,\bt_N^{\mathrm T}]^{\mathrm T}\in\mathbb R^{2N\times1}$. To mitigate mutual coupling, any two MAs must be separated by at least a minimum distance $\Dmin$, and the residual coupling is neglected. Positions in $\mathcal C$ that satisfy the minimum-distance requirement exist if, e.g., $A\ge(N/2-1)\Dmin$ for an even $N\ge4$, since a $2\times(N/2)$ uniform planar array (UPA) with spacing $\Dmin$ then fits in $\mathcal C$.
+As illustrated in Fig.~\ref{fig:system}, we consider \rev{a multiuser downlink system}, where a BS equipped with $N$ MAs serves $M$ single-antenna LUs\rev{. A single-antenna passive Eve attempts to intercept the confidential signals intended for the LUs.} Let $\mathcal M\triangleq\{1,\ldots,M\}$ and $\mathcal N\triangleq\{1,\ldots,N\}$ denote the index sets of the LUs and the MAs, respectively. \rev{We assume $N\ge M+1$.} The MAs are connected to the RF chains via flexible cables and can move within a two-dimensional square region $\mathcal C\triangleq[-A/2,A/2]\times[-A/2,A/2]$ of side length $A$~\cite{ZhuMag2024,ZhuTWC2024Model}. In the local Cartesian coordinate system of $\mathcal C$, the position of the $n$-th MA is denoted by $\bt_n\triangleq[x_n,y_n]^{\mathrm T}\in\mathcal C$, and the positions of all MAs are collected in $\bt\triangleq[\bt_1^{\mathrm T},\ldots,\bt_N^{\mathrm T}]^{\mathrm T}\in\mathbb R^{2N\times1}$.
 
-Since the size of $\mathcal C$ is much smaller than the propagation distance, moving the MAs changes the phases of the LoS paths but not their angles of departure (AoDs) or amplitudes~\cite{ZhuTWC2024Model}. Let $\theta_m\in[-\pi/2,\pi/2]$ and $\phi_m\in[-\pi/2,\pi/2]$ denote the elevation and azimuth AoDs of the LoS path from the BS to the $m$-th LU, respectively, and define the direction vector $\ba_m\triangleq[\cos\theta_m\sin\phi_m,\ \sin\theta_m]^{\mathrm T}$. Then, the propagation distance of the LoS path from the $n$-th MA differs from that from the origin of $\mathcal C$ by $\bt_n^{\mathrm T}\ba_m$~\cite{ZhuTWC2024Model}, which results in a phase difference of $2\pi\bt_n^{\mathrm T}\ba_m/\lambda$, where $\lambda$ is the carrier wavelength. Hence, the LoS component of the channel from the BS to the $m$-th LU is given by~\cite{ZhengTCOM2025}
+\rev{The size of $\mathcal C$ is assumed to be much smaller than the propagation distance, so that the far-field condition holds. Under this condition, the angles of departure (AoDs) and the amplitudes of the LoS paths are approximately identical for all positions in $\mathcal C$, whereas their phases vary with the antenna positions~\cite{ZhuTWC2024Model}.} Let $\theta_m\in[-\pi/2,\pi/2]$ and $\phi_m\in[-\pi/2,\pi/2]$ denote the elevation and azimuth AoDs of the LoS path from the BS to the $m$-th LU, respectively, and define the direction vector $\ba_m\triangleq[\cos\theta_m\sin\phi_m,\ \sin\theta_m]^{\mathrm T}$. \rev{For the $n$-th MA, the propagation distance of this LoS path differs by $\bt_n^{\mathrm T}\ba_m$ from that for the origin of $\mathcal C$~\cite{ZhuTWC2024Model}. With $\lambda$ denoting the carrier wavelength, this distance difference leads to a phase difference of $2\pi\bt_n^{\mathrm T}\ba_m/\lambda$.} Hence, the LoS component of the channel from the BS to the $m$-th LU is given by~\cite{ZhengTCOM2025}
 \begin{equation}\label{eq:hbar}
 \hb_m(\bt)\triangleq\Big[e^{j\frac{2\pi}{\lambda}\bt_1^{\mathrm T}\ba_m},\ldots,e^{j\frac{2\pi}{\lambda}\bt_N^{\mathrm T}\ba_m}\Big]^{\mathrm T}\in\mathbb C^{N\times1}.
 \end{equation}
-As in~\cite{ZhengTCOM2025,HuTVT2025}, the channel from the BS to the $m$-th LU follows Rician fading and is given by
+\rev{Following~\cite{ZhengTCOM2025,HuTVT2025}, we model the channel from the BS to the $m$-th LU as a Rician fading channel, i.e.,}
 \begin{equation}\label{eq:hm}
 \bh_m(\bt)=\sqrt{\frac{\kappa_m\beta_m}{\kappa_m+1}}\,\hb_m(\bt)+\sqrt{\frac{\beta_m}{\kappa_m+1}}\,\htl_m,
 \end{equation}
-where $\beta_m$ is the large-scale fading coefficient, $\kappa_m\ge0$ is the Rician factor, and $\htl_m\sim\CN(\mathbf 0,\bI_N)$ is the non-LoS (NLoS) component. Similarly, the channel from the BS to Eve is given by
+where $\beta_m$ is the \rev{path loss}, $\kappa_m\ge0$ is the Rician factor, and $\htl_m\sim\CN(\mathbf 0,\bI_N)$ is the non-LoS (NLoS) component. Similarly, the channel from the BS to Eve is given by
 \begin{equation}\label{eq:g}
 \bg(\bt)=\sqrt{\frac{\kappa_{\mathrm e}\beta_{\mathrm e}}{\kappa_{\mathrm e}+1}}\,\gb(\bt)+\sqrt{\frac{\beta_{\mathrm e}}{\kappa_{\mathrm e}+1}}\,\gtl,
 \end{equation}
-where $\beta_{\mathrm e}$, $\kappa_{\mathrm e}$, and $\gtl\sim\CN(\mathbf 0,\bI_N)$ are defined in the same way as in~\eqref{eq:hm}, and $\gb(\bt)$ is given by~\eqref{eq:hbar} with $\ba_m$ replaced by $\ba_{\mathrm e}\triangleq[\cos\theta_{\mathrm e}\sin\phi_{\mathrm e},\ \sin\theta_{\mathrm e}]^{\mathrm T}$ for the elevation and azimuth AoDs $\theta_{\mathrm e}$ and $\phi_{\mathrm e}$ of Eve. The NLoS components $\htl_1,\ldots,\htl_M$ and $\gtl$ are mutually independent and, as in~\cite{ZhengTCOM2025,HuTVT2025}, spatially uncorrelated over $\mathcal C$, so that the antenna positions affect the channel statistics only through the LoS components. Let $\bH(\bt)\triangleq[\bh_1(\bt),\ldots,\bh_M(\bt)]\in\mathbb C^{N\times M}$ denote the channel matrix from the BS to the LUs, and let $\Hb(\bt)\triangleq[\hb_1(\bt),\ldots,\hb_M(\bt)]$ and $\Htl\triangleq[\htl_1,\ldots,\htl_M]$ collect its LoS and NLoS components, respectively. The Rician factors of the LUs are collected in $\bK\triangleq\diag(\kappa_1,\ldots,\kappa_M)$.
+where $\beta_{\mathrm e}$, $\kappa_{\mathrm e}$, and $\gtl\sim\CN(\mathbf 0,\bI_N)$ are defined in the same way as in~\eqref{eq:hm}, and $\gb(\bt)$ is given by~\eqref{eq:hbar} with $\ba_m$ replaced by $\ba_{\mathrm e}\triangleq[\cos\theta_{\mathrm e}\sin\phi_{\mathrm e},\ \sin\theta_{\mathrm e}]^{\mathrm T}$ for the elevation and azimuth AoDs $\theta_{\mathrm e}$ and $\phi_{\mathrm e}$ of Eve. \rev{As in~\cite{ZhengTCOM2025,HuTVT2025}, the NLoS components $\htl_1,\ldots,\htl_M$ and $\gtl$ are assumed to be mutually independent and spatially uncorrelated over $\mathcal C$. Consequently, the channel statistics depend on the antenna positions only through the LoS components.} Let $\bH(\bt)\triangleq[\bh_1(\bt),\ldots,\bh_M(\bt)]\in\mathbb C^{N\times M}$ denote the channel matrix from the BS to the LUs, and let $\Hb(\bt)\triangleq[\hb_1(\bt),\ldots,\hb_M(\bt)]$ and $\Htl\triangleq[\htl_1,\ldots,\htl_M]$ collect its LoS and NLoS components, respectively. The Rician factors of the LUs are collected in $\bK\triangleq\diag(\kappa_1,\ldots,\kappa_M)$.
 
-\subsection{Two-Timescale Transmission Protocol}
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\footnotesize, >=Stealth, x=1cm, y=1cm]
-  % one frame (large timescale): optimization, antenna movement, and N_CI CIs
-  \draw[fill=fblue!14, draw=fblue!70!black, line width=0.5pt] (0,1.45) rectangle (2.9,2.25);
-  \node[align=center] at (1.45,1.85) {Optimize $\mathbf t$ and powers\\(statistical CSI)};
-  \draw[fill=fblue!5, draw=fblue!70!black, line width=0.5pt] (2.9,1.45) rectangle (3.9,2.25);
-  \node[align=center] at (3.4,1.85) {Move\\MAs};
-  \foreach \a/\b/\t in {3.9/4.8/CI $1$, 4.8/5.7/CI $2$, 6.3/7.5/CI $N_{\mathrm{CI}}$}{
-    \draw[fill=black!6, draw=black!65, line width=0.5pt] (\a,1.45) rectangle (\b,2.25);
-    \node at ({(\a+\b)/2},1.85) {\t};}
-  \node at (6.0,1.85) {$\cdots$};
-  \draw[->, black!70, line width=0.5pt] (7.5,1.85) -- (7.95,1.85) node[right, inner sep=1pt] {time};
-  \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.5pt] (0,2.35) -- (7.5,2.35)
-     node[midway, above=4pt] {One frame (large timescale): $\mathbf t$ and powers updated once};
-  % one CI (small timescale)
-  \draw[black!55, densely dashed, line width=0.45pt] (3.9,1.45) -- (0.55,0.8);
-  \draw[black!55, densely dashed, line width=0.45pt] (4.8,1.45) -- (7.5,0.8);
-  \draw[fill=fteal!15, draw=fteal!70!black, line width=0.5pt] (0.55,0) rectangle (2.75,0.8);
-  \node[align=center] at (1.65,0.4) {Uplink pilots:\\estimate $\mathbf H(\mathbf t)$};
-  \draw[fill=fochre!18, draw=fochre!75!black, line width=0.5pt] (2.75,0) rectangle (7.5,0.8);
-  \node[align=center] at (5.125,0.4) {ZF precoding and null-space AN;\\downlink data transmission};
-  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, line width=0.5pt] (0.55,-0.1) -- (7.5,-0.1)
-     node[midway, below=4pt] {One CI (small timescale): precoders and AN updated};
-\end{tikzpicture}
-\caption{Two-timescale transmission protocol (CI: coherence interval).}
-\label{fig:protocol}
-\end{figure}
-
-The statistical CSI consists of the large-scale fading coefficients, the Rician factors, and the AoDs, i.e., $\{\beta_m,\kappa_m,\theta_m,\phi_m\}_{m\in\mathcal M}$ for the LUs and $\{\beta_{\mathrm e},\kappa_{\mathrm e},\theta_{\mathrm e},\phi_{\mathrm e}\}$ for Eve. These parameters vary much more slowly than the NLoS components $\Htl$ and $\gtl$, which change from one CI to another. Following~\cite{ZhengTCOM2025,HuTMC2024}, the statistical CSI of the LUs and Eve is assumed to be known at the BS.\footnote{The statistical CSI of Eve can be obtained, e.g., from prior knowledge of its location, by sensing its direction~\cite{ChenArxiv2026}, or from its historical signals if it is an untrusted node.}
-
-Based on these two timescales, we adopt the transmission protocol in Fig.~\ref{fig:protocol}, where time is divided into frames, each consisting of $N_{\mathrm{CI}}\gg1$ CIs with constant statistical CSI. At the beginning of each frame, the BS optimizes the antenna positions and the long-term power allocation based on the statistical CSI and then moves the MAs to the optimized positions. In each CI of the frame, the BS estimates the channels of the LUs at these positions from uplink pilots by exploiting the channel reciprocity of time-division duplexing and then designs the precoders and the AN. Hence, the MAs are moved once per frame rather than in each CI, and the CSI of the LUs is acquired only at the current antenna positions rather than over the entire movable region. Since this CSI is estimated after the antenna movement, it is not outdated by the movement delay. For ease of exposition, the channels of the LUs are assumed to be perfectly estimated, whereas the NLoS component $\gtl$ of Eve is unknown to the BS.
+\rev{The path losses, the Rician factors, and the AoDs constitute the statistical CSI, which varies much more slowly than the NLoS components $\Htl$ and $\gtl$. Similar to~\cite{ZhengTCOM2025,HuTMC2024}, we assume that the BS knows the statistical CSI of the LUs and Eve as well as the instantaneous CSI of the LUs,}\footnote{\rev{In each CI, the instantaneous CSI of the LUs can be estimated from uplink pilots by exploiting the channel reciprocity of time-division duplexing. For ease of exposition, this estimation is assumed to be perfect.}} \rev{whereas the instantaneous CSI of Eve, i.e., the realization of $\gtl$, is unknown. This assumption on Eve is practical, because a passive Eve does not transmit pilots for estimating its instantaneous CSI, whereas its slowly varying statistical CSI can be obtained without its cooperation.}\footnote{\rev{The statistical CSI of Eve can be obtained, e.g., from prior knowledge of its location, by sensing its direction~\cite{ChenArxiv2026}, or from its historical signals if it is an untrusted node.}}
 
 \subsection{Signal Model and Ergodic Secrecy Rate}
 
@@ -233,7 +200,7 @@ In each CI, the transmit signal at the BS is given by
 \begin{equation}\label{eq:x}
 \bx=\sum_{m=1}^{M}\bw_m s_m+\bz,
 \end{equation}
-where $s_m\sim\CN(0,1)$ is the confidential symbol for the $m$-th LU, $\bw_m\in\mathbb C^{N\times1}$ is the corresponding precoding vector, and $\bz\sim\CN(\mathbf 0,\bSig)$ is the AN with covariance matrix $\bSig\succeq\mathbf 0$. The symbols $s_1,\ldots,s_M$ and the AN $\bz$ are mutually independent, and the transmit power satisfies $\sum_{m=1}^M\|\bw_m\|^2+\tr(\bSig)\le\Ptot$, where $\Ptot$ is the maximum transmit power at the BS.
+where $s_m\sim\CN(0,1)$ is the confidential symbol for the $m$-th LU, $\bw_m\in\mathbb C^{N\times1}$ is the corresponding precoding vector, and $\bz\sim\CN(\mathbf 0,\bSig)$ is the AN with covariance matrix $\bSig\succeq\mathbf 0$. The symbols $s_1,\ldots,s_M$ and the AN $\bz$ are mutually independent\rev{.}
 
 The signal received by the $m$-th LU is given by
 \begin{equation}\label{eq:ym}
@@ -247,25 +214,55 @@ Similarly, the signal received by Eve is given by
 \begin{equation}\label{eq:ye}
 r_{\mathrm e}=\bg^{\mathrm H}(\bt)\bx+n_{\mathrm e},
 \end{equation}
-where $n_{\mathrm e}\sim\CN(0,\sigma_{\mathrm e}^2)$ is the AWGN at Eve. Because the BS does not know the receiver structure of the passive Eve, we consider the worst case where Eve can cancel the signals of the other LUs when intercepting $s_m$, e.g., via multiuser detection~\cite{ZhuTWC2014}. The resulting SINR of Eve for $s_m$ is given by
+where $n_{\mathrm e}\sim\CN(0,\sigma_{\mathrm e}^2)$ is the AWGN at Eve. \rev{We consider the worst case for secrecy, where Eve can cancel the signals of the other LUs before decoding $s_m$~\cite{ZhuTWC2014}. In this case, the SINR of Eve for decoding $s_m$ is given by}
 \begin{equation}\label{eq:sinre_gen}
 \gamma_{\mathrm{e},m}=\frac{|\bg^{\mathrm H}(\bt)\bw_m|^2}{\bg^{\mathrm H}(\bt)\bSig\bg(\bt)+\sigma_{\mathrm e}^2},
 \end{equation}
-which upper-bounds the SINR of Eve when it treats the signals of the other LUs as interference.
+which upper-bounds the SINR of Eve \rev{obtained by treating} the signals of the other LUs as interference.
 
-As the instantaneous CSI of Eve is unknown, the BS cannot adapt the transmission rate to each realization of $\gtl$. Instead, the confidential message of each LU is encoded over the $N_{\mathrm{CI}}$ CIs of a frame, which experience independent realizations of the NLoS components. For $N_{\mathrm{CI}}\gg1$, this coding scheme approaches the following ergodic secrecy rate for the $m$-th LU~\cite{Gopala2008,ZhuTWC2014}:
-\begin{equation}\label{eq:esr}
-R_m^{\mathrm{sec}}\triangleq\big[R_m-R_{\mathrm{e},m}\big]^+,
-\end{equation}
-where
+\rev{Since the instantaneous CSI of Eve is unknown, the confidential message of each LU is encoded over many CIs, which experience independent realizations of the NLoS components. Let}
 \begin{equation}\label{eq:ergodic}
-R_m\triangleq\E\{\log_2(1+\gamma_m)\},\quad R_{\mathrm{e},m}\triangleq\E\{\log_2(1+\gamma_{\mathrm{e},m})\}
+\rev{R_m\triangleq\E\{\log_2(1+\gamma_m)\},\quad R_{\mathrm{e},m}\triangleq\E\{\log_2(1+\gamma_{\mathrm{e},m})\}}
 \end{equation}
-denote the ergodic rate of the $m$-th LU and the ergodic wiretap rate of Eve for $s_m$, respectively, with the expectations taken over $\Htl$ and $\gtl$ for a given $\bt$. The ESSR is then given by $\sum_{m=1}^MR_m^{\mathrm{sec}}$.
+denote the ergodic rate of the $m$-th LU and the ergodic wiretap rate of Eve for \rev{the $m$-th LU}, respectively, \rev{where the expectations are} taken over $\Htl$ and $\gtl$ for a given $\bt$. \rev{Then, the ergodic secrecy rate $R_m^{\mathrm{sec}}\triangleq[R_m-R_{\mathrm{e},m}]^+$ is achievable for the $m$-th LU~\cite{Gopala2008,ZhuTWC2014}, and the ESSR is given by}
+\begin{equation}\label{eq:esr}
+\rev{\sum_{m=1}^{M}R_m^{\mathrm{sec}}=\sum_{m=1}^{M}\big[R_m-R_{\mathrm{e},m}\big]^+.}
+\end{equation}
 
-\subsection{Problem Formulation}
+\subsection{\rev{Two-Timescale Protocol and Problem Formulation}}
 
-Since the precoders and the AN covariance matrix are adapted to the instantaneous CSI of the LUs, they are designed for each realization of $\bH(\bt)$, whereas the antenna positions are designed based on the statistical CSI. Accordingly, the ESSR maximization problem is formulated as
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, x=1cm, y=1cm]
+  % one frame (large timescale): optimization, antenna movement, and many CIs
+  \draw[fill=fblue!14, draw=fblue!70!black, line width=0.5pt] (0,1.45) rectangle (2.9,2.25);
+  \node[align=center] at (1.45,1.85) {\rev{Optimize $\mathbf t$}\\(statistical CSI)};
+  \draw[fill=fblue!5, draw=fblue!70!black, line width=0.5pt] (2.9,1.45) rectangle (3.9,2.25);
+  \node[align=center] at (3.4,1.85) {Move\\MAs};
+  \foreach \a/\b/\t in {3.9/4.8/CI $1$, 4.8/5.7/CI $2$, 6.3/7.5/\rev{Last CI}}{
+    \draw[fill=black!6, draw=black!65, line width=0.5pt] (\a,1.45) rectangle (\b,2.25);
+    \node at ({(\a+\b)/2},1.85) {\t};}
+  \node at (6.0,1.85) {$\cdots$};
+  \draw[->, black!70, line width=0.5pt] (7.5,1.85) -- (7.95,1.85) node[right, inner sep=1pt] {time};
+  \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.5pt] (0,2.35) -- (7.5,2.35)
+     node[midway, above=4pt] {One frame (large timescale): \rev{$\mathbf t$ updated once}};
+  % one CI (small timescale)
+  \draw[black!55, densely dashed, line width=0.45pt] (3.9,1.45) -- (0.55,0.8);
+  \draw[black!55, densely dashed, line width=0.45pt] (4.8,1.45) -- (7.5,0.8);
+  \draw[fill=fteal!15, draw=fteal!70!black, line width=0.5pt] (0.55,0) rectangle (2.75,0.8);
+  \node[align=center] at (1.65,0.4) {\rev{Estimate}\\\rev{$\mathbf H(\mathbf t)$}};
+  \draw[fill=fochre!18, draw=fochre!75!black, line width=0.5pt] (2.75,0) rectangle (7.5,0.8);
+  \node[align=center] at (5.125,0.4) {\rev{Precoding and AN design;}\\downlink data transmission};
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, line width=0.5pt] (0.55,-0.1) -- (7.5,-0.1)
+     node[midway, below=4pt] {One CI (small timescale): \rev{precoding vectors} and AN updated};
+\end{tikzpicture}
+\caption{Two-timescale transmission protocol (CI: coherence interval).}
+\label{fig:protocol}
+\end{figure}
+
+\rev{Based on the different timescales of the statistical and instantaneous CSI, we adopt the two-timescale transmission protocol in Fig.~\ref{fig:protocol}, where time is divided into frames, each consisting of many CIs with constant statistical CSI. At the beginning of each frame, the antenna positions $\bt$ are optimized based on the statistical CSI, and the MAs are moved to the optimized positions. In each CI of the frame, the BS estimates $\bH(\bt)$ and adapts the precoding vectors and the AN covariance matrix to it. Unlike the instantaneous-CSI-based designs in Section~\ref{sec:intro}, this protocol moves the MAs once per frame rather than in each CI and requires the CSI of the LUs at the current antenna positions instead of over the entire region $\mathcal C$. Since this CSI is estimated after the antenna movement, it is not outdated by the movement delay.}
+
+Accordingly, the ESSR maximization problem is formulated as
 \begin{subequations}\label{eq:P1}
 \begin{align}
 (\mathrm{P1}):\ \max_{\bt,\{\bw_m\},\bSig}\ \ & \sum_{m=1}^{M}R_m^{\mathrm{sec}}\label{eq:P1obj}\\
@@ -274,9 +271,9 @@ Since the precoders and the AN covariance matrix are adapted to the instantaneou
 & \|\bt_n-\bt_i\|\ge\Dmin,\ \forall n,i\in\mathcal N,\ n\neq i,\label{eq:P1dist}
 \end{align}
 \end{subequations}
-where~\eqref{eq:P1pow} holds for every realization of $\bH(\bt)$.
+where \rev{$\Ptot$ is the maximum transmit power at the BS. Since $\{\bw_m\}$ and $\bSig$ are adapted to $\bH(\bt)$, the power constraint in}~\eqref{eq:P1pow} holds for every realization of $\bH(\bt)$. \rev{Moreover, the constraints in~\eqref{eq:P1region} confine the MAs to $\mathcal C$, and those in~\eqref{eq:P1dist} separate any two MAs by at least a minimum distance $\Dmin$ to mitigate their mutual coupling.}\footnote{\rev{Problem (P1) is feasible if, e.g., $A\ge(N/2-1)\Dmin$ for an even $N\ge4$, since a $2\times(N/2)$ uniform planar array (UPA) with spacing $\Dmin$ then fits in $\mathcal C$.}}
 
-Problem (P1) is a nonconvex stochastic optimization problem, which is challenging to solve. Specifically, the ergodic rates in~\eqref{eq:ergodic} have no closed-form expressions, and the precoders and the AN covariance matrix need to be optimized for every realization of $\bH(\bt)$. Moreover, the objective function is nonconcave with respect to $\bt$ due to the phases of the LoS components in~\eqref{eq:hbar}, and the minimum-distance constraints in~\eqref{eq:P1dist} are nonconvex. To tackle these challenges, we first adopt ZF precoding and null-space AN with a long-term power allocation in Section~\ref{sec:analysis}. Then, the ergodic rates are approximated in closed form, which yields a deterministic problem in the long-term variables only. Finally, an AO algorithm is developed for this deterministic problem in Section~\ref{sec:opt}.
+Problem (P1) is a nonconvex stochastic optimization problem, which is challenging to solve. Specifically, \rev{its objective function has no closed-form expression and is nonconcave with respect to $\bt$, and the precoding vectors and the AN covariance matrix need to be optimized for every realization of $\bH(\bt)$. To tackle these challenges, we first adopt ZF precoding and null-space AN with a long-term power allocation and then approximate the ergodic rates in closed form in Section~\ref{sec:analysis}.}
 
 % =============================================================================
 \section{Two-Timescale ZF-AN Design and Ergodic Secrecy Rate Analysis}\label{sec:analysis}
@@ -284,7 +281,7 @@ Problem (P1) is a nonconvex stochastic optimization problem, which is challengin
 
 \subsection{ZF Precoding and Null-Space AN}\label{sec:zfan}
 
-We adopt ZF precoding combined with null-space AN~\cite{Zhou2010,ZhuTWC2014}, referred to as the ZF-AN design. This design requires only the instantaneous CSI of the LUs and yields tractable SINRs for the subsequent analysis. Specifically, the precoder of the $m$-th LU is given by $\bw_m=\sqrt{p_m}\,\wb_m$, where $p_m\ge0$ is the power allocated to the $m$-th LU, and
+We adopt ZF precoding combined with null-space AN~\cite{Zhou2010,ZhuTWC2014}, referred to as the ZF-AN design. This design requires only the instantaneous CSI of the LUs and yields tractable SINRs for the subsequent analysis. Specifically, the \rev{precoding vector} of the $m$-th LU is given by $\bw_m=\sqrt{p_m}\,\wb_m$, where $p_m\ge0$ is the power allocated to the $m$-th LU, and
 \begin{equation}\label{eq:zf}
 \wb_m\triangleq\frac{\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\be_m}{\big\|\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\be_m\big\|}
 \end{equation}
@@ -310,7 +307,7 @@ With the ZF-AN design, (P1) is restricted to
 & \eqref{eq:P1region},\ \eqref{eq:P1dist},\nonumber
 \end{align}
 \end{subequations}
-where $R_m^{\mathrm{sec}}(\bt,p_m,q)$ denotes~\eqref{eq:esr} with the SINRs in~\eqref{eq:snr} and~\eqref{eq:sinre}, and~\eqref{eq:P2pow} and~\eqref{eq:P2pos} guarantee~\eqref{eq:P1pow} in every CI. Since the ZF-AN design is a feasible choice of the precoders and the AN covariance matrix in (P1), the optimal value of (P2) is a lower bound on that of (P1). However, (P2) is still intractable because the ergodic rates in~\eqref{eq:P2obj} have no closed-form expressions. To address this issue, the ergodic rates of the LUs and Eve are approximated in Sections~\ref{sec:lu} and~\ref{sec:eve}, respectively.
+where $R_m^{\mathrm{sec}}(\bt,p_m,q)$ denotes \rev{$R_m^{\mathrm{sec}}$ in}~\eqref{eq:esr} with the SINRs in~\eqref{eq:snr} and~\eqref{eq:sinre}, and~\eqref{eq:P2pow} and~\eqref{eq:P2pos} guarantee~\eqref{eq:P1pow} in every CI. Since the ZF-AN design is a feasible choice of the \rev{precoding vectors} and the AN covariance matrix in (P1), the optimal value of (P2) is a lower bound on that of (P1). However, (P2) is still intractable because the ergodic rates in~\eqref{eq:P2obj} have no closed-form expressions. To address this issue, the ergodic rates of the LUs and Eve are approximated in Sections~\ref{sec:lu} and~\ref{sec:eve}, respectively.
 
 \subsection{Ergodic Rate of the LUs}\label{sec:lu}
 
@@ -356,7 +353,7 @@ The expectations $\E\{\bar X_m\}$ and $\E\{\bar Y\}$ in~\eqref{eq:Re0}, i.e., th
 c_m(\bt)&\triangleq\frac{\big|[\bOm(\bt)\bv(\bt)]_m\big|^2+N[\bOm^2(\bt)]_{m,m}}{\omega_m(\bt)},\label{eq:cm}\\
 d(\bt)&\triangleq\frac{(N-M)\big(N-\bv^{\mathrm H}(\bt)\bOm(\bt)\bv(\bt)\big)}{N-M+N\tr(\bOm(\bt))},\label{eq:d}
 \end{align}
-where $\bv(\bt)\triangleq\bL^{\mathrm H}(\bt)\gb(\bt)=\bK^{1/2}\Hb^{\mathrm H}(\bt)\gb(\bt)$ collects the LoS correlations between Eve and the LUs weighted by $\bK^{1/2}$. Without this calibration, the directions captured by the LoS components would be counted twice, and the approximation of $\E\{\bar Y\}$ could become negative. Substituting~\eqref{eq:cm} and~\eqref{eq:d} into~\eqref{eq:Re0}, we approximate the ergodic wiretap rate of Eve for $s_m$ by
+where $\bv(\bt)\triangleq\bL^{\mathrm H}(\bt)\gb(\bt)=\bK^{1/2}\Hb^{\mathrm H}(\bt)\gb(\bt)$ collects the LoS correlations between Eve and the LUs weighted by $\bK^{1/2}$. Without this calibration, the directions captured by the LoS components would be counted twice, and the approximation of $\E\{\bar Y\}$ could become negative. Substituting~\eqref{eq:cm} and~\eqref{eq:d} into~\eqref{eq:Re0}, we approximate the ergodic wiretap rate of Eve for \rev{the $m$-th LU} by
 \begin{equation}\label{eq:Re}
 R_{\mathrm{e},m}\approx\hat R_{\mathrm{e},m}(\bt,p_m,q)\triangleq\log_2\bigg(1+\frac{\xi_m(\bt)\,p_m}{q\,\psi(\bt)+\zeta_{\mathrm e}^{-1}}\bigg),
 \end{equation}
@@ -426,7 +423,7 @@ For a given $\bt$, (P3) reduces to
 \mathrm{s.t.}\ \ & \eqref{eq:P2pow},\ \eqref{eq:P2pos},\nonumber
 \end{align}
 \end{subequations}
-where $F_m(p;q)\triangleq\log_2(1+\eta_mp)-\log_2(1+\eta_{\mathrm{e},m}(q)\,p)$, and $\eta_{\mathrm{e},m}(q)\triangleq\xi_m/(q\psi+\zeta_{\mathrm e}^{-1})$ denotes the effective channel gain of Eve for $s_m$, which decreases with $q$. For brevity, the argument $\bt$ is omitted in this subsection. Problem (P3.1) is nonconvex in general, because $F_m$ is not jointly concave in $p_m$ and $q$. For a given $q$, however, the optimal $\bp$ can be obtained in semi-closed form from the first-order derivative of $F_m$ with respect to $p$, i.e.,
+where $F_m(p;q)\triangleq\log_2(1+\eta_mp)-\log_2(1+\eta_{\mathrm{e},m}(q)\,p)$, and $\eta_{\mathrm{e},m}(q)\triangleq\xi_m/(q\psi+\zeta_{\mathrm e}^{-1})$ denotes the effective channel gain of Eve for \rev{the $m$-th LU}, which decreases with $q$. For brevity, the argument $\bt$ is omitted in this subsection. Problem (P3.1) is nonconvex in general, because $F_m$ is not jointly concave in $p_m$ and $q$. For a given $q$, however, the optimal $\bp$ can be obtained in semi-closed form from the first-order derivative of $F_m$ with respect to $p$, i.e.,
 \begin{equation}\label{eq:fm1}
 \frac{\partial F_m}{\partial p}=\frac{\eta_m-\eta_{\mathrm{e},m}}{\ln2\,(1+\eta_mp)(1+\eta_{\mathrm{e},m}p)},
 \end{equation}
