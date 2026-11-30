@@ -332,4 +332,25 @@ show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(minimum) - ESSR(-10
 show('V-D3', sprintf('Fig. 8(b): FPA with Eve-aware AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'then increases');
 show('V-D3', 'Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)', ...
      max(abs(kb.essr(kb.values == 10, jb) - f5.essr(i20, jj))), 'consistency check');
+
+% ---------------- Section V-D, Fig. 8 trend diagnostics (rev-14, extra_fig8_diag.mat) ----------------
+dg = ld('extra_fig8_diag');  cfgI = @(nm) find(strcmp(dg.cfg, nm), 1);
+i5 = cfgI('M = 5');  i6 = cfgI('M = 6');
+z5 = dg.zfSum(i5, :);  z6 = dg.zfSum(i6, :);
+show('V-D2', sprintf('FPA: ergodic sum rate of the LUs (ZF, equal power, no AN), M = 6 minus M = 5 (SE %.3f)', ...
+     sqrt(var(z5)/numel(z5) + var(z6)/numel(z6))), mean(z6) - mean(z5), '0.16');
+for k = 1:2
+    a = squeeze(mean(dg.alg1(:, k, :), 3));  o = squeeze(mean(dg.oracle(:, k, :), 3));
+    show('V-D2', sprintf('%s: ESSR(M = 6) - ESSR(M = 5), Algorithm 1 / oracle AN power (bps/Hz)', dg.labels{k}), ...
+         a(i6) - a(i5), sprintf('oracle: %.3f (same sign; not quoted)', o(i6) - o(i5)));
+end
+kI = find(strncmp(dg.cfg, 'kappa_e', 7));  kvals = cellfun(@(c) sscanf(c, 'kappa_e = %d'), dg.cfg(kI));
+eA = squeeze(mean(dg.alg1(kI, 2, :), 3));  eO = squeeze(mean(dg.oracle(kI, 2, :), 3));
+eR = squeeze(mean(dg.Re(kI, 2, :), 3));  lk = squeeze(mean(dg.leak(kI, 2, :), 3));
+[~, iA] = min(eA);  [~, iO] = min(eO);  [~, iR] = max(eR);
+show('V-D3', 'Fig. 8(b) diag: FPA with Eve-aware AN, kappa_e of the smallest ESSR, Algorithm 1 / oracle (dB)', kvals(iA), ...
+     sprintf('oracle: %d dB (not caused by Algorithm 1)', kvals(iO)));
+show('V-D3', 'Fig. 8(b) diag: largest |oracle - Algorithm 1| ESSR over kappa_e, Eve-aware AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
+show('V-D3', 'Fig. 8(b) diag: kappa_e of the largest Eve sum rate, Eve-aware AN (dB)', kvals(iR), 'wiretap rate rises, then falls');
+show('V-D3', 'Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)', all(diff(lk) > 0), 'larger leakage of LU 1');
 end

@@ -104,6 +104,7 @@ extra\_grid\_check.m & 第~V-A 节（正文引用数值）：Stage~1 网格间�
 extra\_as\_swap\_check.m & 补充脚本（rev-7 中 AS 基准的脚注；rev-8e 起 AS 不再是正文基准，\code{SUPPLEMENTARY = true} 时运行）：在 $N\le10$ 的 100 个场景中比较交换搜索与穷举。\\
 extra\_add\_schemes.m & \textbf{新增（rev-8e）。}把新基准（默认为 rev-8g 的 FPA with Eve-aware AN；rev-8e 时为 Eve-nulling MA 与 APS）加入已存的各扫描结果（\code{fig5\_snr}、\code{fig7\_region}、\code{extra\_num\_antennas}、\code{extra\_num\_users}、\code{fig8\_rician\_a/b}），场景与其余方案完全相同，因此无需重算其余方案；完整重算时各脚本直接使用新的 \code{main\_schemes}。FPA with Eve-aware AN 无需位置优化，全部 6 个扫描约 3 分钟（rev-8e 的两个 MA 基准：4 个会话并行约 20 分钟）。\\
 extra\_ean\_check.m & \textbf{新增（rev-8g）。}第~V-B 节正文：FPA with Eve-aware AN（以及 FPA）的 AN 功率——算法~1 的结果与 AN 功率占比网格（步长 0.05，每个候选用保密注水分配 LU 功率）上蒙特卡洛 ESSR 最大的值对比（默认参数，100 个场景，约 1 分钟）。\\
+extra\_fig8\_diag.m & \textbf{新增（rev-14）。}第~V-D 节正文（Fig.~8 中两种 FPA 方案的趋势诊断，约 25 分钟）：(a) $M=4,5,6$ 与 (b) $\kappa_e=-10,\ldots,20$ dB 时，FPA 与 FPA with Eve-aware AN 的 ESSR（算法~1 的功率分配，及蒙特卡洛网格搜索 AN 占比的“oracle”）、LU 与 Eve 的遍历和速率、LU~1 的平均信息泄露与 Eve 处的平均 AN 功率，以及 FPA 在 $p_m=P_{\rm tot}/M$、$q=0$ 时 LU 的遍历和速率（与稿件相同的场景与样本）。结论：两种趋势均不是代码或仿真设置错误；oracle 与算法~1 的趋势相同。\\
 verify\_numbers.m & 由 \code{results/*.mat} 重新计算第 V 节正文中的全部数值并与正文对照打印（不运行仿真）。\\
 rerun\_as\_swap.m & \textbf{新增。}只重算已有结果文件中的 AS 基准（交换搜索，场景与信道样本不变），其余方案的结果保持不变，例如 \code{rerun\_as\_swap('fig5\_snr')}；可用于 \code{fig5\_snr}、\code{fig7\_region}、\code{extra\_angle\_offset}、\code{extra\_single\_user}。Fig.~7(b) 中 $N\le10$ 的 AS 用 \code{extra\_num\_antennas([], [4 6 8 10], \{'AS'\})} 重算。本版用它把各图的 AS 统一为交换搜索。\\
 \bottomrule
@@ -359,6 +360,7 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 \code{extra\_as\_region.mat}, \code{extra\_random\_eve\_M1.mat} & 补充结果 & 铺满区域的 AS、$M=1$ 时随机 Eve \\
 \code{extra\_num\_users.mat}, \code{extra\_no\_an.mat} & Fig.~8(a)、Fig.~6(b) & LU 数扫描、无 AN 曲线 \\
 \code{extra\_ean\_check.mat} & 第~V-B 节 & FPA with Eve-aware AN 的 AN 功率：算法~1 vs 网格最优（蒙特卡洛）\\
+\code{extra\_fig8\_diag.mat} & 第~V-D 节 & Fig.~8 中 FPA 方案趋势的诊断（oracle AN 功率、速率分解、$q=0$ 时的 LU 和速率）\\
 \code{extra\_eve\_aod\_error.mat}, \code{extra\_eve\_beta.mat}, \code{supp\_essr\_*} & 补充结果（rev-8 候选，未采用）& Eve 的 AoD 误差、Eve 的大尺度衰落 $\beta_e$（\code{supp\_*} 图同时供审阅稿 \code{main\_candidates.tex} 使用）\\
 \code{extra\_angle\_offset.mat}, \code{extra\_single\_user.mat}, \code{supp\_essr\_offset} & 补充结果 & AoD 偏移 $\Delta$（原第~V-F 节与原 Fig.~7）\\
 \code{extra\_pa\_spread\_\{10,0\}dB.mat}, \code{extra\_pa\_hetero.mat}, \code{supp\_pa\_spread} & 补充结果 & 功率分配 vs 衰落差异 $S$（原 Fig.~8 与原第~V-G 节）\\

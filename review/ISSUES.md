@@ -404,3 +404,42 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 | I303 | S46 (rev-12c) | L | Preamble l. 31, 33 | unused lemma/remark environments | review/rev12c_full_review.md | remove (optional; no PDF change) | fixed (rev-13) |
 | I304 | S47 (rev-12c) | L | Reference [6] | issue month missing; lookup timed out, not guessed | review/rev12c_full_review.md | verify on the publisher page (optional) | not adopted (rev-13): the OpenAlex record of [6] has no issue or month (continuous publication); entry kept |
 | I305 | rev-13 check | L | refs [18], [19] | journal versions found with OpenAlex: [18] → 'Energy efficiency maximization for movable antenna-enhanced MIMO downlink system based on S-CSI', IEEE TWC vol. 25, pp. 4642–4657 (authors Chen, Feng, Wu, Xia, Xiao: list differs from the cited arXiv entry); [19] → IEEE Trans. Commun., early access 2026, DOI 10.1109/TCOMM.2026.3752725 (first author W. Wang; order differs from the cited entry); [15] is still a preprint | OpenAlex records (rev-13) | update only after the author confirms that these are the same works | needs-decision |
+| I306 | U1 (rev-14) | L | Abstract | "where ..., whereas ..." in the first sentence | the uploaded annotated PDF (rev-14) | two timescales split over S1 (instantaneous CSI for ZF/AN) and S2 (statistical CSI for positions/power) | fixed (rev-14) |
+| I307 | U2 (rev-14) | L | Abstract | comma before "subject to" | the uploaded annotated PDF (rev-14) | comma added | fixed (rev-14) |
+| I308 | U3 (rev-14) | L | Abstract | "stochastic" unnecessary | the uploaded annotated PDF (rev-14) | removed ("To solve this nonconvex problem") | fixed (rev-14) |
+| I309 | U4 (rev-14) | L | Abstract | "leakage" (delete?) | the uploaded annotated PDF (rev-14) | replaced by "the confidential signal power ... received by Eve" | fixed (rev-14) |
+| I310 | U5 (rev-14) | L | Abstract | projection where-clause unclear | the uploaded annotated PDF (rev-14) | removed; the approximation step now states directly what it reveals | fixed (rev-14) |
+| I311 | U6 (rev-14) | L | Abstract | insight sentence breaks the solution flow | the uploaded annotated PDF (rev-14) | merged into the approximation step as a which-clause | fixed (rev-14) |
+| I312 | U7 (rev-14) | L | Abstract | last sentence: combine or delete | the uploaded annotated PDF (rev-14) | combined with the simulation sentence | fixed (rev-14) |
+| I313 | U8 (rev-14) | L | Abstract | too many where-clauses | the uploaded annotated PDF (rev-14) | one where-clause left in the abstract | fixed (rev-14) |
+| I314 | U9 (rev-14) | L | Abstract | core method buried in a subordinate clause | the uploaded annotated PDF (rev-14) | method stated in main clauses ("In this algorithm, ... is obtained ..., and ... is updated ...") | fixed (rev-14) |
+| I315 | U10 (rev-14) | L | I ¶1 | "steer the confidential signals" | the uploaded annotated PDF (rev-14) | "enhance the reception of the confidential signals at the LUs and degrade it at Eve" | fixed (rev-14) |
+| I316 | U11 (rev-14) | L | I ¶1 | MA role limited to receiver correlations | the uploaded annotated PDF (rev-14) | "reshape the wireless channels" | fixed (rev-14) |
+| I317 | U12 (rev-14) | L | I ¶1 | long which-clause | the uploaded annotated PDF (rev-14) | split into two sentences | fixed (rev-14) |
+| I318 | U13 (rev-14) | L | I ¶1 | [6] struck | the uploaded annotated PDF (rev-14) | [6] removed here | fixed (rev-14) |
+| I319 | U14 (rev-14) | L | References | [6] "update accordingly" | the uploaded annotated PDF (rev-14) | references renumbered by first citation (HuSPL2024 now [11]); citation order = bibliography order | fixed (rev-14) |
+| I320 | U15 (rev-14) | L | I ¶2 | "Nevertheless" vs "However" | the uploaded annotated PDF (rev-14) | "However" (no other "however" in the paragraph) | fixed (rev-14) |
+| I321 | U16 (rev-14) | L | I ¶2 | "and" → "or" | the uploaded annotated PDF (rev-14) | changed | fixed (rev-14) |
+| I322 | U17 (rev-14) | L | I ¶2 | "Consequently" after a contrast | the uploaded annotated PDF (rev-14) | merged into the limitation sentence as "so that" | fixed (rev-14) |
+| I323 | U18 (rev-14) | L | I ¶2 | "operational" struck | the uploaded annotated PDF (rev-14) | deleted | fixed (rev-14) |
+| I324 | U19 (rev-14) | L | I ¶2 | paragraph ends on one paper ([20]) | the uploaded annotated PDF (rev-14) | [20] moved before the common limitation; paragraph ends with the outdated-CSI issue | fixed (rev-14) |
+| I325 | U20 (rev-14) | L | I ¶2 | two sentences not coherent | the uploaded annotated PDF (rev-14) | limitation + consequences in one sentence; outdated CSI stated as an overlooked issue | fixed (rev-14) |
+| I326 | U21 (rev-14) | L | I ¶3 | [16], [17] repeated | the uploaded annotated PDF (rev-14) | removed from the first sentence | fixed (rev-14) |
+| I327 | U22 (rev-14) | L | I ¶3 | "where ..., whereas ..." | the uploaded annotated PDF (rev-14) | "where ... and ..." | fixed (rev-14) |
+| I328 | U23 (rev-14) | L | I ¶3 | "ZF processing" | the uploaded annotated PDF (rev-14) | "ZF precoding and detection" | fixed (rev-14) |
+| I329 | U24 (rev-14) | L | I ¶3 | overloaded sentence; "[16, Remark 2]" | the uploaded annotated PDF (rev-14) | split; "which build on [23]" removed; plain citation; same fix in III-D (common error) | fixed (rev-14) |
+| I330 | U25 (rev-14) | L | I ¶3 | purpose of the FAS sentence | the uploaded annotated PDF (rev-14) | closest work stated with its scope and limitation (discrete ports, verifiable from its abstract), followed by the gap | fixed (rev-14) |
+| I331 | U26 (rev-14) | L | I ¶4 | contributions as a breakdown | the uploaded annotated PDF (rev-14) | itemized list (three items) | fixed (rev-14) |
+| I332 | U27 (rev-14) | L | I ¶4 | "based on the statistical CSI" imprecise | the uploaded annotated PDF (rev-14) | long-term variables on statistical CSI; ZF/AN on instantaneous CSI, stated separately | fixed (rev-14) |
+| I333 | U28 (rev-14) | L | I ¶4 | "leakage" wording | the uploaded annotated PDF (rev-14) | as in the abstract | fixed (rev-14) |
+| I334 | U29 (rev-14) | L | I ¶4 | comparison with [16], [17] weak | the uploaded annotated PDF (rev-14) | removed; conclusion stated directly | fixed (rev-14) |
+| I335 | U30 (rev-14) | L | I ¶4 | "with guaranteed convergence ..." struck | the uploaded annotated PDF (rev-14) | deleted | fixed (rev-14) |
+| I336 | U31 (rev-14) | L | I ¶4 | high-SNR sentence, same wording issue | the uploaded annotated PDF (rev-14) | rephrased directly | fixed (rev-14) |
+| I337 | U32 (rev-14) | L | I ¶4 | water-filling/one-dimensional search wording | the uploaded annotated PDF (rev-14) | "optimized by combining secrecy water-filling among the LUs with a one-dimensional search over the AN power" | fixed (rev-14) |
+| I338 | U33 (rev-14) | L | I ¶4 | "Since the objective function oscillates ..." struck | the uploaded annotated PDF (rev-14) | deleted | fixed (rev-14) |
+| I339 | U34 (rev-14) | L | I ¶4 | gain over [16] vs kappa_e not worth a separate mention | the uploaded annotated PDF (rev-14) | deleted; simulation item states validation, outperformance, complementary gains | fixed (rev-14) |
+| I340 | U35 (rev-14) | L | I ¶4 | algorithm part not in problem-solving order | the uploaded annotated PDF (rev-14) | AO → power allocation → positions | fixed (rev-14) |
+| I341 | F1 (rev-14) | M | Fig. 5(a) | inset no longer needed | the uploaded annotated PDF (rev-14) | removed (plot_fig5.m; caption) | fixed (rev-14) |
+| I342 | F2 (rev-14) | M | Fig. 5(b) | prediction lines over half the axis | the uploaded annotated PDF (rev-14) | all four predictions as full-width dotted lines in the scheme colors; caption and V-C text | fixed (rev-14) |
+| I343 | F3 (rev-14) | M | Figs. 3–8 | legends to one column, four rows | the uploaded annotated PDF (rev-14) | all legends single-column (Fig. 4: three entries); Fig. 8(b) y-range 10–22 bps/Hz | fixed (rev-14) |
+| I344 | F4 (rev-14) | M | Fig. 8 | FPA trends: M = 5→6 drop; Eve-aware AN U-shape | the uploaded annotated PDF (rev-14) | no code/setting error (code check + extra_fig8_diag: oracle AN power gives the same trends); (a) saturation, drop within MC uncertainty; (b) competing leakage vs AN-fluctuation effects; text added in V-D | fixed (rev-14) |

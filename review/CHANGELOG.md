@@ -548,3 +548,53 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | ma_secrecy_matlab/verify_numbers.m; review/verify_numbers_rev8.txt | V-B1/V-B2 tags swapped (S29); text strings 3.0% and 9.7% (S10); new V-D1 checks (A ≥ 2λ) and V-D2 checks (every M) for S35; rerun in Octave: 198 lines, all values of the previous 187 lines unchanged | rule 3 |
 | — | ma_secrecy_matlab/readme.tex (position_sweep row), readme.pdf | pre-existing equation numbers corrected: quadratic lower bound (48) → (45), linearized constraints (56) → (46); rebuilt with xelatex (no errors, no overfull boxes) | consistency with main.tex |
 | — | main_preview.pdf | rebuilt: 16 pages; 0 errors, undefined references, overfull boxes or LaTeX warnings; first-citation order = bibliography order (33 references); abstract 226 words | build check |
+
+## Round rev-14 — author's annotations on the abstract and introduction; simulation figures (legends, Fig. 5), Fig. 8 trend diagnosis; changes in red, rev-13 marks accepted
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | main.tex:39 | rev-13 red marks accepted (78 \rev{} removed); preamble comment set to rev-14 | revision-mark convention |
+| I306 (U1) | main.tex:60 | two timescales split over S1 (instantaneous CSI for ZF/AN) and S2 (statistical CSI for positions/power) | "where ..., whereas ..." in the first sentence |
+| I307 (U2) | main.tex:60 | comma added | comma before "subject to" |
+| I308 (U3) | main.tex:60 | removed ("To solve this nonconvex problem") | "stochastic" unnecessary |
+| I309 (U4) | main.tex:60 | replaced by "the confidential signal power ... received by Eve" | "leakage" (delete?) |
+| I310 (U5) | main.tex:60 | removed; the approximation step now states directly what it reveals | projection where-clause unclear |
+| I311 (U6) | main.tex:60 | merged into the approximation step as a which-clause | insight sentence breaks the solution flow |
+| I312 (U7) | main.tex:60 | combined with the simulation sentence | last sentence: combine or delete |
+| I313 (U8) | main.tex:60 | one where-clause left in the abstract | too many where-clauses |
+| I314 (U9) | main.tex:60 | method stated in main clauses ("In this algorithm, ... is obtained ..., and ... is updated ...") | core method buried in a subordinate clause |
+| I315 (U10) | main.tex:72 | "enhance the reception of the confidential signals at the LUs and degrade it at Eve" | "steer the confidential signals" |
+| I316 (U11) | main.tex:72 | "reshape the wireless channels" | MA role limited to receiver correlations |
+| I317 (U12) | main.tex:72 | split into two sentences | long which-clause |
+| I318 (U13) | main.tex:72 | [6] removed here | [6] struck |
+| I319 (U14) | main.tex:744 | references renumbered by first citation (HuSPL2024 now [11]); citation order = bibliography order | [6] "update accordingly" |
+| I320 (U15) | main.tex:74 | "However" (no other "however" in the paragraph) | "Nevertheless" vs "However" |
+| I321 (U16) | main.tex:74 | changed | "and" → "or" |
+| I322 (U17) | main.tex:74 | merged into the limitation sentence as "so that" | "Consequently" after a contrast |
+| I323 (U18) | main.tex:74 | deleted | "operational" struck |
+| I324 (U19) | main.tex:74 | [20] moved before the common limitation; paragraph ends with the outdated-CSI issue | paragraph ends on one paper ([20]) |
+| I325 (U20) | main.tex:74 | limitation + consequences in one sentence; outdated CSI stated as an overlooked issue | two sentences not coherent |
+| I326 (U21) | main.tex:76 | removed from the first sentence | [16], [17] repeated |
+| I327 (U22) | main.tex:76 | "where ... and ..." | "where ..., whereas ..." |
+| I328 (U23) | main.tex:76 | "ZF precoding and detection" | "ZF processing" |
+| I329 (U24) | main.tex:76 | split; "which build on [23]" removed; plain citation; same fix in III-D (common error) | overloaded sentence; "[16, Remark 2]" |
+| I330 (U25) | main.tex:76 | closest work stated with its scope and limitation (discrete ports, verifiable from its abstract), followed by the gap | purpose of the FAS sentence |
+| I331 (U26) | main.tex:78 | itemized list (three items) | contributions as a breakdown |
+| I332 (U27) | main.tex:78 | long-term variables on statistical CSI; ZF/AN on instantaneous CSI, stated separately | "based on the statistical CSI" imprecise |
+| I333 (U28) | main.tex:80 | as in the abstract | "leakage" wording |
+| I334 (U29) | main.tex:80 | removed; conclusion stated directly | comparison with [16], [17] weak |
+| I335 (U30) | main.tex:81 | deleted | "with guaranteed convergence ..." struck |
+| I336 (U31) | main.tex:80 | rephrased directly | high-SNR sentence, same wording issue |
+| I337 (U32) | main.tex:81 | "optimized by combining secrecy water-filling among the LUs with a one-dimensional search over the AN power" | water-filling/one-dimensional search wording |
+| I338 (U33) | main.tex:81 | deleted | "Since the objective function oscillates ..." struck |
+| I339 (U34) | main.tex:82 | deleted; simulation item states validation, outperformance, complementary gains | gain over [16] vs kappa_e not worth a separate mention |
+| I340 (U35) | main.tex:81 | AO → power allocation → positions | algorithm part not in problem-solving order |
+| I341 (F1) | main.tex:591 | removed (plot_fig5.m; caption) | inset no longer needed |
+| I342 (F2) | main.tex:627 | all four predictions as full-width dotted lines in the scheme colors; caption and V-C text | prediction lines over half the axis |
+| I343 (F3) | main.tex:640 | all legends single-column (Fig. 4: three entries); Fig. 8(b) y-range 10–22 bps/Hz | legends to one column, four rows |
+| I344 (F4) | main.tex:651 | no code/setting error (code check + extra_fig8_diag: oracle AN power gives the same trends); (a) saturation, drop within MC uncertainty; (b) competing leakage vs AN-fluctuation effects; text added in V-D | FPA trends: M = 5→6 drop; Eve-aware AN U-shape |
+| — | ma_secrecy_matlab/functions/plot_fig3–8.m; results/fig3–8 *.png | single-column legends; Fig. 5(a) inset removed (add_inset deleted); Fig. 5(b) predictions of all four schemes over the whole axis in the scheme colors; Fig. 8(b) y-range 10–22 bps/Hz; all figures replotted (replot_all) | F1–F3 |
+| — | ma_secrecy_matlab/extra_fig8_diag.m; results/extra_fig8_diag.mat/.txt; review/experiments/rev14_fig8/ (script, outputs, log) | diagnostic of the FPA trends in Fig. 8 (same drops and channel samples as the paper; Algorithm 1 vs Monte Carlo grid search of the AN fraction; LU/Eve sum rates; leakage; AN power at Eve; ZF-only LU sum rate) | F4 |
+| — | ma_secrecy_matlab/verify_numbers.m; review/verify_numbers_rev8.txt | Fig. 8(b) trend checks (minimum at 0 dB; −0.34 bps/Hz, paired SE 0.03; +0.86 bps/Hz, SE 0.02) and diagnostic checks (ZF-only LU sum rate +0.16 bps/Hz from M = 5 to 6; oracle trends; leakage increasing); 208 lines, earlier values unchanged | rule 3 |
+| — | ma_secrecy_matlab/readme.tex, readme.pdf | figure descriptions (single-column legends, no inset, prediction lines); extra_fig8_diag.m and its results file documented | consistency |
+| — | main_preview.pdf | rebuilt: 16 pages; 0 errors, undefined references, overfull boxes or LaTeX warnings; first-citation order = bibliography order (33 references); abstract 201 words | build check |

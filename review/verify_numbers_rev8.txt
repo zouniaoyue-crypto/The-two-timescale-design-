@@ -195,4 +195,14 @@ V-D3  Fig. 8(b): Eve-aware AN minus FPA, kappa_e = 20 dB (paired SE 0.014)     2
 V-D3  Fig. 8(b): Eve-aware AN over the FPA at kappa_e = -10 dB (%)      -5.1968   text: -5.2%
 V-D3  Fig. 8(b): gain of the proposed design over the Eve-aware AN, smallest over kappa_e (%)    16.6084   text: 16.6%
 V-D3  Fig. 8(b): gain of the proposed design over the Eve-aware AN, largest over kappa_e (%)    20.4267   text: 20.4%
+V-D3  Fig. 8(b): FPA with Eve-aware AN, kappa_e of the smallest ESSR (dB)     0.0000   text: minimum at 0 dB
+V-D3  Fig. 8(b): FPA with Eve-aware AN, ESSR(minimum) - ESSR(-10 dB) (paired SE 0.029)    -0.3412   text: first decreases
+V-D3  Fig. 8(b): FPA with Eve-aware AN, ESSR(20 dB) - ESSR(minimum) (paired SE 0.021)     0.8605   text: then increases
 V-D3  Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)     0.0000   text: consistency check
+V-D2  FPA: ergodic sum rate of the LUs (ZF, equal power, no AN), M = 6 minus M = 5 (SE 0.481)     0.1620   text: 0.16
+V-D2  FPA_full: ESSR(M = 6) - ESSR(M = 5), Algorithm 1 / oracle AN power (bps/Hz)    -0.2001   text: oracle: -0.077 (same sign; not quoted)
+V-D2  FPA_ean: ESSR(M = 6) - ESSR(M = 5), Algorithm 1 / oracle AN power (bps/Hz)    -0.6417   text: oracle: -0.534 (same sign; not quoted)
+V-D3  Fig. 8(b) diag: FPA with Eve-aware AN, kappa_e of the smallest ESSR, Algorithm 1 / oracle (dB)     0.0000   text: oracle: 0 dB (not caused by Algorithm 1)
+V-D3  Fig. 8(b) diag: largest |oracle - Algorithm 1| ESSR over kappa_e, Eve-aware AN (bps/Hz)     0.0237   text: not quoted
+V-D3  Fig. 8(b) diag: kappa_e of the largest Eve sum rate, Eve-aware AN (dB)     0.0000   text: wiretap rate rises, then falls
+V-D3  Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)     1.0000   text: larger leakage of LU 1
