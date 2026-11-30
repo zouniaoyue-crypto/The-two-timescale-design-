@@ -624,3 +624,14 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | I390 (same-type of I379, I383, I377) | main.tex:284, :310, :356, :426 | "precoder" → "precoding vector(s)" (III-A, two places); "denotes R_m^sec in (10)"; "for s_m" → "for the m-th LU" (III-C, IV-A) | same-type consistency |
 | — | review/rev15_section2_plan.md | item-by-item analysis (B1–B45) and unified plan | author's workflow (analysis before implementation) |
 | — | main_preview.pdf | rebuilt: 16 pages; 0 errors, undefined references or overfull boxes; first-citation order = bibliography order (33 references); equations other than (10) unchanged (checked against rev-14) | build check |
+
+## Round rev-15 (extra) — Fig. 1 and Fig. 2 exported as EPS, PDF and editable SVG (`manuscript/figure/`); main.tex unchanged
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | manuscript/figure/fig1_system.eps, fig2_protocol.eps | EPS (PostScript level 3) of Fig. 1 and Fig. 2; fonts embedded (Type 1), gradient drawn as vector, tight bounding box (natural size, 1 pt margin); revision marks typeset black | author's request: figures as files that can be included in main.tex |
+| — | manuscript/figure/fig1_system.pdf, fig2_protocol.pdf | same figures as PDF (pdfLaTeX picks them for \includegraphics{figure/<name>} without extension) | main.tex is compiled with pdfLaTeX |
+| — | manuscript/figure/fig1_system.svg, fig2_protocol.svg | editable SVG 1.1 reconstruction: shapes from the exact PDF geometry (rect, circle, ellipse, line, polygon, path; absolute coordinates, no clip paths, use/symbol, CSS or transforms), text as Times New Roman <text> at the exact positions (sloped labels rotated, IEEEtran word spacing kept), 𝒞 and the dots of \cdots/\vdots as exact outlines, board gradient as 16 solid bands | author's request: Visio-editable vector graphics |
+| — | manuscript/figure/src/make_figures.py, svg_export.py, fig1_system.tex, fig2_protocol.tex | generator: takes the TikZ code verbatim from main.tex (IEEEtran class, preview.sty), compiles, exports PDF/EPS/SVG; reproducible (identical bytes on rerun) | regenerate after changes to the figures in main.tex |
+| — | checks | EPS vs PDF renders (300 dpi): anti-aliasing-level differences; latex+dvips (EPS) and pdfLaTeX (PDF) inclusion tests compile without errors; SVG geometry vs PDF (Chromium, glyphs as outlines): 0.36 % of pixels differ by > 64 levels; SVG text positions within 0.65 pt of the PDF; second renderer (MuPDF) correct except dash patterns, which it does not support | verification |
+| — | .gitignore | `__pycache__/` | Python bytecode of the export scripts |
