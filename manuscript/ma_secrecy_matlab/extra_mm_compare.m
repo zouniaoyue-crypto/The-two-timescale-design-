@@ -1,6 +1,6 @@
 function res = extra_mm_compare(prm, drops)
 %EXTRA_MM_COMPARE  Stage 2 of Algorithm 1 versus the surrogate of [ZhengTCOM2025]
-%   (Section V-B of main.tex, text). For each drop (default: 1:prm.numDrops, production
+%   (supplementary since rev-21; formerly quoted in Section V-B of main.tex). For each drop (default: 1:prm.numDrops, production
 %   seeds), Algorithm 1 is run from the UPA initialization at the default setup with the
 %   same Stage 1 and two Stage-2 variants (mmcmp_sweep.m):
 %     'S0'     : the MM of main.tex (quadratic minorizer, backtracking, closed-form

@@ -766,3 +766,31 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | ma_secrecy_matlab/readme.tex, readme.pdf | equation numbers remapped with the aux-based map (rev-19 -> rev-20); rows of the deleted old (41) and old (52)–(56) rewritten; algorithm names updated; xelatex: 0 errors (20 pages) | consistency |
 | — | review/verify_numbers_rev8.txt | regenerated (214 lines; all quoted values unchanged) | rule 3 |
 | — | build | pdfLaTeX: 0 errors, 0 undefined references, 0 overfull boxes, no wrapped equation tags; 15 pages; 65 numbered equations (was 66) | CLAUDE.md rule 5 |
+
+## Round rev-21 — author's annotations on Sections IV-V (72 items, F1–F72) and independent review of Section V after Fig. 6(a) (V1–V8) (plan: `review/rev21_plan.md`; Chinese report: `review/rev21_revision_report.txt`); changes in red, rev-14 to rev-20 marks kept
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | manuscript/main.tex:38 | revision-mark comment: rounds rev-14 to rev-21 in red | red-highlighting rule |
+| I596 (F1) | manuscript/main.tex:436 | (P3.1) shows the log-ratio objective; eta_e,m defined in the sentence; F_m(p_m,q) defined as the m-th term; old displays (35), (36) removed | author: formula directly in (34) |
+| I597–I598 (F2, F3) | manuscript/main.tex:445–457 | derivative w.r.t. p_m; KKT sentence restructured; closed form (37) p*_m = [(sqrt(Delta_m^2+4Delta_m/(nu ln2)) - Delta_m)/2 - 1/eta_m(t)]^+ with Delta_m defined after it; [.]^+ condition; reduction to classic water-filling and lower water level; bisection | author: give the closed form; clarify the logic |
+| I600–I601 (F5, F6) | manuscript/main.tex:465–474 | high-SNR paragraph rewritten (slope; sign of the derivative and LHS of (40) from -M to M -> unique root by bisection; monotonic in Xi_m; closed form for equal Xi_m, e.g., M = 1); V-C pointer deleted | author: too long, unclear, closed form |
+| I599 (F4) | manuscript/main.tex:506 | omega_m(t), c_m(t), d(t); complexity clause replaced by "without inverting Phi(t)" | author; F10 |
+| I605 (F10) | manuscript/main.tex:509 | Stage 1 complexity clause moved to IV-C | complexity in IV-C only |
+| I603 (F8) | manuscript/main.tex:530–532 | projection text rewritten; O(N^3) clause removed | author: narration |
+| I608 (F13) | manuscript/main.tex:534, 586–590 | monotonicity display moved from IV-B to the convergence paragraph with reasons for both inequalities | author |
+| I602, I604 (F7, F9) | manuscript/main.tex:536–558 | gradient w.r.t. x_n (y_n by substitution); u_n, a_{m,u}, a_{e,u} removed; complexity sentence deleted | author: u_n vs t_n; complexity placement |
+| I606 (F11, F12, F19) | manuscript/main.tex:572, 577, 534, 592 | F(t_n) for MM loops and candidate evaluations; F(t,p,q) for the AO loop | author: "only F?" |
+| I609 (F14) | manuscript/main.tex:590 | explicit upper bound from (20); nondecreasing and upper-bounded -> converges | author: 3 issues |
+| I610–I613 (F15–F18, F20–F25) | manuscript/main.tex:592–597; manuscript/notation.tex:48–51 | Initialization paragraph deleted; complexity rewritten with I_AO, I_MM, I_delta, I_b; (60) includes all terms (two lines); "per" wording; per-frame/per-CI logic | author |
+| I614 (F26) | manuscript/main.tex:601 | generic opening sentence of Section V | author |
+| I615–I617 (F28–F43) | manuscript/main.tex:621–634 | V-A rewritten in three blocks; parameters described in words; strikes applied; benchmarks in one list with power allocation stated | author: V-A structure |
+| I618–I620 (F44–F52) | manuscript/main.tex:644–646 | convergence paragraph (strikes, wording); surrogate-comparison paragraph deleted; accuracy paragraph without error values, macro conclusion; steered-AN accuracy paragraph deleted; run-in headings removed | author |
+| I621 (F50) | manuscript/main.tex:625 (Fig. 4) | kept: lines = analysis, markers = Monte Carlo | IEEE convention (see report) |
+| I622–I624 (F53–F72) | manuscript/main.tex:641, 666–670 | Fig. 5(a) one paragraph without mechanism values; Fig. 5(b) strikes, "It can be seen that" with the SNR regime kept; prediction sentence shortened; Fig. 6(a) rewritten; Fig. 5 caption states how the line is computed | author; V8 |
+| I625–I629 (V1–V6) | manuscript/main.tex:672, 684–690 | Fig. 6(b), 7(a), 7(b), 8(a), 8(b) one paragraph each, fewer numbers; common-kappa paragraph (no figure) deleted; V-D run-in headings removed | independent review (author's Part II principles) |
+| — | manuscript/ma_secrecy_matlab/verify_numbers.m | labels of values no longer quoted set to "not quoted (rev-21)"; 3 new checks (approximate < actual ESSR in all Fig. 4 cases; largest variation 0.22 bps/Hz of the approximation gap over the isotropic-AN schemes; MAs over FPA without AN >= 27.3% at all SNRs) | rule 3 |
+| — | review/verify_numbers_rev8.txt | regenerated (217 lines; the 214 previous values unchanged) | rule 3 |
+| — | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | equation numbers remapped with the aux-based map (rev-20 -> rev-21); u_n -> x_n; scripts no longer quoted marked as supplementary; two stale "算法 2" fixed; xelatex: 0 errors (20 pages) | consistency |
+| — | manuscript/ma_secrecy_matlab/run_all.m, extra_mm_compare.m, extra_ean_check.m | comments: supplementary since rev-21 | consistency |
+| — | build | pdfLaTeX: 0 errors, 0 undefined references, 0 overfull boxes, no wrapped equation tags (Appendix (61) is a vertically centered two-line tag); 14 pages (was 15); 63 numbered equations (was 65) | CLAUDE.md rule 5 |

@@ -1,5 +1,5 @@
 function res = extra_ean_check(prm)
-%EXTRA_EAN_CHECK  Section V-B 1) of main.tex (text): power allocation of the benchmark "FPA
+%EXTRA_EAN_CHECK  Supplementary (formerly quoted in Section V-B of main.tex; not quoted since rev-21): power allocation of the benchmark "FPA
 %   with steered AN". Its power allocation follows the Sec. IV-A power allocation with psi_dir
 %   (rate_coeffs.m), whereas (eq:Re) is less accurate for an AN concentrated in a single
 %   dimension. For each drop at the default point, the ESSR of the Sec. IV-A power allocation is compared with
