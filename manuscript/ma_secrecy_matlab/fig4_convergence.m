@@ -1,11 +1,11 @@
 function res = fig4_convergence(prm)
-%FIG4_CONVERGENCE  Fig. 3 of main.tex: convergence of Algorithm 2.
+%FIG4_CONVERGENCE  Fig. 3 of main.tex: convergence of Algorithm 1.
 %   Objective value of (P3) versus the number of AO iterations, averaged over
 %   prm.numDrops random drops (the same drops as in Figs. 5-7), for four settings
 %   (N, P_tot/sigma^2) in {8, 12} x {10, 20} dB, with the UPA initialization. To show the
 %   complete trajectories, the stopping criterion is disabled (aoTol = 0) and every run
 %   performs res.nIt iterations. In addition, the script stores
-%     res.itStop  : iteration at which Algorithm 2 with the default tolerance prm.aoTol
+%     res.itStop  : iteration at which Algorithm 1 with the default tolerance prm.aoTol
 %                   terminates (per setting and drop);
 %     res.histRnd : trajectories from two random initializations (N = 8, 20 dB);
 %     res.histMM  : trajectories without the grid search of Stage 1, i.e., pure

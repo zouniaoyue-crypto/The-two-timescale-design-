@@ -4,7 +4,7 @@ function res = extra_as_swap_check(prm, Nvals)
 %   N <= 10 on the same 100 drops as extra_num_antennas.m. For each drop, the selection
 %   metric (approximate ESSR, as_metric.m) of both subsets is stored, and the ESSR of the
 %   exhaustive subset and, if different, of the swap subset is evaluated by Monte Carlo
-%   simulation as in evaluate_schemes.m (power allocation of Algorithm 1, prm.S samples).
+%   simulation as in evaluate_schemes.m (power allocation of the Sec. IV-A power allocation, prm.S samples).
 %   Saved in results/extra_as_swap_check.mat.
 
 if nargin < 1 || isempty(prm), prm = default_params(); end

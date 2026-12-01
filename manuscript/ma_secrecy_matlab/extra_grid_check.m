@@ -1,5 +1,5 @@
 function res = extra_grid_check(prm, numDrops)
-%EXTRA_GRID_CHECK  Grid-resolution check of Stage 1 of Algorithm 2 (Section V-A of
+%EXTRA_GRID_CHECK  Grid-resolution check of Stage 1 of Algorithm 1 (Section V-A of
 %   main.tex): the proposed design is obtained with the default grid spacing
 %   (prm.gridStep = 0.1, i.e., lambda/10) and with half of it on the same AoD drops as in
 %   sweep_schemes.m, and the Monte Carlo ESSR (exact ZF/null-space-AN rates, prm.S samples)

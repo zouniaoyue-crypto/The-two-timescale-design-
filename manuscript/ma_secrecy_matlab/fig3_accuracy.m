@@ -1,6 +1,6 @@
 function res = fig3_accuracy(prm)
 %FIG3_ACCURACY  Fig. 4 of main.tex: accuracy of the closed-form ergodic rates at the
-%   designs of the proposed scheme (Algorithm 2), averaged over prm.numDrops drops:
+%   designs of the proposed scheme (Algorithm 1), averaged over prm.numDrops drops:
 %     Fig. 4(a): versus P_tot/sigma^2 (kappa_m = kappa_e = 10 dB)
 %     Fig. 4(b): versus kappa = kappa_m = kappa_e (P_tot/sigma^2 = 20 dB)
 %   Markers: Monte Carlo (max(prm.S, 1e4) channel realizations); lines: closed forms

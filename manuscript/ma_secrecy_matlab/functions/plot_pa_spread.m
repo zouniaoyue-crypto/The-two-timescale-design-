@@ -1,7 +1,7 @@
 function plot_pa_spread(resS)
 %PLOT_PA_SPREAD  Supplementary figure (former Fig. 8, removed from main.tex in rev-7): benefit of the long-term power allocation (PA). ESSR of the proposed PA
 %   ('MA_full'), equal power (EP) with optimized alpha ('MA_EPA'), and EP with alpha = 0.5
-%   ('MA_fix'), where the positions are optimized by Algorithm 2 for each PA, versus the
+%   ('MA_fix'), where the positions are optimized by Algorithm 1 for each PA, versus the
 %   large-scale fading spread S of the LUs, [beta_1, beta_2, beta_3] = [0, -S/2, -S] dB,
 %   at P_tot/sigma^2 = 10 dB (resS, extra_pa_spread_10dB.mat from extra_pa_spread.m);
 %   S = 0 corresponds to identical LUs. The gains at 0 dB (extra_pa_spread_0dB.mat) and

@@ -1,6 +1,6 @@
 function [T, deltaLast] = position_sweep(sc, T, p, q, prm, deltaLast, plus)
 %POSITION_SWEEP  One round of element-wise updates of the antenna positions
-%   (Section IV-B and Algorithm 2 of main.tex). For each MA n, with the other positions fixed:
+%   (Section IV-B and Algorithm 1 of main.tex). For each MA n, with the other positions fixed:
 %   Stage 1 (finite feasible-grid search): F is evaluated by objective_F_n at all points of a uniform
 %     grid over C with spacing prm.gridStep (in lambda) that satisfy the minimum-distance
 %     constraints exactly; MA n moves to the best point if it improves F (main.tex label eq:gridsearch). This

@@ -1,8 +1,8 @@
 function res = extra_no_an(prm)
 %EXTRA_NO_AN  Fig. 6(b) of main.tex (curves without AN): ESSR versus the transmit SNR of the MAs
-%   and the FPA without AN (q = 0; for the MAs, the positions are optimized by Algorithm 2
+%   and the FPA without AN (q = 0; for the MAs, the positions are optimized by Algorithm 1
 %   with q = 0) on the same drops as fig5_snr.m, whose results provide the curves with the
-%   power allocation of Algorithm 1 and with equal power. Saved in results/extra_no_an.mat
+%   power allocation of the Sec. IV-A power allocation and with equal power. Saved in results/extra_no_an.mat
 %   (about 55 min in Octave); Fig. 6 is drawn as soon as fig5_snr.mat is available.
 
 if nargin < 1 || isempty(prm), prm = default_params(); end

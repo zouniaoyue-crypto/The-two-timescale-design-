@@ -6,32 +6,32 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %   evaluation, e.g., when the AoD of Eve known at the BS is erroneous (design_scenario.m).
 %
 %   schemes : cell array with entries among
-%     'MA_full'  - proposed: MA positions + long-term power allocation {p_m}, q (Algorithm 2,
+%     'MA_full'  - proposed: MA positions + long-term power allocation {p_m}, q (Algorithm 1,
 %                  best of prm.numInit initializations)
 %     'MA_rate'  - rate-oriented MA [ZhengTCOM2025]: positions maximize the ergodic sum
-%                  rate (Eve ignored), then {p_m}, q optimized by Algorithm 1
+%                  rate (Eve ignored), then {p_m}, q optimized by the Sec. IV-A power allocation
 %     'MA_null'  - Eve-nulling MA (rev-8e, not in main.tex): positions minimize the LoS
 %                  correlations between Eve and the LUs (eve_nulling_positions.m), then
-%                  Algorithm 1
+%                  the Sec. IV-A power allocation
 %     'APS'      - alternating position selection [HuTVT2025] (rev-8e, not in main.tex,
-%                  nearly identical to MA_full in the 2-D region): Algorithm 2 with the MAs
+%                  nearly identical to MA_full in the 2-D region): Algorithm 1 with the MAs
 %                  restricted to the grid over C with spacing prm.apsStep (lambda/2),
 %                  i.e., Stage 1 only, no MM refinement
 %     'MA_noAN'  - MA positions + {p_m}, no AN (q = 0)
 %     'MA_EPA'   - MA positions + equal user power, power-splitting factor alpha optimized
 %     'MA_fix'   - MA positions + equal user power, fixed alpha = prm.alphaFix
-%     'MA_eq'    - MA positions designed by Algorithm 2 under equal power p_m = q = P_tot/N
+%     'MA_eq'    - MA positions designed by Algorithm 1 under equal power p_m = q = P_tot/N
 %                  (best of prm.numInit initializations)
-%     'FPA_full' - compact lambda/2 UPA + {p_m}, q optimized (Algorithm 1)
+%     'FPA_full' - compact lambda/2 UPA + {p_m}, q optimized (Sec. IV-A power allocation)
 %     'FPA_eq'   - compact lambda/2 UPA + equal power p_m = q = P_tot/N
 %     'FPA_noAN' - compact lambda/2 UPA + {p_m}, no AN (q = 0)
 %     'FPA_ean'  - compact lambda/2 UPA with steered AN (AN steered toward the LoS
 %                  component of Eve within the null space; rate_coeffs.m, mc_rates.m),
-%                  {p_m}, q by Algorithm 1 with psi_dir
+%                  {p_m}, q by the Sec. IV-A power allocation with psi_dir
 %     'SPA_full' - sparse UPA spanning the region C + {p_m}, q optimized
 %     'AS'       - antenna selection: N of the 2N antennas of a lambda/2 UPA are selected
 %                  by exhaustive search based on the statistical CSI (as_select.m),
-%                  then {p_m}, q optimized by Algorithm 1
+%                  then {p_m}, q optimized by the Sec. IV-A power allocation
 %     'AS_region'- antenna selection as 'AS', but the 2N candidate antennas form a UPA that
 %                  spans the movable region C (spacing A/(asCols-1) x A/(asRows-1))
 %   out.<scheme> has fields essr (Monte Carlo ESSR, worst-case Eve), essr_tin (Eve treating
@@ -44,7 +44,7 @@ if nargin < 5, scTrue = sc; end
 N = sc.N;
 Tupa = upa_positions(N, prm.upaRows, prm.upaCols, 0.5);
 upaFits = all(abs(Tupa(:)) <= sc.A/2 + 1e-12);
-% initial positions of Algorithm 2: UPA (if it fits in C) + random feasible positions
+% initial positions of Algorithm 1: UPA (if it fits in C) + random feasible positions
 rng(seed + 7919);
 inits = {};
 if upaFits, inits{end+1} = Tupa; end
@@ -72,7 +72,7 @@ for k = 1:numel(schemes)
             T = eve_nulling_positions(sc, inits, prm);
             [p, q] = power_opt(sc, T, prm, 'full');
         case 'APS'
-            % alternating position selection [HuTVT2025]: Algorithm 2 restricted to the
+            % alternating position selection [HuTVT2025]: Algorithm 1 restricted to the
             % lambda/2 grid over C (Stage 1 only, no MM refinement), initializations
             % snapped to the grid
             prA = prm;  prA.gridStep = prm.apsStep;  prA.mmMaxIter = 0;
@@ -94,7 +94,7 @@ for k = 1:numel(schemes)
             [p, q] = power_opt(sc, T, prm, 'noan');
         case 'FPA_ean'
             % FPA with steered AN: AN steered toward the LoS component of Eve (as known
-            % at the BS) within the null space; Algorithm 1 with psi_dir (rate_coeffs.m)
+            % at the BS) within the null space; the Sec. IV-A power allocation with psi_dir (rate_coeffs.m)
             T = Tupa;
             scObj = sc;  scObj.anDir = true;
             scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));

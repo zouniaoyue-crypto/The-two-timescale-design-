@@ -28,7 +28,7 @@ if nargin >= 5 && ~isempty(resN) && ~isempty(res5)
     place_legend(ax, legend_rows(items, 2), 'nw');
     save_figure('supp_essr_noan');
     % alternative: Fig. 6 (power allocation) with the no-AN curves added; rows of the
-    % legend: Algorithm 1 / equal power / no AN; columns: MAs / FPA
+    % legend: the Sec. IV-A power allocation / equal power / no AN; columns: MAs / FPA
     keys = {'MA_full', 'FPA_full', 'MA_eq', 'FPA_eq', 'MA_noAN', 'FPA_noAN'};
     Y = merged(resN, res5, keys);
     ax = plot_schemes(resN.values, Y, keys);

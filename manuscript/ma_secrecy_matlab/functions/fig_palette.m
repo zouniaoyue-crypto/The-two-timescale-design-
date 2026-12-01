@@ -1,12 +1,12 @@
 function c = fig_palette()
 %FIG_PALETTE  Colors of all figures: four muted hues (brick red, steel blue, teal, ochre)
 %   and a charcoal for the reference FPA. One color identifies one scheme in all figures
-%   (Figs. 3 and 5-8: red for the proposed design and Algorithm 2), the line style identifies the
+%   (Figs. 3 and 5-8: red for the proposed design and Algorithm 1), the line style identifies the
 %   array type, and black is reserved for analytical marks. All pairs of these colors pass
 %   the OKLab separation checks under normal vision and simulated color-vision deficiency,
 %   and the contrast check against white; every series also has its own marker, so that
 %   the figures remain readable in grayscale print.
-c.red    = hex('B03A2E');     % proposed design, Algorithm 2 (Fig. 3), Eve (Fig. 4)
+c.red    = hex('B03A2E');     % proposed design, Algorithm 1 (Fig. 3), Eve (Fig. 4)
 c.blue   = hex('2E6DB4');     % rate-oriented MA, LUs (Fig. 4)
 c.teal   = hex('2A9D8F');     % FPA with steered AN (APS, AS in the supplementary scripts)
 c.ochre  = hex('C7852B');     % supplementary scripts only (Eve-nulling MA, sparse FPA)

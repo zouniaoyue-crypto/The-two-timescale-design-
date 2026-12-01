@@ -101,9 +101,9 @@ show('V-B1', 'smallest fraction of the total increase reached after three iterat
 if ndims(c.histMM) == 3                                    % rev-17: MM only for both SNRs
     for j = 1:numel(c.Plist)
         mA = squeeze(mean(c.hist(c.Nlist == 8, j, :, :), 3)).';  mM = squeeze(mean(c.histMM(j, :, :), 2)).';
-        show('V-B1', sprintf('Fig. 3, %d dB: MM only below Algorithm 2 (N = 8) at every iteration >= 1 (1 = yes)', c.Plist(j)), ...
+        show('V-B1', sprintf('Fig. 3, %d dB: MM only below Algorithm 1 (N = 8) at every iteration >= 1 (1 = yes)', c.Plist(j)), ...
              all(mM(2:end) < mA(2:end)), 'remains lower at both SNRs');
-        show('V-B1', sprintf('Fig. 3, %d dB: final objective, Algorithm 2 minus MM only (N = 8)', c.Plist(j)), mA(end) - mM(end), 'not quoted');
+        show('V-B1', sprintf('Fig. 3, %d dB: final objective, Algorithm 1 minus MM only (N = 8)', c.Plist(j)), mA(end) - mM(end), 'not quoted');
     end
 end
 mm = ld('extra_mm_compare');  dF = mm.S1zheng.F - mm.S0.F;
@@ -171,8 +171,8 @@ for i = 1:numel(withAN)
     show('V-C', sprintf('%s: high-SNR limit 1 - alpha* for the designs at 30 dB', k), f5.anpred(i30, col(f5, k)), 'Fig. 5(b): dotted line (proposed only); text: all four');
     dPred(i) = f5.anpred(i30, col(f5, k)) - f5.anfrac(i30, col(f5, k));
 end
-show('V-C', 'largest limit - AN fraction of Algorithm 1 at 30 dB over the four schemes', max(dPred), 'exceed by at most 0.013');
-show('V-C', 'smallest limit - AN fraction of Algorithm 1 at 30 dB over the four schemes', min(dPred), 'all positive (exceed)');
+show('V-C', 'largest limit - AN fraction of the Sec. IV-A power allocation at 30 dB over the four schemes', max(dPred), 'exceed by at most 0.013');
+show('V-C', 'smallest limit - AN fraction of the Sec. IV-A power allocation at 30 dB over the four schemes', min(dPred), 'all positive (exceed)');
 show('V-C', 'alpha* (= 1 - prediction) of the proposed design at 30 dB', 1 - f5.anpred(i30, col(f5, 'MA_full')), '0.71');
 show('V-C', 'alpha* (= 1 - prediction) of the FPA at 30 dB', 1 - f5.anpred(i30, col(f5, 'FPA_full')), '0.51');
 lossMA = f5.essr(:, col(f5, 'MA_full')) - f5.essr(:, col(f5, 'MA_eq'));
@@ -354,16 +354,16 @@ show('V-D2', sprintf('FPA: ergodic sum rate of the LUs (ZF, equal power, no AN),
      sqrt(var(z5)/numel(z5) + var(z6)/numel(z6))), mean(z6) - mean(z5), '0.16');
 for k = 1:2
     a = squeeze(mean(dg.alg1(:, k, :), 3));  o = squeeze(mean(dg.oracle(:, k, :), 3));
-    show('V-D2', sprintf('%s: ESSR(M = 6) - ESSR(M = 5), Algorithm 1 / oracle AN power (bps/Hz)', dg.labels{k}), ...
+    show('V-D2', sprintf('%s: ESSR(M = 6) - ESSR(M = 5), the Sec. IV-A power allocation / oracle AN power (bps/Hz)', dg.labels{k}), ...
          a(i6) - a(i5), sprintf('oracle: %.3f (same sign; not quoted)', o(i6) - o(i5)));
 end
 kI = find(strncmp(dg.cfg, 'kappa_e', 7));  kvals = cellfun(@(c) sscanf(c, 'kappa_e = %d'), dg.cfg(kI));
 eA = squeeze(mean(dg.alg1(kI, 2, :), 3));  eO = squeeze(mean(dg.oracle(kI, 2, :), 3));
 eR = squeeze(mean(dg.Re(kI, 2, :), 3));  lk = squeeze(mean(dg.leak(kI, 2, :), 3));
 [~, iA] = min(eA);  [~, iO] = min(eO);  [~, iR] = max(eR);
-show('V-D3', 'Fig. 8(b) diag: FPA with steered AN, kappa_e of the smallest ESSR, Algorithm 1 / oracle (dB)', kvals(iA), ...
-     sprintf('oracle: %d dB (not caused by Algorithm 1)', kvals(iO)));
-show('V-D3', 'Fig. 8(b) diag: largest |oracle - Algorithm 1| ESSR over kappa_e, steered AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
+show('V-D3', 'Fig. 8(b) diag: FPA with steered AN, kappa_e of the smallest ESSR, the Sec. IV-A power allocation / oracle (dB)', kvals(iA), ...
+     sprintf('oracle: %d dB (not caused by the Sec. IV-A power allocation)', kvals(iO)));
+show('V-D3', 'Fig. 8(b) diag: largest |oracle - the Sec. IV-A power allocation| ESSR over kappa_e, steered AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
 show('V-D3', 'Fig. 8(b) diag: kappa_e of the largest Eve sum rate, steered AN (dB)', kvals(iR), 'wiretap rate rises, then falls');
 show('V-D3', 'Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)', all(diff(lk) > 0), 'larger leakage of LU 1');
 end

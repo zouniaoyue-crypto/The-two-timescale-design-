@@ -1,5 +1,5 @@
 function [p, q, Gbest] = power_opt(sc, T, prm, mode)
-%POWER_OPT  Long-term power allocation for given antenna positions (Algorithm 1).
+%POWER_OPT  Long-term power allocation for given antenna positions (Sec. IV-A power allocation).
 %   mode = 'full'  : {p_m} by secrecy water-filling, q by one-dimensional search (proposed)
 %   mode = 'noan'  : q = 0 (no AN), {p_m} by secrecy water-filling
 %   mode = 'epa'   : equal power p_m = alpha P/M, q = (1-alpha) P/(N-M), alpha by 1-D search

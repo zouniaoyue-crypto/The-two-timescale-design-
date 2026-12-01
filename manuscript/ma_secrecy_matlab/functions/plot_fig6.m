@@ -1,8 +1,8 @@
 function plot_fig6(res, resN)
 %PLOT_FIG6  Fig. 6 (two panels): ESSR versus the transmit SNR for the MAs and the FPA,
-%   (a) with the power allocation of Algorithm 1 and with equal power p_m = q = P_tot/N
+%   (a) with the power allocation of the Sec. IV-A power allocation and with equal power p_m = q = P_tot/N
 %       (res, fig5_snr.m; keys of pa_schemes.m), file fig6a_essr_power_eq;
-%   (b) with the isotropic AN of Algorithm 1 and without AN, q = 0 (resN, extra_no_an.m;
+%   (b) with the isotropic AN of the Sec. IV-A power allocation and without AN, q = 0 (resN, extra_no_an.m;
 %       same drops), file fig6b_essr_power_noan.
 %   Each panel has a two-column legend (columns: MAs, FPA) in the empty upper-left area; the
 %   y-axis extends to 40 bps/Hz (as in Fig. 5(a)), so that the legend clears the curves.

@@ -1,5 +1,5 @@
 function [T, p, q, hist, iters] = ao_optimize(sc, T0, prm, mode)
-%AO_OPTIMIZE  Two-timescale AO algorithm (Algorithm 2 of main.tex).
+%AO_OPTIMIZE  Two-timescale AO algorithm (Algorithm 1 of main.tex).
 %   mode = 'full' (proposed), 'noan' (q = 0), 'epa' (equal user power, alpha searched),
 %   'fix' (equal user power, fixed alpha) or 'eq' (p_m = q = P_tot/N); see power_opt.m.
 %   Returns the optimized positions T (N x 2), powers p (M x 1), AN power per dimension q,

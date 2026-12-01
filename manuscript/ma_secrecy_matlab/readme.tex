@@ -35,12 +35,12 @@
 % -----------------------------------------------------------------------------
 本代码包（文件夹 \code{ma\_secrecy\_matlab}）复现稿件第 V 节的全部仿真结果：Fig.~3--Fig.~8 以及第~V 节正文引用的全部数值（原第~V-H 节，以及第七轮修改中删除的原 Fig.~7（AoD 偏移）、原 Fig.~8（衰落差异下的功率分配）与原第~V-F、V-G 节，均保留为补充脚本，见 \code{run\_all.m} 中的 \code{SUPPLEMENTARY}）。代码同时兼容 MATLAB（R2018b 及以上；导出矢量 PDF 推荐 R2020a 及以上）与 GNU Octave（$\ge 7$；本版结果用 Octave 8.4 算出），不需要 CVX；除 \code{extra\_mm\_compare.m} 在 MATLAB 中需要 Optimization Toolbox（\code{fmincon}，Octave 用自带的 \code{sqp}）外，不需要任何工具箱：
 \begin{itemize}
-\item 功率分配（算法~1）：保密注水（式 (40)）+ 二分法 + 一维“粗网格 + 细网格”搜索；
-\item 天线位置（算法~2）：逐天线更新，每根天线先在可移动区域的网格上做网格搜索（Stage~1，式 (46)），再做 MM 精修（Stage~2，式 (47)--(62)，梯度推导见第 IV-B 节式 (49)--(58)）；MM 子问题是二维凸 QP，用“枚举边与顶点”的方法精确求解；
+\item 功率分配（第~IV-A 节）：由拉格朗日函数（式 (38)）的 KKT 条件得到保密注水（式 (39)）+ 二分法，再对 $q$ 做一维网格搜索（式 (40)；代码中为“粗网格 + 细网格”，稿件第~V-A 节只给出 $Q$）；
+\item 天线位置（算法~1）：逐天线更新，每根天线先在可移动区域的网格上做网格搜索（Stage~1，式 (48)），再做 MM 精修（Stage~2，式 (49)--(53)，梯度推导见第 IV-B 节末尾式 (54)--(61)）；MM 子问题等价于把一个点投影到凸多边形（式 (52)），用“枚举边与顶点”的方法精确求解；
 \item 性能评估：所有方案都只用统计 CSI（闭式近似）做优化，然后在真实信道样本上用\textbf{精确的} ZF 预编码 + 零空间 AN（式 (14)、(15)）做蒙特卡洛评估，因此近似误差不会“美化”结果。
 \end{itemize}
 
-\textbf{仿真规模（默认）：}每个横轴点平均 100 个随机场景（LU 与 Eve 的 AoD，\code{numDrops}），所有方案共用同一批场景（配对比较）；每个设计用 $10^3$ 个信道样本做蒙特卡洛评估（\code{S}，Fig.~4 用 $10^4$）；算法~2 用 3 个初始化（UPA + 2 组随机位置）取最优。
+\textbf{仿真规模（默认）：}每个横轴点平均 100 个随机场景（LU 与 Eve 的 AoD，\code{numDrops}），所有方案共用同一批场景（配对比较）；每个设计用 $10^3$ 个信道样本做蒙特卡洛评估（\code{S}，Fig.~4 用 $10^4$）；算法~1 用 3 个初始化（UPA + 2 组随机位置）取最优。
 
 % -----------------------------------------------------------------------------
 \section{快速开始}
@@ -51,7 +51,7 @@
 \begin{lstlisting}
 check_implementation
 \end{lstlisting}
-输出：(1) 解析梯度与中心差分的相对误差（应 $<10^{-5}$），以及秩一快速计算 \code{objective\_F\_n} 与直接计算 \code{objective\_F} 的误差（应 $\approx10^{-14}$）；(2) 保密注水解的 KKT 检验；(3) 算法~2 的单调性；(4) 闭式速率与蒙特卡洛的对比。
+输出：(1) 解析梯度与中心差分的相对误差（应 $<10^{-5}$），以及秩一快速计算 \code{objective\_F\_n} 与直接计算 \code{objective\_F} 的误差（应 $\approx10^{-14}$）；(2) 保密注水解的 KKT 检验；(3) 算法~1 的单调性；(4) 闭式速率与蒙特卡洛的对比。
 \item \textbf{核对正文数值（约 10 秒，不运行仿真）：}
 \begin{lstlisting}
 verify_numbers
@@ -84,9 +84,9 @@ run\_all.m & 主脚本：依次运行下列全部脚本（\code{QUICK} 开关）
 default\_params.m & 全部默认参数（第~\ref{sec:prm} 节）。所有脚本都接受一个可选参数 \code{prm}，因此改参数时不需要改脚本。\\
 check\_implementation.m & 自检（见上）。\\
 replot\_all.m & 只从 \code{results/*.mat} 重画全部图，不重新仿真。\\ \midrule
-fig3\_accuracy.m & Fig.~4：闭式近似在\textbf{所提设计处}的精度。每个横轴点对 100 个场景运行所提设计（算法~2 优化的位置与功率，\code{accuracy\_point.m}），再分别用蒙特卡洛（$10^4$ 个样本）与式 (19)、(29) 计算 LU 的遍历和速率与 Eve 的遍历窃听和速率；(a) 横轴为发射 SNR（$\kappa=10$ dB），(b) 横轴为莱斯因子（20 dB）。\\
-fig4\_convergence.m & Fig.~3：算法~2 的收敛曲线。$(N,\Ptot/\sigma^2)\in\{8,12\}\times\{10,20\}$ dB，UPA 初始化，关闭停止准则（\code{aoTol = 0}）固定迭代 50 次，对 100 个场景取平均。同时保存：默认停止准则下的终止迭代次数 \code{res.itStop}；两组随机初始化的轨迹 \code{res.histRnd}；去掉 Stage~1 网格搜索（纯 MM，$N=8$）的轨迹 \code{res.histMM}（图中点线；rev-17 起 10 dB 与 20 dB 都计算，存为 SNR $\times$ 场景 $\times$ 迭代的三维数组；此前的结果文件只有 20 dB，由 \code{extra\_fig4\_mm10.m} 补算 10 dB）。rev-7 的结果文件另含 \code{res.essrIt}（$N=8$、20 dB 时各次迭代的设计的蒙特卡洛 ESSR），rev-8 起已从图中删除、不再计算（删除该计算不改变其余结果：各场景与随机初始化都单独设随机种子）。\\
-fig5\_snr.m & Fig.~5 与 Fig.~6(a)（同一组仿真）：Fig.~5 为 4 种方案（\code{main\_schemes.m}）的 (a) ESSR 与 (b) AN 功率占比 vs 发射 SNR，(b) 中点线为高 SNR 极限 $1-\alpha^\star$（式 (35)，\code{an\_highsnr.m}，取 30 dB 处的设计；rev-17 起只画所提方案，其余方案的数值见正文与 \code{verify\_numbers}）；Fig.~6(a) 中的算法~1 与等功率曲线（\code{pa\_schemes.m}：所提、MA with equal power、FPA、FPA with equal power，等功率即 $p_m=q=\Ptot/N$），Fig.~6(b) 的无 AN 曲线来自 \code{extra\_no\_an.m}。结果文件中还保存了早期轮次的基准（AS、SPA\_full、MA\_null、APS），不再画出。TIN Eve 下的 ESSR 为补充结果（存于 \code{fig5\_snr.mat}，正文不引用）。\\
+fig3\_accuracy.m & Fig.~4：闭式近似在\textbf{所提设计处}的精度。每个横轴点对 100 个场景运行所提设计（算法~1 优化的位置与功率，\code{accuracy\_point.m}），再分别用蒙特卡洛（$10^4$ 个样本）与式 (19)、(29) 计算 LU 的遍历和速率与 Eve 的遍历窃听和速率；(a) 横轴为发射 SNR（$\kappa=10$ dB），(b) 横轴为莱斯因子（20 dB）。\\
+fig4\_convergence.m & Fig.~3：算法~1 的收敛曲线。$(N,\Ptot/\sigma^2)\in\{8,12\}\times\{10,20\}$ dB，UPA 初始化，关闭停止准则（\code{aoTol = 0}）固定迭代 50 次，对 100 个场景取平均。同时保存：默认停止准则下的终止迭代次数 \code{res.itStop}；两组随机初始化的轨迹 \code{res.histRnd}；去掉 Stage~1 网格搜索（纯 MM，$N=8$）的轨迹 \code{res.histMM}（图中点线；rev-17 起 10 dB 与 20 dB 都计算，存为 SNR $\times$ 场景 $\times$ 迭代的三维数组；此前的结果文件只有 20 dB，由 \code{extra\_fig4\_mm10.m} 补算 10 dB）。rev-7 的结果文件另含 \code{res.essrIt}（$N=8$、20 dB 时各次迭代的设计的蒙特卡洛 ESSR），rev-8 起已从图中删除、不再计算（删除该计算不改变其余结果：各场景与随机初始化都单独设随机种子）。\\
+fig5\_snr.m & Fig.~5 与 Fig.~6(a)（同一组仿真）：Fig.~5 为 4 种方案（\code{main\_schemes.m}）的 (a) ESSR 与 (b) AN 功率占比 vs 发射 SNR，(b) 中点线为高 SNR 极限 $1-\alpha^\star$（式 (42)，\code{an\_highsnr.m}，取 30 dB 处的设计；rev-17 起只画所提方案，其余方案的数值见正文与 \code{verify\_numbers}）；Fig.~6(a) 中的第~IV-A 节的功率分配与等功率曲线（\code{pa\_schemes.m}：所提、MA with equal power、FPA、FPA with equal power，等功率即 $p_m=q=\Ptot/N$），Fig.~6(b) 的无 AN 曲线来自 \code{extra\_no\_an.m}。结果文件中还保存了早期轮次的基准（AS、SPA\_full、MA\_null、APS），不再画出。TIN Eve 下的 ESSR 为补充结果（存于 \code{fig5\_snr.mat}，正文不引用）。\\
 fig7\_region.m & Fig.~7(a)：ESSR vs 区域边长 $A/\lambda$（\code{main\_schemes} 的 4 种方案）。若 \code{extra\_num\_antennas} 的结果已存在，同时画出 Fig.~7(b)。\\
 fig8\_rician.m & Fig.~8(b) 与第~V-D 节正文：ESSR vs 莱斯因子（20 dB，4 种方案），(a) 公共莱斯因子 $\kappa=\kappa_m=\kappa_e$（只在正文中引用数值，不画图），(b) Eve 的莱斯因子 $\kappa_e$（$\kappa_m=10$ dB；Fig.~8(b)），均为 $\{-10,-5,\ldots,20\}$ dB。第二个参数选扫描（\code{'a'}、\code{'b'} 或 \code{'ab'}），两者可在两个会话中并行运行，分别保存为 \code{fig8\_rician\_a.mat}、\code{fig8\_rician\_b.mat}；(b) 完成后即画 Fig.~8（(a) 子图取自 \code{extra\_num\_users.mat}）。\\
 extra\_mm\_compare.m & \textbf{新增。}第~V-B 节（正文引用数值）：同一 Stage~1 下，Stage~2 的二次下界（回溯曲率，闭式投影）与 Zheng 等（TCOM 2025）的代理函数（LU 项用其闭式曲率，Eve 项用区域内数值求得的最大曲率，子问题用 \code{sqp}/\code{fmincon} 数值求解）的对比：目标值、MM 迭代次数、曲率与运行时间（100 个场景，UPA 初始化）。相关函数为 \code{functions/mmcmp\_*.m}。\\
@@ -94,7 +94,7 @@ extra\_pa\_hetero.m & 补充脚本（原第~V-G 节，原名 \code{fig7\_power\_
 extra\_eve\_aod\_error.m & 补充脚本（rev-8 候选对比，\code{SUPPLEMENTARY = true} 时运行；rev-19 起正文不再引用，第~V-C 节的鲁棒性段落按作者意见 V-C-03 删除）：BS 已知的 Eve AoD 有误差 $\Delta_{\rm err}\in\{0,0.01,0.02,0.05,0.1\}$ rad（随机方向）时各方案的 ESSR（20 dB；图 \code{supp\_essr\_aod\_error}）。\\
 extra\_num\_users.m & Fig.~8(a)（rev-8d 起进入正文）：ESSR vs LU 数 $M\in\{1,\ldots,6\}$（$N=8$，20 dB，4 种方案）。各 $M$ 另存为 \code{extra\_num\_users\_M<M>.mat}，可分会话并行运行，全部完成后合并为 \code{extra\_num\_users.mat}（4 核上两个会话约 40 分钟）。\\
 extra\_eve\_beta.m & \textbf{新增}补充脚本（rev-8 候选对比）：ESSR vs Eve 的大尺度衰落 $\beta_e\in\{-10,-5,\ldots,10\}$ dB（LU 为 0 dB，即 Eve 比 LU 远或近；图 \code{supp\_essr\_betae}）。\\
-extra\_no\_an.m & Fig.~6(b) 的无 AN 曲线（rev-8d 起进入正文）：MA（位置由 $q=0$ 时的算法~2 优化）与 FPA 在 $q=0$ 时的 ESSR vs SNR，与 \code{fig5\_snr} 相同的场景（约 55 分钟）。\\
+extra\_no\_an.m & Fig.~6(b) 的无 AN 曲线（rev-8d 起进入正文）：MA（位置由 $q=0$ 时的算法~1 优化）与 FPA 在 $q=0$ 时的 ESSR vs SNR，与 \code{fig5\_snr} 相同的场景（约 55 分钟）。\\
 table\_mechanisms.m & \textbf{新增。}第~V-C 节正文（机理数值，正文引用 FPA、速率导向 MA 与所提方案的 $\rho_1$、LU~1 的 $\xi_1$ 与 $\psi$，以及 FPA with steered AN 在 Eve 处的归一化 AN 功率）：默认参数（20 dB，与 Fig.~5 相同的 100 个场景）下 4 种方案的设计的 $\rho_1(\mathbf t)$、$\eta_m(\mathbf t)$ 相对式 (20) 上界的比值、$\xi_m(\mathbf t)$、$\psi(\mathbf t)$（FPA with steered AN 为 $(N-M)(\kappa_e d+1)$）与 $\Xi_m(\mathbf t)$（\code{rate\_coeffs.m}），以及 Eve 的遍历窃听和速率（蒙特卡洛 \code{ReMC} 与式 (29) \code{ReApprox}，第~V-B 节正文引用 FPA with steered AN 的两值），并检查每个场景的 ESSR 与 \code{fig5\_snr.mat} 完全相同（约 12 分钟）。\\
 extra\_as\_region.m & 补充脚本（\code{SUPPLEMENTARY = true} 时运行，正文不再引用；原 Fig.~6(a) 中的 “AS, region-wide” 曲线）：$2N$ 个候选天线铺满区域（间距 $A/3$）的 AS，ESSR vs $A$（不涉及 MA 优化）。\\
 extra\_num\_antennas.m & Fig.~7(b)：ESSR vs MA 数 $N\in\{4,6,\ldots,16\}$（20 dB，$A=4\lambda$），\code{main\_schemes} 的 4 种方案；每个 $N$ 的 FPA 为 $2\times(N/2)$ 的 $\lambda/2$ UPA。各 $N$ 另存为 \code{extra\_num\_antennas\_N<N>.mat}（rev-7 的文件另含 AS 与稀疏 FPA），可分会话并行运行；第三个参数只运行指定方案并并入已存文件（\code{merge\_schemes.m}）。\\
@@ -105,9 +105,9 @@ extra\_pa\_spread.m & 补充脚本（原 Fig.~8，\code{plot\_pa\_spread.m}）�
 extra\_grid\_check.m & 第~V-A 节（正文引用数值）：Stage~1 网格间距减半（$\lambda/20$）时所提设计的 ESSR 变化（默认参数，前 20 个场景，与 \code{sweep\_schemes} 的场景相同）。\\
 extra\_as\_swap\_check.m & 补充脚本（rev-7 中 AS 基准的脚注；rev-8e 起 AS 不再是正文基准，\code{SUPPLEMENTARY = true} 时运行）：在 $N\le10$ 的 100 个场景中比较交换搜索与穷举。\\
 extra\_add\_schemes.m & \textbf{新增（rev-8e）。}把新基准（默认为 rev-8g 的 FPA with steered AN；rev-8e 时为 Eve-nulling MA 与 APS）加入已存的各扫描结果（\code{fig5\_snr}、\code{fig7\_region}、\code{extra\_num\_antennas}、\code{extra\_num\_users}、\code{fig8\_rician\_a/b}），场景与其余方案完全相同，因此无需重算其余方案；完整重算时各脚本直接使用新的 \code{main\_schemes}。FPA with steered AN 无需位置优化，全部 6 个扫描约 3 分钟（rev-8e 的两个 MA 基准：4 个会话并行约 20 分钟）。\\
-extra\_ean\_check.m & \textbf{新增（rev-8g）。}第~V-B 节正文：FPA with steered AN（以及 FPA）的 AN 功率——算法~1 的结果与 AN 功率占比网格（步长 0.05，每个候选用保密注水分配 LU 功率）上蒙特卡洛 ESSR 最大的值对比（默认参数，100 个场景，约 1 分钟）。\\
+extra\_ean\_check.m & \textbf{新增（rev-8g）。}第~V-B 节正文：FPA with steered AN（以及 FPA）的 AN 功率——第~IV-A 节的功率分配的结果与 AN 功率占比网格（步长 0.05，每个候选用保密注水分配 LU 功率）上蒙特卡洛 ESSR 最大的值对比（默认参数，100 个场景，约 1 分钟）。\\
 extra\_fig4\_mm10.m & \textbf{新增（rev-17）。}Fig.~3：在已存的 \code{fig4\_convergence.mat} 中补算 10 dB 下纯 MM（$N=8$，去掉 Stage~1）的轨迹（与原结果相同的场景、UPA 初始化与参数，约 4 分钟），把 \code{res.histMM} 转成 rev-17 的三维格式并重画 Fig.~3；先重算 20 dB 的前两个场景并与已存轨迹比较（差为 0）。若 \code{fig4\_convergence.m} 已按 rev-17 运行过，则直接返回。\\
-extra\_fig8\_diag.m & \textbf{新增（rev-14）。}第~V-D 节正文（Fig.~8 中两种 FPA 方案的趋势诊断，约 25 分钟）：(a) $M=4,5,6$ 与 (b) $\kappa_e=-10,\ldots,20$ dB 时，FPA 与 FPA with steered AN 的 ESSR（算法~1 的功率分配，及蒙特卡洛网格搜索 AN 占比的“oracle”）、LU 与 Eve 的遍历和速率、LU~1 的平均信息泄露与 Eve 处的平均 AN 功率，以及 FPA 在 $p_m=P_{\rm tot}/M$、$q=0$ 时 LU 的遍历和速率（与稿件相同的场景与样本）。结论：两种趋势均不是代码或仿真设置错误；oracle 与算法~1 的趋势相同。\\
+extra\_fig8\_diag.m & \textbf{新增（rev-14）。}第~V-D 节正文（Fig.~8 中两种 FPA 方案的趋势诊断，约 25 分钟）：(a) $M=4,5,6$ 与 (b) $\kappa_e=-10,\ldots,20$ dB 时，FPA 与 FPA with steered AN 的 ESSR（第~IV-A 节的功率分配，及蒙特卡洛网格搜索 AN 占比的“oracle”）、LU 与 Eve 的遍历和速率、LU~1 的平均信息泄露与 Eve 处的平均 AN 功率，以及 FPA 在 $p_m=P_{\rm tot}/M$、$q=0$ 时 LU 的遍历和速率（与稿件相同的场景与样本）。结论：两种趋势均不是代码或仿真设置错误；oracle 与第~IV-A 节的功率分配的趋势相同。\\
 verify\_numbers.m & 由 \code{results/*.mat} 重新计算第 V 节正文中的全部数值并与正文对照打印（不运行仿真）。\\
 rerun\_as\_swap.m & \textbf{新增。}只重算已有结果文件中的 AS 基准（交换搜索，场景与信道样本不变），其余方案的结果保持不变，例如 \code{rerun\_as\_swap('fig5\_snr')}；可用于 \code{fig5\_snr}、\code{fig7\_region}、\code{extra\_angle\_offset}、\code{extra\_single\_user}。Fig.~7(b) 中 $N\le10$ 的 AS 用 \code{extra\_num\_antennas([], [4 6 8 10], \{'AS'\})} 重算。本版用它把各图的 AS 统一为交换搜索。\\
 \bottomrule
@@ -120,7 +120,7 @@ gen\_scenario.m & 随机生成一个场景（drop）：LU 的 AoD $\theta_m,\phi
 build\_scenario.m & 由 AoD 组装统计 CSI 结构体 \code{sc}：波矢 $\mathbf a_m,\mathbf a_e$（2$\times M$、2$\times$1），$\kappa_m,\kappa_e,\beta_m,\beta_e$，$\zeta_m$（式 (17) 上方），$\bar\sigma_e^2$（式 (24) 下方）。\\
 design\_scenario.m & BS 已知的统计 CSI。默认与真实相同；\code{prm.eveAoDErr}$=\Delta_{\rm err}>0$ 时 Eve 的 AoD 有误差（用于鲁棒性仿真）：用有误差的 CSI 设计，用真实 CSI 评估。\\
 upa\_positions.m & 以原点为中心的 UPA 位置（FPA 基准与算法初始化）。\\
-random\_positions.m & 区域内满足最小间距的随机可行位置（算法~2 的随机初始化）。\\
+random\_positions.m & 区域内满足最小间距的随机可行位置（算法~1 的随机初始化）。\\
 \bottomrule
 \end{longtable}
 
@@ -129,9 +129,9 @@ random\_positions.m & 区域内满足最小间距的随机可行位置（算法~
 \toprule
 geo\_quantities.m & 三个几何量：$\boldsymbol\Phi,\boldsymbol\Omega$（式 (18)），$\mathbf v$，$\omega_m$，$c_m$（式 (26)），$d$（式 (28)）。\\
 rate\_coeffs.m & 有效系数 $\eta_m$（式 (19)）、$\xi_m$、$\psi$（式 (29)）；\code{sc.anDir = true} 时（FPA with steered AN）$\psi$ 换为 $(N-M)(\kappa_e d+1)$。\\
-objective\_F.m & 目标函数 $F(\bt,\mathbf p,q)$（式 (30)）；第 5 个参数为 \code{true} 时为 $\sum_m[\cdot]^+$（等功率基准）。同时返回各 LU 的近似速率 $\tilde R_m$、$\tilde R_{e,m}$。\\
-objective\_F\_n.m & \textbf{新增。}只改变第 $n$ 根天线位置时，在 $K$ 个候选位置上\textbf{向量化}计算 $F$：利用秩一结构（式 (43)--(45)），每个候选位置只需 $\mathcal O(M^2)$ 运算。用于 Stage~1 的网格搜索。\\
-grad\_F\_n.m & $F$ 对 $\bt_n$ 的解析梯度（式 (47)--(58)；rev-17 起推导由附录 C 移入正文第 IV-B 节）；可只对部分 LU 求导（等功率基准的 $[\cdot]^+$ 目标）。\\
+objective\_F.m & 目标函数 $F(\bt,\mathbf p,q)$（式 (33)）；第 5 个参数为 \code{true} 时为 $\sum_m[\cdot]^+$（等功率基准）。同时返回各 LU 的近似速率 $\tilde R_m$、$\tilde R_{e,m}$。\\
+objective\_F\_n.m & \textbf{新增。}只改变第 $n$ 根天线位置时，在 $K$ 个候选位置上\textbf{向量化}计算 $F$：利用秩一结构（式 (45)--(47)），每个候选位置只需 $\mathcal O(M^2)$ 运算。用于 Stage~1 的网格搜索。\\
+grad\_F\_n.m & $F$ 对 $\bt_n$ 的解析梯度（式 (54)--(61)；rev-17 起推导由附录 C 移入正文第 IV-B 节）；可只对部分 LU 求导（等功率基准的 $[\cdot]^+$ 目标）。\\
 analytic\_rates.m & 闭式近似速率（式 (19)、(29)），用于 Fig.~4。\\
 accuracy\_point.m & \textbf{新增。}Fig.~4 的单个横轴点：对 \code{numDrops} 个场景运行所提设计（\code{evaluate\_schemes} 的 \code{'MA\_full'}），返回 LU 和速率、Eve 窃听和速率与 ESSR 的蒙特卡洛值和闭式近似值（均为场景平均）。\\
 \bottomrule
@@ -140,16 +140,16 @@ accuracy\_point.m & \textbf{新增。}Fig.~4 的单个横轴点：对 \code{numD
 \subsection{\code{functions/}：优化算法}
 \begin{longtable}{>{\ttfamily\small}p{4.6cm}p{11.2cm}}
 \toprule
-secrecy\_wf.m & 保密注水（式 (40)）：对网格上所有 $q$ 同时二分求水位 $\nu$（向量化）。\\
-power\_opt.m & 算法~1：固定位置下的功率分配。模式 \code{'full'}（所提：注水 + 搜索 $q$）、\code{'noan'}（$q=0$）、\code{'epa'}（等功率 + 搜索 $\alpha$）、\code{'fix'}（等功率 + 固定 $\alpha$）、\code{'eq'}（Fig.~6 的等功率基准：$p_m=q=\Ptot/N$，即 $\alpha=M/N$）。\\
-an\_highsnr.m & \textbf{新增。}AN 功率占比的高 SNR 预测 $1-\alpha^\star$：由设计位置的 $\Xi_m(\mathbf t)$ 用二分法求式 (35) 的唯一根（左右两边之差关于 $\alpha$ 严格递减）；$\Xi_m$ 相等时即 $\alpha^\star=1/(1+\sqrt\Xi)$。\\
-position\_sweep.m & 一轮逐天线位置更新（第 IV-B 节）。对每根天线：\textbf{Stage 1} 在间距 \code{gridStep} 的网格中满足最小间距的点上调用 \code{objective\_F\_n}，取最优（候选集合包含当前位置，因此目标值不下降，式 (46)）；\textbf{Stage 2} 从该点出发做至多 \code{mmMaxIter} 次 MM 迭代（梯度 \code{grad\_F\_n}、二次下界 (59)、线性化约束 (60)、投影 \code{proj\_polygon}、回溯 $\delta_n\leftarrow2\delta_n$），相对增量小于 \code{mmTol} 时停止。\code{gridStep = 0} 时跳过 Stage 1（即纯 MM，Fig.~3 中的 “MM only”）。\\
-lin\_constraints.m & 子问题 (61) 的线性约束：区域盒约束 + 线性化最小间距（式 (60)）。\\
+secrecy\_wf.m & 保密注水（式 (39)）：对网格上所有 $q$ 同时二分求水位 $\nu$（向量化）。\\
+power\_opt.m & 第~IV-A 节的功率分配：固定位置下的功率分配。模式 \code{'full'}（所提：注水 + 搜索 $q$）、\code{'noan'}（$q=0$）、\code{'epa'}（等功率 + 搜索 $\alpha$）、\code{'fix'}（等功率 + 固定 $\alpha$）、\code{'eq'}（Fig.~6 的等功率基准：$p_m=q=\Ptot/N$，即 $\alpha=M/N$）。\\
+an\_highsnr.m & \textbf{新增。}AN 功率占比的高 SNR 预测 $1-\alpha^\star$：由设计位置的 $\Xi_m(\mathbf t)$ 用二分法求式 (42) 的唯一根（左右两边之差关于 $\alpha$ 严格递减）；$\Xi_m$ 相等时即 $\alpha^\star=1/(1+\sqrt\Xi)$。\\
+position\_sweep.m & 一轮逐天线位置更新（第 IV-B 节）。对每根天线：\textbf{Stage 1} 在间距 \code{gridStep} 的网格中满足最小间距的点上调用 \code{objective\_F\_n}，取最优（候选集合包含当前位置，因此目标值不下降，式 (48)）；\textbf{Stage 2} 从该点出发做至多 \code{mmMaxIter} 次 MM 迭代（梯度 \code{grad\_F\_n}、二次下界 (49)、线性化约束 (50)、投影 \code{proj\_polygon}、回溯 $\delta_n\leftarrow2\delta_n$），相对增量小于 \code{mmTol} 时停止。\code{gridStep = 0} 时跳过 Stage 1（即纯 MM，Fig.~3 中的 “MM only”）。\\
+lin\_constraints.m & 子问题 (51) 的线性约束：区域盒约束 + 线性化最小间距（式 (50)）。\\
 proj\_polygon.m & 二维凸 QP 的精确解（点到凸多边形的投影：枚举各约束线上的投影与两两交点）。若舍入误差使所有候选点都不可行（天线很密、多个相邻 MA 恰好相距 $D_{\min}$ 时多边形退化为线段），返回当前位置（可行，MM 步长为零，目标值不下降）；$N=16$ 时出现过这种情况。\\
-ao\_optimize.m & 算法~2：\code{position\_sweep} 与 \code{power\_opt} 交替迭代；新功率分配只在目标值不下降时接受；相对增量小于 \code{aoTol} 或达到 \code{aoMaxIter} 时停止。返回位置、功率与目标值历史 \code{hist}。\\
+ao\_optimize.m & 算法~1：\code{position\_sweep} 与 \code{power\_opt} 交替迭代；新功率分配只在目标值不下降时接受；相对增量小于 \code{aoTol} 或达到 \code{aoMaxIter} 时停止。返回位置、功率与目标值历史 \code{hist}。\\
 rate\_oriented\_positions.m & 基准“速率导向 MA”：最大化 LU 的近似遍历和速率（等功率、忽略 Eve，即令 $\kappa_e=0$、$q=0$），使用与所提方案\textbf{相同}的位置更新与初始化（公平比较）。\\
 as\_select.m & 补充基准“天线选择（AS）”（rev-7 正文基准，rev-8e 起不再使用）：用统计 CSI 计算各子集的近似 ESSR，选出最优子集。\\
-eve\_nulling\_positions.m & \textbf{rev-8e 新增，rev-8g 起仅为补充基准。}“Eve-nulling MA”：位置最小化 Eve 与各 LU 的 LoS 相关 $\|\bar{\mathbf H}^{\rm H}(\mathbf t)\bar{\mathbf g}(\mathbf t)\|^2$（即令 $\mathbf v(\mathbf t)\to\mathbf 0$），不考虑 LU 之间的相关；在 Stage~1 的网格上逐天线穷举，直到没有天线移动，取各初始化中目标最小者，功率由算法~1 优化。与速率导向 MA（只去相关 LU）一起，把第~III-D 节的两组机理分开。\\
+eve\_nulling\_positions.m & \textbf{rev-8e 新增，rev-8g 起仅为补充基准。}“Eve-nulling MA”：位置最小化 Eve 与各 LU 的 LoS 相关 $\|\bar{\mathbf H}^{\rm H}(\mathbf t)\bar{\mathbf g}(\mathbf t)\|^2$（即令 $\mathbf v(\mathbf t)\to\mathbf 0$），不考虑 LU 之间的相关；在 Stage~1 的网格上逐天线穷举，直到没有天线移动，取各初始化中目标最小者，功率由第~IV-A 节的功率分配优化。与速率导向 MA（只去相关 LU）一起，把第~III-D 节的两组机理分开。\\
 snap\_to\_grid.m & \textbf{rev-8e 新增。}把初始位置逐个移到 $\lambda/2$ 网格上最近的可行点（APS 的初始化；rev-8g 起 APS 仅为补充基准）。\\
 merge\_schemes.m & \textbf{新增（rev-8e）。}把新方案的列并入已存的扫描结果（\code{extra\_add\_schemes}、\code{extra\_num\_antennas}、\code{extra\_num\_users} 共用）。\\
 as\_metric.m & AS 的选择指标：对一批子集向量化计算近似 ESSR（在 \code{asGrid} 个 $q$ 上取最大，每个 $q$ 用保密注水），分块处理以控制内存。\\
@@ -213,8 +213,8 @@ P\_dB & 20 & $\Ptot/\sigma^2$ & 发射 SNR（dB）\\
 angMax & $\pi/3$ & -- & LU 的 AoD 范围 $[-{\tt angMax},{\tt angMax}]$ \\
 Delta & 0.1 & $\Delta$ & Eve 相对 LU 1 的 AoD 偏移（rad，$(\theta,\phi)$ 坐标）；\code{Inf} 表示 Eve 的 AoD 与 LU 无关 \\
 eveAoDErr & 0 & $\Delta_{\rm err}$ & BS 已知的 Eve AoD 的误差（rad），只用于补充的鲁棒性仿真 \\ \midrule
-aoMaxIter & 50 & -- & 算法~2 的最大迭代次数（仅作代码保护；rev-17 起正文不写迭代上限，$N_{\rm AO}$ 在正文中表示 AO 迭代次数） \\
-aoTol & $10^{-4}$ & $\epsilon$ & 算法~2 的停止阈值（目标值增量除以 $\max\{1,|F|\}$） \\
+aoMaxIter & 50 & -- & 算法~1 的最大迭代次数（仅作代码保护；rev-17 起正文不写迭代上限，$N_{\rm AO}$ 在正文中表示 AO 迭代次数） \\
+aoTol & $10^{-4}$ & $\epsilon$ & 算法~1 的停止阈值（目标值增量除以 $\max\{1,|F|\}$） \\
 gridStep & 0.1 & -- & Stage 1 网格 $\mathcal G$ 的间距（单位 $\lambda$）；设为 0 则不做网格搜索（纯 MM）\\
 mmMaxIter & 20 & -- & 每根天线、每次 AO 迭代中 MM 精修的最大次数（仅作代码保护；rev-17 起正文不写，$N_{\rm MM}$ 在正文中表示平均 MM 迭代次数） \\
 mmTol & $10^{-6}$ & $\epsilon_{\rm in}$ & MM 精修的停止阈值（增量除以 $\max\{1,|F|\}$） \\
@@ -260,10 +260,10 @@ seed & 2026 & -- & 随机种子（第 $i$ 个场景用 \code{seed}$+i$，结果�
 \item 初始化位置 $\bt^{(0)}$（UPA 或随机可行位置），调用 \code{power\_opt} 得到 $(\mathbf p^{(0)},q^{(0)})$。
 \item \textbf{位置更新}（\code{position\_sweep}），对 $n=1,\dots,N$：
   \begin{enumerate}
-  \item \textbf{Stage 1（网格搜索）：}生成间距 \code{gridStep} 的网格，去掉与其他天线距离小于 $D_{\min}$ 的点，再加入当前位置；\code{objective\_F\_n} 一次性计算所有候选点的 $F$，取最大者（式 (46)）。
-  \item \textbf{Stage 2（MM 精修）：}\code{grad\_F\_n} 计算梯度（式 (47)）；\code{lin\_constraints} 生成盒约束与线性化间距约束（式 (60)）；\code{proj\_polygon} 把 $\bt_n+\nabla F/\delta_n$ 投影到凸多边形（式 (61)）；若新点不满足 $F\ge$ 二次下界（式 (59)）则 $\delta_n\leftarrow2\delta_n$ 重新求解。重复至相对增量 $<$ \code{mmTol} 或 \code{mmMaxIter} 次。
+  \item \textbf{Stage 1（网格搜索）：}生成间距 \code{gridStep} 的网格，去掉与其他天线距离小于 $D_{\min}$ 的点，再加入当前位置；\code{objective\_F\_n} 一次性计算所有候选点的 $F$，取最大者（式 (48)）。
+  \item \textbf{Stage 2（MM 精修）：}\code{grad\_F\_n} 计算梯度（式 (54)）；\code{lin\_constraints} 生成盒约束与线性化间距约束（式 (50)）；\code{proj\_polygon} 把 $\bt_n+\nabla F/\delta_n$ 投影到凸多边形（式 (51)、(52)）；若新点不满足 $F\ge$ 二次下界（式 (49)）则 $\delta_n\leftarrow2\delta_n$ 重新求解。重复至相对增量 $<$ \code{mmTol} 或 \code{mmMaxIter} 次。
   \end{enumerate}
-\item \textbf{功率更新}（\code{power\_opt}，算法~1）：对 $q$ 做“粗网格 + 细网格”搜索，每个 $q$ 下用保密注水得到 $\mathbf p$；只有目标值不下降时才接受。
+\item \textbf{功率更新}（\code{power\_opt}，第~IV-A 节）：对 $q$ 做“粗网格 + 细网格”搜索，每个 $q$ 下用保密注水得到 $\mathbf p$；只有目标值不下降时才接受。
 \item 若相对增量 $<$ \code{aoTol}，或达到 \code{aoMaxIter}，停止；否则回到第 2 步。
 \end{enumerate}
 每一步都不降低 $F$，所以目标值序列单调不减（\code{check\_implementation} 与 Fig.~3 可以验证）。
@@ -273,7 +273,7 @@ seed & 2026 & -- & 随机种子（第 $i$ 个场景用 \code{seed}$+i$，结果�
 \textbf{等功率基准（\code{'epa'}, \code{'fix'}）：}等功率时不能关断保密速率为负的 LU，第~III-D 节中去掉 $[\cdot]^+$ 的等价变换不成立，目标取 $\sum_m[\tilde R_m-\tilde R_{e,m}]^+$。Stage 1 直接计算该目标；Stage 2 只对当前保密速率为正的 LU 求梯度（$\sum_{m:\,f_m>0}f_m$ 是 $\sum_m[f_m]^+$ 的下界且在当前点相等），因此单调性仍成立。
 
 \subsection{保密注水（\code{secrecy\_wf.m}）}
-给定 $q$，令 $\eta_{e,m}=\xi_m/(q\psi+\zeta_e^{-1})$。$\eta_m\le\eta_{e,m}$ 的 LU 直接关断；其余 LU 按式 (40) 计算 $p_m(\nu)$，$\sum_mp_m(\nu)$ 关于 $\nu$ 单调递减，用二分法使之等于 $\Ptot-(N-M)q$。代码对网格上所有 $q$ 同时二分（向量化）。
+给定 $q$，令 $\eta_{e,m}=\xi_m/(q\psi+\zeta_e^{-1})$。$\eta_m\le\eta_{e,m}$ 的 LU 直接关断；其余 LU 按式 (39) 计算 $p_m(\nu)$，$\sum_mp_m(\nu)$ 关于 $\nu$ 单调递减，用二分法使之等于 $\Ptot-(N-M)q$。代码对网格上所有 $q$ 同时二分（向量化）。
 
 \subsection{蒙特卡洛评估（\code{mc\_rates.m}）}
 每个样本生成 $\mathbf H=(\mathbf L+\tilde{\mathbf H})\mathbf B^{1/2}$ 与 $\mathbf g$，计算 $\mathbf G=\mathbf H^H\mathbf H$、$\mathbf u=\mathbf H^H\mathbf g$ 与 $\mathbf G^{-1}$，然后
@@ -296,17 +296,17 @@ $\mathbf L,\boldsymbol\Phi,\boldsymbol\Omega$ & (17)、(18) & \code{geo\_quantit
 LU 近似速率 $\tilde R_m$、$\eta_m$ & (19) & \code{rate\_coeffs.m}, \code{analytic\_rates.m} \\
 $\mathbf v$、$c_m$、$d$ & (26)、(28)；命题~1 & \code{geo\_quantities.m} \\
 Eve 近似速率 $\tilde R_{e,m}$、$\xi_m$、$\psi$ & (29) & \code{rate\_coeffs.m}, \code{analytic\_rates.m} \\
-高 SNR 的 AN 功率占比 $1-\alpha^\star$ & (34)、(35) & \code{an\_highsnr.m} \\
-目标函数 $F$ & (30) & \code{objective\_F.m} \\
-保密注水 & (40) & \code{secrecy\_wf.m} \\
-$q$ 的一维搜索、最优 $q$ 的驻点条件 & 算法~1、(41) & \code{power\_opt.m}（\code{'full'}）\\
-秩一结构（Sherman--Morrison）& (43)--(45) & \code{objective\_F\_n.m} \\
-Stage 1 网格搜索 & (46) & \code{position\_sweep.m}, \code{objective\_F\_n.m} \\
-梯度 & (47)；第 IV-B 节 (49)--(58) & \code{grad\_F\_n.m} \\
-二次下界、回溯 & (59) & \code{position\_sweep.m} \\
-线性化最小间距 & (60) & \code{lin\_constraints.m} \\
-MM 子问题（投影） & (61) & \code{proj\_polygon.m} \\
-AO 总算法 & 算法~2 & \code{ao\_optimize.m} \\
+高 SNR 的 AN 功率占比 $1-\alpha^\star$ & (41)、(42) & \code{an\_highsnr.m} \\
+目标函数 $F$ & (33) & \code{objective\_F.m} \\
+拉格朗日函数与保密注水（KKT 条件） & (38)、(39) & \code{secrecy\_wf.m} \\
+$q$ 的一维搜索 & (40) & \code{power\_opt.m}（\code{'full'}）\\
+秩一结构（Sherman--Morrison）& (45)--(47) & \code{objective\_F\_n.m} \\
+Stage 1 网格搜索 & (48) & \code{position\_sweep.m}, \code{objective\_F\_n.m} \\
+梯度（偏导数记号 $\partial(\cdot)/\partial u_n$） & (54)--(61) & \code{grad\_F\_n.m} \\
+二次下界、回溯 & (49) & \code{position\_sweep.m} \\
+线性化最小间距 & (50) & \code{lin\_constraints.m} \\
+MM 子问题（配方后为投影） & (51)、(52) & \code{proj\_polygon.m} \\
+AO 总算法 & 算法~1 & \code{ao\_optimize.m} \\
 TIN Eve 的 SINR & 补充结果（正文不再引用） & \code{mc\_rates.m}（\code{essr\_tin}）\\
 \bottomrule
 \end{longtable}
@@ -318,20 +318,20 @@ TIN Eve 的 SINR & 补充结果（正文不再引用） & \code{mc\_rates.m}（\
 \begin{longtable}{>{\ttfamily}p{2.1cm}p{3.7cm}p{9.5cm}}
 \toprule
 代码名 & 图例 & 含义 \\ \midrule
-\multicolumn{3}{l}{\textbf{Fig.~5、7、8 的 4 种方案}（\code{main\_schemes.m}；功率由算法~1 优化）}\\
-MA\_full & Proposed & 所提方案：算法~2 联合优化位置、$p_m$ 与 $q$ \\
-MA\_rate & Rate-oriented MA & Zheng 等（TCOM 2025）的双时间尺度设计 + AN：位置最大化 LU 的近似遍历和速率（忽略 Eve），再用算法~1 优化 $(\mathbf p,q)$ \\
-FPA\_ean & FPA with steered AN & 紧凑 UPA；AN 在零空间内指向 Eve 的 LoS 分量，$\boldsymbol\Sigma=(N-M)q\bar{\mathbf u}\bar{\mathbf u}^{\rm H}$，$\bar{\mathbf u}=\mathbf P^\perp\bar{\mathbf g}/\|\mathbf P^\perp\bar{\mathbf g}\|$（总功率与各向同性 AN 相同，对 LU 无干扰）；算法~1 中 $\psi$ 换为 $(N-M)(\kappa_e d+1)\ge\psi$，蒙特卡洛按 rank-1 AN 精确评估；青绿色虚线 + 三角 \\
+\multicolumn{3}{l}{\textbf{Fig.~5、7、8 的 4 种方案}（\code{main\_schemes.m}；功率由第~IV-A 节的功率分配优化）}\\
+MA\_full & Proposed & 所提方案：算法~1 联合优化位置、$p_m$ 与 $q$ \\
+MA\_rate & Rate-oriented MA & Zheng 等（TCOM 2025）的双时间尺度设计 + AN：位置最大化 LU 的近似遍历和速率（忽略 Eve），再用第~IV-A 节的功率分配优化 $(\mathbf p,q)$ \\
+FPA\_ean & FPA with steered AN & 紧凑 UPA；AN 在零空间内指向 Eve 的 LoS 分量，$\boldsymbol\Sigma=(N-M)q\bar{\mathbf u}\bar{\mathbf u}^{\rm H}$，$\bar{\mathbf u}=\mathbf P^\perp\bar{\mathbf g}/\|\mathbf P^\perp\bar{\mathbf g}\|$（总功率与各向同性 AN 相同，对 LU 无干扰）；第~IV-A 节的功率分配中 $\psi$ 换为 $(N-M)(\kappa_e d+1)\ge\psi$，蒙特卡洛按 rank-1 AN 精确评估；青绿色虚线 + 三角 \\
 FPA\_full & FPA & $2\times(N/2)$ 紧凑 UPA（间距 $\lambda/2$），各向同性 AN \\ \midrule
-\multicolumn{3}{l}{\textbf{Fig.~6 的对比}（(a) 算法~1 / 等功率，(b) 有 / 无 AN；$\times$ MA / FPA；所提方案与 FPA 见上）}\\
-MA\_eq & MA with equal power & $p_m=q=\Ptot/N$（即 $\alpha=M/N$，不做功率优化），位置由算法~2 在该功率下优化（目标保留 $[\cdot]^+$）；Fig.~6(a)；砖红色点线 + 实心圆 \\
+\multicolumn{3}{l}{\textbf{Fig.~6 的对比}（(a) 第~IV-A 节的功率分配 / 等功率，(b) 有 / 无 AN；$\times$ MA / FPA；所提方案与 FPA 见上）}\\
+MA\_eq & MA with equal power & $p_m=q=\Ptot/N$（即 $\alpha=M/N$，不做功率优化），位置由算法~1 在该功率下优化（目标保留 $[\cdot]^+$）；Fig.~6(a)；砖红色点线 + 实心圆 \\
 FPA\_eq & FPA with equal power & 紧凑 UPA + $p_m=q=\Ptot/N$；Fig.~6(a)；炭灰色点线 + 实心菱形 \\
-MA\_noAN & MA without AN & 算法~2，但 $q=0$（Fig.~6(b)，\code{extra\_no\_an.m}）；砖红色点线 + $\times$ \\
+MA\_noAN & MA without AN & 算法~1，但 $q=0$（Fig.~6(b)，\code{extra\_no\_an.m}）；砖红色点线 + $\times$ \\
 FPA\_noAN & FPA without AN & 紧凑 UPA，$q=0$，$\{p_m\}$ 由保密注水给出（Fig.~6(b)，\code{extra\_no\_an.m}）；炭灰色点线 + $+$ \\ \midrule
 \multicolumn{3}{l}{\textbf{补充方案（正文各图中不出现）}}\\
-MA\_null & Eve-nulling MA & 位置最小化 Eve 与各 LU 的 LoS 相关（\code{eve\_nulling\_positions.m}），忽略 LU 之间的相关，再用算法~1（rev-8e 正文基准）；赭黄色实线 + 倒三角 \\
-APS & APS & Hu 等（TVT 2025）的交替位置选择：MA 只能位于区域内间距 $\lambda/2$ 的网格点上，逐天线穷举（即算法~2 取网格间距 $\lambda/2$、去掉 Stage~2，目标为 (P3)），初始化移到网格上（\code{snap\_to\_grid.m}），再用算法~1（rev-8e 正文基准；在二维区域中与所提方案几乎相同）；青绿色点划线 + 三角 \\
-AS & AS & 从 $4\times(N/2)$ 的 $\lambda/2$ UPA 中按近似 ESSR 选 $N$ 个天线（交换搜索），再用算法~1（rev-7 正文基准）\\
+MA\_null & Eve-nulling MA & 位置最小化 Eve 与各 LU 的 LoS 相关（\code{eve\_nulling\_positions.m}），忽略 LU 之间的相关，再用第~IV-A 节的功率分配（rev-8e 正文基准）；赭黄色实线 + 倒三角 \\
+APS & APS & Hu 等（TVT 2025）的交替位置选择：MA 只能位于区域内间距 $\lambda/2$ 的网格点上，逐天线穷举（即算法~1 取网格间距 $\lambda/2$、去掉 Stage~2，目标为 (P3)），初始化移到网格上（\code{snap\_to\_grid.m}），再用第~IV-A 节的功率分配（rev-8e 正文基准；在二维区域中与所提方案几乎相同）；青绿色点划线 + 三角 \\
+AS & AS & 从 $4\times(N/2)$ 的 $\lambda/2$ UPA 中按近似 ESSR 选 $N$ 个天线（交换搜索），再用第~IV-A 节的功率分配（rev-7 正文基准）\\
 SPA\_full & Sparse FPA & 铺满区域的稀疏 $2\times(N/2)$ UPA（rev-7 正文基准）\\
 AS\_region & AS, region-wide & 候选天线为铺满区域的 $4\times4$ UPA（间距 $A/3$）\\
 MA\_EPA & Equal power, opt.\ $\alpha$ & $p_m=\alpha\Ptot/M$，$q=(1-\alpha)\Ptot/(N-M)$，一维搜索 $\alpha$（原 Fig.~8）\\
@@ -347,9 +347,9 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 \toprule
 \code{results/} 中的文件 & 稿件位置 & 内容 \\ \midrule
 \code{fig3a\_accuracy\_snr}, \code{fig3b\_accuracy\_kappa} & Fig.~4(a)(b) & 近似精度 vs 发射 SNR / 莱斯因子 \\
-\code{fig4\_convergence} & Fig.~3 & 算法~2 的收敛性 \\
+\code{fig4\_convergence} & Fig.~3 & 算法~1 的收敛性 \\
 \code{fig5a\_essr\_snr}, \code{fig5b\_an\_fraction} & Fig.~5(a)(b) & ESSR 与 AN 功率占比 vs SNR（(b) 中点线为所提方案的高 SNR 极限，rev-17）\\
-\code{fig6a\_essr\_power\_eq}, \code{fig6b\_essr\_power\_noan} & Fig.~6(a)(b) & (a) 算法~1 vs 等功率，(b) 有 vs 无 AN，各 $\times$ \{MA，FPA\}（\code{fig5\_snr.mat} 与 \code{extra\_no\_an.mat}）\\
+\code{fig6a\_essr\_power\_eq}, \code{fig6b\_essr\_power\_noan} & Fig.~6(a)(b) & (a) 第~IV-A 节的功率分配 vs 等功率，(b) 有 vs 无 AN，各 $\times$ \{MA，FPA\}（\code{fig5\_snr.mat} 与 \code{extra\_no\_an.mat}）\\
 \code{fig5\_snr.mat}（字段 \code{essr\_tin}） & 补充结果 & 两种 Eve 模型下的 ESSR \\
 \code{fig7a\_essr\_region}, \code{fig7b\_essr\_antennas} & Fig.~7(a)(b) & ESSR vs 区域边长 $A$ / MA 数 $N$ \\
 \code{fig8a\_essr\_users}, \code{fig8b\_essr\_kappae} & Fig.~8(a)(b) & ESSR vs LU 数 $M$ / Eve 的莱斯因子 \\
@@ -362,7 +362,7 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 \code{extra\_grid\_check.mat} & 第~V-A 节 & 网格间距 $\lambda/10$ 与 $\lambda/20$ 的 ESSR 对比 \\
 \code{extra\_as\_region.mat}, \code{extra\_random\_eve\_M1.mat} & 补充结果 & 铺满区域的 AS、$M=1$ 时随机 Eve \\
 \code{extra\_num\_users.mat}, \code{extra\_no\_an.mat} & Fig.~8(a)、Fig.~6(b) & LU 数扫描、无 AN 曲线 \\
-\code{extra\_ean\_check.mat} & 第~V-B 节 & FPA with steered AN 的 AN 功率：算法~1 vs 网格最优（蒙特卡洛）\\
+\code{extra\_ean\_check.mat} & 第~V-B 节 & FPA with steered AN 的 AN 功率：第~IV-A 节的功率分配 vs 网格最优（蒙特卡洛）\\
 \code{extra\_fig8\_diag.mat} & 第~V-D 节 & Fig.~8 中 FPA 方案趋势的诊断（oracle AN 功率、速率分解、$q=0$ 时的 LU 和速率）\\
 \code{extra\_eve\_aod\_error.mat}, \code{extra\_eve\_beta.mat}, \code{supp\_essr\_*} & 补充结果（rev-8 候选，未采用）& Eve 的 AoD 误差、Eve 的大尺度衰落 $\beta_e$（\code{supp\_*} 图同时供审阅稿 \code{main\_candidates.tex} 使用）\\
 \code{extra\_angle\_offset.mat}, \code{extra\_single\_user.mat}, \code{supp\_essr\_offset} & 补充结果 & AoD 偏移 $\Delta$（原第~V-F 节与原 Fig.~7）\\
@@ -376,10 +376,10 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 \section{各图说明}
 % -----------------------------------------------------------------------------
 \begin{description}
-\item[Fig.~3] 目标值随迭代次数的变化（100 个场景平均；横轴只显示前 30 次迭代，各曲线约 15 次内收敛），纵轴为 (P3) 的目标值。颜色区分 SNR（钢蓝 = 10 dB，砖红 = 20 dB），并在每组曲线旁用同色文字直接标注“$P_{\rm tot}/\sigma^2$ = 10 dB”“$P_{\rm tot}/\sigma^2$ = 20 dB”，因此图例中不再出现功率；图例只说明线型（中性炭灰色）：实线 = 算法~2、$N=8$，虚线 = 算法~2、$N=12$，点线 = 去掉 Stage~1 的纯 MM（$N=8$；rev-17 起 10 dB 与 20 dB 各一条，颜色同所在 SNR）。单列（三行）图例放在右下角 10 dB 曲线下方的空白处。rev-7 中的蒙特卡洛 ESSR 曲线已在 rev-8 删除。
+\item[Fig.~3] 目标值随迭代次数的变化（100 个场景平均；横轴只显示前 30 次迭代，各曲线约 15 次内收敛），纵轴为 (P3) 的目标值。颜色区分 SNR（钢蓝 = 10 dB，砖红 = 20 dB），并在每组曲线旁用同色文字直接标注“$P_{\rm tot}/\sigma^2$ = 10 dB”“$P_{\rm tot}/\sigma^2$ = 20 dB”，因此图例中不再出现功率；图例只说明线型（中性炭灰色）：实线 = 算法~1、$N=8$，虚线 = 算法~1、$N=12$，点线 = 去掉 Stage~1 的纯 MM（$N=8$；rev-17 起 10 dB 与 20 dB 各一条，颜色同所在 SNR）。单列（三行）图例放在右下角 10 dB 曲线下方的空白处。rev-7 中的蒙特卡洛 ESSR 曲线已在 rev-8 删除。
 \item[Fig.~4] 钢蓝色 = LU 的遍历和速率 $\sum_m\bar R_m$（空心方块 = 蒙特卡洛，实线 = 式 (19)），砖红色 = Eve 的遍历窃听和速率 $\sum_m\bar R_{e,m}$（空心三角 = 蒙特卡洛，虚线 = 式 (29)），均在所提设计处计算。式 (29) 与蒙特卡洛几乎重合；式 (19) 偏保守，且差距随莱斯因子增大：其矩匹配近似在 LoS 主导时把 $\E\{[(\bH^H\bH)^{-1}]_{m,m}\}$ 最多高估 $N/(N-M)$ 倍。因此在所有测试场景中近似 ESSR 都低于实际 ESSR（理论上它既不是上界也不是下界）；各方案的这一差距相近，近似目标不改变方案间的比较结论。
-\item[Fig.~5] (a) ESSR、(b) AN 功率占比 vs SNR，每个子图在坐标轴内有自己的图例。所提方案为砖红色实线与空心圆（线宽 1.4），速率导向 MA 为钢蓝色实线与方块，FPA with steered AN 为青绿色虚线与三角，FPA 为炭灰色虚线与菱形（线宽 1.0；所有图一致）；网格为极浅的灰色实线。(a) 单列四行图例在左上角，纵轴 0--40；rev-14 删除了局部放大图（各曲线的标记已足以区分）。(b) 单列四行图例在左上角，纵轴 0--0.8；四条水平细点线为四种方案在 30 dB 处的设计的高 SNR 预测 $1-\alpha^\star$（式 (35)），颜色与对应方案相同，贯穿整个横轴（渐近线；在图注中说明，不占图例项）。
-\item[Fig.~6] 双栏两子图（rev-8g 由原单栏 $3\times2$ 图拆分）：(a) 算法~1 vs 等功率，(b) 有 vs 无 AN，各为 MA / FPA 两组共 4 条曲线；单列四行图例在左上角，纵轴 0--40 以留出图例空间。所提方案与 FPA 的样式与 Fig.~5 相同；等功率方案为点线 + 实心标记（同色），无 AN 方案为点线 + $\times$（MA）或 $+$（FPA）。图例名为 “MA/FPA with equal power”“MA/FPA without AN”。数据：\code{fig5\_snr.mat}（算法~1、等功率）与 \code{extra\_no\_an.mat}（无 AN，相同场景）。
+\item[Fig.~5] (a) ESSR、(b) AN 功率占比 vs SNR，每个子图在坐标轴内有自己的图例。所提方案为砖红色实线与空心圆（线宽 1.4），速率导向 MA 为钢蓝色实线与方块，FPA with steered AN 为青绿色虚线与三角，FPA 为炭灰色虚线与菱形（线宽 1.0；所有图一致）；网格为极浅的灰色实线。(a) 单列四行图例在左上角，纵轴 0--40；rev-14 删除了局部放大图（各曲线的标记已足以区分）。(b) 单列四行图例在左上角，纵轴 0--0.8；四条水平细点线为四种方案在 30 dB 处的设计的高 SNR 预测 $1-\alpha^\star$（式 (42)），颜色与对应方案相同，贯穿整个横轴（渐近线；在图注中说明，不占图例项）。
+\item[Fig.~6] 双栏两子图（rev-8g 由原单栏 $3\times2$ 图拆分）：(a) 第~IV-A 节的功率分配 vs 等功率，(b) 有 vs 无 AN，各为 MA / FPA 两组共 4 条曲线；单列四行图例在左上角，纵轴 0--40 以留出图例空间。所提方案与 FPA 的样式与 Fig.~5 相同；等功率方案为点线 + 实心标记（同色），无 AN 方案为点线 + $\times$（MA）或 $+$（FPA）。图例名为 “MA/FPA with equal power”“MA/FPA without AN”。数据：\code{fig5\_snr.mat}（第~IV-A 节的功率分配、等功率）与 \code{extra\_no\_an.mat}（无 AN，相同场景）。
 \item[Fig.~7] 每个子图在坐标轴内有自己的图例。(a) ESSR vs 区域边长 $A$，单列图例在左上角，纵轴 14--26；两种 FPA 方案不随 $A$ 变化。(b) ESSR vs MA 数 $N$（$A=4\lambda$），单列图例在右下角，纵轴 6--24（图例位于曲线下方）；$N=4$ 时零空间为一维，两种 FPA 方案相同；FPA 的阵列随 $N$ 变化（$2\times N/2$ UPA，见 \code{extra\_num\_antennas}）。
 \item[Fig.~8] 双栏两子图：(a) ESSR vs LU 数 $M$（$N=8$，20 dB；单列图例在左上角，纵轴 0--45），$M=1$ 时速率导向 MA 与 FPA 完全相同；(b) ESSR vs Eve 的莱斯因子 $\kappa_e$（$\kappa_m=10$ dB，20 dB；单列图例在左下角，纵轴 10--22（rev-14 下移以容纳单列图例）），$\kappa_e=10$ dB 的点与 Fig.~5(a) 的 20 dB 点完全相同（同一场景与样本）。公共莱斯因子 $\kappa=\kappa_m=\kappa_e$ 的扫描只在第~V-D 节正文中引用数值。原 Fig.~7（AoD 偏移，$M=1$）与原 Fig.~8（衰落差异下的功率分配）已从稿件中删除，对应补充图为 \code{supp\_essr\_offset}、\code{supp\_pa\_spread}（\code{replot\_all} 中设 \code{SUPPLEMENTARY = true}）。
 \end{description}
@@ -408,15 +408,15 @@ fig5_snr(prm);
 \section{已完成的正确性检验}
 % -----------------------------------------------------------------------------
 \begin{itemize}
-\item 解析梯度（含第 IV-B 节式 (58) 的 $\dot d$）与中心差分的最大相对误差约 $1.3\times10^{-7}$（等功率模式下的部分梯度约 $1.2\times10^{-7}$）；
+\item 解析梯度（含第 IV-B 节式 (61) 的 $\partial d/\partial u_n$）与中心差分的最大相对误差约 $1.3\times10^{-7}$（等功率模式下的部分梯度约 $1.2\times10^{-7}$）；
 \item \code{objective\_F\_n}（秩一快速计算）与 \code{objective\_F} 的最大误差约 $10^{-14}$；
 \item 保密注水解满足 KKT 条件（活跃用户边际收益相等、功率用满、关断用户满足 $f_m'(0)\le\nu$）；
-\item 算法~2 在 \code{'full'}、\code{'epa'}、\code{'fix'} 模式下单调不减；
+\item 算法~1 在 \code{'full'}、\code{'epa'}、\code{'fix'} 模式下单调不减；
 \item 网格搜索 + MM 与纯 MM 的对比（\code{fig4\_convergence}，100 个场景，$N=8$，20 dB）：终值平均高 4.4\%（逐场景相对增益的平均；95 个场景更好），平均曲线达到 95\% 改进所需迭代次数从 32 次降到 2 次；两组随机初始化与 UPA 初始化的终值平均相差不超过 0.14\%；网格间距减半（$\lambda/20$）时，20 个场景上所提设计的平均 ESSR 仅变化 0.01\%（\code{extra\_grid\_check}）；
 \item AS 的向量化选择与逐子集标量实现一致（相对误差约 $10^{-15}$）；
 \item \code{run\_all} 在 \code{QUICK} 模式下完整运行无报错。
 \item 第七轮新增：Zheng 等的 LU 代理函数（\code{mmcmp\_zheng\_lu.m}）在展开点与 LU 速率相等（误差 $7\times10^{-15}$），梯度与中心差分一致（相对误差 $8\times10^{-9}$），在区域内 4000 个随机位置上从不超过真实 LU 速率（\code{review/experiments/rev7b\_d1/check\_zheng\_surrogate.m}）；\code{extra\_mm\_compare} 的 S0 分支与 \code{position\_sweep.m} 逐场景结果相同；
-\item \code{an\_highsnr} 在 $\Xi_m$ 相等时与 $1-1/(1+\sqrt\Xi)$ 一致；在 10 个场景（30 dB）上，预测与算法~1 的 AN 占比相差约 0.01（所提 0.289 vs 0.279，FPA 0.496 vs 0.492），而用 $\Xi_m$ 的均值代入闭式会偏差 0.07--0.11（\code{review/experiments/rev7b\_d1/check\_an\_prediction.m}）；
+\item \code{an\_highsnr} 在 $\Xi_m$ 相等时与 $1-1/(1+\sqrt\Xi)$ 一致；在 10 个场景（30 dB）上，预测与第~IV-A 节的功率分配得到的 AN 占比相差约 0.01（所提 0.289 vs 0.279，FPA 0.496 vs 0.492），而用 $\Xi_m$ 的均值代入闭式会偏差 0.07--0.11（\code{review/experiments/rev7b\_d1/check\_an\_prediction.m}）；
 \item Fig.~8(b) 中 $\kappa_e=10$ dB 的 ESSR 与 Fig.~5(a) 的 20 dB 点完全相同（\code{verify\_numbers} 的一致性检查）。
 \end{itemize}
 

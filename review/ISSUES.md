@@ -650,3 +650,57 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 | I544 | G-03 | L | notation | y_n/y_m (I436), u_n/ū/U, X/X_m, tilde reuse | review/rev18_review_report.txt | keep y; optional ū → f̄ | deferred (not selected by the author in rev-19) |
 | I545 | G-04 | L | (11b), (11d), (39), (61) | equation tags wrap | review/rev18_review_report.txt | shorten or split | fixed (rev-19) |
 | I546 | G-05 | L | (P1)–(P3.2.n) | two numbering styles; D17 accepts both (optional) | review/rev18_review_report.txt | keep | deferred (not selected by the author in rev-19) |
+
+## Round rev-20 — author's Section IV annotations (E1–E45) and independent issues M1–M4 (plan in `review/rev20_plan.md`, report in `review/rev20_revision_report.txt`)
+
+| ID | Item | Sev | Location | Finding | Basis | Proposal | Status |
+|---|---|---|---|---|---|---|---|
+| I547 | E1 (rev-20) | L | III-C after Prop. 1 | "shows that" -> "reveal that"? | the uploaded annotated PDF (rev-20) | "reveals that" | fixed (rev-20) |
+| I548 | E2 (rev-20) | M | III-E | section disconnected from the problem-solving flow | the uploaded annotated PDF (rev-20) | mechanisms moved to III-D (after the approximations, with linking sentences); (P3) is III-E; high-SNR AN analysis moved to IV-A | fixed (rev-20) |
+| I549 | E3 (rev-20) | L | old III-E 3) | sentence on the two terms of (34) hard to read | the uploaded annotated PDF (rev-20) | "The second term in (41) is the rate loss due to eavesdropping, which does not grow with P_tot, since ..." | fixed (rev-20) |
+| I550 | E4 (rev-20) | L | old III-E 3) | identical-Xi closed form poorly presented | the uploaded annotated PDF (rev-20) | "In particular, if all the LUs have the same Xi_m(t) = Xi, then alpha* = 1/(1+sqrt(Xi)) in closed form" | fixed (rev-20) |
+| I551 | E5 (rev-20) | L | old III-E 3) | M = 1, kappa_e = 0 recovering [5] not important | the uploaded annotated PDF (rev-20) | deleted | fixed (rev-20) |
+| I552 | E6 (rev-20) | L | old III-E 3) title | title unclear | the uploaded annotated PDF (rev-20) | paragraph moved to IV-A without a heading; first sentence states its purpose | fixed (rev-20) |
+| I553 | E7 (rev-20) | L | IV intro | "with respect to" | the uploaded annotated PDF (rev-20) | "with respect to (w.r.t.)" at the first use (Notation), "w.r.t." afterwards | fixed (rev-20) |
+| I554 | E8 (rev-20) | L | IV intro | "because ... due to" | the uploaded annotated PDF (rev-20) | "since the oscillating LoS correlations in (30) and (31) render F nonconcave w.r.t. t and ..." | fixed (rev-20) |
+| I555 | E9 (rev-20) | M | IV intro | favorable properties anticipate later content | the uploaded annotated PDF (rev-20) | deleted; AO stated directly | fixed (rev-20) |
+| I556 | E10 (rev-20) | L | (35) | F_m on two lines | the uploaded annotated PDF (rev-20) | one line (log2 of a ratio) | fixed (rev-20) |
+| I557 | E11 (rev-20) | L | (35) | ";" in F_m(p;q) | the uploaded annotated PDF (rev-20) | F_m(p,q) (q is optimized in (P3.1)) | fixed (rev-20) |
+| I558 | E12 (rev-20) | L | IV-A | "with respect to" | the uploaded annotated PDF (rev-20) | "w.r.t." | fixed (rev-20) |
+| I559 | E13 (rev-20) | L | IV-A | "verified" | the uploaded annotated PDF (rev-20) | "By (37), ..." | fixed (rev-20) |
+| I560 | E14 (rev-20) | L | IV-A | sentence on the nonconvexity of (P3.1) | the uploaded annotated PDF (rev-20) | split into nonconvexity statement and solution strategy | fixed (rev-20) |
+| I561 | E15 (rev-20) | L | IV-A | "main-channel" | the uploaded annotated PDF (rev-20) | sentence removed | fixed (rev-20) |
+| I562 | E16 (rev-20) | L | IV-A | "wiretap-channel" | the uploaded annotated PDF (rev-20) | sentence removed | fixed (rev-20) |
+| I563 | E17 (rev-20) | L | IV-A | "parallel Gaussian wiretap channels" accurate? | the uploaded annotated PDF (rev-20) | "the same structure as the power allocation over parallel wiretap channels in [24], [25]" | fixed (rev-20) |
+| I564 | E18 (rev-20) | M | old (40) | p*_m = 0 before (40); [.]^+ needed? | the uploaded annotated PDF (rev-20) | inactive LUs handled at the definition of M_a(q); old (40) replaced by the KKT quadratic (39) | fixed (rev-20) |
+| I565 | E19 (rev-20) | L | old (40) | center | the uploaded annotated PDF (rev-20) | single centered display (39) | fixed (rev-20) |
+| I566 | E20 (rev-20) | L | old (40) | "where" before definitions | the uploaded annotated PDF (rev-20) | mu_m and Delta_m no longer used | fixed (rev-20) |
+| I567 | E21 (rev-20) | M | old (41) paragraph | envelope-theorem paragraph has no value | the uploaded annotated PDF (rev-20) | deleted | fixed (rev-20) |
+| I568 | E22 (rev-20) | L | IV-B | "slight abuse of notation" redundant | the uploaded annotated PDF (rev-20) | deleted | fixed (rev-20) |
+| I569 | E23 (rev-20) | L | IV-B | display (P3.2) | the uploaded annotated PDF (rev-20) | displayed as (43) | fixed (rev-20) |
+| I570 | E24 (rev-20) | L | IV-B | phase/period details too detailed | the uploaded annotated PDF (rev-20) | macro statement; period bound kept in one clause in Stage 1 | fixed (rev-20) |
+| I571 | E25 (rev-20) | L | IV-B | "element-wise" | the uploaded annotated PDF (rev-20) | removed | fixed (rev-20) |
+| I572 | E26 (rev-20) | L | IV-B | "To reduce the problem dimension" | the uploaded annotated PDF (rev-20) | "As in [17], we optimize t_n with the other antenna positions fixed ..." | fixed (rev-20) |
+| I573 | E27 (rev-20) | L | IV-B | "F(t_n) denotes F as a function of t_n" redundant | the uploaded annotated PDF (rev-20) | single definition below (44) | fixed (rev-20) |
+| I574 | E28 (rev-20) | M | IV-B | logical interruption | the uploaded annotated PDF (rev-20) | rewritten as cause -> consequence | fixed (rev-20) |
+| I575 | E29 (rev-20) | L | IV-B | "trapped" | the uploaded annotated PDF (rev-20) | removed (IV-B, V-B) | fixed (rev-20) |
+| I576 | E30 (rev-20) | M | IV-B, V-B | Fig. 3 only shows more iterations for MM only? | the uploaded annotated PDF (rev-20) | stored results: MM only 0.76-0.77 bps/Hz lower at iteration 50 but still increasing; text changed to slow progress and fast convergence | fixed (rev-20) |
+| I577 | E31 (rev-20) | L | IV-B | "The" -> "Moreover," | the uploaded annotated PDF (rev-20) | done | fixed (rev-20) |
+| I578 | E32 (rev-20) | L | IV-B | strike "1) Rank-one structure:" | the uploaded annotated PDF (rev-20) | removed | fixed (rev-20) |
+| I579 | E33 (rev-20) | L | IV-B | strike "2)" | the uploaded annotated PDF (rev-20) | removed | fixed (rev-20) |
+| I580 | E34 (rev-20) | L | IV-B | strike "4)" | the uploaded annotated PDF (rev-20) | removed | fixed (rev-20) |
+| I581 | E35 (rev-20) | L | gradient | "where" before derivatives | the uploaded annotated PDF (rev-20) | added | fixed (rev-20) |
+| I582 | E36 (rev-20) | L | gradient | strike "3)" | the uploaded annotated PDF (rev-20) | removed | fixed (rev-20) |
+| I583 | E37 (rev-20) | M | gradient | placement | the uploaded annotated PDF (rev-20) | moved after Stage 2 | fixed (rev-20) |
+| I584 | E38 (rev-20) | M | gradient | dot notation vs IEEE conventions; use defined symbols | the uploaded annotated PDF (rev-20) | partial-derivative notation on defined symbols; b, r, tau_m, Lambda_u removed; 12 -> 8 equations | fixed (rev-20) |
+| I585 | E39 (rev-20) | L | Stage 2 | "replacing it" | the uploaded annotated PDF (rev-20) | "its first-order Taylor expansion ... is a global lower bound ..., which yields" | fixed (rev-20) |
+| I586 | E40 (rev-20) | H | (51) | projection only superficially justified | the uploaded annotated PDF (rev-20) | completed-square display (52), projection form, edge/vertex argument | fixed (rev-20) |
+| I587 | E41 (rev-20) | L | Fig. 3 | swap solid and dotted lines? | the uploaded annotated PDF (rev-20) | kept (proposed = solid, benchmark = dotted); legend "Algorithm 1"; author may still request the swap | kept (rev-20; see report) |
+| I588 | E42 (rev-20) | H | (51) | same as E40 | the uploaded annotated PDF (rev-20) | same as E40 | fixed (rev-20) |
+| I589 | E43 (rev-20) | L | backtracking | readability, redundancy | the uploaded annotated PDF (rev-20) | two sentences | fixed (rev-20) |
+| I590 | E44 (rev-20) | L | (53) | one row | the uploaded annotated PDF (rev-20) | one row | fixed (rev-20) |
+| I591 | E45 (rev-20) | L | MM stopping | too detailed | the uploaded annotated PDF (rev-20) | condensed | fixed (rev-20) |
+| I592 | M1 (rev-20) | M | IV-A | closed-form water-filling via eigenvalues? | the uploaded annotated PDF (rev-20) / author's Part II | not possible in general (degree-2^(K-1) equation for the water level); semi-closed form kept with explicit Lagrangian/KKT; quadratic (39) | fixed (rev-20) |
+| I593 | M2 (rev-20) | M | IV-A | missing Lagrangian | the uploaded annotated PDF (rev-20) / author's Part II | Lagrangian (38) and KKT conditions displayed; envelope-theorem part deleted | fixed (rev-20) |
+| I594 | M3 (rev-20) | M | IV-A, Alg. 1 | q search overcomplicated | the uploaded annotated PDF (rev-20) / author's Part II | Algorithm 1 deleted; one-dimensional search (40); refinement only in V-A; AO algorithm renumbered as Algorithm 1 | fixed (rev-20) |
+| I595 | M4 (rev-20) | M | (51) | solve (61) by CVX? | the uploaded annotated PDF (rev-20) / author's Part II | exact projection kept and proved; CVX unnecessary (numerical, slower, innermost loop) | fixed (rev-20) |

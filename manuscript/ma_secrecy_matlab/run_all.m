@@ -21,7 +21,7 @@ if QUICK
 end
 t0 = tic;
 fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates
-fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 2
+fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 1
 extra_grid_check(prm);              % Sec. V-A: Stage-1 grid spacing halved (20 drops)
 extra_mm_compare(prm);              % Sec. V-B (text): Stage 2 vs. the surrogate of [ZhengTCOM2025]
 fig5_snr(prm);                      % Figs. 5 and 6(a): ESSR, AN power, and power allocation vs. SNR

@@ -1,12 +1,12 @@
 function plot_fig4(res)
-%PLOT_FIG4  Fig. 3: convergence of Algorithm 2. Objective value of (P3) versus the number
+%PLOT_FIG4  Fig. 3: convergence of Algorithm 1. Objective value of (P3) versus the number
 %   of AO iterations, averaged over the drops, for (N, P_tot/sigma^2) in {8, 12} x {10, 20} dB
 %   (UPA initialization), drawn as continuous lines without markers; the x-axis shows the
 %   first 30 of the res.nIt iterations, since all the curves converge within about 15
 %   iterations. The color identifies the SNR (steel blue: 10 dB; brick red: 20 dB), and
 %   each SNR group is labeled directly beside its curves in its own color
 %   ("P_tot/sigma^2 = ... dB"), so that the legend lists only the line styles, drawn in a
-%   neutral color: solid for N = 8, dashed for N = 12, and dotted for Algorithm 2 without
+%   neutral color: solid for N = 8, dashed for N = 12, and dotted for Algorithm 1 without
 %   the grid search of Stage 1 (pure MM updates; N = 8, drawn for each SNR in its color;
 %   result files before rev-17 hold only the 20 dB trajectories, which are drawn in red).
 s = fig_style();
@@ -40,8 +40,8 @@ for iP = 1:numel(res.Plist)
 end
 % legend: line styles only (neutral color), two columns in the empty lower-right band
 k = c.gray;
-a8  = struct('color', k, 'ls', '-',  'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 2, {\itN} = 8');
-a12 = struct('color', k, 'ls', '--', 'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 2, {\itN} = 12');
+a8  = struct('color', k, 'ls', '-',  'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 1, {\itN} = 8');
+a12 = struct('color', k, 'ls', '--', 'marker', 'none', 'lw', 1.2, 'name', 'Algorithm 1, {\itN} = 12');
 mm  = struct('color', k, 'ls', ':',  'marker', 'none', 'lw', 1.2, 'name', 'MM only, {\itN} = 8');
 place_legend(ax, {{a8}, {a12}, {mm}}, 'se');
 save_figure('fig4_convergence');

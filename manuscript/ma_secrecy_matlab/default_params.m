@@ -27,8 +27,8 @@ prm.Delta     = 0.1;     % AoD offset (rad) of Eve from LU 1 in (theta, phi) (In
 prm.eveAoDErr = 0;       % error (rad) of the AoD of Eve known at the BS (robustness study)
 
 % ---------------- algorithms ----------------
-prm.aoMaxIter  = 50;     % maximum number of AO iterations I_max (Algorithm 2)
-prm.aoTol      = 1e-4;   % relative-increase stopping threshold epsilon of Algorithm 2
+prm.aoMaxIter  = 50;     % maximum number of AO iterations I_max (Algorithm 1)
+prm.aoTol      = 1e-4;   % relative-increase stopping threshold epsilon of Algorithm 1
 prm.gridStep   = 0.1;    % spacing of the candidate grid of the position search (in lambda);
                          %   0 disables the grid search of Stage 1 (pure MM updates)
 prm.mmMaxIter  = 20;     % maximum number of MM iterations per MA and AO iteration
@@ -36,7 +36,7 @@ prm.mmTol      = 1e-6;   % relative-increase stopping threshold of the MM refine
 prm.delta0     = 1;      % smallest initial MM curvature parameter delta_0
 prm.nGrid      = 41;     % grid size of the one-dimensional search (coarse and fine stage)
 prm.nBisect    = 60;     % bisection iterations for the water level nu
-prm.numInit    = 3;      % initializations of Algorithm 2: UPA + (numInit-1) random
+prm.numInit    = 3;      % initializations of Algorithm 1: UPA + (numInit-1) random
 prm.asGrid     = 21;     % coarse grid of q used to rank the antenna subsets of the AS benchmark
 prm.apsStep    = 0.5;    % grid spacing (in lambda) of the APS benchmark (discrete positions)
 prm.asMaxSubsets = 0;   % AS: exhaustive search only if nchoosek(2N, N) <= asMaxSubsets; 0 = swap

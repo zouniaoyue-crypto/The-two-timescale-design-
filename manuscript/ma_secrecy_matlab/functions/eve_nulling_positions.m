@@ -8,7 +8,7 @@ function T = eve_nulling_positions(sc, inits, prm)
 %   LUs. Element-wise search over the feasible points of the grid of Stage 1 (spacing
 %   prm.gridStep), repeated until no MA moves (at most prm.aoMaxIter rounds); the best
 %   (smallest J) of the given initializations is returned. The power allocation is then
-%   optimized by Algorithm 1 (evaluate_schemes.m).
+%   optimized by the Sec. IV-A power allocation (evaluate_schemes.m).
 k0 = 2*pi/sc.lambda;
 Dv = sc.ae - sc.au;                                   % 2 x M, a_e - a_m
 xs = -sc.A/2 : prm.gridStep : sc.A/2;

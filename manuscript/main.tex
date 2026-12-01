@@ -35,7 +35,7 @@
 \input{notation}
 
 % ------------------------------ revision marks ------------------------------
-% Text revised in rounds rev-14 to rev-19 is typeset in red (rev-18 was a review without text changes); earlier rounds are accepted.
+% Text revised in rounds rev-14 to rev-20 is typeset in red (rev-18 was a review without text changes); earlier rounds are accepted.
 % Replace \revisionmarktrue by \revisionmarkfalse for the clean version.
 % \rev{...} marks text; \revon switches to red until the end of the current group
 % (used at the start of the cells of revised displays).
@@ -89,7 +89,7 @@ In this paper, we investigate \rev{two-timescale secure transmission for an MA-e
 
 The rest of this paper is organized as follows: Section~\ref{sec:model} presents the system model and the problem formulation\rev{;} Section~\ref{sec:analysis} \rev{presents the transmission design, approximates the ergodic rates in closed form, and reveals the secrecy mechanisms of the MAs;} Section~\ref{sec:opt} develops the AO algorithm\rev{;} Section~\ref{sec:sim} provides the simulation results\rev{;} and Section~\ref{sec:conclusion} concludes the paper.
 
-\textit{\rev{Notation:}} $(\cdot)^{\mathrm T}$, $(\cdot)^*$, and $(\cdot)^{\mathrm H}$ denote the transpose, conjugate, and conjugate transpose, respectively. $[\mathbf x]_i$ and $[\bX]_{i,k}$ denote the $i$-th entry of $\mathbf x$ and the $(i,k)$-th entry of $\bX$, $\bX^{1/2}$ the entrywise square root of a nonnegative diagonal matrix $\bX$, $\bI_N$ the $N\times N$ identity matrix, $\be_m$ the $m$-th column of $\bI_M$, and $\CN(\boldsymbol\mu,\mathbf C)$ the proper complex Gaussian distribution with mean $\boldsymbol\mu$ and covariance matrix $\mathbf C$. $\tr(\cdot)$, $\diag(\cdot)$, $|\cdot|$, $\|\cdot\|$, and $\RE\{\cdot\}$ denote the trace, a diagonal matrix, the absolute value of a scalar or the cardinality of a set, the Euclidean norm, and the real part, respectively. $\bX_1\succeq\bX_2$ ($\bX_1\succ\bX_2$) means that $\bX_1-\bX_2$ is positive semidefinite (definite), $\E\{\cdot\}$ \rev{denotes the expectation, $\nabla_{\mathbf x}f$ the gradient of $f$ with respect to $\mathbf x$}, $\mathcal O(\cdot)$ and $o(\cdot)$ are the big-O and little-o notations, $[x]^+\triangleq\max\{x,0\}$, and $j\triangleq\sqrt{-1}$.
+\textit{\rev{Notation:}} $(\cdot)^{\mathrm T}$, $(\cdot)^*$, and $(\cdot)^{\mathrm H}$ denote the transpose, conjugate, and conjugate transpose, respectively. $[\mathbf x]_i$ and $[\bX]_{i,k}$ denote the $i$-th entry of $\mathbf x$ and the $(i,k)$-th entry of $\bX$, $\bX^{1/2}$ the entrywise square root of a nonnegative diagonal matrix $\bX$, $\bI_N$ the $N\times N$ identity matrix, $\be_m$ the $m$-th column of $\bI_M$, and $\CN(\boldsymbol\mu,\mathbf C)$ the proper complex Gaussian distribution with mean $\boldsymbol\mu$ and covariance matrix $\mathbf C$. $\tr(\cdot)$, $\diag(\cdot)$, $|\cdot|$, $\|\cdot\|$, and $\RE\{\cdot\}$ denote the trace, a diagonal matrix, the absolute value of a scalar or the cardinality of a set, the Euclidean norm, and the real part, respectively. $\bX_1\succeq\bX_2$ ($\bX_1\succ\bX_2$) means that $\bX_1-\bX_2$ is positive semidefinite (definite), $\E\{\cdot\}$ \rev{denotes the expectation, $\nabla_{\mathbf x}f$ the gradient of $f$ with respect to \rev{(w.r.t.)} $\mathbf x$}, $\mathcal O(\cdot)$ and $o(\cdot)$ are the big-O and little-o notations, $[x]^+\triangleq\max\{x,0\}$, and $j\triangleq\sqrt{-1}$.
 
 % =============================================================================
 \section{System Model and Problem Formulation}\label{sec:model}
@@ -280,7 +280,7 @@ Accordingly, the ESSR maximization problem is formulated as
 \end{subequations}
 where \rev{$\Ptot$ is the maximum transmit power at the BS. Since $\{\bw_m\}$ and $\bSig$ are adapted to $\bH(\bt)$, the power constraint in}~\eqref{eq:P1pow} holds for every realization of $\bH(\bt)$. \rev{Moreover, the constraints in~\eqref{eq:P1region} confine the MAs to $\mathcal C$, and those in~\eqref{eq:P1dist} separate any two MAs by at least a minimum distance $\Dmin$ to mitigate their mutual coupling.}
 
-Problem (P1) is a nonconvex stochastic optimization problem. Specifically, \rev{its objective function has no closed-form expression and is nonconcave with respect to $\bt$, and the beamforming vectors and the AN covariance matrix need to be optimized for every realization of $\bH(\bt)$. To tackle these challenges, we first adopt ZF beamforming and null-space AN with a long-term power allocation and then approximate the ergodic rates in closed form in Section~\ref{sec:analysis}.}
+Problem (P1) is a nonconvex stochastic optimization problem. Specifically, \rev{its objective function has no closed-form expression and is nonconcave \rev{w.r.t.} $\bt$, and the beamforming vectors and the AN covariance matrix need to be optimized for every realization of $\bH(\bt)$. To tackle these challenges, we first adopt ZF beamforming and null-space AN with a long-term power allocation and then approximate the ergodic rates in closed form in Section~\ref{sec:analysis}.}
 
 % =============================================================================
 \section{\rev{Transmission Design and Ergodic Secrecy Rate Approximation}}\label{sec:analysis}
@@ -394,7 +394,24 @@ where $\xi_m(\bt)\triangleq\kappa_{\mathrm e}c_m(\bt)+1$ and $\psi(\bt)\triangle
 \rev{See the Appendix.}
 \end{IEEEproof}
 
-\rev{Proposition~\ref{prop:eve} shows that~\eqref{eq:cm} and~\eqref{eq:d} are exact if the LUs experience Rayleigh fading and asymptotically exact if their LoS components dominate.}
+\rev{Proposition~\ref{prop:eve} \rev{reveals} that~\eqref{eq:cm} and~\eqref{eq:d} are exact if the LUs experience Rayleigh fading and asymptotically exact if their LoS components dominate.}
+
+\subsection{Secrecy Mechanisms of the MAs}\label{sec:insight}
+
+\rev{The closed-form approximations in~\eqref{eq:Rm} and~\eqref{eq:Re} reveal how the antenna positions affect the secrecy performance. Specifically, these approximations depend on $\bt$ only through $\eta_m(\bt)$, $\xi_m(\bt)$, and $\psi(\bt)$, which are determined by $\omega_m(\bt)$, $c_m(\bt)$, and $d(\bt)$, respectively. By~\eqref{eq:Phi}, \eqref{eq:cm}, and~\eqref{eq:d}, these quantities depend on $\bt$ only through the LoS correlations among the LUs and between Eve and the LUs, which are given by}
+\begin{align}
+[\Hb^{\mathrm H}(\bt)\Hb(\bt)]_{i,m}&=\sum_{n=1}^{N}e^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}(\ba_{m}-\ba_i)},\quad i,m\in\mathcal M,\label{eq:corrLU}\\
+[\Hb^{\mathrm H}(\bt)\gb(\bt)]_{i}&=\sum_{n=1}^{N}e^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}(\ba_{\mathrm e}-\ba_i)},\quad i\in\mathcal M,\label{eq:corrEve}
+\end{align}
+respectively. In \rev{the following}, we examine how the MAs improve the secrecy performance by reshaping these correlations.
+
+\textit{\rev{1) Decorrelation among the LUs and from Eve:}} \rev{By~\eqref{eq:etabound}, decorrelating the LoS component of each LU from those of the other LUs raises $\eta_m(\bt)$ toward its upper bound, which enhances the ergodic rates of the LUs.} For secure transmission, the MAs offer two additional mechanisms: a smaller $c_m(\bt)$ reduces the information leakage, and a larger $d(\bt)$ increases the AN power received by Eve. For a given $\bPhi(\bt)$, both effects are strongest if \rev{the LoS component of Eve is orthogonal to those of all the LUs with $\kappa_m>0$, which yields $\bv(\bt)=\mathbf 0$}. In contrast, an FPA array cannot effectively decorrelate Eve from \rev{an LU located in a close direction. If $\kappa_{\mathrm e}=0$, the channel of Eve has no LoS component, so that $\xi_m(\bt)=1$ and $\psi(\bt)=N-M$. In this case, the approximate wiretap rate in~\eqref{eq:Re} does not depend on $\bt$, and the MAs can enhance the secrecy only by decorrelating the LUs.}
+
+\textit{2) Single LU:} \rev{Let $\rho_m(\bt)\triangleq|\hb_m^{\mathrm H}(\bt)\gb(\bt)|/N\in[0,1]$ denote the normalized LoS correlation between Eve and the $m$-th LU. If $M=1$, then $\bPhi(\bt)=N(\kappa_1+1)$, so that $\eta_1(\bt)$ does not depend on $\bt$,}\footnote{For $M=1$, \rev{the exact ergodic rate of the LU does not depend on $\bt$ either}, because the distribution of $\|\bh_1(\bt)\|^2$ depends on $\hb_1(\bt)$ only through $\|\hb_1(\bt)\|^2=N$.} \rev{and the MAs provide no rate gain for a single LU~\cite{ZhengTCOM2025}. However, for $M=1$, \eqref{eq:cm} reduces to}
+\begin{equation}\label{eq:c1}
+c_1(\bt)=\frac{\kappa_1N\rho_1^2(\bt)+1}{\kappa_1+1},
+\end{equation}
+\rev{and $d(\bt)$ in~\eqref{eq:d} becomes a decreasing affine function of $c_1(\bt)$. Hence, if $\kappa_1>0$ and $\kappa_{\mathrm e}>0$, a smaller $\rho_1(\bt)$ reduces the information leakage and increases the AN power received by Eve, which decreases the approximate wiretap rate in~\eqref{eq:Re} for any $p_1>0$ and $q\ge0$. As a result, any feasible $\bt$ with $\rho_1(\bt)=0$ maximizes the approximate secrecy rate of the LU. Therefore, the MAs can enhance the ergodic secrecy rate even if there is only a single LU.} \rev{To exploit these mechanisms, the antenna positions and the power allocation are optimized based on the approximate ESSR, as formulated next.}
 
 \subsection{Approximate ESSR Maximization Problem}\label{sec:discussion}
 
@@ -408,102 +425,79 @@ where $\xi_m(\bt)\triangleq\kappa_{\mathrm e}c_m(\bt)+1$ and $\psi(\bt)\triangle
 \end{equation}
 where the operator $[\cdot]^+$ is dropped without loss of optimality. \rev{Unlike (P2), (P3) is in closed form and can be evaluated directly from the statistical CSI without averaging over channel realizations. As the LoS components of the LUs dominate, the approximation error of~\eqref{eq:Rm} approaches a constant independent of $\bt$ in the high-SNR regime, and those of~\eqref{eq:cm} and~\eqref{eq:d} vanish by Proposition~\ref{prop:eve}. Hence, (P3) is a suitable surrogate for (P2) in the long-term design, as confirmed in Section~\ref{sec:sim_acc}.}
 
-\subsection{Secrecy Mechanisms of the MAs}\label{sec:insight}
-
-\rev{By~\eqref{eq:P3}, the antenna positions affect the objective function of (P3) only through $\eta_m(\bt)$, $\xi_m(\bt)$, and $\psi(\bt)$, which are determined by $\omega_m(\bt)$, $c_m(\bt)$, and $d(\bt)$, respectively. By~\eqref{eq:Phi}, \eqref{eq:cm}, and~\eqref{eq:d}, these quantities depend on $\bt$ only through the LoS correlations among the LUs and between Eve and the LUs, which are given by}
-\begin{align}
-[\Hb^{\mathrm H}(\bt)\Hb(\bt)]_{i,m}&=\sum_{n=1}^{N}e^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}(\ba_{m}-\ba_i)},\quad i,m\in\mathcal M,\label{eq:corrLU}\\
-[\Hb^{\mathrm H}(\bt)\gb(\bt)]_{i}&=\sum_{n=1}^{N}e^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}(\ba_{\mathrm e}-\ba_i)},\quad i\in\mathcal M,\label{eq:corrEve}
-\end{align}
-respectively. In \rev{the following}, we examine how the MAs improve the secrecy performance by reshaping these correlations.
-
-\textit{\rev{1) Decorrelation among the LUs and from Eve:}} \rev{By~\eqref{eq:etabound}, decorrelating the LoS component of each LU from those of the other LUs raises $\eta_m(\bt)$ toward its upper bound, which enhances the ergodic rates of the LUs.} For secure transmission, the MAs offer two additional mechanisms: a smaller $c_m(\bt)$ reduces the information leakage, and a larger $d(\bt)$ increases the AN power received by Eve. For a given $\bPhi(\bt)$, both effects are strongest if \rev{the LoS component of Eve is orthogonal to those of all the LUs with $\kappa_m>0$, which yields $\bv(\bt)=\mathbf 0$}. In contrast, an FPA array cannot effectively decorrelate Eve from \rev{an LU located in a close direction. If $\kappa_{\mathrm e}=0$, the channel of Eve has no LoS component, so that $\xi_m(\bt)=1$ and $\psi(\bt)=N-M$. In this case, the approximate wiretap rate in~\eqref{eq:Re} does not depend on $\bt$, and the MAs can enhance the secrecy only by decorrelating the LUs.}
-
-\textit{2) Single LU:} \rev{Let $\rho_m(\bt)\triangleq|\hb_m^{\mathrm H}(\bt)\gb(\bt)|/N\in[0,1]$ denote the normalized LoS correlation between Eve and the $m$-th LU. If $M=1$, then $\bPhi(\bt)=N(\kappa_1+1)$, so that $\eta_1(\bt)$ does not depend on $\bt$,}\footnote{For $M=1$, \rev{the exact ergodic rate of the LU does not depend on $\bt$ either}, because the distribution of $\|\bh_1(\bt)\|^2$ depends on $\hb_1(\bt)$ only through $\|\hb_1(\bt)\|^2=N$.} \rev{and the MAs provide no rate gain for a single LU~\cite{ZhengTCOM2025}. However, for $M=1$, \eqref{eq:cm} reduces to}
-\begin{equation}\label{eq:c1}
-c_1(\bt)=\frac{\kappa_1N\rho_1^2(\bt)+1}{\kappa_1+1},
-\end{equation}
-\rev{and $d(\bt)$ in~\eqref{eq:d} becomes a decreasing affine function of $c_1(\bt)$. Hence, if $\kappa_1>0$ and $\kappa_{\mathrm e}>0$, a smaller $\rho_1(\bt)$ reduces the information leakage and increases the AN power received by Eve, which decreases the approximate wiretap rate in~\eqref{eq:Re} for any $p_1>0$ and $q\ge0$. As a result, any feasible $\bt$ with $\rho_1(\bt)=0$ maximizes the approximate secrecy rate of the LU. Therefore, the MAs can enhance the ergodic secrecy rate even if there is only a single LU.}
-
-\textit{3) High-SNR behavior and AN power:} \rev{To reveal how the antenna positions affect the optimal AN power, we consider equal power among the LUs and let $\alpha\in(0,1)$ denote the fraction of the transmit power allocated to the confidential signals, so that $p_m=\alpha\Ptot/M$ and $q=(1-\alpha)\Ptot/(N-M)$. As $\Ptot\to\infty$, the approximate secrecy rate of the $m$-th LU then satisfies}
-\begin{align}
-&\revon\hat R_m(\bt,p_m)-\hat R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
-&\revon\quad=\log_2\frac{\Ptot\eta_m(\bt)}{M}-\log_2\Big(\frac{1}{\alpha}+\frac{\Xi_m(\bt)}{1-\alpha}\Big)+o(1),\label{eq:highsnr}
-\end{align}
-where $\Xi_m(\bt)\triangleq\rev{(N-M)\xi_m(\bt)/(M\psi(\bt))}$ is proportional to the ratio of the normalized information leakage to the normalized AN power received by Eve. \rev{In~\eqref{eq:highsnr}, the first term increases with $\Ptot$, whereas the second term, which represents the rate loss due to eavesdropping, remains constant, because the AN power received by Eve grows with $\Ptot$ as fast as the information leakage. Hence, the high-SNR slope of the approximate ESSR is $M$ regardless of $\bt$, and the antenna positions affect only the constant terms through $\eta_m(\bt)$ and $\Xi_m(\bt)$. As the first term in~\eqref{eq:highsnr} does not depend on $\alpha$, the $\alpha$ that maximizes the approximate ESSR in the high-SNR regime minimizes the sum of the rate losses over the LUs. Since $1/\alpha$ and $\Xi_m(\bt)/(1-\alpha)$ are log-convex in $\alpha$, so is their sum~\cite{Boyd2004}. \rev{As a result}, the sum of the rate losses is strictly convex in $\alpha$, and setting its derivative to zero shows that its unique minimizer $\alpha^\star$ is the root of}
-\begin{equation}\label{eq:alphastar}
-\revon\sum_{m=1}^{M}\frac{\alpha^2\Xi_m(\bt)-(1-\alpha)^2}{1-\alpha+\alpha\Xi_m(\bt)}=0.
-\end{equation}
-\rev{If $\Xi_m(\bt)=\Xi$, $\forall m\in\mathcal M$, which holds, e.g., for $M=1$ or $\kappa_{\mathrm e}=0$, then~\eqref{eq:alphastar} yields $\alpha^\star=1/(1+\sqrt{\Xi})$ in closed form. In particular, $M=1$ and $\kappa_{\mathrm e}=0$ yield $\Xi=1$ and $\alpha^\star=1/2$, which recovers the equal power split between the confidential signal and the AN that is near-optimal for non-colluding eavesdroppers in Rayleigh fading~\cite{Zhou2010}. In general, the left-hand side of~\eqref{eq:alphastar} increases with $\alpha$ and with each $\Xi_m(\bt)$, so that $\alpha^\star$ decreases as $\Xi_m(\bt)$ increases. That is, the more information leaks to Eve relative to the AN power it receives, the more power should be allocated to the AN. By decreasing $c_m(\bt)$ and increasing $d(\bt)$, the MAs decrease $\Xi_m(\bt)$ and thus increase $\alpha^\star$, so that less power is required for the AN, as confirmed in Section~\ref{sec:sim_snr}.}
-
 % =============================================================================
 \section{Proposed Alternating Optimization Algorithm}\label{sec:opt}
 % =============================================================================
-Problem (P3) is nonconvex, because $F$ is nonconcave with respect to $\bt$ \rev{due to the oscillating LoS correlations in~\eqref{eq:corrLU} and~\eqref{eq:corrEve},} and the minimum-distance constraints in~\eqref{eq:P1dist} are nonconvex. Moreover, the variables $\bt$, $\bp$, and $q$ are coupled in $F$. Nevertheless, (P3) has two favorable properties. First, for a given $\bt$, the optimal $\bp$ for any given $q$ can be derived in semi-closed form. Second, for given $\bp$ and $q$, each antenna position affects $F$ only through rank-one terms of $\bPhi(\bt)$ and $\bv(\bt)$. This rank-one structure allows $F$ to be evaluated at many candidate positions with low complexity \rev{and yields its gradient in closed form}. Based on these properties, we alternately optimize the power allocation and the antenna positions in Sections~\ref{sec:power} and~\ref{sec:position}, respectively.
+Problem (P3) is nonconvex, \rev{since the oscillating LoS correlations in~\eqref{eq:corrLU} and~\eqref{eq:corrEve} render $F$ nonconcave w.r.t. $\bt$} and the minimum-distance constraints in~\eqref{eq:P1dist} are nonconvex. Moreover, the variables $\bt$, $\bp$, and $q$ are coupled in $F$. \rev{To tackle (P3), we} alternately optimize the power allocation and the antenna positions in Sections~\ref{sec:power} and~\ref{sec:position}, respectively.
 
 \subsection{Power Allocation Optimization for Given $\bt$}\label{sec:power}
 
 For a given $\bt$, (P3) reduces to
 \begin{equation}\label{eq:P31}
 \begin{aligned}
-\revon(\mathrm{P3.1}):\ \max_{\bp,q}\ \ & \revon\sum_{m=1}^{M}F_m(p_m;q)\\
+\revon(\mathrm{P3.1}):\ \max_{\bp,q}\ \ & \revon\sum_{m=1}^{M}F_m(p_m,q)\\
 \revon\mathrm{s.t.}\ \ & \revon\eqref{eq:P2pow},\ \eqref{eq:P2pos},
 \end{aligned}
 \end{equation}
 \rev{where}
 \begin{align}
-\revon F_m(p;q)&\revon\triangleq\log_2\big(1+\eta_m(\bt)\,p\big)\nonumber\\
-&\revon\quad-\log_2\big(1+\eta_{\mathrm{e},m}(\bt,q)\,p\big),\label{eq:Fm}\\
+\revon F_m(p,q)&\revon\triangleq\log_2\frac{1+\eta_m(\bt)\,p}{1+\eta_{\mathrm{e},m}(\bt,q)\,p},\label{eq:Fm}\\
 \revon\eta_{\mathrm{e},m}(\bt,q)&\revon\triangleq\frac{\xi_m(\bt)}{q\psi(\bt)+\zeta_{\mathrm e}^{-1}},\label{eq:etae}
 \end{align}
-\rev{and $\eta_{\mathrm{e},m}(\bt,q)$ denotes} the effective channel gain of Eve for \rev{the $m$-th LU}, which decreases with $q$. \rev{Although (P3.1) is nonconvex in general because $F_m$ is not jointly concave in $p_m$ and $q$, the optimal $\bp$ for a given $q$ can be obtained in semi-closed form from the first-order derivative of $F_m$ with respect to $p$, which is given by}
+\rev{and $\eta_{\mathrm{e},m}(\bt,q)$ denotes} the effective channel gain of Eve for \rev{the $m$-th LU}, which decreases with $q$. \rev{Problem (P3.1) is nonconvex, since $F_m$ is not jointly concave in $p_m$ and $q$. To solve it, we derive the optimal $\bp$ for a given $q$ and then optimize $q$ by a one-dimensional search.}
+
+\rev{For a given $q\in[0,q_{\max})$, where $q_{\max}\triangleq\Ptot/(N-M)$, let $\mathcal M_{\mathrm a}(q)\triangleq\{m\in\mathcal M\,|\,\eta_m(\bt)>\eta_{\mathrm{e},m}(\bt,q)\}$ denote the set of LUs that can achieve positive secrecy rates. The derivative of $F_m$ w.r.t. $p$ is given by}
 \begin{equation}\label{eq:fm1}
-\revon\frac{\partial F_m}{\partial p}=\frac{\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)}{\ln2\,\big(1+\eta_m(\bt)p\big)\big(1+\eta_{\mathrm{e},m}(\bt,q)p\big)}.
+\revon\frac{\partial F_m(p,q)}{\partial p}=\frac{\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)}{\ln2\,\big(1+\eta_m(\bt)p\big)\big(1+\eta_{\mathrm{e},m}(\bt,q)p\big)}.
 \end{equation}
-If \rev{$\eta_m(\bt)\le\eta_{\mathrm{e},m}(\bt,q)$}, then $F_m(p;q)\le0$ for all $p\ge0$, and thus $p_m=0$ is optimal. If \rev{$\eta_m(\bt)>\eta_{\mathrm{e},m}(\bt,q)$}, then \rev{it can be verified from~\eqref{eq:fm1} that $F_m$ is strictly increasing and strictly concave in $p\ge0$.}
-
-Let $\mathcal M_{\mathrm a}(q)\triangleq\{m\in\mathcal M\,|\,\rev{\eta_m(\bt)>\eta_{\mathrm{e},m}(\bt,q)}\}$ denote the set of LUs that can achieve positive secrecy rates, and let \rev{$q_{\max}\triangleq\Ptot/(N-M)$ denote the maximum AN power per dimension}. Then, for any fixed \rev{$q\in[0,q_{\max})$ with} $\mathcal M_{\mathrm a}(q)\neq\emptyset$, (P3.1) reduces to a convex power allocation problem in $\bp$ over parallel Gaussian wiretap channels, where the main-channel and wiretap-channel gains are \rev{$\{\eta_m(\bt)\}$ and $\{\eta_{\mathrm{e},m}(\bt,q)\}$}, respectively. Its optimal solution is given by the secrecy water-filling~\cite{Gopala2008,Liang2008} \rev{as} $p_m^\star=0$ for $m\notin\mathcal M_{\mathrm a}(q)$ and
+\rev{By~\eqref{eq:fm1}, $F_m(p,q)$ does not increase with $p\ge0$ for $m\notin\mathcal M_{\mathrm a}(q)$, so that $p_m^\star=0$. For $m\in\mathcal M_{\mathrm a}(q)$, $F_m(p,q)$ is strictly increasing and strictly concave in $p\ge0$. Hence, the optimization of $\{p_m\}_{m\in\mathcal M_{\mathrm a}(q)}$ is a convex problem with the same structure as the power allocation over parallel wiretap channels in~\cite{Gopala2008,Liang2008}, and its Lagrangian is given by}
 \begin{align}
-\revon p_m^\star(\nu)&\revon=\bigg[\frac{2\big(\mu_m(\nu)-1\big)}{\Delta_m(\nu)+\eta_m(\bt)+\eta_{\mathrm{e},m}(\bt,q)}\bigg]^+,\label{eq:wf}\\
-\revon\mu_m(\nu)&\revon\triangleq\frac{\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)}{\nu\ln2},\nonumber\\
-\revon\Delta_m(\nu)&\revon\triangleq\sqrt{(\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q))^2+4\eta_m(\bt)\eta_{\mathrm{e},m}(\bt,q)\mu_m(\nu)}\nonumber
+\revon\mathcal L(\bp,\nu)&\revon=\sum_{m\in\mathcal M_{\mathrm a}(q)}F_m(p_m,q)\nonumber\\
+&\revon\quad-\nu\bigg(\sum_{m\in\mathcal M_{\mathrm a}(q)}p_m+(N-M)q-\Ptot\bigg),\label{eq:lag}
 \end{align}
-for $m\in\mathcal M_{\mathrm a}(q)$, where $\nu>0$ is the Lagrange multiplier associated with the power constraint in~\eqref{eq:P2pow}. Specifically, for $\mu_m(\nu)>1$, \eqref{eq:wf} is the positive root of the \rev{stationarity condition $(1+\eta_m(\bt)p)(1+\eta_{\mathrm{e},m}(\bt,q)p)=\mu_m(\nu)$, which follows from~\eqref{eq:fm1} and the Karush--Kuhn--Tucker conditions~\cite{Boyd2004}}, whereas $p_m^\star(\nu)=0$ otherwise. \rev{Since the total power of the LUs decreases with $\nu$, the multiplier that satisfies the power constraint with equality can be found by bisection. As $\eta_{\mathrm{e},m}\to0$, \eqref{eq:wf} reduces to the classic water-filling solution.}
+\rev{where $\nu\ge0$ is the Lagrange multiplier associated with the power constraint in~\eqref{eq:P2pow}. Since this problem is strictly feasible for $q<q_{\max}$, the Karush--Kuhn--Tucker conditions are necessary and sufficient for its optimality~\cite{Boyd2004}. They require $\partial\mathcal L/\partial p_m\le0$ at $p_m=p_m^\star$ for all $m\in\mathcal M_{\mathrm a}(q)$, with equality if $p_m^\star>0$. By~\eqref{eq:fm1}, $p_m^\star>0$ if and only if $\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)>\nu\ln2$, in which case $p_m^\star$ is the unique positive root of the following quadratic equation in $p$:}
+\begin{equation}\label{eq:wf}
+\revon\big(1+\eta_m(\bt)p\big)\big(1+\eta_{\mathrm{e},m}(\bt,q)p\big)=\frac{\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)}{\nu\ln2}.
+\end{equation}
+\rev{Equation~\eqref{eq:wf} yields $p_m^\star$ in closed form for a given $\nu$, which is the secrecy water-filling solution~\cite{Gopala2008,Liang2008} and reduces to the classic water-filling solution as $\eta_{\mathrm{e},m}(\bt,q)\to0$. Since $p_m^\star$ decreases with $\nu$, the $\nu$ that satisfies~\eqref{eq:P2pow} with equality is found by bisection.}
 
-Let $F^\star(q)$ denote the optimal value of (P3.1) for a given $q$\rev{.} Increasing $q$ reduces the effective channel gains of Eve at the cost of less power for the confidential signals. The AN power per dimension is then obtained by maximizing $F^\star(q)$ over $0\le q\le q_{\max}$, and a maximizer is denoted by $q^\star$. As $F^\star(q)$ is not necessarily unimodal, this one-dimensional problem is handled by a coarse grid search followed by a finer one around the best grid point, as summarized in Algorithm~\ref{alg:power}. If $q^\star\in(0,q_{\max})$ and the set of LUs with positive power does not change around $q^\star$, then the derivative of $F^\star(q)$ vanishes at $q^\star$. \rev{By the envelope theorem, this derivative equals the partial derivative of the Lagrangian of (P3.1) with respect to $q$ at the optimal $\bp$ and $\nu$, so that this condition can be written as}
+\rev{Let $F^\star(q)$ denote the optimal value of (P3.1) for a given $q$.} Increasing $q$ reduces the effective channel gains of Eve at the cost of less power for the confidential signals. \rev{Therefore, the AN power per dimension is optimized by the one-dimensional search}
+\begin{equation}\label{eq:qsearch}
+\revon q^\star=\arg\max_{0\le q\le q_{\max}}F^\star(q).
+\end{equation}
+\rev{Since $F^\star(q)$ is not necessarily unimodal, \eqref{eq:qsearch} is solved by a grid search with $Q$ points over $[0,q_{\max}]$.}
+
+\rev{To reveal how the antenna positions affect the optimal AN power, we consider equal power among the LUs in the high-SNR regime. Let $\alpha\in(0,1)$ denote the fraction of the transmit power allocated to the confidential signals, so that $p_m=\alpha\Ptot/M$ and $q=(1-\alpha)\Ptot/(N-M)$. As $\Ptot\to\infty$, the approximate secrecy rate of the $m$-th LU then satisfies}
 \begin{align}
-&\revon\frac{1}{N-M}\sum_{m\in\mathcal M_{\mathrm a}(q^\star)}\frac{\psi(\bt)\,\eta_{\mathrm{e},m}(\bt,q^\star)\,p_m^\star}{\big(q^\star\psi(\bt)+\zeta_{\mathrm e}^{-1}\big)\big(1+\eta_{\mathrm{e},m}(\bt,q^\star)\,p_m^\star\big)}\nonumber\\
-&\revon\qquad=\nu\ln2.\label{eq:qstat}
+&\revon\hat R_m(\bt,p_m)-\hat R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
+&\revon\quad=\log_2\frac{\Ptot\eta_m(\bt)}{M}-\log_2\Big(\frac{1}{\alpha}+\frac{\Xi_m(\bt)}{1-\alpha}\Big)+o(1),\label{eq:highsnr}
 \end{align}
-\rev{Although Algorithm~\ref{alg:power} does not use~\eqref{eq:qstat}, this condition reveals how $q^\star$ is determined. Its} left-hand side is the decrease of the wiretap rates (in nats) per unit of AN power, and \rev{its} right-hand side is the increase of the secrecy sum rate (in nats) per unit of signal power. Thus, $q^\star$ balances the secrecy gains of the two uses of the transmit power. In the high-SNR regime, the resulting AN power fraction $(N-M)q^\star/\Ptot$ is predicted by $1-\alpha^\star$ with $\alpha^\star$ in~\eqref{eq:alphastar}, as examined in Section~\ref{sec:sim_snr}.
-
-\begin{algorithm}[t]
-\caption{Power Allocation for Given $\bt$}\label{alg:power}
-\small\begin{algorithmic}[1]
-\Require \rev{$\{\eta_m(\bt),\xi_m(\bt)\}_{m\in\mathcal M}$, $\psi(\bt)$}, $\zeta_{\mathrm e}$, $\Ptot$, and the grid size $Q$.
-\Ensure $q^\star$ and $\bp^\star$.
-\For{each $q$ in a uniform grid of $Q$ points over $[0,q_{\max}]$}
-  \State Obtain $\bp^\star$ by \eqref{eq:wf}, where $\nu$ is found by bisection.
-  \State Evaluate $F^\star(q)$.
-\EndFor
-\State Repeat Lines 1--4 over a uniform grid of $Q$ points in the interval spanned by the best grid point and its neighbors.
-\State \Return the best $q$ as $q^\star$ and its optimal power allocation as $\bp^\star$.
-\end{algorithmic}
-\end{algorithm}
+where $\Xi_m(\bt)\triangleq\rev{(N-M)\xi_m(\bt)/(M\psi(\bt))}$ is proportional to the ratio of the normalized information leakage to the normalized AN power received by Eve. \rev{The second term in~\eqref{eq:highsnr} is the rate loss due to eavesdropping, which does not grow with $\Ptot$, since the information leakage and the AN power received by Eve grow at the same rate. Hence, the high-SNR slope of the approximate ESSR is $M$ regardless of $\bt$, and the antenna positions affect only the constant terms through $\eta_m(\bt)$ and $\Xi_m(\bt)$. As the first term in~\eqref{eq:highsnr} does not depend on $\alpha$, the $\alpha$ that maximizes the approximate ESSR in the high-SNR regime minimizes the sum of the rate losses over the LUs. Since $1/\alpha$ and $\Xi_m(\bt)/(1-\alpha)$ are log-convex in $\alpha$, so is their sum~\cite{Boyd2004}. \rev{As a result}, the sum of the rate losses is strictly convex in $\alpha$, and setting its derivative to zero shows that its unique minimizer $\alpha^\star$ is the root of}
+\begin{equation}\label{eq:alphastar}
+\revon\sum_{m=1}^{M}\frac{\alpha^2\Xi_m(\bt)-(1-\alpha)^2}{1-\alpha+\alpha\Xi_m(\bt)}=0.
+\end{equation}
+\rev{The left-hand side of~\eqref{eq:alphastar} increases with $\alpha$ and with each $\Xi_m(\bt)$. Consequently, $\alpha^\star$ decreases as $\Xi_m(\bt)$ increases. In particular, if all the LUs have the same $\Xi_m(\bt)=\Xi$, then $\alpha^\star=1/(1+\sqrt{\Xi})$ in closed form. That is, the more information leaks to Eve relative to the AN power it receives, the more power should be allocated to the AN. By decreasing $c_m(\bt)$ and increasing $d(\bt)$, the MAs decrease $\Xi_m(\bt)$ and thus increase $\alpha^\star$, so that less power is required for the AN. Section~\ref{sec:sim_snr} confirms that $1-\alpha^\star$ predicts the AN power fraction $(N-M)q^\star/\Ptot$ obtained by~\eqref{eq:qsearch} in the high-SNR regime.}
 
 \subsection{Antenna Position Optimization for Given $\bp$ and $q$}\label{sec:position}
 
-With $\bp$ and $q$ fixed, (P3) reduces to maximizing $F(\bt)\triangleq F(\bt,\bp,q)$ subject to~\eqref{eq:P1region} and~\eqref{eq:P1dist}, which is referred to as (P3.2). With this slight abuse of notation, the arguments of $F$ hereafter indicate the variables being optimized, whereas the other variables are fixed at their latest values. Problem (P3.2) is challenging for two reasons. First, by~\eqref{eq:corrLU} and~\eqref{eq:corrEve}, $F(\bt)$ depends on each $\bt_n$ through \rev{the phases of the LoS correlations, each of which varies along $\ba_m-\ba_i$ with the period $\lambda/\|\ba_m-\ba_i\|$, $m\in\mathcal M\cup\{\mathrm e\}$, $i\in\mathcal M$. Hence}, $F(\bt)$ oscillates with each $\bt_n$ and can have many local maxima within $\mathcal C$. Second, the minimum-distance constraints are nonconvex. To reduce the problem dimension, we optimize the antenna positions in an element-wise manner as in~\cite{ZhengTCOM2025}, \rev{where} $\bt_n$ is updated with the other positions fixed, for $n=1,\ldots,N$ in turn. Accordingly, $F(\bt_n)$ denotes $F$ as a function of $\bt_n$, and the subproblem for the $n$-th MA is given by
+\rev{With $\bp$ and $q$ fixed, (P3) reduces to}
+\begin{equation}\label{eq:P32}
+\begin{aligned}
+\revon(\mathrm{P3.2}):\ \max_{\bt}\ \ & \revon F(\bt,\bp,q)\\
+\revon\mathrm{s.t.}\ \ & \revon\eqref{eq:P1region},\ \eqref{eq:P1dist}.
+\end{aligned}
+\end{equation}
+\rev{As in~\cite{ZhengTCOM2025}, we optimize $\bt_n$ with the other antenna positions fixed, for $n=1,\ldots,N$ in turn, which yields the subproblem}
 \begin{subequations}\label{eq:P32n0}
 \begin{align}
 (\mathrm{P3.2}.n):\ \max_{\bt_n}\ \ & F(\bt_n)\\
 \mathrm{s.t.}\ \ & \bt_n\in\mathcal C,\\
-& \|\bt_n-\bt_i\|\ge\Dmin,\ \forall i\in\mathcal N\setminus\{n\}.
+& \|\bt_n-\bt_i\|\ge\Dmin,\ \forall i\in\mathcal N\setminus\{n\},
 \end{align}
 \end{subequations}
-Although (P3.2.$n$) has only two real variables, the oscillation of $F(\bt_n)$ may cause a local method, such as the MM method in~\cite{ZhengTCOM2025}, to converge to a local maximum close to the current position. As a result, the AO iterations may be trapped at an inferior solution (see Section~\ref{sec:sim_acc}). To address this issue, we tackle (P3.2.$n$) in two stages: Stage~1 selects the best candidate position by a grid search over $\mathcal C$, and Stage~2 refines this position by the MM method. \rev{The following rank-one structure reduces the cost of both stages.}
+\rev{where $F(\bt_n)$ denotes $F(\bt,\bp,q)$ as a function of $\bt_n$. Since $F(\bt_n)$ oscillates with $\bt_n$ through the LoS correlations in~\eqref{eq:corrLU} and~\eqref{eq:corrEve}, it can have many local maxima within $\mathcal C$. As a result, a local method, such as the MM method in~\cite{ZhengTCOM2025}, may converge to a local maximum close to the current position, so that the AO iterations progress slowly (see Fig.~\ref{fig:conv}).} To address this issue, we tackle (P3.2.$n$) in two stages: Stage~1 selects the best candidate position by a grid search over $\mathcal C$, and Stage~2 refines this position by the MM method. \rev{Moreover, the following rank-one structure reduces the cost of both stages.}
 
-\textit{1) Rank-one structure:} Let $\bl_n(\bt_n)\in\mathbb C^{M\times1}$ denote the conjugate transpose of the $n$-th row of $\bL(\bt)$, whose $m$-th entry is $\sqrt{\kappa_m}\,e^{-j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}\ba_m}$. \rev{By~\eqref{eq:Phi} and the definition of $\bv(\bt)$, we have}
+Let $\bl_n(\bt_n)\in\mathbb C^{M\times1}$ denote the conjugate transpose of the $n$-th row of $\bL(\bt)$, whose $m$-th entry is $\sqrt{\kappa_m}\,e^{-j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}\ba_m}$. \rev{By~\eqref{eq:Phi} and the definition of $\bv(\bt)$, we have}
 \begin{align}
 \bPhi(\bt)&=\revon\sum_{i=1}^{N}\bl_i(\bt_i)\bl_i^{\mathrm H}(\bt_i)+N\bI_M\nonumber\\
 &=\bPhi_{-n}+\bl_n(\bt_n)\bl_n^{\mathrm H}(\bt_n),\label{eq:Phin}\\
@@ -516,61 +510,61 @@ Although (P3.2.$n$) has only two real variables, the oscillation of $F(\bt_n)$ m
 \end{equation}
 Given $\bPhi_{-n}^{-1}$ and $\bv_{-n}$, \eqref{eq:Phin}--\eqref{eq:sm} allow $\omega_m$, $c_m$, $d$, and thus $F(\bt_n)$ to be evaluated at a candidate position with only $\mathcal O(M^2)$ operations, compared with $\mathcal O(NM^2+M^3)$ operations for computing them from scratch.
 
-\textit{2) Stage 1 (grid search):} Let $\mathcal G\subset\mathcal C$ denote a uniform grid over $\mathcal C$, $\bt_n^{\mathrm{cur}}$ the current position of the $n$-th MA, and \rev{$\mathcal G_n\subseteq\mathcal G$} the set of grid points that are feasible for (P3.2.$n$). Using~\eqref{eq:sm}, we evaluate $F(\bt_n)$ at all candidates in $\mathcal G_n\cup\{\bt_n^{\mathrm{cur}}\}$ and obtain
+\textit{Stage 1 (grid search):} Let $\mathcal G\subset\mathcal C$ denote a uniform grid over $\mathcal C$, $\bt_n^{\mathrm{cur}}$ the current position of the $n$-th MA, and \rev{$\mathcal G_n\subseteq\mathcal G$} the set of grid points that are feasible for (P3.2.$n$). Using~\eqref{eq:sm}, we evaluate $F(\bt_n)$ at all candidates in $\mathcal G_n\cup\{\bt_n^{\mathrm{cur}}\}$ and obtain
 \begin{equation}\label{eq:gridsearch}
 \bt_n^{(0)}=\arg\max_{\bt_n\in\mathcal G_n\cup\{\bt_n^{\mathrm{cur}}\}}F(\bt_n),
 \end{equation}
-which requires \rev{$\mathcal O(|\mathcal G|(M^2+N))$ operations, including the feasibility check of the grid points}. If $\bt_n^{\mathrm{cur}}$ attains the maximum in~\eqref{eq:gridsearch}, \rev{we set} $\bt_n^{(0)}=\bt_n^{\mathrm{cur}}$. The grid spacing is set to a fraction of the shortest period of the above phases, which is at least $\lambda/2$ because $\|\ba_i\|\le1$.
+which requires \rev{$\mathcal O(|\mathcal G|(M^2+N))$ operations, including the feasibility check of the grid points}. If $\bt_n^{\mathrm{cur}}$ attains the maximum in~\eqref{eq:gridsearch}, \rev{we set} $\bt_n^{(0)}=\bt_n^{\mathrm{cur}}$. \rev{Since the phases in~\eqref{eq:corrLU} and~\eqref{eq:corrEve} vary with periods no shorter than $\lambda/2$ because $\|\ba_i\|\le1$, the grid spacing is set to a fraction of $\lambda/2$.}
 
-\rev{\textit{3) Gradient of $F(\bt_n)$:} The MM method in Stage~2 requires the gradient $\nabla_{\bt_n}F=[\partial F/\partial x_n,\ \partial F/\partial y_n]^{\mathrm T}$. Let $u_n\in\{x_n,y_n\}$ denote a coordinate of $\bt_n$, and let the dot denote the partial derivative with respect to $u_n$, so that $\dot F$ is the entry of $\nabla_{\bt_n}F$ associated with $u_n$. Since all the quantities are evaluated at the current antenna positions, their arguments are omitted in this part. By~\eqref{eq:Fm} and~\eqref{eq:etae}, the chain rule yields}
-\begin{align}
-\revon\dot F&\revon=\frac{1}{\ln2}\sum_{m=1}^{M}\bigg[\frac{p_m\dot\eta_m}{1+\eta_mp_m}-\frac{p_m\dot\eta_{\mathrm{e},m}}{1+\eta_{\mathrm{e},m}p_m}\bigg],\label{eq:dF}\\
-\revon\dot\eta_m&\revon=-\frac{\eta_m\dot\omega_m}{\omega_m},\nonumber\\
-\revon\dot\eta_{\mathrm{e},m}&\revon=\kappa_{\mathrm e}\eta_{\mathrm{e},m}\bigg(\frac{\dot c_m}{\xi_m}-\frac{q\dot d}{q\psi+\zeta_{\mathrm e}^{-1}}\bigg).\label{eq:deta}
-\end{align}
-\rev{It thus remains to obtain $\dot\omega_m$, $\dot c_m$, and $\dot d$. To this end, let $a_{m,u}$ and $a_{\mathrm{e},u}$ denote the entries of $\ba_m$ and $\ba_{\mathrm e}$ associated with $u_n$, and define $\bLam_u\triangleq\diag(a_{1,u},\ldots,a_{M,u})$. Since $\bPhi_{-n}$ and $\bv_{-n}$ do not depend on $\bt_n$, differentiating $\bl_n$, $\bv$ in~\eqref{eq:vn}, and $\bOm=\bPhi^{-1}$ with $\bPhi$ in~\eqref{eq:Phin} yields}
-\begin{align}
-\revon\dot{\bl}_n&\revon=-j\frac{2\pi}{\lambda}\bLam_u\bl_n,\label{eq:dl}\\
-\revon\dot{\bv}&\revon=j\frac{2\pi}{\lambda}\big(a_{\mathrm{e},u}\bI_M-\bLam_u\big)\bl_ne^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}\ba_{\mathrm e}},\label{eq:dv}\\
-\revon\dot{\bOm}&\revon=-\bOm\big(\dot{\bl}_n\bl_n^{\mathrm H}+\bl_n\dot{\bl}_n^{\mathrm H}\big)\bOm.\label{eq:dOm}
-\end{align}
-\rev{Let $\tau_m\triangleq[\bOm^2]_{m,m}$, $b\triangleq\bv^{\mathrm H}\bOm\bv$, and $\br\triangleq\bOm\bv$. Based on~\eqref{eq:dl}--\eqref{eq:dOm}, $\dot\omega_m$, $\dot\tau_m$, $\tr(\dot{\bOm})$, $\dot b$, and $\dot{\br}$ are given by}
-\begin{align}
-\revon\dot\omega_m&\revon=-2\RE\big\{[\bOm\dot{\bl}_n]_m[\bOm\bl_n]_m^*\big\},\label{eq:a1}\\
-\revon\dot\tau_m&\revon=-2\RE\big\{[\bOm^2\dot{\bl}_n]_m[\bOm\bl_n]_m^*\nonumber\\
-&\revon\qquad\quad+[\bOm^2\bl_n]_m[\bOm\dot{\bl}_n]_m^*\big\},\label{eq:a2}\\
-\revon\tr(\dot{\bOm})&\revon=-2\RE\big\{\bl_n^{\mathrm H}\bOm^2\dot{\bl}_n\big\},\label{eq:a3}\\
-\revon\dot b&\revon=2\RE\big\{\br^{\mathrm H}\dot{\bv}-(\br^{\mathrm H}\dot{\bl}_n)(\bl_n^{\mathrm H}\br)\big\},\label{eq:a6}\\
-\revon\dot{\br}&\revon=-\bOm\dot{\bl}_n\big(\bl_n^{\mathrm H}\br\big)-\bOm\bl_n\big(\dot{\bl}_n^{\mathrm H}\br\big)+\bOm\dot{\bv}.\label{eq:a4}
-\end{align}
-\rev{Finally, differentiating~\eqref{eq:cm} and~\eqref{eq:d} yields}
-\begin{align}
-\revon\dot c_m&\revon=\frac{2\RE\big\{[\br]_m^*[\dot{\br}]_m\big\}+N\dot\tau_m-c_m\dot\omega_m}{\omega_m},\label{eq:a5}\\
-\revon\dot d&\revon=-\frac{(N-M)\dot b+Nd\,\tr(\dot{\bOm})}{N-M+N\tr(\bOm)}.\label{eq:a7}
-\end{align}
-\rev{Substituting~\eqref{eq:a1}, \eqref{eq:a5}, and~\eqref{eq:a7} into~\eqref{eq:deta} and~\eqref{eq:dF} yields the gradient. Since all the quantities in~\eqref{eq:a1}--\eqref{eq:a7} follow from matrix-vector products with $\bOm$, which is obtained from $\bPhi_{-n}^{-1}$ by~\eqref{eq:sm}, the gradient requires only $\mathcal O(M^2)$ operations.}
-
-\textit{\rev{4)} Stage 2 (MM refinement):} Starting from $\bt_n^{(0)}$ in~\eqref{eq:gridsearch}, we refine the position by the MM method~\cite{Sun2017}, where $\bt_n^{(k)}$ denotes the position of the $n$-th MA in the $k$-th MM iteration. Because $F(\bt_n)$ is twice continuously differentiable and $\mathcal C$ is compact, $\nabla_{\bt_n}F$ is Lipschitz continuous over $\mathcal C$. By the descent lemma~\cite[Lemma~5.7]{Beck2017}, for any $\delta_n>0$ no smaller than this Lipschitz constant, the following quadratic function is a lower bound on $F(\bt_n)$ that is tight at $\bt_n^{(k)}$:
+\textit{Stage 2 (MM refinement):} Starting from $\bt_n^{(0)}$ in~\eqref{eq:gridsearch}, we refine the position by the MM method~\cite{Sun2017}, where $\bt_n^{(k)}$ denotes the position of the $n$-th MA in the $k$-th MM iteration. Because $F(\bt_n)$ is twice continuously differentiable and $\mathcal C$ is compact, $\nabla_{\bt_n}F$ is Lipschitz continuous over $\mathcal C$. By the descent lemma~\cite[Lemma~5.7]{Beck2017}, for any $\delta_n>0$ no smaller than this Lipschitz constant, the following quadratic function is a lower bound on $F(\bt_n)$ that is tight at $\bt_n^{(k)}$:
 \begin{align}
 F(\bt_n)\ge\hat F_n(\bt_n|\bt_n^{(k)})\triangleq\ &F(\bt_n^{(k)})+\nabla_{\bt_n}F(\bt_n^{(k)})^{\mathrm T}\big(\bt_n-\bt_n^{(k)}\big)\nonumber\\
 &-\frac{\delta_n}{2}\big\|\bt_n-\bt_n^{(k)}\big\|^2.\label{eq:surrogate}
 \end{align}
-For the minimum-distance constraints, since $\|\bt_n-\bt_i\|^2$ is convex with respect to $\bt_n$, replacing it with its first-order Taylor expansion at $\bt_n^{(k)}$~\cite{ZhengTCOM2025} yields the linear constraints
+\rev{where the gradient $\nabla_{\bt_n}F$ is derived in closed form at the end of this subsection. Since $\|\bt_n-\bt_i\|^2$ is convex w.r.t. $\bt_n$, its first-order Taylor expansion at $\bt_n^{(k)}$ is a global lower bound on it~\cite{ZhengTCOM2025}, which yields the linear constraints}
 \begin{equation}\label{eq:linc}
 \big(\bt_n^{(k)}-\bt_i\big)^{\mathrm T}\big(2\bt_n-\bt_n^{(k)}-\bt_i\big)\ge\Dmin^2,\quad\forall i\neq n.
 \end{equation}
-Since this expansion is a lower bound on $\|\bt_n-\bt_i\|^2$, the feasible set of~\eqref{eq:linc} is a convex subset of that of the minimum-distance constraints. Combining~\eqref{eq:surrogate} and~\eqref{eq:linc}, we update $\bt_n$ by solving
+\rev{whose feasible set is a convex subset of that of the minimum-distance constraints. Combining~\eqref{eq:surrogate} and~\eqref{eq:linc}, we update $\bt_n$ by solving}
 \begin{equation}\label{eq:P32n}
-\bt_n^{(k+1)}=\arg\max_{\bt_n}\ \hat F_n(\bt_n|\bt_n^{(k)})\quad\mathrm{s.t.}\ \bt_n\in\mathcal C,\ \eqref{eq:linc}.
+\revon\bt_n^{(k+1)}=\arg\max_{\bt_n\in\mathcal P_n^{(k)}}\ \hat F_n(\bt_n|\bt_n^{(k)}),
 \end{equation}
-Completing the square shows that~\eqref{eq:P32n} is equivalent to projecting $\bt_n^{(k)}+\nabla_{\bt_n}F(\bt_n^{(k)})/\delta_n$ onto the convex polygon defined by $\mathcal C$ and~\eqref{eq:linc}\rev{. If this point is feasible, it is the solution. Otherwise, the solution is the closest feasible point among its projections onto the $N+3$ constraint lines and the pairwise intersections of these lines.}
-
-\rev{A global bound on the Lipschitz constant of $\nabla_{\bt_n}F$ is generally loose and would lead to small MM steps. Therefore, $\delta_n$ is determined by backtracking~\cite{Beck2017}. Starting from $\max\{\delta_0,\delta_n^{\mathrm{pre}}/2\}$, where $\delta_0>0$ is a constant and $\delta_n^{\mathrm{pre}}$ is the previously accepted value, $\delta_n$ is doubled until the update in~\eqref{eq:P32n} satisfies $F(\bt_n^{(k+1)})\ge\hat F_n(\bt_n^{(k+1)}|\bt_n^{(k)})$, which holds once $\delta_n$ reaches the Lipschitz constant.} Since $\bt_n^{(k)}$ is feasible for~\eqref{eq:P32n}, the update satisfies
+\rev{where $\mathcal P_n^{(k)}\triangleq\{\bt_n\in\mathcal C\,|\,\eqref{eq:linc}\}$ is a convex polygon bounded by $N+3$ lines, namely, the four sides of $\mathcal C$ and the $N-1$ lines in~\eqref{eq:linc}. Completing the square in~\eqref{eq:surrogate} yields}
 \begin{align}
-\revon F(\bt_n^{(k+1)})&\revon\ge\hat F_n(\bt_n^{(k+1)}|\bt_n^{(k)})\nonumber\\
-&\revon\ge\hat F_n(\bt_n^{(k)}|\bt_n^{(k)})=F(\bt_n^{(k)}),\label{eq:mono}
+\revon\hat F_n(\bt_n|\bt_n^{(k)})&\revon=F(\bt_n^{(k)})+\frac{\|\nabla_{\bt_n}F(\bt_n^{(k)})\|^2}{2\delta_n}\nonumber\\
+&\revon\quad-\frac{\delta_n}{2}\big\|\bt_n-\tilde\bt_n^{(k)}\big\|^2,\label{eq:square}
 \end{align}
-where the first inequality is ensured by the backtracking. Moreover, $\bt_n^{(k+1)}$ is feasible for (P3.2.$n$) due to~\eqref{eq:linc}. The MM iterations are repeated until the increase of $F$ normalized by $\max\{1,|F|\}$ falls below a tolerance $\epsilon_{\mathrm{in}}$\rev{.}
+\rev{where $\tilde\bt_n^{(k)}\triangleq\bt_n^{(k)}+\nabla_{\bt_n}F(\bt_n^{(k)})/\delta_n$. Since only the last term in~\eqref{eq:square} depends on $\bt_n$, \eqref{eq:P32n} is equivalent to the Euclidean projection of $\tilde\bt_n^{(k)}$ onto $\mathcal P_n^{(k)}$. If $\tilde\bt_n^{(k)}\in\mathcal P_n^{(k)}$, this projection is $\tilde\bt_n^{(k)}$ itself. Otherwise, it lies on the boundary of $\mathcal P_n^{(k)}$, either in the interior of an edge, where it equals the projection of $\tilde\bt_n^{(k)}$ onto the line containing this edge, or at a vertex, which is the intersection of two of these lines. Therefore, $\bt_n^{(k+1)}$ is the feasible point closest to $\tilde\bt_n^{(k)}$ among its projections onto the $N+3$ lines and the pairwise intersections of these lines, all of which are given in closed form. This exact projection requires only $\mathcal O(N^3)$ operations, so that no general-purpose convex solver is needed.}
+
+\rev{To avoid the small steps caused by a loose global bound on the Lipschitz constant, $\delta_n$ is determined by backtracking~\cite{Beck2017}. Starting from $\max\{\delta_0,\delta_n^{\mathrm{pre}}/2\}$, where $\delta_0>0$ is a constant and $\delta_n^{\mathrm{pre}}$ is the previously accepted value, $\delta_n$ is doubled until $F(\bt_n^{(k+1)})\ge\hat F_n(\bt_n^{(k+1)}|\bt_n^{(k)})$, which holds once $\delta_n$ reaches the Lipschitz constant. Since $\bt_n^{(k)}\in\mathcal P_n^{(k)}$ and $\hat F_n$ is tight at $\bt_n^{(k)}$, the accepted update satisfies}
+\begin{equation}\label{eq:mono}
+\revon F(\bt_n^{(k+1)})\ge\hat F_n(\bt_n^{(k+1)}|\bt_n^{(k)})\ge F(\bt_n^{(k)}),
+\end{equation}
+\rev{and $\bt_n^{(k+1)}$ is feasible for (P3.2.$n$) by~\eqref{eq:linc}. The MM iterations stop when the normalized increase of $F$ falls below a tolerance $\epsilon_{\mathrm{in}}$.}
+
+\textit{\rev{Gradient of $F(\bt_n)$:}} \rev{The gradient in~\eqref{eq:surrogate} is $\nabla_{\bt_n}F=[\partial F/\partial x_n,\ \partial F/\partial y_n]^{\mathrm T}$. Let $u_n\in\{x_n,y_n\}$ denote a coordinate of $\bt_n$. Since all the quantities are evaluated at the current antenna positions, their arguments are omitted in this part. By~\eqref{eq:Fm} and~\eqref{eq:etae}, the chain rule yields}
+\begin{equation}\label{eq:dF}
+\revon\frac{\partial F}{\partial u_n}=\frac{1}{\ln2}\sum_{m=1}^{M}\bigg(\frac{p_m\,\partial\eta_m/\partial u_n}{1+\eta_mp_m}-\frac{p_m\,\partial\eta_{\mathrm{e},m}/\partial u_n}{1+\eta_{\mathrm{e},m}p_m}\bigg),
+\end{equation}
+\rev{where}
+\begin{align}
+\revon\frac{\partial\eta_m}{\partial u_n}&\revon=-\frac{\eta_m}{\omega_m}\frac{\partial\omega_m}{\partial u_n},\label{eq:deta1}\\
+\revon\frac{\partial\eta_{\mathrm{e},m}}{\partial u_n}&\revon=\kappa_{\mathrm e}\eta_{\mathrm{e},m}\bigg(\frac{1}{\xi_m}\frac{\partial c_m}{\partial u_n}-\frac{q}{q\psi+\zeta_{\mathrm e}^{-1}}\frac{\partial d}{\partial u_n}\bigg).\label{eq:deta}
+\end{align}
+\rev{To obtain $\partial\omega_m/\partial u_n$, $\partial c_m/\partial u_n$, and $\partial d/\partial u_n$, let $a_{m,u}$ and $a_{\mathrm{e},u}$ denote the entries of $\ba_m$ and $\ba_{\mathrm e}$ associated with $u_n$. Since $\bPhi_{-n}$ and $\bv_{-n}$ do not depend on $\bt_n$, differentiating $\bl_n$, $\bv$ in~\eqref{eq:vn}, and $\bOm=\bPhi^{-1}$ with $\bPhi$ in~\eqref{eq:Phin} yields}
+\begin{align}
+\revon\frac{\partial[\bl_n]_m}{\partial u_n}&\revon=-j\frac{2\pi}{\lambda}a_{m,u}[\bl_n]_m,\label{eq:dl}\\
+\revon\frac{\partial[\bv]_m}{\partial u_n}&\revon=j\frac{2\pi}{\lambda}(a_{\mathrm{e},u}-a_{m,u})[\bl_n]_me^{j\frac{2\pi}{\lambda}\bt_n^{\mathrm T}\ba_{\mathrm e}},\label{eq:dv}\\
+\revon\frac{\partial\bOm}{\partial u_n}&\revon=-\bOm\bigg(\frac{\partial\bl_n}{\partial u_n}\bl_n^{\mathrm H}+\bl_n\frac{\partial\bl_n^{\mathrm H}}{\partial u_n}\bigg)\bOm.\label{eq:dOm}
+\end{align}
+\rev{Finally, differentiating $\omega_m=[\bOm]_{m,m}$, \eqref{eq:cm}, and~\eqref{eq:d} yields $\partial\omega_m/\partial u_n=[\partial\bOm/\partial u_n]_{m,m}$,}
+\begin{align}
+\revon\frac{\partial c_m}{\partial u_n}&\revon=\frac{2}{\omega_m}\RE\Big\{[\bOm\bv]_m^*\big[(\partial\bOm/\partial u_n)\bv+\bOm\,\partial\bv/\partial u_n\big]_m\nonumber\\
+&\revon\quad+N\big[\bOm\,\partial\bOm/\partial u_n\big]_{m,m}\Big\}-\frac{c_m}{\omega_m}\frac{\partial\omega_m}{\partial u_n},\label{eq:a5}\\
+\revon\frac{\partial d}{\partial u_n}&\revon=-\frac{N-M}{N-M+N\tr(\bOm)}\Big(2\RE\big\{\bv^{\mathrm H}\bOm\,\partial\bv/\partial u_n\big\}\nonumber\\
+&\revon\quad+\bv^{\mathrm H}(\partial\bOm/\partial u_n)\bv\Big)-\frac{Nd\,\tr(\partial\bOm/\partial u_n)}{N-M+N\tr(\bOm)}.\label{eq:a7}
+\end{align}
+\rev{Substituting these derivatives into~\eqref{eq:deta1} and~\eqref{eq:deta}, and then into~\eqref{eq:dF}, yields $\nabla_{\bt_n}F$. Since $\partial\bOm/\partial u_n$ in~\eqref{eq:dOm} has rank at most two, all the quantities in~\eqref{eq:deta1}--\eqref{eq:a7} follow from matrix--vector products with $\bOm$, so that the gradient requires only $\mathcal O(M^2)$ operations.}
 
 \subsection{Overall Algorithm, Convergence, and Complexity}\label{sec:overall}
 
@@ -580,7 +574,7 @@ where the first inequality is ensured by the backtracking. Moreover, $\bt_n^{(k+
 \Require \rev{Statistical CSI, $\Ptot$, $\mathcal C$, $\Dmin$, $Q$, $\mathcal G$, $\delta_0$, $\epsilon_{\mathrm{in}}$, and $\epsilon$.}
 \Ensure $\bt^\star$, $\bp^\star$, and $q^\star$.
 \State Initialize feasible positions $\bt$.
-\State Obtain $(\bp,q)$ by Algorithm~\ref{alg:power}.
+\State Obtain $(\bp,q)$ by solving \rev{(P3.1)}.
 \Repeat
   \For{$n=1$ to $N$}
     \State Compute $\bPhi_{-n}^{-1}$ and $\bv_{-n}$.
@@ -590,7 +584,7 @@ where the first inequality is ensured by the backtracking. Moreover, $\bt_n^{(k+
     \Until{\rev{the normalized increase of $F$ is below $\epsilon_{\mathrm{in}}$}}
     \State Set $\bt_n\leftarrow\bt_n^{(k)}$.
   \EndFor
-  \State Obtain $(\bp',q')$ by Algorithm~\ref{alg:power} for the updated $\bt$.
+  \State Obtain $(\bp',q')$ by solving \rev{(P3.1)} for the updated $\bt$.
   \State Set $(\bp,q)\leftarrow(\bp',q')$ if $F(\bt,\bp',q')\ge F(\bt,\bp,q)$.
 \Until{\rev{the normalized increase of $F$ is below $\epsilon$}}
 \end{algorithmic}
@@ -602,7 +596,7 @@ Algorithm~\ref{alg:ao} summarizes the overall AO algorithm for (P3). It terminat
 
 \textit{Initialization:} As (P3) is nonconvex, Algorithm~\ref{alg:ao} is run from several initializations, e.g., the positions of the FPA array and random feasible positions, and the best solution is retained. The grid search in Stage~1 further weakens the dependence on the initial positions, since each MA can move to any feasible grid point in every iteration.
 
-\textit{Complexity:} In each AO iteration, forming $\bPhi$ and $\bOm$ requires $\mathcal O(NM^2+M^3)$ operations. For each MA, $\bPhi_{-n}^{-1}$ is obtained from $\bOm$ by a rank-one update. Stage~1 requires $\mathcal O(|\mathcal G|(M^2+N))$ operations. In Stage~2, the gradient in~\eqref{eq:dF} and each evaluation of $F$ require $\mathcal O(M^2)$ operations based on~\eqref{eq:sm}, and solving~\eqref{eq:P32n} by enumeration requires $\mathcal O(N^3)$ operations. Algorithm~\ref{alg:power} requires $\mathcal O(QN_{\mathrm b}M)$ operations, where $N_{\mathrm b}$ is the number of bisection iterations. \rev{For a fine grid $\mathcal G$, the position updates dominate, and the complexity of Algorithm~\ref{alg:ao} per initialization is given by}
+\textit{Complexity:} In each AO iteration, forming $\bPhi$ and $\bOm$ requires $\mathcal O(NM^2+M^3)$ operations. For each MA, $\bPhi_{-n}^{-1}$ is obtained from $\bOm$ by a rank-one update. Stage~1 requires $\mathcal O(|\mathcal G|(M^2+N))$ operations. In Stage~2, the gradient in~\eqref{eq:dF} and each evaluation of $F$ require $\mathcal O(M^2)$ operations based on~\eqref{eq:sm}, and solving~\eqref{eq:P32n} by enumeration requires $\mathcal O(N^3)$ operations. \rev{Solving (P3.1)} requires $\mathcal O(QN_{\mathrm b}M)$ operations, where $N_{\mathrm b}$ is the number of bisection iterations. \rev{For a fine grid $\mathcal G$, the position updates dominate, and the complexity of Algorithm~\ref{alg:ao} per initialization is given by}
 \begin{equation}\label{eq:cplx}
 \revon\mathcal O\big(\NAO N\big(|\mathcal G|(M^2+N)+\NMM N_{\delta}(M^2+N^3)\big)\big),
 \end{equation}
@@ -632,11 +626,11 @@ In this section, we evaluate the convergence of Algorithm~\ref{alg:ao} and the a
 
 Unless otherwise specified, we set $N=8$, $M=3$, $A=4\lambda$, $\Dmin=\lambda/2$, $\kappa_m=\kappa_{\mathrm e}=10$~dB, $\beta_m=\beta_{\mathrm e}=1$, and $\sigma_m^2=\sigma_{\mathrm e}^2=\sigma^2$, so that $\Ptot/\sigma^2$ denotes the transmit SNR, which is set to $20$~dB. The elevation and azimuth AoDs of the LUs are independently and uniformly distributed within $[-\pi/3,\pi/3]$. As in~\cite{ChenArxiv2026}, we consider the challenging case discussed in Section~\ref{sec:intro}, where Eve is located in a direction close to that of LU~$1$. The AoDs of Eve are $\theta_{\mathrm e}=\theta_1+0.1\cos\rev{\phi_0}$ and $\phi_{\mathrm e}=\phi_1+0.1\sin\rev{\phi_0}$ in radians, where \rev{$\phi_0$} is uniformly distributed over $[0,2\pi)$\rev{, so that} they deviate from those of LU~$1$ by $0.1$~rad in the elevation--azimuth plane. For this offset, the normalized LoS correlation $\rho_1(\bt)$ of the FPA exceeds $0.94$, so that Eve lies well within the main lobe of the beam steered toward LU~$1$.
 
-For Algorithm~\ref{alg:ao}, \rev{the grid spacing in Stage~1 is $\lambda/10$, since a finer grid yields a negligible ESSR improvement. The remaining parameters are $\delta_0=1$, $\epsilon_{\mathrm{in}}=10^{-6}$, $\epsilon=10^{-4}$, $Q=41$, and $N_{\mathrm b}=60$.} Algorithm~\ref{alg:ao} is initialized with a $2\times(N/2)$ \rev{uniform planar array (UPA)} with $\lambda/2$ spacing and with two sets of random feasible positions, and the best solution is selected, with the UPA solution retained in case of a tie.
+For Algorithm~\ref{alg:ao}, \rev{the grid spacing in Stage~1 is $\lambda/10$, since a finer grid yields a negligible ESSR improvement. The remaining parameters are $\delta_0=1$, $\epsilon_{\mathrm{in}}=10^{-6}$, $\epsilon=10^{-4}$, $Q=41$, and $N_{\mathrm b}=60$\rev{, where the grid search for~\eqref{eq:qsearch} is refined around its best grid point}.} Algorithm~\ref{alg:ao} is initialized with a $2\times(N/2)$ \rev{uniform planar array (UPA)} with $\lambda/2$ spacing and with two sets of random feasible positions, and the best solution is selected, with the UPA solution retained in case of a tie.
 
 \rev{All the} results are averaged over $100$ random AoD realizations, which are \rev{common to} all the schemes. \rev{While the closed-form approximations are used only for the design, the ergodic rates achieved by each design are evaluated by Monte Carlo simulations with the exact SINRs (e.g., \eqref{eq:snr} and~\eqref{eq:sinre} for the isotropic AN) over $10^3$ channel realizations for each AoD realization.}
 
-\rev{The proposed design, which is obtained by Algorithm~\ref{alg:ao} and labeled ``Proposed'' in the figures, is compared with the following benchmark schemes. The first three schemes optimize the power allocation by Algorithm~\ref{alg:power} but differ in the antenna positions or the AN direction:}
+\rev{The proposed design, which is obtained by Algorithm~\ref{alg:ao} and labeled ``Proposed'' in the figures, is compared with the following benchmark schemes. The first three schemes optimize the power allocation \rev{as in Section~\ref{sec:power}} but differ in the antenna positions or the AN direction:}
 \begin{itemize}
 \item \textit{Rate-oriented MA:} The antenna positions are optimized to maximize the approximate ergodic sum rate of the LUs \rev{in~\eqref{eq:Rm} with $p_m=\Ptot/M$}, without considering Eve~\cite{ZhengTCOM2025}. For a fair comparison, this problem is tackled by the position update in Section~\ref{sec:position} with the same initializations. This benchmark exploits only the decorrelation among the LUs in Section~\ref{sec:insight}.
 \item \textit{FPA:} The BS adopts the $2\times(N/2)$ UPA with $\lambda/2$ spacing.
@@ -658,13 +652,13 @@ For Algorithm~\ref{alg:ao}, \rev{the grid spacing in Stage~1 is $\lambda/10$, si
 \label{fig:snr}
 \end{figure*}
 
-\textit{1) Convergence of Algorithm~\ref{alg:ao}:} Fig.~\ref{fig:conv} shows the objective value of (P3) versus the number of iterations of Algorithm~\ref{alg:ao}, which is run without the stopping criterion. In all the settings, the average objective value increases monotonically\rev{, attains most of its increase within three iterations, and converges within about $15$ iterations}. This fast convergence results from the grid search in Stage~1, which moves each MA directly to the best feasible grid point instead of letting it traverse the movable region through local updates. With the MM updates only, the objective value increases much more slowly and remains lower \rev{at both SNRs}, because the MAs are trapped in the local maxima near their initial positions. \rev{These results confirm that the grid search in Stage~1 is essential for escaping the local maxima of $F$.}
+\textit{1) Convergence of Algorithm~\ref{alg:ao}:} Fig.~\ref{fig:conv} shows the objective value of (P3) versus the number of iterations of Algorithm~\ref{alg:ao}, which is run without the stopping criterion. In all the settings, the average objective value increases monotonically\rev{, attains most of its increase within three iterations, and converges within about $15$ iterations}. This fast convergence results from the grid search in Stage~1, which moves each MA directly to the best feasible grid point instead of letting it traverse the movable region through local updates. With the MM updates only, the objective value increases much more slowly and remains lower \rev{at both SNRs}, because \rev{each MM update moves an MA only to a local maximum near its current position. These results confirm that the grid search in Stage~1 is essential for fast convergence.}
 
 For comparison, we replace the quadratic surrogate in~\eqref{eq:surrogate} by that in~\cite{ZhengTCOM2025}, which bounds the LU terms with a closed-form curvature. The Eve terms are bounded by a quadratic with their largest curvature over $\mathcal C$, as estimated numerically on a fine grid. With the same Stage~1, this surrogate attains \rev{almost the same average objective value as} Algorithm~\ref{alg:ao} over the $100$ AoD realizations. However, the median of its curvature is about $12$ times that of the $\delta_n$ accepted by the backtracking, so that Stage~2 requires $2.6$ times as many MM iterations. Moreover, each of these iterations solves a convex problem numerically instead of using the exact projection in~\eqref{eq:P32n}.
 
 \textit{2) Accuracy of the approximations:} Fig.~\ref{fig:acc} \rev{compares the ergodic sum rates of the LUs and Eve achieved by the designs of Algorithm~\ref{alg:ao} with their approximations by~\eqref{eq:Rm} and~\eqref{eq:Re}. For Eve, \eqref{eq:Re} agrees with the Monte Carlo results within maximum absolute errors of $0.052$ and $0.013$~bps/Hz in Figs.~\ref{fig:acc}(a) and~\ref{fig:acc}(b), respectively, which confirms its accuracy at the optimized antenna positions. For the LUs, \eqref{eq:Rm} underestimates the ergodic sum rate, and the gap grows with the Rician factor toward the limit $M\log_2(N/(N-M))=2.03$~bps/Hz predicted in Section~\ref{sec:lu}, e.g., to $1.99$~bps/Hz for $\kappa=20$~dB in Fig.~\ref{fig:acc}(b). Since the ESSR is the difference between these sum rates, the approximate ESSR $\sum_{m=1}^M\hat R_m^{\mathrm{sec}}$ is lower than the actual ESSR in all tested cases, e.g., $18.98$ versus $20.75$~bps/Hz at $20$~dB. However, this gap hardly depends on the antenna positions, since the error of~\eqref{eq:Rm} approaches a constant independent of $\bt$. At $20$~dB, it varies by less than $0.2$~bps/Hz across the schemes with isotropic AN in Fig.~\ref{fig:snr}(a), which is much smaller than the ESSR gains of the proposed design. \rev{As a result}, the approximation preserves the ranking of these designs at $20$~dB.}
 
-For the FPA with \rev{steered} AN, the gap reduces to $1.11$~bps/Hz, because \rev{the approximation of its wiretap rates in Section~\ref{sec:sim_setup} underestimates their sum} ($2.18$ versus $2.63$~bps/Hz). This underestimation arises because the AN power received by Eve concentrates less around its mean when the AN occupies a single dimension. Nevertheless, the AN power of Algorithm~\ref{alg:power} is near-optimal for this benchmark, since \rev{optimizing the AN power fraction by a grid search over the Monte Carlo ESSR increases its ESSR only marginally}. Over all the SNRs in Fig.~\ref{fig:snr}(a), the approximate and actual rankings of the designs coincide, except for the two FPA schemes at $0$~dB, whose actual ESSRs differ by $0.01$~bps/Hz. \rev{Therefore}, the approximation remains a suitable design objective.
+For the FPA with \rev{steered} AN, the gap reduces to $1.11$~bps/Hz, because \rev{the approximation of its wiretap rates in Section~\ref{sec:sim_setup} underestimates their sum} ($2.18$ versus $2.63$~bps/Hz). This underestimation arises because the AN power received by Eve concentrates less around its mean when the AN occupies a single dimension. Nevertheless, the AN power \rev{obtained by~\eqref{eq:qsearch}} is near-optimal for this benchmark, since \rev{optimizing the AN power fraction by a grid search over the Monte Carlo ESSR increases its ESSR only marginally}. Over all the SNRs in Fig.~\ref{fig:snr}(a), the approximate and actual rankings of the designs coincide, except for the two FPA schemes at $0$~dB, whose actual ESSRs differ by $0.01$~bps/Hz. \rev{Therefore}, the approximation remains a suitable design objective.
 
 \subsection{Secrecy Performance Versus Transmit SNR}\label{sec:sim_snr}
 
@@ -672,7 +666,7 @@ For the FPA with \rev{steered} AN, the gap reduces to $1.11$~bps/Hz, because \re
 \centering
 \subfloat[]{\includegraphics[width=\columnwidth]{fig6a_essr_power_eq}\label{fig:power_eq}}\hfil
 \subfloat[]{\includegraphics[width=\columnwidth]{fig6b_essr_power_noan}\label{fig:power_noan}}
-\caption{ESSR versus the transmit SNR $\Ptot/\sigma^2$ for the MAs and the FPA (a) with the power allocation of Algorithm~\ref{alg:power} or with equal power $p_m=q=\Ptot/N$ and (b) with or without AN ($q=0$).}
+\caption{ESSR versus the transmit SNR $\Ptot/\sigma^2$ for the MAs and the FPA (a) with the power allocation \rev{in Section~\ref{sec:power}} or with equal power $p_m=q=\Ptot/N$ and (b) with or without AN ($q=0$).}
 \label{fig:power}
 \end{figure*}
 
@@ -684,7 +678,7 @@ For the FPA with \rev{steered} AN, the gap reduces to $1.11$~bps/Hz, because \re
 \label{fig:region}
 \end{figure*}
 
-Fig.~\ref{fig:snr}(a) shows that the proposed design achieves the highest ESSR over the entire SNR range, e.g., $14.8\%$, $19.1\%$, and $31.1\%$ higher than those of the rate-oriented MA, the FPA with \rev{steered} AN, and the FPA at $20$~dB, respectively. Although the rate-oriented MA exploits the same movable region, its gain over the FPA is less than half of that of the proposed design for $\Ptot/\sigma^2\ge5$~dB. \rev{This is because} its positions are optimized only to decorrelate the LUs, whereas the proposed positions also exploit the two Eve-related mechanisms in Section~\ref{sec:insight}. At $20$~dB, the proposed positions reduce the normalized LoS correlation $\rho_1(\bt)$, averaged over the AoD realizations, from $0.98$ for the FPA to $0.52$. As a result, the normalized information leakage $\xi_1(\bt)$ of LU~$1$ decreases from $54.5$ to $24.7$, and the normalized AN power $\psi(\bt)$ received by Eve increases from $13.3$ to $58.3$. In contrast, the rate-oriented MA yields $\rho_1(\bt)=0.83$, $\xi_1(\bt)=53.4$, and $\psi(\bt)=25.6$\rev{. Its positions thus barely reduce the leakage, although they increase the AN power received by Eve as a by-product of decorrelating the LUs.} At high SNR, the absolute ESSR gains of the proposed design approach constants, since the antenna positions improve the constant term rather than the slope of the ESSR (see Section~\ref{sec:insight}).
+Fig.~\ref{fig:snr}(a) shows that the proposed design achieves the highest ESSR over the entire SNR range, e.g., $14.8\%$, $19.1\%$, and $31.1\%$ higher than those of the rate-oriented MA, the FPA with \rev{steered} AN, and the FPA at $20$~dB, respectively. Although the rate-oriented MA exploits the same movable region, its gain over the FPA is less than half of that of the proposed design for $\Ptot/\sigma^2\ge5$~dB. \rev{This is because} its positions are optimized only to decorrelate the LUs, whereas the proposed positions also exploit the two Eve-related mechanisms in Section~\ref{sec:insight}. At $20$~dB, the proposed positions reduce the normalized LoS correlation $\rho_1(\bt)$, averaged over the AoD realizations, from $0.98$ for the FPA to $0.52$. As a result, the normalized information leakage $\xi_1(\bt)$ of LU~$1$ decreases from $54.5$ to $24.7$, and the normalized AN power $\psi(\bt)$ received by Eve increases from $13.3$ to $58.3$. In contrast, the rate-oriented MA yields $\rho_1(\bt)=0.83$, $\xi_1(\bt)=53.4$, and $\psi(\bt)=25.6$\rev{. Its positions thus barely reduce the leakage, although they increase the AN power received by Eve as a by-product of decorrelating the LUs.} At high SNR, the absolute ESSR gains of the proposed design approach constants, since the antenna positions improve the constant term rather than the slope of the ESSR (see Section~\rev{\ref{sec:power}}).
 
 For the FPA, the \rev{steered} AN increases the normalized AN power received by Eve to $46.4$, which is still lower than that of the proposed design. The reason is that the LoS component of Eve is nearly parallel to that of LU~$1$ and thus nearly orthogonal to the null space of $\bH^{\mathrm H}(\bt)$. Since the AN cannot reduce the information leakage, $\xi_1(\bt)$ remains $54.5$. Consequently, the FPA with \rev{steered} AN improves the ESSR of the FPA \rev{but} remains below both MA designs over the entire SNR range.
 

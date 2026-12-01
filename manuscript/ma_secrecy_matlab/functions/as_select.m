@@ -3,7 +3,7 @@ function [T, best, sel] = as_select(sc, prm, Tc)
 %   antennas of a lambda/2-spaced UPA (prm.asRows x prm.asCols, e.g., 4 x 4 for N = 8)
 %   are selected to maximize the approximate ESSR (P3), where every subset is ranked using
 %   secrecy water-filling at prm.asGrid uniformly spaced q values (21 by default, see
-%   as_metric.m). Only the selected subset is refined by power_opt.m (Algorithm 1).
+%   as_metric.m). Only the selected subset is refined by power_opt.m (Sec. IV-A power allocation).
 %   The optional Tc (K x 2) overrides the candidate positions (e.g., a UPA spanning C).
 %
 %   Search: the swap search (as_swap.m) for all N, as in all figures of main.tex

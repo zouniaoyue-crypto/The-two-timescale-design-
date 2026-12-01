@@ -1,8 +1,8 @@
 function res = extra_pa_hetero(prm, spread)
 %EXTRA_PA_HETERO  Supplementary result (former Section V-G, removed from main.tex in rev-7):
 %   benefit of the long-term power allocation (PA), no figure. ESSR (Monte Carlo) versus P_tot/sigma^2 for three
-%   PAs, with the MA positions optimized by Algorithm 2 for each PA:
-%     'MA_full' : proposed PA, per-user secrecy water-filling + optimized q (Algorithm 1)
+%   PAs, with the MA positions optimized by Algorithm 1 for each PA:
+%     'MA_full' : proposed PA, per-user secrecy water-filling + optimized q (Sec. IV-A power allocation)
 %     'MA_EPA'  : equal user power, power-splitting factor alpha optimized (1-D search)
 %     'MA_fix'  : equal user power, fixed alpha = prm.alphaFix (no power optimization)
 %   For the equal-power schemes, the objective is the sum of [.]^+ terms, since an LU

@@ -4,7 +4,7 @@ function check_implementation()
 %      and for a subset of LUs (used by the equal-power benchmarks), and the rank-one
 %      evaluation of F over candidate positions (objective_F_n) versus objective_F;
 %   2) secrecy water-filling (Proposition 2): KKT conditions and power budget;
-%   3) monotonic convergence of Algorithm 2;
+%   3) monotonic convergence of Algorithm 1;
 %   4) closed-form rates (main.tex eq:Rm, eq:Re) versus Monte Carlo.
 
 here = fileparts(mfilename('fullpath'));
@@ -61,9 +61,9 @@ fprintf('2) water-filling: power used %.6f of %.6f; spread of df/dp over active 
         (max(fprime(act)) - min(fprime(act)))/nu);
 fprintf('   inactive LUs satisfy df/dp(0) <= nu: %d\n', all((eta(~act) - th(~act))/log(2) <= nu*(1 + 1e-6)));
 
-% ---- 3) monotonic convergence of Algorithm 2 (and of the equal-power variants) ----
+% ---- 3) monotonic convergence of Algorithm 1 (and of the equal-power variants) ----
 [To, po, qo, hist] = ao_optimize(sc, T, prm, 'full');
-fprintf('3) Algorithm 2: %d iterations, objective %.4f -> %.4f, monotone: %d\n', ...
+fprintf('3) Algorithm 1: %d iterations, objective %.4f -> %.4f, monotone: %d\n', ...
         numel(hist) - 1, hist(1), hist(end), all(diff(hist) >= -1e-9));
 modes = {'epa', 'fix'};
 for i = 1:2
