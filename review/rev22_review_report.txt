@@ -1,0 +1,770 @@
+================================================================================
+全文审阅报告（rev-22）
+稿件：Two-Timescale Secure Transmission for Movable Antenna-Enabled Multiuser
+      Downlink With Statistical Eavesdropper CSI（IEEE TCOM 草稿）
+审阅对象：manuscript/main.tex 与 main_preview.pdf（rev-21 修订后版本，commit ba376aa，14 页）
+审阅日期：2026-12-02
+================================================================================
+
+【审阅依据】
+1. 作者 rev-14～rev-21 批注体现的审阅风格，重点包括：
+   - 句子是否过载；连接词是否符合逻辑（如 because…due to 嵌套）；
+   - 是否有自造词或口语化表达；是否有防御性或冗余细节；
+   - 结果是否缺少图支撑（“无图支撑的结论不符合 IEEE 要求”）；
+   - 是否堆砌数字；符号是否省略自变量或一词多义（如 u_n、N_AO、“only F?”）；
+   - 公式是否一行居中、标点是否作为句子的一部分。
+2. 导师的核心要求：全文围绕问题求解逻辑组织，即
+   研究动机 → 痛点提炼 → 问题建模 → 难点分析 → 算法设计 → 仿真指标验证。
+3. 已保存的写作 Skill：
+   - ieee-wireless-writing（评审模式）；
+   - ieee-wireless-abstract-intro（导师风格：摘要、引言、难点陈述、算法描述）；
+   - ieee-modeling-derivation-guidelines（每一步写明“为何做、变成什么、是否精确”）。
+4. CLAUDE.md 的写作与数学风格规则：
+   - 符号先定义后使用、一符一义；
+   - 显示公式带标点；
+   - 避免绝对词与空洞修饰。
+
+【使用说明】
+1. 条目严格按稿件章节排列，同一节内按出现顺序排列。
+   - 第 0 部分为总体评价，不含需确认的条目。
+   - 第九部分汇总跨章节问题。
+   - 第十部分只列出延续的待决事项，不作为新条目。
+2. 每条格式如下：
+     【编号】位置：PDF 页码、栏与上/中/下；式号；main.tex 行号
+     原文：英文原句（数学式改写为可读的纯文本）
+     问题：问题说明
+     建议：可直接替换的英文改写或修改方案
+     优先级：高 / 中 / 低；类别：写作 / 逻辑 / 数学 / 符号 / 图表 / 结果讨论 / 一致性
+   优先级含义如下。
+     高：硬伤，投稿前必须修改。
+     中：影响问题求解主线、论证完整性或术语一致性，建议修改。
+     低：措辞润色或可选优化（标注“可选”者可不改）。
+3. 已逐条核对 ISSUES.md 中作者在 rev-14～rev-21 的决定。
+   - 作者已删除或否决的内容不再提出，例如：
+     - 引理 1 的保留（I472）；
+     - 摘要结尾不加结论（A-04）；
+     - 基准条目不写用途句（F39、F42）；
+     - Initialization 段删除（F18）；
+     - 梯度推导留在正文（rev-17）。
+   - 与既往决定相关的条目均已注明。
+4. 条目依次对应 review/ISSUES.md 中的 I630–I685（状态均为 open），确认结果将同步记入该表。
+5. 本报告只提出问题与建议，未改动稿件。
+   - 请逐条批注“同意 / 修改后同意 / 不同意”。
+   - 确认后统一实施，并按红色标注规则标出全部改动。
+   - 涉及重绘图的条目（V-11、V-12）只改图例或坐标轴文字，不重跑仿真。
+   - 涉及新增仿真的条目（V-13）需您决定。
+
+
+================================================================================
+第 0 部分  通读总体评价
+================================================================================
+
+0.1 问题求解逻辑链（通读结论）
+主线已经比较紧凑。逐环节结论如下。
+  (1) 动机与痛点（引言）：
+      - FPA 在 Eve 与 LU 方向接近、LoS 占优时可分性受限 → MA 可增强可分性；
+      - 基于瞬时 CSI 的 MA 设计开销大、CSI 易过时；
+      - 两时间尺度 MA 设计不考虑窃听，FAS 只能选端口；
+      - 结论：空白成立。
+      薄弱处有两点。
+      - “既有两时间尺度近似只含用户间相关”这一关键痛点没有点透：没有说明它为何对安全设计构成障碍（I-02）。
+      - 与最接近工作 [23] 的差异只写了端口离散（I-03）。
+  (2) 建模与难点（第 II 节）：模型完整，协议与引言痛点形成闭环。
+      不足之处：
+      - 协议与 Fig. 2 漏掉了“长期功率也在帧级确定”（II-03）；
+      - 难点陈述没有交代非凹的来源，也没有提最小间距约束非凸；
+      - 路线图只指向第 III 节（II-04）。
+  (3) 化简与近似（第 III 节）：链条为 ZF+零空间 AN → (P2) → LU/Eve 速率近似 → 机理 → (P3)，主线清楚。
+      薄弱处有两点。
+      - ZF+零空间 AN 的引入没有回应第 II-C 节的难点，显得“为方法而方法”（III-01）。
+      - E{P⊥} 的 χ 近似写成“假设”，缺少依据（III-05）。审稿人最可能在这一步质疑。
+  (4) 算法（第 IV 节）：功率闭式解、两阶段位置更新、精确投影、收敛与复杂度都齐全。
+      不足之处：
+      - 有两处显示公式标点错误（IV-08，硬伤）；
+      - 功率“仅在不变差时接受”的前提没有交代（IV-10）。
+  (5) 仿真（第 V 节）：收敛、近似精度、主比较、功率与 AN 的消融、参数影响，层次完整。
+      不足之处：
+      - rev-21 删除数值后，个别机理句成了“图中看不到的经验论断”（V-05、V-06）；
+      - Fig. 8(b) 中所提方案随 κ_e 上升的机理没有讲透（V-09）。
+  (6) 闭环：贡献 3 的“位置与长期功率互补”在结论中缺失（C-02）。
+      另一个审稿风险是没有与瞬时 CSI 设计对比（V-13，可选）。
+
+0.2 问题统计（共 56 条）
+  - 按优先级：高 1 条，中 16 条，低 39 条（其中标注“可选”者 8 条）。
+  - 按章节：
+    - 摘要 4；引言 6；第 II 节 5；第 III 节 9；第 IV 节 10；
+    - 第 V 节 13；结论 2；附录与参考文献 2；跨章节 5。
+
+0.3 建议优先处理的条目
+  - IV-08：(47)、(48) 句号后接小写 where/whose，标点硬伤。
+  - II-04：难点陈述与路线图。
+  - III-01：ZF+零空间 AN 的动机。
+  - III-05：χ 近似的依据。
+  - I-02、I-03：痛点与最接近工作。
+  - IV-10：功率接受准则的前提。
+  - V-05、V-09：机理论断的支撑与深度。
+  - C-02：结论闭环。
+  - A-01、A-03 与 G-04：摘要因果与全文术语统一。
+
+
+================================================================================
+一、摘要（Abstract）
+================================================================================
+
+【A-01】位置：p.1 左栏上；main.tex:65
+原文：To solve this nonconvex problem, we first derive closed-form approximations of the ergodic rates of
+      the LUs and Eve, which reveal that, besides decorrelating the LUs, the MAs can reduce the
+      confidential signal power received by Eve and increase the AN power that it receives, even for a
+      single LU.
+问题：
+  (1) 因果错位：闭式近似解决的是“目标为遍历速率、没有闭式表达”的随机性难点，而不是“非凸”（第 II-C 节已写明 (P1) 是 nonconvex stochastic problem）。这一步真正产生的结果是“得到确定性近似问题”，但句中没有写出。
+  (2) 全句 50 词，求解步骤（主句）被描述机理发现的长从句压住。
+建议：拆为两句（摘要约增加 10 词，仍在 200 词以内）：
+      “To solve this stochastic nonconvex problem, we first derive closed-form approximations of the
+      ergodic rates of the LUs and Eve, which yield a deterministic approximate problem. These
+      approximations also reveal that, besides decorrelating the LUs, the MAs can reduce the information
+      leakage to Eve and increase the AN power that it receives, even for a single LU.”
+优先级：中；类别：逻辑/写作
+
+【A-02】位置：p.1 左栏上；main.tex:65
+原文：..., where zero-forcing (ZF) beamforming with null-space artificial noise (AN) is adapted to ...
+问题：按 Skill 规则，缩写只有在摘要中再次使用时才需要定义；ZF 在摘要中只出现一次。
+建议：删去 “(ZF)”。引言中已重新定义。
+优先级：低；类别：写作
+
+【A-03】位置：p.1 左栏中；main.tex:65（与 I-05、结论、G-04 联动）
+原文：the MAs can reduce the confidential signal power received by Eve and increase the AN power that it
+      receives
+问题：同一机理在全文有三种说法，审稿人会误以为是不同概念：
+  - 摘要：“confidential signal power received by Eve”；
+  - 贡献 1：“suppress eavesdropping”；
+  - (29) 的定义与结论：“information leakage”。
+建议：全文统一为 “information leakage”。本句并入 A-01 的改写。
+优先级：中；类别：一致性
+
+【A-04】位置：p.1 左栏中；main.tex:65
+原文：Then, an alternating optimization algorithm is developed to maximize the approximate ESSR. In this
+      algorithm, the power allocation is obtained by secrecy water-filling and a one-dimensional search
+      over the AN power, and each antenna position is updated by a grid search followed by
+      minorization–maximization.
+问题：
+  (1) 只列手段，没有写算法的保证（目标值收敛）。导师要求“state what the algorithm achieves”。
+  (2) “…, and each …” 构成 and 链，两个子问题的分工不突出。
+建议：
+  - “Then, an alternating optimization algorithm with guaranteed convergence is developed to maximize the approximate ESSR.”
+  - 第二句的 “, and each antenna position” 改为 “, whereas each antenna position”。
+优先级：低；类别：写作/逻辑
+
+
+================================================================================
+二、引言（Section I）
+================================================================================
+
+【I-01】位置：p.1 右栏上；main.tex:79
+原文：However, the antenna positions in most of these works are optimized based on the instantaneous CSI
+      of the LUs, so that the antennas have to be repositioned in each channel coherence interval (CI),
+      which incurs a high computational complexity [17], and the CSI has to be acquired over the entire
+      movable region [18].
+问题：
+  (1) 53 词长句，“so that…, which…, and…” 三层嵌套。
+  (2) “which” 指代不清，且因果颠倒：高计算复杂度来自“每个 CI 重新优化位置”，而不是“重新摆放天线”本身。
+  (3) “most of these works” 模糊，审稿人会追问例外是哪几篇。
+建议：
+      “However, the antenna positions in [11]–[14], [16] are optimized based on the instantaneous CSI of
+      the LUs. As this CSI varies in each channel coherence interval (CI), the antenna positions have to
+      be re-optimized and the antennas repositioned in each CI, which incurs a high computational
+      complexity [17]. Moreover, the CSI has to be acquired over the entire movable region [18].”
+      [15] 是否属于这一类需由您核实。若无法逐篇确认，保留 “most of these works”，只做拆句与因果修正。
+优先级：中；类别：写作/逻辑
+
+【I-02】位置：p.1 右栏中；main.tex:81
+原文：In particular, the ergodic-rate approximations for ZF beamforming and detection in [17], [18] depend
+      on the antenna positions only through the channel correlations among the users. As a result, the
+      MAs provide no rate gain for a single user [17].
+问题：
+  (1) 连接词错位：“In particular” 应细化上一句“未考虑窃听”，但本句讲的是另一个局限，属于新论点。
+  (2) 痛点没有点透：读者看不出这为何构成安全设计的障碍。有窃听者时，安全性能还取决于 Eve 与 LU 之间的相关性，而既有近似根本不含这一项。这正是贡献 1 的出发点，引言应明确提炼出来。
+建议：
+      “Moreover, their ergodic-rate approximations for ZF beamforming and detection depend on the antenna
+      positions only through the channel correlations among the users [17], [18], so that the MAs provide
+      no rate gain for a single user [17]. With an eavesdropper, however, the correlations between the
+      users and the eavesdropper also determine the secrecy performance, which these approximations do
+      not capture.”
+优先级：中；类别：逻辑（痛点提炼）
+
+【I-03】位置：p.1 右栏下；main.tex:82（需您核实，不得臆补）
+原文：Unlike MAs, the FASs in [23] restrict the antenna positions to a finite set of predefined ports.
+问题：
+  - [23] 是与本文最接近的工作（两时间尺度、ESSR、ZF），但文中只指出“端口离散”一项差异。
+  - 随后的空白句又强调 “the power allocation among the confidential signals and the AN”。
+  - 若 [23] 不含 AN 或不优化 AN 功率，补一句可使“最接近工作的局限 → 空白”更严密。
+  - 若 [23] 也含 AN，则空白句中关于 AN 功率分配的表述需要相应调整。
+建议：请核对 [23] 正文是否采用 AN 及长期功率分配。若确实未采用，可改为
+      “Unlike MAs, the FASs in [23] restrict the antenna positions to a finite set of predefined ports,
+      and no AN is employed.”（只写核实过的内容）。
+优先级：中；类别：逻辑/引用准确性
+
+【I-04】位置：p.2 左栏中；main.tex:86（贡献 2）
+原文：For a given power allocation, each antenna position is selected by a grid search over the movable
+      region and then refined by minorization–maximization (MM), where a rank-one structure reduces the
+      cost of evaluating the objective function and yields its gradient in closed form.
+问题：
+  (1) 因果不准确：秩一结构（Sherman–Morrison）降低的是目标函数与梯度的计算量；梯度的闭式表达来自 (51)–(58) 的直接求导，并非秩一结构“得到”。
+  (2) 贡献 2 与摘要第 4–5 句几乎重复（导师要求贡献不与摘要重复），而两处都没有交代：
+      - Stage 1 网格搜索的目的：跳出 LoS 相关振荡造成的大量局部极大；
+      - “精确投影”这一结构性结果。
+建议：
+      “For a given power allocation, each antenna position is first selected by a grid search over the
+      movable region to escape the local maxima caused by the oscillating LoS correlations, and then
+      refined by minorization–maximization (MM), whose subproblem is solved exactly as a projection onto
+      a convex polygon. A rank-one structure reduces the cost of evaluating the objective function and
+      its closed-form gradient.”
+优先级：中；类别：逻辑/写作
+
+【I-05】位置：p.2 左栏上；main.tex:85（贡献 1）
+原文：These approximations reveal that the MAs can suppress eavesdropping through the LoS correlations
+      between Eve and the LUs, even for a single LU. We further show that, ..., the MAs reduce the optimal
+      AN power fraction by decreasing the ratio of the confidential signal power to the AN power received
+      by Eve.
+问题：“suppress eavesdropping” 空泛，没有说明是哪两种机理；“confidential signal power” 与正文术语不一致（见 A-03）。
+建议：
+      “These approximations reveal that, through the LoS correlations between Eve and the LUs, the MAs
+      can reduce the information leakage and increase the AN power received by Eve, even for a single
+      LU. We further show that, ..., the MAs reduce the optimal AN power fraction by decreasing the ratio
+      of the information leakage to the AN power received by Eve.”
+优先级：低；类别：一致性/写作
+
+【I-06】位置：p.2 左栏中；main.tex:90
+原文：Section II presents the system model and the problem formulation; Section III presents the
+      transmission design, approximates the ergodic rates in closed form, and reveals the secrecy
+      mechanisms of the MAs; ...
+问题：
+  (1) “presents … presents” 重复。
+  (2) 第 III-E 节建立了确定性近似问题 (P3)，组织段没有提及。
+建议：
+      “Section II presents the system model and the problem formulation; Section III adopts the
+      transmission design, approximates the ergodic rates in closed form, reveals the secrecy mechanisms
+      of the MAs, and formulates the approximate problem; Section IV develops ...”
+优先级：低；类别：写作
+
+
+================================================================================
+三、第 II 节  系统模型与问题建模
+================================================================================
+
+【II-01】位置：p.2 右栏上；main.tex:184
+原文：We assume N ≥ M+1.
+问题：假设出现得突兀，未说明用途。读者要到第 III-A 节才知道，它是为了保证零空间 AN 的维数 N−M ≥ 1。
+建议：
+      “We assume N ≥ M+1, so that the null space of the LU channels used for the AN in Section III-A is
+      nonempty.”
+      也可以把该假设移到第 III-A 节首次使用零空间的位置。
+优先级：低；类别：逻辑
+
+【II-02】位置：p.3 左栏上；main.tex:200（可选）
+原文：This assumption on Eve is practical, because a passive Eve does not transmit pilots for estimating
+      its instantaneous CSI, whereas its slowly varying statistical CSI can be obtained without its
+      cooperation.（随后脚注 2 列举获取途径）
+问题：正文句与脚注 2 都在为“已知 Eve 统计 CSI”辩护，属于重复的防御性写作（Skill：每个假设只在使用处陈述一次）。
+建议：正文句压缩为一个从句，保留脚注 2 的获取途径：
+      “..., whereas the instantaneous CSI of Eve is unknown, which is practical since a passive Eve
+      transmits no pilots, whereas its statistical CSI can be obtained without its cooperation.”
+优先级：低（可选）；类别：写作
+
+【II-03】位置：p.3 右栏中；main.tex:269；Fig. 2
+原文：At the beginning of each frame, the antenna positions t are optimized based on the statistical CSI,
+      and the MAs are moved to the optimized positions.
+      Fig. 2 中的标注：“One frame (large timescale): t updated once”；方框：“Optimize t (statistical CSI)”。
+问题：协议正文与 Fig. 2 都只写“每帧优化 t”。但在摘要、第 III-A 节和算法 1 中，长期功率 (p, q) 同样每帧确定一次。协议因此与全文的“两时间尺度联合设计”不一致，读者会误以为功率在每个 CI 优化。
+建议：
+  - 正文改为：“At the beginning of each frame, the antenna positions t and the long-term transmit powers
+    (see Section III-A) are optimized based on the statistical CSI, and the MAs are moved to the
+    optimized positions.”
+  - Fig. 2 上方标注改为 “One frame (large timescale): t and powers updated once”。
+  - 帧首方框改为 “Optimize t and powers (statistical CSI)”。
+  - 只改 TikZ 文字，不影响仿真。
+优先级：中；类别：一致性/图表
+
+【II-04】位置：p.3 右栏下；main.tex:283
+原文：Problem (P1) is a nonconvex stochastic optimization problem. Specifically, its objective function has
+      no closed-form expression and is nonconcave w.r.t. t, and the beamforming vectors and the AN
+      covariance matrix need to be optimized for every realization of H(t). To tackle these challenges,
+      we first adopt ZF beamforming and null-space AN with a long-term power allocation and then
+      approximate the ergodic rates in closed form in Section III.
+问题：
+  (1) 难点陈述没有给出非凹性的来源（导师规则：nonconvexity tied to a model equation），也没有提到 (11d) 最小间距约束非凸。
+  (2) 路线图只写到第 III 节，没有交代近似后由第 IV 节的 AO 求解，问题求解主线在这里断开。
+建议：
+      “Specifically, its objective function has no closed-form expression and is nonconcave w.r.t. t due
+      to the position-dependent phases in (1), the minimum-distance constraints in (11d) are nonconvex,
+      and the beamforming vectors and the AN covariance matrix need to be optimized for every realization
+      of H(t). To tackle these challenges, we adopt ZF beamforming and null-space AN with a long-term
+      power allocation and approximate the ergodic rates in closed form in Section III, which yields a
+      deterministic problem that is solved by AO in Section IV.”
+优先级：中；类别：逻辑（难点与路线）
+
+【II-05】位置：p.3 右栏下；(11)；main.tex:272–281（可选）
+原文：(P1): max over t, {w_m}, Σ ... ；“Since {w_m} and Σ are adapted to H(t), the power constraint in
+      (11b) holds for every realization of H(t).”
+问题：{w_m} 与 Σ 实际上是 H(t) 的函数（策略）。写成普通优化变量时，(P1) 的含义要靠后文才能看懂。
+建议：在 (P1) 下方第一句点明 “where {w_m} and Σ are functions of H(t)”，或在优化变量中写作 {w_m(·)}、Σ(·)。
+优先级：低（可选）；类别：数学表述
+
+
+================================================================================
+四、第 III 节  传输设计与遍历安全速率近似
+================================================================================
+
+【III-01】位置：p.4 左栏上；main.tex:291
+原文：We adopt ZF beamforming with null-space AN, which requires only the instantaneous CSI of the LUs.
+问题：方法的引入缺少动机，显得“为方法而方法”。第 II-C 节刚指出难点是“每个信道实现都要优化波束与 AN”，本节第一句应直接回应这一难点，否则 ZF + 零空间 AN 出现得很突兀。
+建议：
+      “To avoid optimizing the beamforming vectors and the AN covariance matrix for every realization of
+      H(t), we adopt ZF beamforming with null-space AN, which requires only the instantaneous CSI of the
+      LUs and causes neither inter-user interference nor AN interference to the LUs.”
+      相应删去 (12) 后的 “which eliminates the inter-user interference”，以免重复。
+优先级：中；类别：逻辑（问题求解链）
+
+【III-02】位置：p.4 左栏中；main.tex:299（该句表述经 rev-16 C10、rev-19 III-A-02 确认，仅供参考）
+原文：Unlike the AN steered toward the LoS component of Eve, which serves as a benchmark in Section V-A,
+      the isotropic AN is spread over the null space regardless of the CSI of Eve and thus also degrades
+      eavesdroppers unknown to the BS.
+问题：
+  (1) 系统模型中只有一个 Eve，“eavesdroppers unknown to the BS” 超出了模型范围，属于缺乏支撑的论断。
+  (2) 在设计小节中提前讨论仿真基准，偏离了本节主线。
+建议：
+      “The isotropic AN does not rely on the CSI of Eve, whereas steering the AN toward the LoS component
+      of Eve is evaluated as a benchmark in Section V-A.”
+      若您希望保留“对未知窃听者也有效”的动机，建议移到结论的未来工作（多窃听者）中表述。
+优先级：低；类别：逻辑/论断边界
+
+【III-03】位置：p.4 右栏中；main.tex:331
+原文：For Rayleigh fading, (19) reduces to the well-known lower bound in [28].
+问题：“well-known” 是空洞修饰。
+建议：“For Rayleigh fading, (19) reduces to the lower bound in [28].”
+优先级：低；类别：写作
+
+【III-04】位置：p.4 右栏中（main.tex:333）；p.6 左栏下（main.tex:426）
+原文：
+  - 第 III-B 节：“As the LoS components of the LUs dominate, Jensen's inequality becomes tight, ...”
+  - 第 III-E 节：“As the LoS components of the LUs dominate, the approximation error of (19) approaches a
+    constant independent of t in the high-SNR regime, and those of (26) and (28) vanish by Proposition 1.”
+问题：
+  (1) “As” 可读作“因为”，也可读作“当……时”；这里是渐近条件，应写 “When”。
+  (2) 第 III-E 节的句子几乎重复第 III-B 节与命题 1 的结论，信息密度低。
+建议：
+  - 第 III-B 节改为 “When the LoS components of the LUs dominate, ...”。
+  - 第 III-E 节与 III-09 合并改写：
+      “Unlike that of (P2), the objective function of (P3) is in closed form and depends only on the
+      statistical CSI. By Section III-B and Proposition 1, its approximation errors become independent of
+      t or vanish when the LoS components of the LUs dominate. Hence, (P3) is a suitable surrogate for
+      (P2), as confirmed in Section V-B.”
+优先级：低；类别：写作
+
+【III-05】位置：p.5 左栏中下；式 (27) 前后；main.tex:375–377
+原文：For E{Ȳ}, replacing the inverse Gram matrix in I_N − P⊥ by Ω(t) yields the matrix
+      Π(t) ≜ L(t)Ω(t)L^H(t), which accounts for the LoS components of the LUs. The NLoS components are
+      assumed to occupy a fraction χ(t) ∈ [0,1] of the remainder I_N − Π(t), so that
+      E{I_N − P⊥} ≈ Π(t) + χ(t)(I_N − Π(t)), which is equivalent to (27)
+问题：
+  (1) 表述不准确：用 Ω 替换逆 Gram 矩阵后得到的是 (L+H̃)Ω(L+H̃)^H，Π 只是其中的 LoS 部分。
+  (2) “are assumed to occupy a fraction” 读起来像人为假设，又没有给出理由。这是审稿人最可能质疑的一步。
+      实际依据可以写出来，使这一步成为“有依据的近似推导”：
+      - 直接取期望得到 Π + tr(Ω) I_N。由附录中的 tr(Π) = M − N tr(Ω)，其迹恰为 M。
+      - 但 Π 的特征值可接近 1，Π + tr(Ω) I_N 可能不满足 ⪯ I_N，而投影矩阵的期望必须满足这一条件。
+      - 把各向同性的 NLoS 贡献放在剩余部分 I_N − Π 上，并由迹恒等式确定比例 χ，就同时保证了迹正确和 0 ⪯ · ⪯ I_N。
+建议：
+      “For E{Ȳ}, replacing the inverse Gram matrix in I_N − P⊥ by Ω(t) gives
+      (L(t)+H̃)Ω(t)(L(t)+H̃)^H, whose LoS part Π(t) ≜ L(t)Ω(t)L^H(t) accounts for the LoS components of
+      the LUs. Since the NLoS components are isotropic, we approximate their contribution by a fraction
+      χ(t) ∈ [0,1] of the remainder I_N − Π(t), which keeps the approximation of E{I_N − P⊥} between 0
+      and I_N, i.e., E{I_N − P⊥} ≈ Π(t) + χ(t)(I_N − Π(t)). This is equivalent to (27), where χ(t) = …
+      follows from the identity tr(P⊥) = N − M (see the Appendix).”
+优先级：中；类别：数学（推导依据）
+
+【III-06】位置：p.6 左栏上；main.tex:408
+原文：In contrast, an FPA array cannot effectively decorrelate Eve from an LU located in a close direction.
+问题：论断缺少推导支撑；引言 [2] 只说可分性受限。由 (31) 可以直接写出原因，更有说服力，也与第 V 节的解释呼应。
+建议：
+      “In contrast, if a_e ≈ a_i, the phases in (31) are nearly zero over the compact aperture of an FPA
+      array, so that it cannot decorrelate Eve from LU i.”
+优先级：低；类别：论断支撑
+
+【III-07】位置：p.6 左栏上；main.tex:410
+原文：Let ρ_m(t) ≜ |h̄_m^H(t)ḡ(t)|/N ∈ [0,1] denote the normalized LoS correlation between Eve and the
+      m-th LU.
+问题：ρ_m 按一般 m 定义，但全文只用到 ρ_1（M = 1 情形）。rev-21 删除第 V 节的 ρ_1 数值后，一般定义已经没有用处。
+建议：直接定义 ρ_1(t) ≜ |h̄_1^H(t)ḡ(t)|/N ∈ [0,1]。
+优先级：低；类别：符号
+
+【III-08】位置：p.6 左栏中；main.tex:414
+原文：Hence, if κ_1 > 0 and κ_e > 0, a smaller ρ_1(t) reduces ... As a result, any feasible t with
+      ρ_1(t) = 0 maximizes the approximate secrecy rate of the LU. Therefore, the MAs can enhance the
+      ergodic secrecy rate even if there is only a single LU.
+问题：Hence / As a result / Therefore 三个结论连接词接连出现，逻辑层次不清。末句是全段的总结，不是上一句的推论。
+建议：
+      “..., which decreases the approximate wiretap rate in (29) for any p_1 > 0 and q ≥ 0, so that any
+      feasible t with ρ_1(t) = 0 maximizes the approximate secrecy rate of the LU. Thus, unlike its rate,
+      the secrecy rate of a single LU can be enhanced by the MAs.”
+优先级：低；类别：写作
+
+【III-09】位置：p.6 左栏下；main.tex:426
+原文：Unlike (P2), (P3) is in closed form and can be evaluated directly from the statistical CSI ...
+问题：“问题是闭式的”表述不准确，闭式的是目标函数。
+建议：与 III-04 合并修改：“Unlike that of (P2), the objective function of (P3) is in closed form ...”。
+优先级：低；类别：数学表述
+
+
+================================================================================
+五、第 IV 节  交替优化算法
+================================================================================
+
+【IV-01】位置：p.6 左栏下；main.tex:431
+原文：To tackle (P3), we alternately optimize the power allocation and the antenna positions in Sections
+      IV-A and IV-B, respectively.
+问题：只说“交替优化”，没有说明为何这样分块能化解上一句指出的难点。导师要求在诊断难点之后给出总体策略及其理由。
+建议：
+      “To tackle (P3), we alternately optimize the power allocation and the antenna positions in Sections
+      IV-A and IV-B, respectively, since the former admits a semi-closed-form solution for a given t,
+      whereas the latter decomposes into two-dimensional subproblems, one for each MA.”
+优先级：低；类别：逻辑
+
+【IV-02】位置：p.6 右栏中下；式 (37) 及其后；main.tex:454–457（rev-21 遗留的待决事项）
+原文：p⋆_m = [ ½(√(Δ_m² + 4Δ_m/(ν ln2)) − Δ_m) − 1/η_m(t) ]^+, ... where
+      Δ_m ≜ 1/η_e,m(t,q) − 1/η_m(t) > 0
+问题：
+  - 全文约定写出自变量（η_m(t)、η_e,m(t,q)；您在 rev-19 要求“尽量不省略 t”），但 Δ_m 没有自变量。
+  - 同一式中 η_m(t) 带自变量、Δ_m 不带，风格不一致。
+建议：二选一。
+  (a) 写作 Δ_m(t,q)，(37) 中相应写 Δ_m(t,q)（需确认仍能放在一行内）。推荐此项。
+  (b) 不引入 Δ_m，改回 [24] 原始形式的两行式。
+优先级：低（待决）；类别：符号
+
+【IV-03】位置：p.6 右栏下；main.tex:457
+原文：Since p⋆_m decreases with ν, the ν that satisfies (16b) with equality is found by bisection.
+问题：当 ν ≥ (η_m − η_e,m)/ln2 时 p⋆_m 恒为 0，严格地说是“不增”。二分法所需要的条件是 Σ_m p⋆_m(ν) 连续且单调不增。
+建议：
+      “Since Σ_{m∈M_a(q)} p⋆_m is continuous and nonincreasing in ν, the ν that satisfies (16b) with
+      equality is found by bisection.”
+优先级：低；类别：数学严谨
+
+【IV-04】位置：p.6 右栏下；main.tex:459–462
+原文：Let F⋆(q) denote the optimal value of (P3.1) for a given q. Increasing q reduces the effective
+      channel gains of Eve at the cost of less power for the confidential signals. Therefore, the AN
+      power per dimension is optimized by the one-dimensional search ... Since F⋆(q) is not necessarily
+      unimodal, (38) is solved by a grid search ...
+问题：
+  (1) (P3.1) 的优化变量包含 q，“optimal value of (P3.1) for a given q” 有歧义。
+  (2) “Therefore” 连接得很弱：权衡关系说明存在内部最优，而不是“所以要做一维搜索”。
+  (3) “not necessarily unimodal” 没有支撑。
+建议：
+      “Let F⋆(q) denote the maximum of the objective of (P3.1) over p for a given q. Since increasing q
+      reduces the effective channel gains of Eve at the cost of less power for the confidential signals,
+      the AN power per dimension is optimized by the one-dimensional search (38), which is solved by a grid
+      search with Q points over [0, q_max], because the unimodality of F⋆(q) is not guaranteed.”
+优先级：低；类别：写作/逻辑
+
+【IV-05】位置：p.7 左栏上；main.tex:465–474（可选；段落位置为 rev-20 E2/E6 的既定安排，不建议移动）
+原文：To reveal how the antenna positions affect the optimal AN power, we consider equal power among the
+      LUs, ...（段末：“…, so that less power is required for the AN.”）
+问题：该段是解释性分析，不参与算法，却位于算法小节内部。段末的结论（位置改变最优功率划分）恰恰是“必须联合优化位置与功率”的理由，但文中没有点明，因而与求解主线脱节。
+建议：段末加一句，把分析接回主线：
+      “This coupling between the antenna positions and the optimal AN power fraction motivates the joint
+      optimization of t, p, and q.”
+优先级：低（可选）；类别：逻辑（主线）
+
+【IV-06】位置：p.7 右栏中；main.tex:512
+原文：Since the phases in (30) and (31) vary with periods no shorter than λ/2 because ‖a_i‖ ≤ 1, the grid
+      spacing is set to a fraction of λ/2.
+问题：“Since … because …” 是双层因果嵌套。您在 rev-20（E8）曾标注同类问题 “because … due to”。
+建议：
+      “Since ‖a_i‖ ≤ 1, the phases in (30) and (31) vary with periods no shorter than λ/2. Hence, the
+      grid spacing is set to a fraction of λ/2.”
+优先级：低；类别：写作
+
+【IV-07】位置：p.7 右栏中；main.tex:512（可选）
+原文：If t_n^cur attains the maximum in (46), we set t_n^(0) = t_n^cur.
+问题：并列最优时如何取舍属于实现细节。您在 rev-21 对 V-A 的 “retained in case of a tie” 批注过：即使不讨论也不会被质疑。收敛性论证只需要“当前位置在候选集中”。
+建议：删除此句。
+优先级：低（可选）；类别：写作
+
+【IV-08】位置：p.7 右栏下；式 (47)、(48)；main.tex:519、523
+原文：
+  - (47) “… − (δ_n/2)‖t_n − t_n^(k)‖².” 之后接 “where the gradient ∇F …”；
+  - (48) “… ≥ D²_min, ∀i ≠ n.” 之后接 “whose feasible set is a convex subset …”。
+问题：两个显示公式都以句号结束，后文却以小写的 where/whose 继续同一句，属于标点错误（CLAUDE.md：显示公式作为句子的一部分加标点）。全文其余显示公式已逐一核查，无同类问题。
+建议：把 (47)、(48) 末尾的 “.” 改为 “,”。
+优先级：高（易改）；类别：数学排版
+
+【IV-09】位置：p.7 右栏下；main.tex:514
+原文：Starting from t_n^(0) in (46), we refine the position by the MM method [31], where t_n^(k) denotes
+      the position of the n-th MA in the k-th MM iteration.
+问题：没有说明 Stage 2 为何选用 MM。MM 的作用是单调上升、能处理非凸间距约束，且子问题有精确解；不写出来，方法的引入略显突兀。
+建议：
+      “Starting from t_n^(0) in (46), we refine the position by the MM method [31], which increases
+      F(t_n) monotonically while handling the minimum-distance constraints. Let t_n^(k) denote the
+      position of the n-th MA in the k-th MM iteration.”
+优先级：低；类别：逻辑
+
+【IV-10】位置：p.8 右栏中下；算法 1 第 13 行；main.tex:584、590
+原文：
+  - “Algorithm 1 summarizes the overall AO algorithm for (P3). It terminates when the normalized increase
+    of the objective value falls below a tolerance ε.”
+  - “The power allocation is likewise accepted only if the objective value does not decrease, ...”
+问题：
+  (1) 读者会问：(P3.1) 既然“被求解”，新的功率为何可能使目标值下降？原因有两点：(38) 是用网格搜索近似求解的；位置更新后，旧的 (p, q) 可能更优。这一前提不写出来，接受准则就显得多余。
+  (2) “It terminates when …” 与算法第 14 行重复。
+  (3) “normalized increase” 在全文出现 4 次，但没有定义。代码中的定义是 (F_new − F_old)/max{1, |F_new|}。
+建议：
+  (1) 改为 “Since (38) is solved by a grid search, the power allocation is accepted only if it does not
+      decrease the objective value, so that ...”。
+  (2) 删除 “It terminates when …” 一句。
+  (3) 把全文的 “normalized increase” 统一改为自明的 “relative increase”。需要精确时，可加脚注给出 (F^(i) − F^(i−1))/max{1, |F^(i)|}。
+优先级：中；类别：逻辑/符号
+
+
+================================================================================
+六、第 V 节  仿真结果
+================================================================================
+
+【V-01】位置：p.9 左栏下；main.tex:621
+原文：... θ_e = θ_1 + 0.1 cos φ_0 and φ_e = φ_1 + 0.1 sin φ_0 in radians, where φ_0 is uniformly
+      distributed over [0, 2π).
+问题：φ 在全文表示方位角（φ_m、φ_e），这里的 φ_0 却表示随机偏移方向，容易被读成“LU 0 的方位角”，违反一符一义。
+建议：改用未占用的符号，例如 τ：
+      “θ_e = θ_1 + 0.1 cos τ and φ_e = φ_1 + 0.1 sin τ in radians, where τ is uniformly distributed over
+      [0, 2π).”
+优先级：低；类别：符号
+
+【V-02】位置：p.9 左栏上（Fig. 3 图注）；main.tex:606
+原文：(2×4 and 3×4 UPA initializations for N = 8 and 12, respectively)
+问题：
+  (1) 图注先于 V-A 正文出现，而 “UPA” 到 V-A 才定义。
+  (2) N = 12 时 Fig. 3 采用 3×4 UPA，而 V-A 的初始化与 FPA 基准都是 2×(N/2) UPA（N = 12 时为 2×6），审稿人可能追问这一不一致。代码中这是有意设置（fig4_convergence.m 第 34 行）。
+建议：
+  - 图注改为 “… (uniform planar array (UPA) initialization: 2×4 for N = 8 and 3×4 for N = 12) …”。
+  - 若希望统一为 2×6，需要重跑 Fig. 3 中 N = 12 的曲线，由您决定（报告不改数据）。
+优先级：低；类别：图表/一致性
+
+【V-03】位置：p.9 右栏中；main.tex:629（可选）
+原文：... ū(t) ≜ P⊥ḡ(t)/‖P⊥ḡ(t)‖ steers the AN ...
+问题：上横线在全文主要表示 LoS 分量（h̄_m、ḡ、H̄、X̄_m、Ȳ），同时又用于单位化向量（w̄_m、ū），一个记号两种含义。
+建议：最小改动是把 ū(t) 改为 u_e(t) 或 û(t)。w̄_m 的改动面大，可以保持不变。
+优先级：低（可选）；类别：符号
+
+【V-04】位置：p.10 左栏中下；main.tex:646
+原文：Consequently, the approximate ESSR is lower than the actual ESSR. However, this gap hardly depends
+      on the antenna positions, ...
+问题：“this gap” 指代不清：上文既有 LU 和速率的差，也有 ESSR 的差。
+建议：“However, this ESSR gap hardly depends on the antenna positions, ...”
+优先级：低；类别：写作
+
+【V-05】位置：p.10 右栏下；main.tex:666
+原文：Although the rate-oriented MA exploits the same movable region, its gain over the FPA is much
+      smaller, because its positions are optimized only to decorrelate the LUs and thus barely reduce the
+      information leakage.
+问题：
+  - rev-21 删除数值后，“barely reduce the information leakage” 成了图中看不到的经验性论断。
+  - “thus” 把它写成“只优化 LU 间相关”的必然推论，但这并非逻辑必然，而是数据现象，属于因果过度推断。
+建议：改为由设计目标直接推出、无需额外数据支撑的表述：
+      “..., its gain over the FPA is much smaller, because its positions are optimized only for the
+      correlations among the LUs in (30), regardless of those between Eve and the LUs in (31).”
+优先级：中；类别：逻辑/论断支撑
+
+【V-06】位置：p.10 右栏下；main.tex:666
+原文：For the FPA, the steered AN cannot reduce the information leakage, and it increases the AN power
+      received by Eve by less than the proposed design, because the LoS component of Eve is nearly
+      parallel to that of LU 1 and thus nearly orthogonal to the null space of H^H(t).
+问题：
+  - 50 词，含 and / by less than / because / and thus 四层结构。
+  - “by less than the proposed design” 同样是图中看不到的数值比较。
+建议：
+      “For the FPA, the steered AN cannot reduce the information leakage. Moreover, since the LoS
+      component of Eve is nearly parallel to that of LU 1, it is nearly orthogonal to the null space of
+      H^H(t), which limits the AN power that can be steered toward Eve.”
+优先级：低；类别：写作
+
+【V-07】位置：p.12 左栏上；main.tex:684
+原文：The ESSRs of the two FPA schemes do not depend on A.
+问题：信息量低：FPA 位置固定，与 A 无关是显然的。单独成句会稀释段落。
+建议：与下一句合并：
+      “Whereas the ESSRs of the two FPA schemes are constant, the ESSR of the proposed design grows with
+      A, because ...”
+优先级：低；类别：写作
+
+【V-08】位置：p.12 左栏中；main.tex:686
+原文：The FPA with steered AN benefits most from a larger N, because the AN power that it steers toward
+      Eve grows with the dimension N−M of the null space, which equals one for N = 4, where the two FPA
+      schemes coincide.
+问题：which 与 where 两层关系从句串接，“where” 指 N = 4 不直观。
+建议：
+      “The FPA with steered AN benefits most from a larger N, because the AN power that it steers toward
+      Eve grows with the dimension N−M of the null space. For N = 4, this null space is one-dimensional,
+      so that the two FPA schemes coincide.”
+优先级：低；类别：写作
+
+【V-09】位置：p.12 右栏上；main.tex:690
+原文：As κ_e increases, the ESSRs of the rate-oriented MA and the FPA decrease due to the stronger
+      information leakage, whereas that of the proposed design increases, since its positions decorrelate
+      the dominant LoS component of Eve from those of the LUs.
+问题：机理只解释了“为何不下降”，没有解释“为何上升”，仍停留在复述曲线的层面。
+  - 由 (29)，高 SNR 下 Eve 的 SINR 由 (κ_e c_m(t)+1)/(κ_e d(t)+N−M) 决定。
+  - κ_e 增大时，该比值从由位置无法控制的 NLoS 项（1 与 N−M）主导，转为由位置可控的 c_m(t)、d(t) 主导。也就是说，κ_e 越大，天线位置的作用空间越大。
+  - 所提方案优化了这两项，速率导向 MA 与 FPA 没有。这是本图最有价值的数学机理，目前没有写出。
+建议：
+      “..., whereas that of the proposed design increases. By (29), the wiretap SINR in the high-SNR
+      regime is determined by (κ_e c_m(t)+1)/(κ_e d(t)+N−M), whose position-dependent terms c_m(t) and
+      d(t) dominate the NLoS terms 1 and N−M as κ_e increases. Hence, a stronger LoS component of Eve
+      increases the leverage of the antenna positions, which the proposed design exploits but the
+      rate-oriented MA and the FPA do not.”
+核实说明：已用存储数据核对。κ_e = 10 dB 时，FPA 的 c_1 ≈ 5.4、d ≈ 0.8；所提方案的 c_1 ≈ 2.4、d ≈ 5.3。单个 LU 的比值未必随 κ_e 单调变化，因此建议只用上述定性表述，不写数值。
+优先级：中；类别：结果讨论（机理深度）
+
+【V-10】位置：p.12 右栏上；main.tex:690
+原文：The FPA with steered AN falls below the FPA for κ_e ≤ 0 dB, because the AN steered toward the weak
+      LoS component of Eve delivers almost the same average power to Eve as the isotropic AN but in a
+      single dimension, so that the AN power received by Eve fluctuates more. As κ_e increases, the ESSR
+      of the FPA with steered AN first decreases ... and then increases for κ_e > 0 dB, since this
+      fluctuation decreases, as follows from Lemma 1.
+问题：该段共 8 句，其中两个约 50 词的长句用来解释一个基准的非单调性，篇幅超过了对所提方案的分析，主次失衡（您的原则 3：删除不传递关键信息的表述）。
+建议：压缩为一句：
+      “The FPA with steered AN falls below the FPA for κ_e ≤ 0 dB, since its AN occupies a single
+      dimension and thus fluctuates more at Eve (see Lemma 1), and it recovers as κ_e increases because
+      this fluctuation decreases.”
+优先级：低；类别：写作（主次）
+
+【V-11】位置：p.10 Fig. 4 图例（可选；只改 plot_fig3.m 图例并重绘，不重跑）
+原文：图例为 “LUs, simulation / LUs, closed form / Eve, simulation / Eve, closed form”；图注写
+      “Monte Carlo simulations … (markers) and by (19) and (29) (lines)”。
+问题：
+  - 图例 “closed form” 容易被理解为精确闭式结果，而正文称之为 approximation。
+  - 图例 “simulation” 与正文 “Monte Carlo” 用词不一致。
+  - rev-21 F50 已决定保留“线 = 近似、标记 = 仿真”的约定，本条只涉及文字。
+建议：图例改为 “LUs, Monte Carlo / LUs, approx. (19) / Eve, Monte Carlo / Eve, approx. (29)”。
+优先级：低（可选）；类别：图表/一致性
+
+【V-12】位置：p.11 Fig. 7(b) 横轴与图注（可选；需重绘）
+原文：横轴为 “Number of MAs N”；图注为 “(b) the number of MAs N with A = 4λ”。
+问题：该图同时包含 FPA 方案，FPA 的 N 是固定天线的数目，写 “MAs” 不准确。正文已写 “FPA with N = 12 antennas”。
+建议：横轴改为 “Number of antennas N”，图注改为 “(b) the number of antennas N with A = 4λ”，正文首句相应修改。
+优先级：低（可选）；类别：图表/一致性
+
+【V-13】位置：第 V 节整体（审稿风险；可选，需您决定）
+问题：
+  - 引言用三点论证两时间尺度设计的必要性：计算复杂度高、需要全区域 CSI、移动时延使 CSI 过时。
+  - 但仿真没有给出与基于瞬时 CSI 的 MA 设计的对比，后者在理想无时延时构成性能上界。
+  - 两时间尺度类论文的审稿人常会追问：长期设计相对瞬时设计损失多少。
+建议：可选其一。
+  (a) 在 Fig. 5(a) 增加一条“瞬时 CSI 的 MA 设计（理想，无移动时延与 CSI 开销）”上界曲线。需要新增仿真。
+  (b) 不加仿真，在 V-C 节或结论中用一句话说明：该上界需要逐 CI 优化与全区域 CSI，因此不作为可比基准。
+优先级：中（可选）；类别：仿真设计/审稿风险
+
+
+================================================================================
+七、结论（Section VI）
+================================================================================
+
+【C-01】位置：p.12 右栏中；main.tex:695
+原文：Based on this approximation, we developed an AO algorithm that combines secrecy water-filling with a
+      two-stage position update and whose objective value is guaranteed to converge.
+问题：
+  - “that …, and whose …” 两种关系从句并列，句法生硬。
+  - 遗漏了对 AN 功率的一维搜索。
+建议：
+      “Based on this approximation, we developed an AO algorithm with guaranteed convergence of the
+      objective value, which combines secrecy water-filling and a one-dimensional search over the AN
+      power with a two-stage position update.”
+优先级：低；类别：写作
+
+【C-02】位置：p.12 右栏中；main.tex:695
+原文：Simulation results showed that the proposed design outperforms the rate-oriented MA, with a gain
+      that grows with the Rician factor of Eve, while reducing the AN power and the number of antennas
+      required for secure transmission. It also outperforms the FPA and, unless the movable region is as
+      small as the FPA aperture, the FPA with steered AN.
+问题：
+  (1) 贡献 3 的核心结论“天线位置与长期功率分配带来互补增益”在结论中缺失，前后承诺没有闭环。
+  (2) “required for secure transmission” 的比较基准模糊；正文的结论是 “for a target ESSR”。
+建议：
+      “..., while requiring less AN power and fewer antennas for a target ESSR. It also outperforms the
+      FPA and, unless the movable region is as small as the FPA aperture, the FPA with steered AN.
+      Moreover, the antenna positions and the long-term power allocation provide complementary secrecy
+      gains.”
+优先级：中；类别：逻辑（闭环）
+
+
+================================================================================
+八、附录与参考文献
+================================================================================
+
+【APP-01】位置：p.12 右栏下；main.tex:700
+原文：Since t is fixed in the proof, its argument is omitted. Since w̄_m and P⊥ are invariant to the column
+      scaling ... Since tr(Π) = ..., taking the trace of (27) with tr(P⊥) = N − M yields ...
+问题：
+  (1) 连续三句以 “Since” 开头。
+  (2) (27) 是近似式，“taking the trace of (27)” 不严谨。χ 实际上是由“令 (27) 两边的迹相等”确定的。
+建议：
+      “The argument t is omitted in this proof. As w̄_m and P⊥ are invariant to the column scaling by
+      B^{1/2} in (17), we assume B = I_M without loss of generality, ... Since tr(Π) = M − N tr(Ω),
+      requiring both sides of (27) to have the trace tr(P⊥) = N − M yields ...”
+优先级：低；类别：写作/数学严谨
+
+【REF-01】位置：参考文献
+问题：只有 [14]、[16]、[23] 给出了 DOI，其他条目都没有。IEEE 格式允许对 early access 条目给 DOI，但全表应采用统一规则。
+建议：统一规则，建议只对 early access 的 [16] 保留 DOI。I305（arXiv 是否换为期刊版本）仍待您确认。
+优先级：低；类别：格式
+
+
+================================================================================
+九、跨章节问题
+================================================================================
+
+【G-01】符号一义：字母 n 与 y（与待决事项 I436 合并）
+问题：
+  - n 既是天线下标（t_n、x_n、ℓ_n、F(t_n)），又是噪声符号（n_m、n_e）。
+  - y 既是接收信号（y_m、y_e），又是坐标（y_n）。
+建议：
+  - n 的两种用法在 MA 文献中都很通行，可以保留。
+  - y 的冲突建议把接收信号改为未占用的 r_m、r_e（I436 的一种解法），坐标 (x_n, y_n) 保持不变。
+优先级：低；类别：符号
+
+【G-02】符号 F 的多重含义（可选）
+问题：F 共有五种变体：F(t,p,q)、F_m(p_m,q)、F⋆(q)、F(t_n)、F̂_n(·|·)。其中 F_m 的下标 m 是 LU 序号，F̂_n 的下标 n 是天线序号，同一字母的下标语义不同，容易混淆。
+建议：把 F_m(p_m,q) 改为 f_m(p_m,q)，其余保留。
+优先级：低（可选）；类别：符号
+
+【G-03】高频句式与动词
+问题：
+  - 以 “Since” 开头的句子有 24 句，以 “As” 开头的有 21 句。
+  - “respectively” 出现 21 次。
+  - “reveal(s)” 出现 6 次（摘要、贡献、组织段、III-D、命题 1 后、IV-A）。
+  - 句式单调，第 IV、V 节尤为明显。
+建议：
+  - 第 IV、V 节中的部分 “Since X, Y” 改为 “Y, because X”，或拆句。
+  - 组织段的 “reveals” 改为 “characterizes”。
+  - 命题 1 之后的 “Proposition 1 reveals that” 改为 “Proposition 1 shows that”。
+优先级：低；类别：写作
+
+【G-04】术语统一表（汇总 A-03、I-05、II-03、V-11、V-12，审核后一并执行）
+问题：同一概念在不同位置用词不同，审稿人会怀疑指的是不同对象。
+建议：
+  - information leakage：替代 “confidential signal power received by Eve” 与 “suppress eavesdropping”。
+  - approximation（图例 “closed form” → “approx.”）；Monte Carlo（图例 “simulation” → “Monte Carlo”）。
+  - number of antennas：Fig. 7(b) 横轴与图注。
+  - long-term powers：写入协议正文与 Fig. 2。
+  - relative increase：替代 “normalized increase”（见 IV-10）。
+优先级：中；类别：一致性
+
+【G-05】显示式编号风格
+问题：(P3.2.n) 使用 (42a)–(42c) 三个子编号，但全文从未引用；(P3)、(P3.1)、(P3.2) 都是单一编号，风格不统一。
+建议：把 (P3.2.n) 改为单一编号（aligned 环境），全文公式数目减少 2。
+优先级：低；类别：数学排版
+
+
+================================================================================
+十、延续的待决事项（非本轮新增条目，仅作提醒）
+================================================================================
+  - I305：arXiv 文献是否换成期刊版本。
+  - I436：y_n 与 y_m 的字母冲突（见 G-01 的建议）。
+  - rev-21 遗留：(37) 中 Δ_m 的处理（见 IV-02）；第 V 节 4 个小节是否需要合并。
+  - CLAUDE.md 中的 “it can be verified that” 是否更新；Fig. 3 线型是否交换。
+================================================================================

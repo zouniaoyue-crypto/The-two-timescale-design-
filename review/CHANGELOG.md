@@ -794,3 +794,11 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | equation numbers remapped with the aux-based map (rev-20 -> rev-21); u_n -> x_n; scripts no longer quoted marked as supplementary; two stale "算法 2" fixed; xelatex: 0 errors (20 pages) | consistency |
 | — | manuscript/ma_secrecy_matlab/run_all.m, extra_mm_compare.m, extra_ean_check.m | comments: supplementary since rev-21 | consistency |
 | — | build | pdfLaTeX: 0 errors, 0 undefined references, 0 overfull boxes, no wrapped equation tags (Appendix (61) is a vertically centered two-line tag); 14 pages (was 15); 63 numbered equations (was 65) | CLAUDE.md rule 5 |
+
+## Round rev-22 — full-manuscript review (report only; no manuscript changes; see `review/rev22_review_report.txt`, ordered by section)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I630–I685 | review/rev22_review_report.txt (new) | Chinese review report in section order: 56 items (1 high, 16 medium, 39 low including 8 optional), each with PDF page/column, equation and main.tex line, original text, problem, English rewrite, priority and category; overall assessment of the problem-solving chain; pending items carried over | author's request (comprehensive review) |
+| I630–I685 | review/ISSUES.md | rows added with status open (rev-22), awaiting the author's item-by-item confirmation | CLAUDE.md rule 1 |
+| — | manuscript/ | no changes; build state unchanged from rev-21 (ba376aa) | review only |

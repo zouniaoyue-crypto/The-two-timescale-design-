@@ -738,3 +738,59 @@ Evidence: `review/verify_numbers_rev8.txt`, `review/experiments/rev8g_benchmarks
 | I627 | V5 (rev-21) | M | V-D | common-kappa results without a figure | the uploaded annotated PDF (rev-21) / independent review of Section V | paragraph deleted (same standard as F47-F48) | fixed (rev-21) |
 | I628 | V6 (rev-21) | L | Fig. 8(b) | 17.0%; variance formula; label | the uploaded annotated PDF (rev-21) / independent review of Section V | condensed; two competing effects in one sentence | fixed (rev-21) |
 | I629 | V8 (rev-21) | L | Fig. 5 caption | how the dotted line is computed | the uploaded annotated PDF (rev-21) / independent review of Section V | 'alpha* is the root of (40) for its antenna positions optimized at 30 dB' | fixed (rev-21) |
+| I630 | A-01 (rev-22) | M | Abstract l.65 | 'To solve this nonconvex problem' + approximation: causal mismatch (stochastic); long sentence | review/rev22_review_report.txt | split; 'stochastic nonconvex'; 'yield a deterministic approximate problem' | open (rev-22) |
+| I631 | A-02 (rev-22) | L | Abstract l.65 | '(ZF)' defined but not reused in the abstract | review/rev22_review_report.txt | drop '(ZF)' | open (rev-22) |
+| I632 | A-03 (rev-22) | M | Abstract l.65 | 'confidential signal power received by Eve' vs 'information leakage' | review/rev22_review_report.txt | unify to 'information leakage' | open (rev-22) |
+| I633 | A-04 (rev-22) | L | Abstract l.65 | no guarantee stated; and-chain | review/rev22_review_report.txt | 'with guaranteed convergence'; ', whereas each antenna position' | open (rev-22) |
+| I634 | I-01 (rev-22) | M | Intro l.79 | 53-word sentence; 'which' ambiguous; complexity from re-optimization; 'most of these works' | review/rev22_review_report.txt | split; causal fix; cite [11]-[14],[16] after author check | open (rev-22) |
+| I635 | I-02 (rev-22) | M | Intro l.81 | 'In particular' mismatched; pain point (Eve-LU correlations missing) not distilled | review/rev22_review_report.txt | 'Moreover, ...'; add the secrecy implication | open (rev-22) |
+| I636 | I-03 (rev-22) | M | Intro l.82 | closest work [23]: only discrete ports stated | review/rev22_review_report.txt | author to verify AN/power allocation in [23]; add only verified difference | open (rev-22) |
+| I637 | I-04 (rev-22) | M | Contribution 2 l.86 | rank-one structure 'yields' gradient (causality); duplicates abstract; grid-search purpose missing | review/rev22_review_report.txt | rewrite with purpose and exact projection | open (rev-22) |
+| I638 | I-05 (rev-22) | L | Contribution 1 l.85 | 'suppress eavesdropping' vague; terminology | review/rev22_review_report.txt | explicit mechanisms; 'information leakage' | open (rev-22) |
+| I639 | I-06 (rev-22) | L | Intro l.90 | 'presents ... presents'; (P3) section not mentioned | review/rev22_review_report.txt | rewrite organization sentence | open (rev-22) |
+| I640 | II-01 (rev-22) | L | II-A l.184 | 'We assume N>=M+1' without purpose | review/rev22_review_report.txt | add 'so that the null space ... is nonempty' | open (rev-22) |
+| I641 | II-02 (rev-22) | L | II-A l.200 | defensive justification duplicated with footnote 2 (optional) | review/rev22_review_report.txt | compress to one clause | open (rev-22) |
+| I642 | II-03 (rev-22) | M | II-C l.269, Fig. 2 | protocol/Fig. 2 omit frame-level long-term powers | review/rev22_review_report.txt | add powers to text and Fig. 2 labels | open (rev-22) |
+| I643 | II-04 (rev-22) | M | II-C l.283 | difficulty lacks cause of nonconcavity and (11d); roadmap stops at Sec. III | review/rev22_review_report.txt | rewrite with causes and Sec. IV roadmap | open (rev-22) |
+| I644 | II-05 (rev-22) | L | (P1) l.272 | {w_m}, Σ are functions of H(t) (optional) | review/rev22_review_report.txt | state it below (P1) | open (rev-22) |
+| I645 | III-01 (rev-22) | M | III-A l.291 | ZF + null-space AN introduced without motivation | review/rev22_review_report.txt | 'To avoid optimizing ... for every realization of H(t), we adopt ...' | open (rev-22) |
+| I646 | III-02 (rev-22) | L | III-A l.299 | 'eavesdroppers unknown to the BS' beyond the model; benchmark digression (accepted in rev-16 C10) | review/rev22_review_report.txt | rewrite or move to future work | open (rev-22) |
+| I647 | III-03 (rev-22) | L | III-B l.331 | 'well-known' | review/rev22_review_report.txt | delete | open (rev-22) |
+| I648 | III-04 (rev-22) | L | III-B l.333, III-E l.426 | 'As ... dominate' (when); III-E repeats III-B | review/rev22_review_report.txt | 'When'; compress III-E | open (rev-22) |
+| I649 | III-05 (rev-22) | M | III-C l.375-377, (27) | chi step: imprecise wording and 'assumed' without reason | review/rev22_review_report.txt | derivation-based rewrite (trace and 0<=·<=I) | open (rev-22) |
+| I650 | III-06 (rev-22) | L | III-D l.408 | FPA cannot decorrelate: no derivation support | review/rev22_review_report.txt | reason via phases in (31) | open (rev-22) |
+| I651 | III-07 (rev-22) | L | III-D l.410 | rho_m defined for all m, used only for m=1 | review/rev22_review_report.txt | define rho_1 | open (rev-22) |
+| I652 | III-08 (rev-22) | L | III-D l.414 | Hence / As a result / Therefore stacked | review/rev22_review_report.txt | restructure | open (rev-22) |
+| I653 | III-09 (rev-22) | L | III-E l.426 | '(P3) is in closed form' | review/rev22_review_report.txt | 'the objective function of (P3)' | open (rev-22) |
+| I654 | IV-01 (rev-22) | L | IV l.431 | AO strategy without reason | review/rev22_review_report.txt | add structural reason | open (rev-22) |
+| I655 | IV-02 (rev-22) | L | (37) l.454-457 | Delta_m without arguments (pending from rev-21) | review/rev22_review_report.txt | Delta_m(t,q) or two-line original form | open (rev-22) |
+| I656 | IV-03 (rev-22) | L | IV-A l.457 | 'p*_m decreases with nu' | review/rev22_review_report.txt | sum continuous and nonincreasing | open (rev-22) |
+| I657 | IV-04 (rev-22) | L | IV-A l.459 | F*(q) definition ambiguous; weak 'Therefore'; unimodality claim | review/rev22_review_report.txt | rewrite | open (rev-22) |
+| I658 | IV-05 (rev-22) | L | IV-A l.465-474 | high-SNR paragraph not linked to the joint design (optional) | review/rev22_review_report.txt | add linking sentence | open (rev-22) |
+| I659 | IV-06 (rev-22) | L | IV-B l.512 | 'Since ... because' nested | review/rev22_review_report.txt | split | open (rev-22) |
+| I660 | IV-07 (rev-22) | L | IV-B l.512 | tie-break sentence (optional) | review/rev22_review_report.txt | delete | open (rev-22) |
+| I661 | IV-08 (rev-22) | H | (47), (48) l.519, 523 | display ends with '.' followed by lowercase where/whose | review/rev22_review_report.txt | ',' instead of '.' | open (rev-22) |
+| I662 | IV-09 (rev-22) | L | IV-B l.514 | why MM not stated | review/rev22_review_report.txt | add purpose clause | open (rev-22) |
+| I663 | IV-10 (rev-22) | M | IV-C l.584, 590, Alg. 1 l.13 | acceptance rule premise missing; duplicate stopping sentence; 'normalized increase' undefined | review/rev22_review_report.txt | grid-search premise; delete; 'relative increase' | open (rev-22) |
+| I664 | V-01 (rev-22) | L | V-A l.621 | phi_0 vs azimuth AoDs phi_m | review/rev22_review_report.txt | rename (e.g., tau) | open (rev-22) |
+| I665 | V-02 (rev-22) | L | Fig. 3 caption l.606 | UPA used before definition; 3x4 vs 2x(N/2) | review/rev22_review_report.txt | define in caption; rerun only if author wants | open (rev-22) |
+| I666 | V-03 (rev-22) | L | V-A l.629 | bar for LoS and unit vectors (optional) | review/rev22_review_report.txt | u_e(t) or hat u(t) | open (rev-22) |
+| I667 | V-04 (rev-22) | L | V-B l.646 | 'this gap' ambiguous | review/rev22_review_report.txt | 'this ESSR gap' | open (rev-22) |
+| I668 | V-05 (rev-22) | M | V-C l.666 | 'barely reduce the information leakage' unsupported; over-inferred causality | review/rev22_review_report.txt | state by construction via (30)/(31) | open (rev-22) |
+| I669 | V-06 (rev-22) | L | V-C l.666 | 50-word sentence; invisible comparison | review/rev22_review_report.txt | split; limit of steered AN | open (rev-22) |
+| I670 | V-07 (rev-22) | L | V-D l.684 | low-information sentence | review/rev22_review_report.txt | merge | open (rev-22) |
+| I671 | V-08 (rev-22) | L | V-D l.686 | nested which/where | review/rev22_review_report.txt | split | open (rev-22) |
+| I672 | V-09 (rev-22) | M | V-D l.690 | Fig. 8(b): increase of the proposed ESSR not explained | review/rev22_review_report.txt | mechanism via (29): position-dependent terms dominate as kappa_e grows | open (rev-22) |
+| I673 | V-10 (rev-22) | L | V-D l.690 | steered-AN explanation too long | review/rev22_review_report.txt | compress to one sentence | open (rev-22) |
+| I674 | V-11 (rev-22) | L | Fig. 4 legend | 'closed form'/'simulation' vs text (optional) | review/rev22_review_report.txt | 'approx. (19)/(29)', 'Monte Carlo' | open (rev-22) |
+| I675 | V-12 (rev-22) | L | Fig. 7(b) | 'Number of MAs N' includes FPA (optional) | review/rev22_review_report.txt | 'Number of antennas N' | open (rev-22) |
+| I676 | V-13 (rev-22) | M | Sec. V | no comparison with instantaneous-CSI MA design (reviewer risk, optional) | review/rev22_review_report.txt | add upper-bound curve or one sentence | open (rev-22) |
+| I677 | C-01 (rev-22) | L | Conclusion l.695 | 'that ... and whose' clause; 1-D search omitted | review/rev22_review_report.txt | rewrite | open (rev-22) |
+| I678 | C-02 (rev-22) | M | Conclusion l.695 | complementary gains (contribution 3) missing; 'for secure transmission' vague | review/rev22_review_report.txt | add sentence; 'for a target ESSR' | open (rev-22) |
+| I679 | APP-01 (rev-22) | L | Appendix l.700 | three 'Since'; 'taking the trace of (27)' | review/rev22_review_report.txt | rewrite | open (rev-22) |
+| I680 | REF-01 (rev-22) | L | References | DOI used inconsistently; I305 pending | review/rev22_review_report.txt | unify DOI rule | open (rev-22) |
+| I681 | G-01 (rev-22) | L | global | n (index vs noise), y (coordinate vs signal; I436) | review/rev22_review_report.txt | received signals r_m, r_e | open (rev-22) |
+| I682 | G-02 (rev-22) | L | global | five variants of F (optional) | review/rev22_review_report.txt | F_m -> f_m | open (rev-22) |
+| I683 | G-03 (rev-22) | L | global | 24 'Since', 21 'As', 21 'respectively', 6 'reveal' | review/rev22_review_report.txt | vary in IV-V | open (rev-22) |
+| I684 | G-04 (rev-22) | M | global | terminology table (leakage, approx., Monte Carlo, antennas, powers, relative increase) | review/rev22_review_report.txt | apply after approval | open (rev-22) |
+| I685 | G-05 (rev-22) | L | (42) | (P3.2.n) sub-numbered but never referenced | review/rev22_review_report.txt | single number | open (rev-22) |
