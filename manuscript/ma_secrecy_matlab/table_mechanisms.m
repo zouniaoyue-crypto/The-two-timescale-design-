@@ -8,7 +8,7 @@ function res = table_mechanisms(prm)
 %     rho1   normalized LoS correlation between Eve and LU 1, |hbar_1^H gbar|/N
 %     etaN   effective ZF gain eta_m(t) normalized by its upper bound zeta_m (N-M)(kappa_m+1)
 %            in (eq:etabound), averaged over the LUs (LoS decorrelation of the LUs)
-%     xi     normalized information leakage xi_m(t) = kappa_e c_m(t) + 1 (per LU)
+%     xi     normalized confidential signal power received by Eve, xi_m(t) = kappa_e c_m(t) + 1 (per LU)
 %     psi    normalized AN power received by Eve psi(t) = kappa_e d(t) + N - M
 %     Xi     leakage-to-AN ratio Xi_m(t) = (N-M) xi_m(t) / (M psi(t)) of (eq:highsnr) (per LU)
 %     (for the FPA with steered AN, psi = psi_dir; rate_coeffs.m)

@@ -2,8 +2,8 @@ V-A   FPA normalized LoS correlation rho_1 (default offset 0.1 rad), min over dr
 V-A   ESSR change when the grid spacing is halved (%)                    0.0402   text: negligible (rev-17: not quoted)
 V-A   standard error of the proposed average ESSR at 20 dB (%)           0.5464   text: not quoted (removed in rev-17)
 V-A   largest standard error of a paired ESSR difference at 20 dB, 8 schemes of Figs. 5-6 (bps/Hz)     0.2038   text: not quoted (removed in rev-17)
-V-B2  max |Eve MC - closed form| versus the SNR (bps/Hz)                 0.0524   text: closely matches (rev-21: value not quoted)
-V-B2  max |Eve MC - closed form| versus the Rician factor (bps/Hz)       0.0128   text: closely matches (rev-21: value not quoted)
+V-B2  max |Eve MC - approx. (29)| versus the SNR (bps/Hz)                0.0524   text: closely matches (rev-21: value not quoted)
+V-B2  max |Eve MC - approx. (29)| versus the Rician factor (bps/Hz)      0.0128   text: closely matches (rev-21: value not quoted)
 V-B2  approximate ESSR of the proposed design at 20 dB                  18.9848   text: approximate < actual (rev-21: value not quoted)
 V-B2  actual (Monte Carlo) ESSR of the proposed design at 20 dB         20.7486   text: approximate < actual (rev-21: value not quoted)
 V-B2  approximate ESSR below the actual ESSR in all cases of Fig. 4 (1 = yes)     1.0000   text: approximate ESSR lower than the actual ESSR
@@ -101,23 +101,23 @@ V-C   Fig. 6(b): MAs over FPA without AN, largest for P/sigma^2 >= 5 dB (%)    3
 V-C   Fig. 6(b): ESSR slope without AN, 25 -> 30 dB, proposed (bps/Hz per dB)     0.0497   text: saturate
 V-C   mechanisms: consistency, max |ESSR per drop - Fig. 5 at 20 dB| (bps/Hz)     0.0000   text: 0 (identical designs)
 V-C   mechanisms FPA_full: mean rho_1                                    0.9777   text: not quoted (rev-21); proposed design decorrelates Eve from LU 1
-V-C   mechanisms FPA_full: mean xi_1                                    54.4904   text: not quoted (rev-21); MA_rate ~ FPA: barely reduces the leakage
-V-C   mechanisms FPA_full: mean psi (steered AN: (N-M)(kappa_e d + 1))    13.2879   text: not quoted (rev-21); steered AN below the proposed design
+V-C   mechanisms FPA_full: mean xi_1                                    54.4904   text: not quoted (rev-21); rev-23 (V-05): claim no longer stated, text: rate-oriented positions ignore (31)
+V-C   mechanisms FPA_full: mean psi (steered AN: (N-M)(kappa_e d + 1))    13.2879   text: not quoted (rev-21); rev-23 (V-06): comparison no longer stated, text: near-orthogonality limits the steered AN
 V-C   mechanisms FPA_full: mean Xi_1                                     6.7187   text: not quoted
 V-C   mechanisms FPA_full: mean eta_m / upper bound (20) (%)            76.6943   text: not quoted
 V-C   mechanisms MA_rate: mean rho_1                                     0.8333   text: not quoted (rev-21); proposed design decorrelates Eve from LU 1
-V-C   mechanisms MA_rate: mean xi_1                                     53.3633   text: not quoted (rev-21); MA_rate ~ FPA: barely reduces the leakage
-V-C   mechanisms MA_rate: mean psi (steered AN: (N-M)(kappa_e d + 1))    25.6410   text: not quoted (rev-21); steered AN below the proposed design
+V-C   mechanisms MA_rate: mean xi_1                                     53.3633   text: not quoted (rev-21); rev-23 (V-05): claim no longer stated, text: rate-oriented positions ignore (31)
+V-C   mechanisms MA_rate: mean psi (steered AN: (N-M)(kappa_e d + 1))    25.6410   text: not quoted (rev-21); rev-23 (V-06): comparison no longer stated, text: near-orthogonality limits the steered AN
 V-C   mechanisms MA_rate: mean Xi_1                                      4.1437   text: not quoted
 V-C   mechanisms MA_rate: mean eta_m / upper bound (20) (%)             99.6284   text: not quoted
 V-C   mechanisms MA_full: mean rho_1                                     0.5231   text: not quoted (rev-21); proposed design decorrelates Eve from LU 1
-V-C   mechanisms MA_full: mean xi_1                                     24.7040   text: not quoted (rev-21); MA_rate ~ FPA: barely reduces the leakage
-V-C   mechanisms MA_full: mean psi (steered AN: (N-M)(kappa_e d + 1))    58.3372   text: not quoted (rev-21); steered AN below the proposed design
+V-C   mechanisms MA_full: mean xi_1                                     24.7040   text: not quoted (rev-21); rev-23 (V-05): claim no longer stated, text: rate-oriented positions ignore (31)
+V-C   mechanisms MA_full: mean psi (steered AN: (N-M)(kappa_e d + 1))    58.3372   text: not quoted (rev-21); rev-23 (V-06): comparison no longer stated, text: near-orthogonality limits the steered AN
 V-C   mechanisms MA_full: mean Xi_1                                      1.0096   text: not quoted
 V-C   mechanisms MA_full: mean eta_m / upper bound (20) (%)             98.4492   text: not quoted
 V-C   mechanisms FPA_ean: mean rho_1                                     0.9777   text: not quoted (rev-21); proposed design decorrelates Eve from LU 1
-V-C   mechanisms FPA_ean: mean xi_1                                     54.4904   text: not quoted (rev-21); MA_rate ~ FPA: barely reduces the leakage
-V-C   mechanisms FPA_ean: mean psi (steered AN: (N-M)(kappa_e d + 1))    46.4394   text: not quoted (rev-21); steered AN below the proposed design
+V-C   mechanisms FPA_ean: mean xi_1                                     54.4904   text: not quoted (rev-21); rev-23 (V-05): claim no longer stated, text: rate-oriented positions ignore (31)
+V-C   mechanisms FPA_ean: mean psi (steered AN: (N-M)(kappa_e d + 1))    46.4394   text: not quoted (rev-21); rev-23 (V-06): comparison no longer stated, text: near-orthogonality limits the steered AN
 V-C   mechanisms FPA_ean: mean Xi_1                                      1.9288   text: not quoted
 V-C   mechanisms FPA_ean: mean eta_m / upper bound (20) (%)             76.6943   text: not quoted
 V-D1  FPA with steered AN: max - min of the ESSR over A (bps/Hz)         0.0000   text: does not depend on A
@@ -205,8 +205,8 @@ V-D3  Fig. 8(b): steered AN over the FPA at kappa_e = -10 dB (%)        -5.1968 
 V-D3  Fig. 8(b): gain of the proposed design over the steered AN, smallest over kappa_e (%)    16.6084   text: outperforms over all kappa_e: > 0 (rev-17: not quoted)
 V-D3  Fig. 8(b): gain of the proposed design over the steered AN, largest over kappa_e (%)    20.4267   text: not quoted (rev-17)
 V-D3  Fig. 8(b): FPA with steered AN, kappa_e of the smallest ESSR (dB)     0.0000   text: minimum at 0 dB
-V-D3  Fig. 8(b): FPA with steered AN, ESSR(minimum) - ESSR(-10 dB) (paired SE 0.029)    -0.3412   text: first decreases
-V-D3  Fig. 8(b): FPA with steered AN, ESSR(20 dB) - ESSR(minimum) (paired SE 0.021)     0.8605   text: then increases
+V-D3  Fig. 8(b): FPA with steered AN, ESSR(minimum) - ESSR(-10 dB) (paired SE 0.029)    -0.3412   text: not quoted (rev-23, V-10: first decrease no longer stated)
+V-D3  Fig. 8(b): FPA with steered AN, ESSR(20 dB) - ESSR(minimum) (paired SE 0.021)     0.8605   text: its ESSR increases for kappa_e > 0 dB
 V-D3  Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)     0.0000   text: consistency check
 V-D2  FPA: ergodic sum rate of the LUs (ZF, equal power, no AN), M = 6 minus M = 5 (SE 0.481)     0.1620   text: not quoted (rev-21)
 V-D2  FPA_full: ESSR(M = 6) - ESSR(M = 5), the Sec. IV-A power allocation / oracle AN power (bps/Hz)    -0.2001   text: oracle: -0.077 (same sign; not quoted)
@@ -214,4 +214,4 @@ V-D2  FPA_ean: ESSR(M = 6) - ESSR(M = 5), the Sec. IV-A power allocation / oracl
 V-D3  Fig. 8(b) diag: FPA with steered AN, kappa_e of the smallest ESSR, the Sec. IV-A power allocation / oracle (dB)     0.0000   text: oracle: 0 dB (not caused by the Sec. IV-A power allocation)
 V-D3  Fig. 8(b) diag: largest |oracle - the Sec. IV-A power allocation| ESSR over kappa_e, steered AN (bps/Hz)     0.0237   text: not quoted
 V-D3  Fig. 8(b) diag: kappa_e of the largest Eve sum rate, steered AN (dB)     0.0000   text: wiretap rate rises, then falls
-V-D3  Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)     1.0000   text: larger leakage of LU 1
+V-D3  Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)     1.0000   text: larger confidential signal power received by Eve (rev-23 wording)

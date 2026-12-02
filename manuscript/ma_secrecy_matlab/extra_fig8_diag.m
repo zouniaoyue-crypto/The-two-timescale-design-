@@ -6,7 +6,7 @@ function out = extra_fig8_diag(Dtest)
 %       LU and Eve sum rates, and the ergodic sum rate of the LUs with equal power and
 %       no AN (ZF only, no Eve).
 %   (b) Fig. 8(b), kappa_e = -10:5:20 dB: the same quantities, plus the average
-%       information leakage and AN power received by Eve.
+%       confidential signal power and AN power received by Eve.
 %   Same drops and channel realizations as in the paper (prm.numDrops, prm.S, seeds).
 here = fileparts(mfilename('fullpath'));
 addpath(here);  addpath(fullfile(here, 'functions'));

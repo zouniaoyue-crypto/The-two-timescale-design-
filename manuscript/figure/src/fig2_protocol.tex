@@ -26,7 +26,7 @@
 \begin{tikzpicture}[font=\footnotesize, >=Stealth, x=1cm, y=1cm]
   % one frame (large timescale): optimization, antenna movement, and many CIs
   \draw[fill=fblue!14, draw=fblue!70!black, line width=0.5pt] (0,1.45) rectangle (2.9,2.25);
-  \node[align=center] at (1.45,1.85) {\rev{Optimize $\mathbf t$}\\(statistical CSI)};
+  \node[align=center] at (1.45,1.85) {\rev{Optimize $\mathbf t$ and powers}\\(statistical CSI)};
   \draw[fill=fblue!5, draw=fblue!70!black, line width=0.5pt] (2.9,1.45) rectangle (3.9,2.25);
   \node[align=center] at (3.4,1.85) {Move\\MAs};
   \foreach \a/\b/\t in {3.9/4.8/CI $1$, 4.8/5.7/CI $2$, 6.3/7.5/\rev{Last CI}}{
@@ -35,7 +35,7 @@
   \node at (6.0,1.85) {$\cdots$};
   \draw[->, black!70, line width=0.5pt] (7.5,1.85) -- (7.95,1.85) node[right, inner sep=1pt] {time};
   \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.5pt] (0,2.35) -- (7.5,2.35)
-     node[midway, above=4pt] {One frame (large timescale): \rev{$\mathbf t$ updated once}};
+     node[midway, above=4pt] {One frame (large timescale): \rev{$\mathbf t$ and powers updated once}};
   % one CI (small timescale)
   \draw[black!55, densely dashed, line width=0.45pt] (3.9,1.45) -- (0.55,0.8);
   \draw[black!55, densely dashed, line width=0.45pt] (4.8,1.45) -- (7.5,0.8);

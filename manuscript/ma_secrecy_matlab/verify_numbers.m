@@ -41,8 +41,8 @@ show('V-A', sprintf('largest standard error of a paired ESSR difference at 20 dB
 
 % ---------------- Section V-B 2) (Fig. 4 columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF) ----
 a = ld('fig3_accuracy');  iP = find(a.Pvec == 20);
-show('V-B2', 'max |Eve MC - closed form| versus the SNR (bps/Hz)', max(abs(a.vsP(:, 3) - a.vsP(:, 4))), 'closely matches (rev-21: value not quoted)');
-show('V-B2', 'max |Eve MC - closed form| versus the Rician factor (bps/Hz)', max(abs(a.vsK(:, 3) - a.vsK(:, 4))), 'closely matches (rev-21: value not quoted)');
+show('V-B2', 'max |Eve MC - approx. (29)| versus the SNR (bps/Hz)', max(abs(a.vsP(:, 3) - a.vsP(:, 4))), 'closely matches (rev-21: value not quoted)');
+show('V-B2', 'max |Eve MC - approx. (29)| versus the Rician factor (bps/Hz)', max(abs(a.vsK(:, 3) - a.vsK(:, 4))), 'closely matches (rev-21: value not quoted)');
 show('V-B2', 'approximate ESSR of the proposed design at 20 dB', a.vsP(iP, 6), 'approximate < actual (rev-21: value not quoted)');
 show('V-B2', 'actual (Monte Carlo) ESSR of the proposed design at 20 dB', a.vsP(iP, 5), 'approximate < actual (rev-21: value not quoted)');
 show('V-B2', 'approximate ESSR below the actual ESSR in all cases of Fig. 4 (1 = yes)', all([a.vsP(:, 6) < a.vsP(:, 5); a.vsK(:, 6) < a.vsK(:, 5)]), 'approximate ESSR lower than the actual ESSR');
@@ -222,8 +222,8 @@ show('V-C', 'mechanisms: consistency, max |ESSR per drop - Fig. 5 at 20 dB| (bps
 for kk = {'FPA_full', 'MA_rate', 'MA_full', 'FPA_ean'}
     k = find(strcmp(tm.schemes, kk{1}), 1);
     show('V-C', sprintf('mechanisms %s: mean rho_1', kk{1}), mean(tm.rho1(:, k)), 'not quoted (rev-21); proposed design decorrelates Eve from LU 1');
-    show('V-C', sprintf('mechanisms %s: mean xi_1', kk{1}), mean(tm.xi(:, k, 1)), 'not quoted (rev-21); MA_rate ~ FPA: barely reduces the leakage');
-    show('V-C', sprintf('mechanisms %s: mean psi (steered AN: (N-M)(kappa_e d + 1))', kk{1}), mean(tm.psi(:, k)), 'not quoted (rev-21); steered AN below the proposed design');
+    show('V-C', sprintf('mechanisms %s: mean xi_1', kk{1}), mean(tm.xi(:, k, 1)), 'not quoted (rev-21); rev-23 (V-05): claim no longer stated, text: rate-oriented positions ignore (31)');
+    show('V-C', sprintf('mechanisms %s: mean psi (steered AN: (N-M)(kappa_e d + 1))', kk{1}), mean(tm.psi(:, k)), 'not quoted (rev-21); rev-23 (V-06): comparison no longer stated, text: near-orthogonality limits the steered AN');
     show('V-C', sprintf('mechanisms %s: mean Xi_1', kk{1}), mean(tm.Xi(:, k, 1)), 'not quoted');
     show('V-C', sprintf('mechanisms %s: mean eta_m / upper bound (20) (%%)', kk{1}), 100*mean(tm.etaN(:, k)), 'not quoted');
 end
@@ -349,8 +349,8 @@ xe = kb.essr(:, jb(3));  [~, iMin] = min(xe);                    % FPA with stee
 show('V-D3', 'Fig. 8(b): FPA with steered AN, kappa_e of the smallest ESSR (dB)', kb.values(iMin), 'minimum at 0 dB');
 d1 = squeeze(kb.essrDrops(iMin, jb(3), :) - kb.essrDrops(lo, jb(3), :));
 d2 = squeeze(kb.essrDrops(hi, jb(3), :) - kb.essrDrops(iMin, jb(3), :));
-show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(minimum) - ESSR(-10 dB) (paired SE %.3f)', std(d1)/sqrt(numel(d1))), mean(d1), 'first decreases');
-show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'then increases');
+show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(minimum) - ESSR(-10 dB) (paired SE %.3f)', std(d1)/sqrt(numel(d1))), mean(d1), 'not quoted (rev-23, V-10: first decrease no longer stated)');
+show('V-D3', sprintf('Fig. 8(b): FPA with steered AN, ESSR(20 dB) - ESSR(minimum) (paired SE %.3f)', std(d2)/sqrt(numel(d2))), mean(d2), 'its ESSR increases for kappa_e > 0 dB');
 show('V-D3', 'Fig. 8(b): ESSR at kappa_e = 10 dB equals Fig. 5 at 20 dB (max |difference|, bps/Hz)', ...
      max(abs(kb.essr(kb.values == 10, jb) - f5.essr(i20, jj))), 'consistency check');
 
@@ -373,5 +373,5 @@ show('V-D3', 'Fig. 8(b) diag: FPA with steered AN, kappa_e of the smallest ESSR,
      sprintf('oracle: %d dB (not caused by the Sec. IV-A power allocation)', kvals(iO)));
 show('V-D3', 'Fig. 8(b) diag: largest |oracle - the Sec. IV-A power allocation| ESSR over kappa_e, steered AN (bps/Hz)', max(abs(eO - eA)), 'not quoted');
 show('V-D3', 'Fig. 8(b) diag: kappa_e of the largest Eve sum rate, steered AN (dB)', kvals(iR), 'wiretap rate rises, then falls');
-show('V-D3', 'Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)', all(diff(lk) > 0), 'larger leakage of LU 1');
+show('V-D3', 'Fig. 8(b) diag: leakage E{|g^H wbar_1|^2} increasing in kappa_e (1 = yes)', all(diff(lk) > 0), 'larger confidential signal power received by Eve (rev-23 wording)');
 end

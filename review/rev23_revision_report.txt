@@ -1,0 +1,291 @@
+第 23 轮修改报告（rev-23）：落实 rev-22 审阅意见中您确认的清单
+=====================================================================================
+
+一、总体情况
+- 本轮修改与新增内容均为红色；rev-14 至 rev-21 的红色标记全部保留（rev-18、rev-22 为只审阅的轮次）。
+- 未列入清单的 IV-01、G-01 未改动；G-03 按上下文选做（见第三节）。
+- 编译结果：
+  - 0 错误、0 未定义引用、0 overfull；
+  - 除已知误报 (61) 外，无公式编号单独成行；
+  - 仍为 14 页；摘要 193 词。
+- 公式编号：全文编号不变。
+  - (P3.2.n) 改为单一编号 (42)。原子编号 (42a)–(42c) 不占用主编号，所以后续编号不变，readme 也无需重映射。
+  - rev-22 报告 G-05 中“公式数目减少 2”的说法不准确，特此更正。
+- 数值：verify_numbers 的 217 项数值全部不变。只更新了 7 处标签文字（V-05、V-06、V-10、A-03 的措辞与 Fig. 4 图例用语；其中 2 处在逐方案循环中，共 13 行）。
+- 图：
+  - Fig. 4 图例与 Fig. 7(b) 横轴用已存结果重绘，未重跑仿真；Fig. 7(a) 重绘后逐字节相同。
+  - Fig. 2 文字已修改，figure/ 下的独立 PDF/EPS/SVG 已用 make_figures.py 重新导出。
+- 逐条对应：ISSUES.md 中 I630–I685 已更新状态；CHANGELOG.md 新增 “Round rev-23”，逐条列出文件与行号。
+
+
+二、按您要求需要分析或特别说明的条目
+-------------------------------------------------------------------------------------
+【A-03】“confidential signal power”还是“information leakage”——结论：统一为
+        “confidential signal power received by Eve”（全文 14 处 “information leakage” 已全部替换）。
+理由：
+  1. 物理量的类型
+     - 在物理层安全文献中，“information leakage” 通常指泄露给 Eve 的信息量，即速率（互信息 / wiretap rate）。
+     - MA 实际降低的是 Eve 收到的机密信号的（归一化）功率，即 E{X̄_m} ≈ c_m(t)，或 ξ_m(t) = κ_e c_m(t) + 1。这是功率，不是信息量。
+  2. 与第二种机理对仗
+     - 第二种机理是 “AN power received by Eve”，也是功率。
+     - 统一后两种机理可以写成一句对仗的表述：“reduce the confidential signal power and increase the AN power received by Eve”。
+     - Ξ_m 的含义也变成同量纲的比值：“the ratio of the normalized confidential signal power to the normalized AN power”。
+     - 若用 “information leakage”，这个比值就成了“速率比功率”，量纲不一致。
+  3. 因果关系
+     - 降低机密信号功率并提高 AN 功率，结果才是降低窃听速率，即真正的“信息泄露”。
+     - 用 “information leakage” 指功率项，会把原因与结果混为一谈。
+  - 文献 [23] 摘要中的 “mitigating information leakage” 是泛指，与本文的用法不冲突。
+
+【I-03】文献 [23] 的核实（只依据已核实内容修改）
+- 核实来源：[23] 为 ICC 2026，非开放获取。我核对的是 OpenAlex 摘要与 HKUST 机构库记录，未能获得全文。
+- 摘要可确认的内容：
+  - 对象为 FAS；采用 ZF 与 RZF 预编码；
+  - 目标是 ESSR 最大化的两时间尺度设计；
+  - 端口选择只用统计 CSI；用随机矩阵理论推导 ESSR 的解析式；
+  - 第二阶段联合优化端口选择与 RZF 的正则化因子。
+- 摘要没有提到 AN。但无法据此断定全文不含 AN，所以没有写 “no AN is employed”。
+- 修改后：
+  “..., where the antenna ports are selected based on the statistical CSI and the regularization factor is also optimized. Unlike MAs, the FASs in [23] restrict ...”
+- 修改后，最接近工作的局限（离散端口，优化的是正则化因子）与空白句（连续位置，以及机密信号与 AN 之间的功率分配）自然对应。
+- 若您有全文并确认 [23] 不含 AN 或不做功率分配，可再补一个从句。
+
+【II-05】Σ 是随机变量还是 H(t) 的函数——两者同时成立：
+- (P1) 中的 {w_m}、Σ 在每个 CI 估计 H(t) 后确定。严格地说，优化的是映射 H(t) ↦ ({w_m}, Σ)。代入随机信道后，它们就是随机矩阵。
+- 因此 Σ 确实是随机变量，而它之所以随机，正是因为它是随机矩阵 H(t) 的函数。
+- 只写“随机变量”，会丢掉“它只依赖于 LU 的 CSI、而与 Eve 的瞬时 CSI（g̃）无关”这一信息。这一点正是 (9) 对 g̃ 取期望、以及 Lemma 1 中“给定 H(t)”的前提。
+- 只写“H(t) 的函数”，又看不出它是随机的。
+- 正文 (P1) 下方改为：
+  “Here, {w_m} and Σ are adapted to H(t), i.e., they are functions of this random matrix and are thus random. Accordingly, the power constraint in (11b) is imposed for every realization of H(t).”
+- 优化变量的写法保持 {w_m}、Σ（两时间尺度问题的通行写法），没有改成 w_m(·)、Σ(·)。
+
+【I-01】保留 “most of these works”，只拆句并修正因果
+- 新文本：
+  “However, the antenna positions in most of these works are optimized based on the instantaneous CSI of the LUs, which has to be acquired over the entire movable region [18]. Because this CSI varies from one channel coherence interval (CI) to another, re-optimizing the antenna positions and repositioning the antennas in each CI incur a high operational complexity [17].”
+- 说明一：“computational” 改为 “operational”。
+  - [17] 摘要原话是 “frequent MA position adjustments based on instantaneous CSI incur high operational complexity”。
+  - 改后与被引文献一致，并同时涵盖“重新优化”与“移动天线”两部分。
+  - 若您坚持用 “computational”，可改回，但 [17] 只能部分支撑这一说法。
+- 说明二：“全区域 CSI”一句改为第一句的从句。原因是下一句以 “Moreover” 开头（移动时延使 CSI 过时），这样可以避免连续两个 “Moreover”。
+
+【I-02】按您的意见进一步修改措辞
+- 新文本：
+  “However, these works focus on improving the communication performance without considering eavesdropping. Moreover, their ergodic-rate approximations for ZF beamforming and detection depend on the antenna positions only through the channel correlations among the users [17], [18], so that the MAs provide no rate gain for a single user [17]. Hence, these approximations cannot characterize the secrecy performance, which also depends on the channel correlations between the LUs and Eve [2].”
+- 与原建议相比：
+  (1) “保密性能还取决于 LU 与 Eve 的相关性”不再是作者自述，由 [2] 支撑。[2] 在第一段已用于“LU 与 Eve 的空间可分性”，属同一论点。
+  (2) 避免同一段出现第二个 “however”。
+  (3) “Hence” 给出严格的逻辑推论：只含用户间相关性的近似，刻画不了还依赖 LU–Eve 相关性的保密性能。
+
+【I-04】按建议修改，保留适度重复
+- 贡献 2 写明了三点：
+  - Stage 1 网格搜索的目的：跳出 LoS 相关振荡造成的局部极大；
+  - MM 子问题可精确求解，即向凸多边形投影；
+  - 秩一结构降低的是目标函数及其闭式梯度的计算量（因果已修正）。
+
+【II-01】N ≥ M+1 移到第 III-A 节首次使用零空间处
+- 新文本：“Moreover, assuming N ≥ M+1, we transmit the AN isotropically in the (N−M)-dimensional null space of H^H(t) ...”
+- 写出维数 N−M 后，假设的用途一目了然，不需要另加解释句。
+
+【II-04】按您的要求精简
+- 新文本：“Specifically, its objective function has no closed-form expression and is nonconcave w.r.t. t, and the minimum-distance constraints in (11d) are nonconvex. In addition, the beamforming vectors and the AN covariance matrix need to be optimized for every realization of H(t).”
+- 路线图句保持原样，只写到第 III 节：不展开非凹的具体来源，也不提前提及 AO。
+
+【III-02】“对未知窃听者也有效”的动机移到结论的未来工作
+- 第 III-A 节改为：“Unlike the AN steered toward the LoS component of Eve, which is evaluated as a benchmark in Section V-A, the isotropic AN does not rely on the CSI of Eve.”
+- 结论中新增：“Since the isotropic AN does not rely on the CSI of Eve, it also degrades eavesdroppers unknown to the BS, which motivates extending this design to multiple multi-antenna eavesdroppers.”
+
+【IV-02】选项 (a)：Δ_m(t,q)
+- 带自变量后，(37) 一行需约 250–259 pt（栏宽 252 pt），而编号还需约 17 pt，无法同行。
+- 测试过的方案：\tfrac 压缩；只出现一次 Δ 的等价形式 [2/(ν ln2 (1+√(1+4/(ν ln2 Δ_m(t,q))))) − 1/η_m(t)]^+。均无法容纳编号。
+- 因此保持公式本身不变，在 −1/η_m(t) 前断为两行，编号在第二行。定义句改为 “where Δ_m(t,q) ≜ 1/η_e,m(t,q) − 1/η_m(t) > 0”。
+- 若您更希望一行，可改用上面那个等价形式，同时去掉公式后半句中的 “the first term” 说法。
+
+【V-06】您认为原建议仍是一个长句，现拆为三个短句
+- 新文本：“For the FPA, the steered AN cannot reduce the confidential signal power received by Eve. Moreover, the LoS component of Eve is nearly parallel to that of LU 1 and thus nearly orthogonal to the null space of H^H(t). This near-orthogonality limits the AN power that can be steered toward Eve.”
+- 数据核对（verify_numbers，正文不引用）：
+  - FPA 的归一化 AN 功率 ψ 为 13.3，steered AN 提高到 46.4，所提方案为 58.3。
+  - 因此用 “limits” 是准确的；写成 “only slightly” 则不准确。
+
+【C-02】已按“精简”要求改写
+- 新文本：“Simulation results showed that the proposed design outperforms all the benchmark schemes except for a movable region as small as the FPA aperture, with a gain over the rate-oriented MA that grows with the Rician factor of Eve. It also requires fewer antennas for a target ESSR and less AN power at moderate-to-high SNR. Moreover, the antenna positions and the long-term power allocation provide complementary secrecy gains.”
+- 每一句都对应正文已有的结论：
+  - “except for ...”：Fig. 7(a)，A = 1.5λ 时与 steered AN 相当；
+  - “fewer antennas for a target ESSR”：Fig. 7(b)；
+  - “at moderate-to-high SNR”：Fig. 5(b)，5 dB 时 FPA 的 AN 更少；
+  - 互补增益：Fig. 6。
+
+
+三、直接实施的条目（逐条一句）
+-------------------------------------------------------------------------------------
+摘要
+- A-01：拆为两句，“stochastic nonconvex”，并写出“得到确定性近似问题”。
+- A-02：删去 “(ZF)”。
+- A-04：“with guaranteed convergence”，并改用 “, whereas each antenna position”。
+
+引言
+- I-05：贡献 1 写出两种机理，使用统一术语。
+- I-06：组织段改为 “adopts ZF beamforming with null-space AN, ..., characterizes the secrecy mechanisms of the MAs, and formulates the approximate problem”。
+
+第 II 节
+- II-02：辩护句压缩为一个从句（“which is practical since a passive Eve transmits no pilots but its statistical CSI can be obtained without its cooperation”），脚注 2 保留。
+- II-03：协议正文加入 “and the long-term power allocation (see Section III-A)”；Fig. 2 改为 “Optimize t and powers” 与 “t and powers updated once”。
+
+第 III 节
+- III-01：首句交代动机（避免对每个 H(t) 实现优化波束与 AN），并删去 (12) 后重复的 “eliminates the inter-user interference”。
+- III-03：删去 “well-known”。
+- III-04、III-09：
+  - “As” 改为 “When”。
+  - 第 III-E 节改为 “Unlike that of (P2), the objective function of (P3) is ...”。
+  - 近似误差一句保留了 “in the high-SNR regime”。(19) 的误差只在高 SNR 下才与 t 无关，删去会改变原结论。
+- III-05：χ 一步改写为有依据的推导：
+  - 用 Ω 替换后得到 (L+H̃)Ω(L+H̃)^H，Π 是其 LoS 部分；
+  - NLoS 分量各向同性，因此按比例 χ 落在剩余部分 I_N − Π 上；
+  - 这样近似矩阵的特征值与精确均值一样落在 [0,1] 内；
+  - χ 由迹恒等式确定。
+- III-06：FPA 无法去相关的原因改为由 (31) 的相位推出：a_e ≈ a_i 时，紧凑孔径上的相位接近 0。
+- III-07：直接定义 ρ_1。
+- III-08：连接词理顺，末句改为 “Thus, unlike its ergodic rate, the ergodic secrecy rate of a single LU can be enhanced by the MAs.”
+
+第 IV 节
+- IV-03：Σ p*_m 对 ν 连续且不增。
+- IV-04：
+  - F*(q) 定义为“对 p 取最大”；
+  - “Since increasing q ...” 引出一维搜索；
+  - (38) 句末改为逗号，后接 “which is solved by a grid search ... because the unimodality of F*(q) is not guaranteed”。
+- IV-05：段末加一句，把位置与最优 AN 占比的耦合接回“联合优化”主线。
+- IV-06：拆句。
+- IV-07：删去并列取舍句。
+- IV-08：(47)、(48) 句末改为逗号。
+- IV-09：补 MM 的作用（单调上升且处理最小间距约束）。
+- IV-10：
+  - 接受准则的前提写明（因 (38) 用网格搜索求解）；
+  - 删去重复的终止句；
+  - “normalized increase” 全文 4 处改为 “relative increase”。
+
+第 V 节
+- V-01：φ_0 改为 τ（τ 在全文未被占用）。
+- V-02：Fig. 3 图注中定义 UPA。N = 12 的 3×4 初始化保持不变（未重跑）。
+- V-03：ū(t) 改为 u_e(t)。
+- V-04：“this ESSR gap”。
+- V-05：速率导向 MA 增益小的原因改为由设计目标直接推出：只降低 (30) 中 LU 间的相关性，不考虑 (31)。
+- V-07、V-08：合并或拆句。
+- V-09：Fig. 8(b) 补充机理（定性，不写数值）：
+  - 由 (29)，高 SNR 时 Eve 的近似 SINR 趋于 p_m ξ_m(t)/(q ψ(t))；
+  - κ_e 增大时，ξ_m、ψ 由与位置有关的项 κ_e c_m、κ_e d 主导；
+  - 因此窃听速率对天线位置更敏感：所提方案利用了这一点，速率导向 MA 与 FPA 没有利用。
+  - 按 CLAUDE.md 的禁用词规则，原建议中的 “leverage” 改为 “more sensitive to the antenna positions”。
+- V-10：steered AN 的解释压缩为一句；同时删去段末与新句重复的 “which the rate-oriented MA cannot exploit”。
+- V-11：Fig. 4 图例改为 “LUs/Eve, Monte Carlo” 与 “LUs, approx. (19)”、“Eve, approx. (29)”。若以后公式重新编号，需同步修改 plot_fig3.m（代码注释已注明）。
+- V-12：Fig. 7(b) 的横轴、图注与正文首句改为 “number of antennas”。
+
+结论
+- C-01：“we developed an AO algorithm with guaranteed convergence, in which secrecy water-filling and a one-dimensional search over the AN power are combined with a two-stage position update”。
+  - 原建议的 “..., which combines ...” 中 which 可能指 “objective value”，因此改用 “in which”。
+
+附录、参考文献
+- APP-01：
+  - 三个 Since 改为 “The argument t is omitted in this proof. Because ...”；
+  - χ 改为“使 (27) 右端的迹等于 tr(E{P⊥}) = N − M”得到。
+- REF-01：只保留 early access 的 [16] 的 DOI，删除 [14]、[23] 的 DOI。I305 仍待您决定。
+
+全局
+- G-02：F_m(p_m,q) 改为 f_m(p_m,q)（7 处）。
+- G-04：五个统一术语全部落实（confidential signal power、approx./Monte Carlo、number of antennas、long-term power allocation/powers、relative increase）。代码注释与 readme 同步。
+- G-05：(P3.2.n) 改为单一编号。
+- G-03（由我酌情处理）：
+  - 组织段 “reveals” 改为 “characterizes”；
+  - “Proposition 1 reveals” 改为 “shows”；
+  - IV-06 拆句；
+  - 第 IV-A 节两句、Fig. 8(a) 段一句 “Since X, Y” 改为 “Y, because X” 或拆句。
+  - 全文 “Since” 由 28 个降到 25 个，“reveal” 由 6 个降到 4 个。
+  - 其余 “Since” 多为必要的因果前提，未做机械替换。
+
+
+四、V-13：仿真 (a)——理想瞬时 CSI 的 MA 设计（性能上界）
+-------------------------------------------------------------------------------------
+本结果只供您评估，未写入 main.tex。
+
+1. 上界方案
+- 每个 CI 中，BS 已知 LU 在可移动区域 λ/10 网格（41×41 = 1681 个点）上的全部瞬时 CSI，以及 Eve 的统计 CSI。
+- 不计 CSI 获取开销与天线移动时延。
+- 每个 CI 以所提设计的位置（吸附到网格）为起点，交替执行两轮：
+  (i) 逐根天线在全部可行网格点上穷举，使目标最大。目标中 LU 用精确的瞬时速率，Eve 用 (24) 的条件均值（即对 Eve 只用统计 CSI，与正文一致）。
+  (ii) 保密注水与 q 的一维搜索。
+- 评估时，LU 用精确速率；Eve 的遍历窃听速率用蒙特卡洛精确计算（每个 CI 取 64 个 NLoS 样本）。
+
+2. 信道模型的必要调整（请重点审阅）
+- 正文假设 NLoS 分量在区域内空间不相关（i.i.d.），信道只在天线所在位置有定义。
+- 逐 CI 重新选位置的设计需要整个区域上的信道“场”。若沿用白噪声场，网格越细，逐 CI 搜索就能挑到越好的 NLoS 值，上界会随网格无限增大，没有物理意义。
+- 因此本仿真把 LU 与 Eve 的 NLoS 分量都建模为空间一致的三维各向同性散射场，相关函数为 sinc(2d/λ)（d 为两点间距）。
+  - 间距为 λ/2 整数倍的点之间相关为零，与正文的 i.i.d. 假设一致；其他间距存在弱相关。
+  - LoS 分量、路损、莱斯因子与正文相同。
+- 所提设计（算法 1，统计 CSI）在两种模型下评估：
+  (i) 同一相关场模型；
+  (ii) 正文的 i.i.d. 模型。后者与 Fig. 5(a) 前 20 个场景的逐场景结果完全相同（差值为 0）。
+
+3. 规模
+- 默认参数（N = 8，M = 3，A = 4λ，κ = 10 dB，Eve 靠近 LU 1）。
+- SNR 取 0–30 dB（步长 5 dB），Fig. 5 的前 20 个场景，每个场景 100 个 CI。
+- Octave 4 个会话并行，约 5 分钟。
+
+4. 结果（bps/Hz；速率导向 MA 与 FPA 取 Fig. 5(a) 在同一组 20 个场景上的值，为 i.i.d. 模型）
+
+  SNR(dB) | 上界    | 所提(相关场) | 所提(i.i.d.) | 速率导向MA | FPA    | 上界的AN占比 | 每CI平均位移(λ)
+  --------+---------+-------------+-------------+-----------+--------+-------------+----------------
+     0    |  5.673  |   4.331     |   4.342     |   4.038   |  3.276 |   0.000     |   1.64
+     5    |  8.795  |   7.320     |   7.333     |   6.367   |  5.311 |   0.021     |   1.32
+    10    | 12.771  |  11.276     |  11.292     |   9.318   |  7.602 |   0.186     |   1.19
+    15    | 17.339  |  15.765     |  15.789     |  13.255   | 11.120 |   0.234     |   1.15
+    20    | 22.195  |  20.583     |  20.605     |  17.957   | 15.472 |   0.247     |   1.12
+    25    | 27.129  |  25.504     |  25.525     |  22.885   | 20.226 |   0.253     |   1.13
+    30    | 32.105  |  30.478     |  30.486     |  27.709   | 25.132 |   0.253     |   1.12
+
+  图：manuscript/ma_secrecy_matlab/results/extra_inst_csi.png（extra_inst_csi_plot.m 生成）。
+
+5. 主要观察
+(1) 与上界的差距
+- 0 dB 时为 1.34 bps/Hz，15 dB 以上稳定在约 1.6 bps/Hz（20–30 dB 为 1.61–1.63）。
+- 逐场景配对标准误为 0.04–0.10；20 个场景中每个场景的差距在 0.92–2.39 之间，没有一个场景超过上界。
+- 按比例计算，所提方案达到上界的 76%（0 dB）、88%（10 dB）、93%（20 dB）、95%（30 dB）。
+- 高 SNR 时两条曲线斜率相同，说明逐 CI 的瞬时 CSI 设计也只改善 ESSR 的常数项，与 (39) 的结论一致。
+(2) 与基准的对比
+- 20 dB 时，上界比 FPA 高 6.7 bps/Hz，所提方案比 FPA 高 5.1 bps/Hz，即两时间尺度设计拿到了瞬时设计约 76% 的增益。
+- 所提方案比速率导向 MA 高 2.6 bps/Hz，大于它与上界的差距（1.6 bps/Hz）。
+- 说明：FPA 与速率导向 MA 的数值来自 i.i.d. 模型。所提方案在两种模型下的差别只有 0.008–0.024 bps/Hz，所以这样比较是合理的近似。
+(3) AN 用量
+- 高 SNR 时上界的 AN 占比约 0.25。所提方案为 0.27–0.28（Fig. 5(b)，100 个场景），FPA 约 0.47–0.49。
+- 两种 MA 设计都显著减少了 AN；瞬时设计只略少一些。
+(4) 代价
+- 上界方案每个 CI 中每根天线平均要相对所提位置移动 1.1–1.6λ。
+- 它还需要 1681 个网格点上全部 LU 的瞬时 CSI，以及每个 CI 一次完整的位置优化。
+- 这正是引言中三条理由（复杂度、全区域 CSI、移动时延使 CSI 过时）所指的开销，而上界把这些都忽略了。
+
+6. 若要写入论文的建议（待您决定）
+- 方式一：作为 Fig. 5(a) 的一条曲线，并配一段或一个脚注说明相关场模型与“理想、无开销”的假设。
+  - 风险：主结果用 i.i.d. 模型而这条曲线用相关场，审稿人可能追问。
+  - 可以说明：在 λ/2 整数倍间距处二者一致，且所提方案在两种模型下几乎相同。
+- 方式二：只在第 V-C 节正文用一两句话给出差距（约 1.6 bps/Hz，高 SNR 下约 5%–7%），不加曲线。
+- 若采用：
+  - 建议把场景数增加到 100 个（与 Fig. 5 一致；4 个会话约 25 分钟）；
+  - 由于存储的场景完全相同，需同步改写 verify_numbers.m。
+- 可选的仿真 (b)：考虑移动时延导致 CSI 过时、或计入 CSI 开销的“实际”瞬时设计，用于展示两时间尺度设计在何种条件下更优。本轮未做。
+
+
+五、文件
+- manuscript/main.tex（红色修改）；manuscript/main_preview.pdf（编译结果）
+- manuscript/figure/fig2_protocol.{pdf,eps,svg}、figure/src/fig2_protocol.tex（Fig. 2 重新导出）
+- manuscript/ma_secrecy_matlab/：
+  - functions/plot_fig3.m、plot_fig7.m 与 results/fig3a_*.png、fig3b_*.png、fig7b_*.png（重绘）
+  - verify_numbers.m；readme.tex、readme.pdf
+  - table_mechanisms.m、extra_fig8_diag.m（注释术语）
+  - extra_inst_csi.m、extra_inst_csi_plot.m 与 results/extra_inst_csi_{a,b,c,d}.mat、extra_inst_csi.png（V-13）
+- review/ISSUES.md、CHANGELOG.md、verify_numbers_rev8.txt、rev23_revision_report.txt（本文件）
+
+
+六、仍待您决定的事项
+- V-13：上界结果是否写入论文、以何种方式（见第四节第 6 点）。
+- IV-01、G-01：本轮未列入清单，未改。G-01 与 I436 相关（y 既是坐标又是接收信号）。
+- I305：arXiv 文献是否换成期刊版本。
+- 沿用的事项：
+  - CLAUDE.md 中的 “it can be verified that” 是否更新；
+  - Fig. 3 线型是否交换；
+  - 第 V 节 4 个小节是否合并。
