@@ -19,6 +19,7 @@
 \input{notation}
 \newcommand{\psid}{\psi_{\mathrm{dir}}}
 \newcommand{\ue}{\mathbf u_{\mathrm e}}
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\Roman{table}}
 
@@ -28,7 +29,10 @@
 \markboth{Simulation verification (internal working document)}{}
 \maketitle
 
-%SUMMARY%
+\begin{abstract}
+This companion document adds two schemes to the comparison figures of the manuscript without changing the manuscript. First, an MA design whose AN is steered toward the LoS component of Eve within the null space (\emph{MA with steered AN}) is optimized by Algorithm~1 with the corresponding approximation of the AN power received by Eve. Under the assumptions of the manuscript, it outperforms the proposed design, which uses isotropic AN, in most settings: by 1.02--1.40~bps/Hz for $\Ptot/\sigma^2\ge10$~dB in every simulated drop, and by up to 2.39~bps/Hz for $N=16$. The two designs coincide for $N-M=1$. In the simulated settings, the isotropic AN is better only for a weak LoS component of Eve ($\kappa_{\mathrm e}=-10$~dB, by 0.47~bps/Hz) or for AoD errors of Eve beyond about 0.2~rad. Second, a single-stage design that re-optimizes the antenna positions and the power allocation in every CI from the instantaneous CSI cannot serve as a practical benchmark under the assumptions of the manuscript, but it is well defined as an idealized upper bound under a spatially consistent channel model. For 10--30~dB, this bound lies 2.45--2.91~bps/Hz above the proposed design and 1.45--1.54~bps/Hz above the MA with steered AN, and it selects the steered AN in every drop.
+\end{abstract}
+
 
 \section{Purpose and Scope}\label{sec:scope}
 This document answers two questions that a reviewer may raise about Section~V of the manuscript, by adding the corresponding schemes to the comparison figures:
@@ -36,7 +40,7 @@ This document answers two questions that a reviewer may raise about Section~V of
 \item Since the statistical CSI of Eve is known at the BS, why is the AN not steered toward Eve, i.e., would an \emph{MA with steered AN} outperform the proposed design, which uses isotropic null-space AN?
 \item How far is the proposed two-timescale design from a \emph{single-stage} design, which re-optimizes the antenna positions and the transmission in every CI from the instantaneous CSI?
 \end{enumerate}
-The manuscript is not modified. All curves of the schemes of the manuscript are the stored curves of \texttt{main\_preview.pdf}, and the new curves are computed on the same random drops (seeds), so that every comparison is paired. Equation, figure and section numbers without the prefix S refer to the manuscript. Figs.~\ref{fig:sv_snr}--\ref{fig:sv_param} redraw the comparison figures of the manuscript (Figs.~5, 7 and 8), and Fig.~\ref{fig:sv_aod} adds a robustness experiment. All numbers in this document are recomputed from the result files by \texttt{sv\_numbers.m}.
+The manuscript is not modified. All curves of the schemes of the manuscript are the stored curves of \texttt{main\_preview.pdf}, and the new two-timescale curves are computed on the same random drops (seeds), so that their comparisons with the stored curves are paired; the single-stage bound is evaluated on the first 50 or 30 of these drops (Section~\ref{sec:feas}). Equation, figure and section numbers without the prefix S refer to the manuscript. Figs.~\ref{fig:sv_snr}--\ref{fig:sv_param} redraw the comparison figures of the manuscript (Figs.~5, 7 and 8), and Fig.~\ref{fig:sv_aod} adds a robustness experiment. All numbers in this document are recomputed from the result files by \texttt{sv\_numbers.m}.
 
 \section{Added Schemes and Settings}\label{sec:schemes}
 \subsection{MA With Steered AN}\label{sec:ean}
@@ -63,7 +67,7 @@ Consequently, the single-stage design cannot serve as a practical benchmark unde
 \item \emph{Channel:} the NLoS components of the LUs and Eve are independent 3D-isotropic scattering fields over the region with the correlation $\mathrm{sinc}(2d/\lambda)$ between points at distance $d$, drawn independently in every CI. The correlation is zero at multiples of $\lambda/2$, as assumed in the manuscript; the LoS components, path losses and Rician factors are unchanged.
 \item \emph{Per-CI design:} starting from the corresponding two-timescale design, two AO rounds of an exhaustive search of each MA over the feasible points of the $\lambda/10$ grid and of the power allocation of Section~IV-A (with the instantaneous LU gains) maximize the per-CI secrecy sum rate, where the wiretap rates use the conditional means of Lemma~1 for the instantaneous $\bH(\bt)$. Both the isotropic and the steered AN are designed, and the better of the two is retained for each drop, so that the curve bounds both two-timescale designs.
 \item \emph{Evaluation:} exact LU rates in every CI and exact wiretap rates by Monte Carlo simulation over the NLoS field of Eve (64 samples per CI); 100 CIs per drop; the first 50 drops (Fig.~\ref{fig:sv_snr}(a)) or 30 drops (other figures) of the manuscript.
-\item \emph{Consistency:} the two-timescale designs are also evaluated under this channel model on the same drops (Table~\ref{tab:single}), which shows that the change of the NLoS model hardly affects them, so that the bound can be drawn together with the stored curves.
+\item \emph{Consistency:} the two-timescale designs are also evaluated under this channel model on the same drops (Table~\ref{tab:single}), which shows that the change of the NLoS model affects them by at most 0.06~bps/Hz, so that the bound can be drawn together with the stored curves.
 \end{itemize}
 The bound is shown (black solid line without markers) in the ESSR figures versus the SNR, $A$, $N$, $M$ and $\kappa_{\mathrm e}$. It is not shown for the AN power fraction (Fig.~\ref{fig:sv_snr}(b)), which is not a performance measure, for the power-allocation and AN ablations of Fig.~6, for the convergence and accuracy results of Figs.~3 and 4, or for the robustness experiment, which concerns imperfect CSI.
 
@@ -71,10 +75,32 @@ The bound is shown (black solid line without markers) in the ESSR figures versus
 Since the steered AN relies on the direction of Eve more directly than the isotropic AN, the designs are also evaluated when the AoD of Eve known at the BS deviates from the true one by an error of up to $0.5$~rad in a random direction; all designs use the erroneous AoD and are evaluated for the true one (20~dB, default parameters, 100 drops).
 
 \section{Results}\label{sec:results}
-%RESULTS%
+\subsection{ESSR and AN Power Versus the Transmit SNR}
+Fig.~\ref{fig:sv_snr}(a) shows that the MA with steered AN coincides with the proposed design at 0~dB, where hardly any AN is used, and outperforms it for $\Ptot/\sigma^2\ge5$~dB, by 0.66~bps/Hz at 5~dB and by 1.02--1.40~bps/Hz for 10--30~dB (Table~\ref{tab:steered}). Since the positions are designed for the same purposes, the gain comes from the AN: for the same positions, the steered AN delivers the additional average AN power $(N-M-1)\kappa_{\mathrm e}d(\bt)$ to Eve by~\eqref{eq:sv_psid}, which the MAs enlarge by increasing $d(\bt)$. Accordingly, the proposed positions combined with the steered AN achieve almost the same ESSR (within 0.01~bps/Hz for $\Ptot/\sigma^2\ge10$~dB); re-optimizing the positions for the steered AN matters mainly at 5~dB (8.06 versus 7.74~bps/Hz). Fig.~\ref{fig:sv_snr}(b) shows the corresponding saving of AN power: the AN power fraction of the MA with steered AN saturates at 0.17, compared with 0.28 for the proposed design and 0.49 for the FPA. The single-stage bound lies 1.28--1.54~bps/Hz above the MA with steered AN over the entire SNR range (Table~\ref{tab:single}); at high SNR, this gap approaches a constant, which shows that, like the two-timescale designs, the single-stage design improves the constant term rather than the slope of the ESSR.
+
+\subsection{Impact of the Movable Region and the Number of Antennas}
+In Fig.~\ref{fig:sv_region}(a), the gain of the steered AN over the isotropic AN decreases from 1.79~bps/Hz for $A=1.5\lambda$ to 0.93~bps/Hz for $A=6\lambda$. A larger region already allows the proposed positions to suppress the wiretap rate, so that the additional AN power of the steered AN matters less. With the steered AN, the MAs outperform the FPA with steered AN even for $A=1.5\lambda$ (19.06 versus 17.42~bps/Hz), where the proposed design performs only comparably to it. In Fig.~\ref{fig:sv_region}(b), the gain of the steered AN grows with $N$, from zero for $N=4$, where $N-M=1$ and the two AN designs coincide, to 2.39~bps/Hz for $N=16$, since the additional AN power in~\eqref{eq:sv_psid} is proportional to $N-M-1$. The single-stage bound lies 1.34--1.69~bps/Hz above the MA with steered AN for all $N$, and its gap to the proposed design grows with $N$ (1.70 to 3.79~bps/Hz).
+
+\subsection{Impact of the Number of LUs and the Rician Factor of Eve}
+In Fig.~\ref{fig:sv_param}(a), the MA with steered AN outperforms the proposed design for all $M$, by 0.95--1.36~bps/Hz, including the single LU (1.03~bps/Hz). The gap of the single-stage bound to the MA with steered AN grows with $M$, from 0.70~bps/Hz for $M=1$ to 2.71~bps/Hz for $M=6$, because the single-stage design decorrelates the instantaneous channels of the LUs in every CI; for $M=1$, its gain reflects the small-scale fading that it exploits for the single LU. Fig.~\ref{fig:sv_param}(b) shows the only regime in which the isotropic AN is better: for $\kappa_{\mathrm e}=-10$~dB, the proposed design outperforms the MA with steered AN by 0.47~bps/Hz in every drop, whereas the steered AN is better by 0.23~bps/Hz for $\kappa_{\mathrm e}=-5$~dB (76\% of the drops) and by 0.99--1.36~bps/Hz for $\kappa_{\mathrm e}\ge0$~dB. For a weak LoS component of Eve, the steered AN is concentrated on a nearly irrelevant direction; by Lemma~1, the AN power received by Eve then has $2$ instead of $2(N-M)$ degrees of freedom and fluctuates more, which increases the ergodic wiretap rate, as for the FPA with steered AN in Fig.~8(b). This fluctuation is not captured by the conditional mean in~\eqref{eq:sv_psid}, so that the design overestimates the benefit of the steered AN in this regime. Consistently, the single-stage design selects the isotropic AN in every drop for $\kappa_{\mathrm e}=-10$~dB and the steered AN in every drop for $\kappa_{\mathrm e}\ge0$~dB, where it lies 1.55--1.59~bps/Hz above the MA with steered AN.
+
+\subsection{Robustness to the AoD of Eve}
+Fig.~\ref{fig:sv_aod} and Table~\ref{tab:aod} show that the MA with steered AN keeps its advantage for AoD errors up to 0.05~rad (1.39~bps/Hz, 98\% of the drops) and retains 0.53~bps/Hz at 0.1~rad, whereas the two designs perform comparably at 0.2~rad (difference $-0.33$~bps/Hz with a standard error of 0.18) and the isotropic AN is better beyond, by 1.71~bps/Hz at 0.3~rad and 2.31~bps/Hz at 0.5~rad. The steered AN relies on the AoD of Eve twice, through the positions and through the AN direction, whereas the isotropic AN is unaffected by a wrong direction. Both MA designs fall below the rate-oriented MA, which ignores Eve, for errors of 0.2~rad or more, and the MA with steered AN falls even below the FPA for errors of 0.3~rad or more. Since the default angular separation between Eve and LU~1 is 0.1~rad, errors of this size mean that the BS effectively does not know the direction of Eve relative to the LUs.
+
 
 \section{Discussion and Options}\label{sec:discussion}
-%DISCUSSION%
+\subsection{MA With Steered AN}
+Under the assumptions of the manuscript, i.e., perfect statistical CSI of Eve with a non-negligible LoS component, the results support the concern behind the expected reviewer question: the MA with steered AN uses the same CSI and the same algorithm with a one-line change of the objective, and it achieves a higher ESSR in all but the weak-LoS and large-error settings. Three options follow.
+\begin{enumerate}
+\item \emph{Adopt the steered AN in the proposed design.} The analysis carries over with $\psi(\bt)$ replaced by $\psid(\bt)$ in (29), (34) and (39), and the secrecy mechanisms of Section~III-D are strengthened, since the AN power received by Eve now grows with $(N-M)\kappa_{\mathrm e}d(\bt)$. The isotropic-AN design becomes a benchmark. This option requires revising Sections~III-A, III-D, IV-A and V (all figures can be regenerated with the code used here) and dropping the statement that the AN does not rely on the CSI of Eve.
+\item \emph{Keep the isotropic AN and add the MA with steered AN as a benchmark.} This option requires a justification for not proposing the better scheme, e.g., robustness to AoD errors (Fig.~\ref{fig:sv_aod}), weak LoS (Fig.~\ref{fig:sv_param}(b)) or unknown eavesdroppers (not simulated). Under the perfect statistical CSI assumed in the manuscript, however, the figures favor the steered AN.
+\item \emph{Present both AN designs in one framework}, e.g., the steered AN as the main design and the isotropic AN as the robust variant, with the robustness experiment as an additional figure. This option is the most complete but enlarges the paper.
+\end{enumerate}
+If only one AN design is retained, the decision affects the transmission design and its analysis (Sections~III and IV) and all figures of Section~V, not only the benchmark list; since the steered AN also lies in the null space, the title and most of the abstract remain valid. Option~1 or Option~3 avoids the question of why the better design is not proposed.
+
+\subsection{Single-Stage Upper Bound}
+The single-stage design is meaningful only as an idealized reference: it needs the CSI of all LUs at 1681 grid points in every CI, moves each MA by about 1.3$\lambda$ per CI on average at the default setting (0.4--2.1$\lambda$ over all settings; Table~\ref{tab:single}), and requires a channel model that differs from that of the manuscript, although this change affects the two-timescale designs by at most 0.06~bps/Hz. With these caveats stated, it can be added to the ESSR figures as a black solid line. The figures show that it bounds all two-timescale schemes only if it may also steer the AN; if the isotropic AN is retained without the MA with steered AN (Option~2), the bound restricted to the isotropic AN (Table~\ref{tab:single}) is the consistent reference, which lies 1.42--1.55~bps/Hz above the proposed design for $\Ptot/\sigma^2\ge10$~dB. A compact choice is to show the bound in Fig.~5(a) only, with one sentence on the channel model and on the cost of the single-stage operation, and to report its gap in the text for the other parameters.
+
 
 \begin{figure*}[!t]
 \centering
@@ -107,6 +133,48 @@ Since the steered AN relies on the direction of Eve more directly than the isotr
 \label{fig:sv_aod}
 \end{figure}
 
-%TABLES%
+\begin{table*}[!t]
+\caption{MA With Steered AN Versus the Proposed Design (ESSR in bps/Hz; Mean Over the 100 Drops of the Manuscript; Last Column: Share of Drops in Which the MA With Steered AN Is Better)}
+\label{tab:steered}
+\centering
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Figure & Setting & Proposed & \hd{MA with\\ steered AN} & Difference & \hd{Steered AN\\ better in} \\
+\midrule
+\csname @@input\endcsname ma_secrecy_matlab/results/sv_table_steered.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Single-Stage Upper Bound (Correlated NLoS Field; ESSR in bps/Hz; Paired Differences on the Drops of the Bound: 50 for Fig.~\ref{fig:sv_snr}, 30 Otherwise)}
+\label{tab:single}
+\centering
+\footnotesize
+\begin{tabular}{llccccccc}
+\toprule
+Figure & Setting & Bound & \hd{Bound,\\ isotropic AN} & \hd{Isotropic bound\\ $-$ proposed} & \hd{Bound\\ $-$ proposed} & \hd{Bound $-$ MA\\ with steered AN} & \hd{Steered AN\\ selected} & \hd{Movement\\ per CI ($\lambda$)} \\
+\midrule
+\csname @@input\endcsname ma_secrecy_matlab/results/sv_table_single.tex 
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\caption{ESSR (bps/Hz) Versus the AoD Error of Eve at the BS ($\Ptot/\sigma^2=20$~dB; 100 Drops)}
+\label{tab:aod}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccc}
+\toprule
+\hd{Error\\ (rad)} & Proposed & \hd{MA,\\ steered AN} & \hd{Rate-\\oriented MA} & \hd{FPA,\\ steered AN} & FPA \\
+\midrule
+\csname @@input\endcsname ma_secrecy_matlab/results/sv_table_aod.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \end{document}

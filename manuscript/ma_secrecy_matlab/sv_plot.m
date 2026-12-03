@@ -20,26 +20,26 @@ draw(f5.values, combine(f5, s5, keys, 'anfrac'), keys, [], xlP, 'AN power fracti
 r = load_results('fig7_region');  s = load_results('sv_fig7a');
 ub = cat_ub({'sv_ub_fig7a'}, r.values);
 draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Side length of the movable region {\itA}/{\it\lambda}', ...
-     'ESSR (bps/Hz)', 2, 'nw', 'sv_fig7a_essr_region', [14 NaN]);
+     'ESSR (bps/Hz)', 2, 'nw', 'sv_fig7a_essr_region', [14 34]);
 % Fig. 7(b): versus the number of antennas
 r = load_results('extra_num_antennas');  s = load_results('sv_fig7b');
 ub = cat_ub({'sv_ub_fig7b'}, r.values);
-draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Number of antennas {\itN}', 'ESSR (bps/Hz)', 2, 'se', ...
-     'sv_fig7b_essr_antennas', [6 NaN]);
+draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Number of antennas {\itN}', 'ESSR (bps/Hz)', 5, 'se', ...
+     'sv_fig7b_essr_antennas', [0 30]);
 % Fig. 8(a): versus the number of LUs
 r = load_results('extra_num_users');  s = load_results('sv_fig8a');
 ub = cat_ub({'sv_ub_fig8a'}, r.values);
-draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Number of LUs {\itM}', 'ESSR (bps/Hz)', 5, 'nw', ...
-     'sv_fig8a_essr_users', [0 NaN]);
+draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Number of LUs {\itM}', 'ESSR (bps/Hz)', 10, 'nw', ...
+     'sv_fig8a_essr_users', [0 60]);
 % Fig. 8(b): versus the Rician factor of Eve
 r = load_results('fig8_rician_b');  s = load_results('sv_fig8b');
 ub = cat_ub({'sv_ub_fig8b'}, r.values);
-draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Rician factor of Eve {\it\kappa}_e (dB)', 'ESSR (bps/Hz)', 2, ...
-     'sw', 'sv_fig8b_essr_kappae', [10 NaN]);
+draw(r.values, combine(r, s, keys, 'essr'), keys, ub, 'Rician factor of Eve {\it\kappa}_e (dB)', 'ESSR (bps/Hz)', 4, ...
+     'se', 'sv_fig8b_essr_kappae', [2 26]);
 % robustness: versus the AoD error of Eve at the BS (designs for the erroneous AoD)
 r = load_results('sv_aod');
 draw(r.values, combine(r, r, keys, 'essr'), keys, [], 'AoD error of Eve at the BS (rad)', 'ESSR (bps/Hz)', 2, ...
-     'sw', 'sv_fig9_essr_aod_error', [10 NaN]);
+     'ne', 'sv_fig9_essr_aod_error', [10 24]);
 end
 
 % ------------------------------------------------------------------------------------------
