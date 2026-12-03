@@ -14,5 +14,6 @@ addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
 res = sweep_schemes(prm, 'P_dB', 0:5:30, [main_schemes(), {'MA_eq_ean', 'FPA_eq_ean'}]);   % rev-27
 save(fullfile(results_dir(), 'fig5_snr.mat'), 'res', 'prm', '-v7');
 plot_fig5(res);
-plot_fig6(res);                                % Fig. 6 (one panel since rev-27)
+% rev-27: the equal-power schemes are quoted in the text of Section V-C (Fig. 6 removed);
+% plot_fig6(res) draws them as a supplementary figure (fig6_essr_power_eq).
 end

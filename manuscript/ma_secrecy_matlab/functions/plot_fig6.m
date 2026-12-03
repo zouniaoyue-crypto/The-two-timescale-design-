@@ -1,5 +1,6 @@
 function plot_fig6(res, ~)
-%PLOT_FIG6  Fig. 6 of main.tex (one panel since rev-27): ESSR versus the transmit SNR for the
+%PLOT_FIG6  Supplementary figure (removed from main.tex in rev-27; its numbers are quoted in the
+%   text of Section V-C): ESSR versus the transmit SNR for the
 %   proposed design and the FPA with the power allocation of Section IV-A and with equal power
 %   on the M confidential signals and the AN (res of fig5_snr.m, keys of pa_schemes.m, all with
 %   steered AN), file fig6_essr_power_eq. The former Fig. 6(b) (without AN) was removed in

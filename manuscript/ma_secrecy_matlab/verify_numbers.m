@@ -69,4 +69,87 @@ end
 
 % ========================= Part 2: numbers quoted in the text =========================
 fprintf('\n=== Part 2: numbers and comparisons quoted in Section V ===\n');
+tf = @(b) double(all(b(:)));                       % 1 if the stated comparison holds
+% ---------------- Section V-B: convergence (Fig. 3) ----------------
+fr3 = zeros(numel(cv.Nlist), numel(cv.Plist));  stp = fr3;  mmLow = true;
+for iN = 1:numel(cv.Nlist)
+    for iP = 1:numel(cv.Plist)
+        h = squeeze(mean(cv.hist(iN, iP, :, :), 3));
+        fr3(iN, iP) = (h(4) - h(1))/(h(end) - h(1));      % increase within three iterations
+        stp(iN, iP) = mean(cv.itStop(iN, iP, :));
+    end
+end
+for iP = 1:numel(cv.Plist)
+    hm = squeeze(mean(cv.histMM(iP, :, :), 2));  h = squeeze(mean(cv.hist(1, iP, :, :), 3));
+    mmLow = mmLow && all(hm(2:end) < h(2:end));
+end
+d = diff(cv.hist, 1, 4);
+show('V-B', 'objective nondecreasing in every run (1 = yes)', tf(d >= -1e-9), 'increases monotonically');
+show('V-B', 'smallest fraction of the total increase within three iterations', min(fr3(:)), 'most of its increase within three iterations');
+show('V-B', 'largest mean number of iterations until the stopping criterion', max(stp(:)), 'converges within about 15 iterations');
+show('V-B', 'MM only below Algorithm 1 at every iteration, both SNRs (1 = yes)', double(mmLow), 'increases more slowly and remains lower');
+% ---------------- Section V-B: accuracy (Fig. 4) ----------------
+eP = acc.vsP(:, 4) - acc.vsP(:, 3);  eK = acc.vsK(:, 4) - acc.vsK(:, 3);
+show('V-B', 'max |Eve approx. - MC| in Fig. 4(a) (bps/Hz)', max(abs(eP)), 'closely matches in Fig. 4(a)');
+show('V-B', 'max |Eve approx. - MC| in Fig. 4(b) for kappa >= 10 dB (bps/Hz)', max(abs(eK(acc.Kvec >= 10))), 'closely matches for kappa >= 10 dB');
+show('V-B', 'Eve approx. below MC and gap decreasing in kappa (1 = yes)', tf([eK < 0; diff(eK) > 0]), 'increasingly underestimates as kappa decreases');
+show('V-B', 'underestimation of the wiretap sum rate at kappa = -5 dB (bps/Hz)', -eK(acc.Kvec == -5), '0.69');
+gLU = acc.vsK(:, 1) - acc.vsK(:, 2);
+show('V-B', 'LU sum-rate gap of (20) increasing in kappa (1 = yes)', tf(diff(gLU) > 0), 'grows with the Rician factor');
+show('V-B', 'limit M log2(N/(N-M)) (bps/Hz)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
+lowP = acc.vsP(:, 6) < acc.vsP(:, 5);  lowK = acc.vsK(:, 6) < acc.vsK(:, 5);
+show('V-B', 'approx. ESSR below MC ESSR in all cases except kappa = -5 dB (1 = yes)', tf([lowP; lowK(acc.Kvec ~= -5); ~lowK(acc.Kvec == -5)]), 'lower except for kappa = -5 dB');
+% ---------------- Section V-C: Fig. 5 and equal power ----------------
+best = true;
+for v = f5.values(:).'
+    best = best && all(E(f5, v, 'MA_ean') > cellfun(@(k) E(f5, v, k), keys(2:end)));
+end
+show('V-C', 'proposed design highest ESSR at every SNR (1 = yes)', double(best), 'highest ESSR over the entire SNR range');
+g = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'MA_full'), f5.values);
+show('V-C', 'gain over MA with isotropic AN increasing in the SNR (1 = yes)', tf(diff(g) > 0), 'increases');
+show('V-C', 'gain over MA with isotropic AN at 0 dB (bps/Hz)', g(1), '0.02');
+show('V-C', 'gain over MA with isotropic AN at 30 dB (bps/Hz)', g(end), '1.40');
+gR = arrayfun(@(v) E(f5, v, 'MA_rate_ean') - E(f5, v, 'FPA_ean'), f5.values);
+gP = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'FPA_ean'), f5.values);
+show('V-C', 'gain of the rate-oriented MA over the FPA below that of the proposed (1 = yes)', tf(gR < gP), 'smaller than that of the proposed design');
+aP = f5.anfrac(:, col(f5, 'MA_ean'));  aI = f5.anfrac(:, col(f5, 'MA_full'));
+aR = f5.anfrac(:, col(f5, 'MA_rate_ean'));  aF = f5.anfrac(:, col(f5, 'FPA_ean'));
+hi = f5.values(:) >= 10;
+show('V-C', 'proposed smallest AN fraction for SNR >= 10 dB (1 = yes)', tf(aP(hi) < min([aI(hi), aR(hi), aF(hi)], [], 2)), 'less power to the AN than the other schemes');
+show('V-C', 'AN fraction at 30 dB: proposed', aP(end), '0.17');
+show('V-C', 'AN fraction at 30 dB: MA with isotropic AN', aI(end), '0.28');
+show('V-C', 'AN fraction at 30 dB: FPA', aF(end), '0.36');
+show('V-C', 'high-SNR prediction 1 - alpha* of the proposed design (30 dB design)', f5.anpred(end, col(f5, 'MA_ean')), 'agrees well (dotted line)');
+gEqM = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'MA_eq_ean'), f5.values);
+gEqF = arrayfun(@(v) E(f5, v, 'FPA_ean') - E(f5, v, 'FPA_eq_ean'), f5.values);
+show('V-C', 'gain of the power allocation over equal power, proposed: min (bps/Hz)', min(gEqM), '0.26');
+show('V-C', 'gain of the power allocation over equal power, proposed: max (bps/Hz)', max(gEqM), '0.31');
+show('V-C', 'gain of the power allocation over equal power, FPA: max (bps/Hz)', max(gEqF), '0.83');
+show('V-C', 'MA with equal power above FPA with optimized power at all SNRs (1 = yes)', tf(arrayfun(@(v) E(f5, v, 'MA_eq_ean') > E(f5, v, 'FPA_ean'), f5.values)), 'outperform at all considered SNRs');
+show('V-C', 'optimized AN fraction at 0 dB, max over the MA and FPA designs', max([aP(1), aF(1)]), 'close to zero when the noise dominates');
+% ---------------- Section V-D: Fig. 6(b) (number of antennas) ----------------
+r = f7b;  gI = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_full'), r.values);
+show('V-D', 'N = 4: |proposed - MA with isotropic AN| (bps/Hz)', abs(gI(1)), 'coincide');
+show('V-D', 'gain over MA with isotropic AN increasing in N (1 = yes)', tf(diff(gI) > 0), 'grows');
+show('V-D', 'gain over MA with isotropic AN at N = 16 (bps/Hz)', gI(end), '2.39');
+rr = arrayfun(@(v) E(r, v, 'MA_rate_ean') > E(r, v, 'MA_full'), r.values);
+show('V-D', 'rate-oriented MA above MA with isotropic AN exactly for N >= 12 (1 = yes)', tf(rr == (r.values >= 12)), 'for N >= 12');
+gF = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'FPA_ean'), r.values);
+show('V-D', 'gain over the FPA decreasing in N (1 = yes)', tf(diff(gF) < 0), 'decreases with N');
+show('V-D', 'proposed (N = 6) minus FPA (N = 12) (bps/Hz)', E(r, 6, 'MA_ean') - E(r, 12, 'FPA_ean'), 'outperforms (> 0)');
+show('V-D', 'proposed (N = 8) minus MA with isotropic AN (N = 12) (bps/Hz)', E(r, 8, 'MA_ean') - E(r, 12, 'MA_full'), 'outperforms (> 0)');
+% ---------------- Section V-D: Fig. 7(a) (number of LUs) ----------------
+r = f8a;
+show('V-D', 'M = 1: |rate-oriented MA - FPA| (bps/Hz)', abs(E(r, 1, 'MA_rate_ean') - E(r, 1, 'FPA_ean')), 'same ESSR');
+gI = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_full'), r.values);
+[~, im] = max(gI);
+show('V-D', 'M with the largest gain over MA with isotropic AN', r.values(im), '3');
+show('V-D', 'this gain decreasing for M >= 3 (1 = yes)', tf(diff(gI(r.values >= 3)) < 0), 'decreases for larger M');
+fp = arrayfun(@(v) E(r, v, 'FPA_ean'), r.values);
+show('V-D', 'FPA: ESSR(M = 6) - ESSR(M = 5) (bps/Hz)', fp(end) - fp(end-1), 'saturates for M >= 5');
+gF = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'FPA_ean'), r.values);
+show('V-D', 'gain over the FPA increasing in M (1 = yes)', tf(diff(gF) > 0), 'increases with M');
+ok = true;
+for v = r.values(:).', ok = ok && all(E(r, v, 'MA_ean') > cellfun(@(k) E(r, v, k), keys(2:end))); end
+show('V-D', 'proposed above all benchmark schemes for all M (1 = yes)', double(ok), 'for all considered numbers of LUs');
 end

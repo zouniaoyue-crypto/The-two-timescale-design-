@@ -34,7 +34,7 @@ if isfield(res, 'anpred')
     end
 end
 label_axes(ax, xl, 'AN power fraction');
-set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.8], 'YTick', 0:0.1:0.8);
+set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.6], 'YTick', 0:0.1:0.6);   % rev-27: max fraction 0.36
 place_legend(ax, rows, 'nw');
 save_figure('fig5b_an_fraction');
 end
