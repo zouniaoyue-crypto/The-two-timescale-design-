@@ -127,6 +127,27 @@ show('V-C', 'gain of the power allocation over equal power, proposed: max (bps/H
 show('V-C', 'gain of the power allocation over equal power, FPA: max (bps/Hz)', max(gEqF), '0.83');
 show('V-C', 'MA with equal power above FPA with optimized power at all SNRs (1 = yes)', tf(arrayfun(@(v) E(f5, v, 'MA_eq_ean') > E(f5, v, 'FPA_ean'), f5.values)), 'outperform at all considered SNRs');
 show('V-C', 'optimized AN fraction at 0 dB, max over the MA and FPA designs', max([aP(1), aF(1)]), 'close to zero when the noise dominates');
+% ---------------- Section V-D: Fig. 6(a) (side length of the region) ----------------
+r = f7a;
+inc = cellfun(@(k) tf(diff(r.essr(:, col(r, k))) > 0), {'MA_ean', 'MA_full', 'MA_rate_ean'});
+show('V-D', 'ESSRs of the three MA schemes increasing in A (1 = yes)', min(inc), 'grow with A');
+show('V-D', 'FPA ESSR constant in A: max - min (bps/Hz)', max(r.essr(:, col(r, 'FPA_ean'))) - min(r.essr(:, col(r, 'FPA_ean'))), 'constant');
+up = @(k) r.essr(end, col(r, k)) - r.essr(1, col(r, k));
+show('V-D', 'increase over A of the rate-oriented MA below those of the other two MAs (1 = yes)', double(up('MA_rate_ean') < min(up('MA_ean'), up('MA_full'))), 'increases more slowly');
+rr = arrayfun(@(v) E(r, v, 'MA_rate_ean') > E(r, v, 'MA_full'), r.values);
+show('V-D', 'rate-oriented MA above MA with isotropic AN exactly for A <= 2 lambda (1 = yes)', tf(rr == (r.values <= 2)), 'for A <= 2 lambda');
+aA = r.anfrac(:, col(r, 'MA_ean'));
+show('V-D', 'AN fraction of the proposed design at A = 1.5 lambda', aA(1), '0.31');
+show('V-D', 'AN fraction of the proposed design at A = 6 lambda', aA(end), '0.11');
+show('V-D', 'this AN fraction decreasing in A (1 = yes)', tf(diff(aA) < 0), 'reduce the AN power fraction');
+gI = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_full'), r.values);
+show('V-D', 'gain over MA with isotropic AN at A = 2 lambda (bps/Hz)', gI(r.values == 2), '1.85');
+show('V-D', 'gain over MA with isotropic AN at A = 6 lambda (bps/Hz)', gI(end), '0.93');
+show('V-D', 'this gain decreasing for A >= 2 lambda (1 = yes)', tf(diff(gI(r.values >= 2)) < 0), 'decreases from 2 lambda to 6 lambda');
+ok = true;
+for v = r.values(:).', ok = ok && all(E(r, v, 'MA_ean') > cellfun(@(k) E(r, v, k), keys(2:end))); end
+show('V-D', 'proposed above all benchmark schemes for all A (1 = yes)', double(ok), 'for all considered A');
+show('V-D', 'gain over the FPA at A = 1.5 lambda (bps/Hz)', E(r, 1.5, 'MA_ean') - E(r, 1.5, 'FPA_ean'), '1.64');
 % ---------------- Section V-D: Fig. 6(b) (number of antennas) ----------------
 r = f7b;  gI = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_full'), r.values);
 show('V-D', 'N = 4: |proposed - MA with isotropic AN| (bps/Hz)', abs(gI(1)), 'coincide');
