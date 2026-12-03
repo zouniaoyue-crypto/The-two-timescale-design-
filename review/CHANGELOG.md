@@ -864,3 +864,10 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | I687-I689 | manuscript/sim_verification.tex, sim_verification.pdf | standalone IEEEtran document (7 pages): scheme definitions, feasibility analysis, Figs. S1-S4, Tables SI-SIII, results and decision options; clean build (0 errors, 0 undefined references, 0 overfull boxes) | author: decide which schemes/experiments to retain |
 | — | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | verification scripts listed | code/document sync |
 | I687, I688 | manuscript/sim_verification.tex:93, :102 | (a) Sec. IV: the isotropic-only bound is the consistent reference when the steered AN is retained neither as the design nor as a benchmark (was wrongly tied to Option 2, which keeps the MA with steered AN as a benchmark); (b) Sec. IV: "higher ESSR in all but the weak-LoS and large-error settings" now also excludes $N-M=1$, where the designs coincide (Table SI) | internal consistency; no absolute claim beyond the data |
+
+## Round rev-26 — author-supplied manuscript (wording and Fig. 2 revised by the author; simulation content unchanged)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| — | manuscript/main.tex | replaced by the uploaded author version (180 insertions, 193 deletions vs. rev-24); compiles here with 0 errors, 0 undefined references, 0 overfull boxes, 14 pages | author request |
+| — | manuscript/main_preview.pdf (tracked), main.pdf (ignored) | replaced by the uploaded PDF (14 pages); its text matches a local build of the new main.tex | author request |
