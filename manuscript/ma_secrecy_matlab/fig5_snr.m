@@ -11,8 +11,8 @@ function res = fig5_snr(prm)
 
 if nargin < 1, prm = default_params(); end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
-res = sweep_schemes(prm, 'P_dB', 0:5:30, [main_schemes(), {'MA_eq', 'FPA_eq'}]);
+res = sweep_schemes(prm, 'P_dB', 0:5:30, [main_schemes(), {'MA_eq_ean', 'FPA_eq_ean'}]);   % rev-27
 save(fullfile(results_dir(), 'fig5_snr.mat'), 'res', 'prm', '-v7');
 plot_fig5(res);
-plot_fig6(res, load_results('extra_no_an'));   % Fig. 6(b) uses the no-AN results
+plot_fig6(res);                                % Fig. 6 (one panel since rev-27)
 end

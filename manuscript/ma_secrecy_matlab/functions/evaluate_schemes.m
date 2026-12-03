@@ -6,7 +6,10 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %   evaluation, e.g., when the AoD of Eve known at the BS is erroneous (design_scenario.m).
 %
 %   schemes : cell array with entries among
-%     'MA_full'  - proposed: MA positions + long-term power allocation {p_m}, q (Algorithm 1,
+%     (rev-27: the proposed design of main.tex is 'MA_ean'; its benchmarks are 'MA_full',
+%      'MA_rate_ean', 'FPA_ean', 'MA_eq_ean', and 'FPA_eq_ean')
+%     'MA_full'  - MA with isotropic AN (proposed design before rev-27): MA positions +
+%                  long-term power allocation {p_m}, q (Algorithm 1 with the isotropic AN,
 %                  best of prm.numInit initializations)
 %     'MA_rate'  - rate-oriented MA [ZhengTCOM2025]: positions maximize the ergodic sum
 %                  rate (Eve ignored), then {p_m}, q optimized by the Sec. IV-A power allocation
@@ -25,7 +28,7 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %     'FPA_full' - compact lambda/2 UPA + {p_m}, q optimized (Sec. IV-A power allocation)
 %     'FPA_eq'   - compact lambda/2 UPA + equal power p_m = q = P_tot/N
 %     'FPA_noAN' - compact lambda/2 UPA + {p_m}, no AN (q = 0)
-%     'MA_ean'   - MA with steered AN (simulation-verification document, not in main.tex):
+%     'MA_ean'   - proposed design of main.tex (since rev-27), MA with steered AN:
 %                  Algorithm 1 run with the steered-AN objective psi_dir (sc.anDir = true in
 %                  rate_coeffs.m, objective_F_n.m, grad_F_n.m), i.e., positions and {p_m}, q
 %                  jointly optimized for the AN steered toward the LoS component of Eve within
@@ -34,7 +37,14 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %                  by the Sec. IV-A power allocation with psi_dir (verification document only)
 %     'FPA_ean'  - compact lambda/2 UPA with steered AN (AN steered toward the LoS
 %                  component of Eve within the null space; rate_coeffs.m, mc_rates.m),
-%                  {p_m}, q by the Sec. IV-A power allocation with psi_dir
+%                  {p_m}, q by the Sec. IV-A power allocation with psi_dir ("FPA" in main.tex)
+%     'MA_rate_ean' - rate-oriented positions of 'MA_rate' + steered AN, {p_m}, q by the
+%                  Sec. IV-A power allocation with psi_dir ("rate-oriented MA" in main.tex)
+%     'MA_eq_ean'  - MA with steered AN and equal power on the M confidential signals and the
+%                  AN, p_m = P_tot/(M+1) and total AN power P_tot/(M+1) (power_opt.m mode
+%                  'eq1'); positions by Algorithm 1 under this power allocation (best of
+%                  prm.numInit initializations)
+%     'FPA_eq_ean' - compact lambda/2 UPA with steered AN and the equal power of 'MA_eq_ean'
 %     'SPA_full' - sparse UPA spanning the region C + {p_m}, q optimized
 %     'AS'       - antenna selection: N of the 2N antennas of a lambda/2 UPA are selected
 %                  by exhaustive search based on the statistical CSI (as_select.m),
@@ -93,6 +103,28 @@ for k = 1:numel(schemes)
         case 'MA_rate'
             T = rate_oriented_positions(sc, inits, prm);
             [p, q] = power_opt(sc, T, prm, 'full');
+        case 'MA_rate_ean'
+            % rate-oriented positions (Eve ignored) + steered AN
+            T = rate_oriented_positions(sc, inits, prm);
+            scObj = sc;  scObj.anDir = true;
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+            [p, q] = power_opt(scObj, T, prm, 'full');
+        case 'MA_eq_ean'
+            % positions by Algorithm 1 under equal power on the M + 1 streams, steered AN
+            scObj = sc;  scObj.anDir = true;
+            best = -inf;
+            for i = 1:numel(inits)
+                [Ti, pi_, qi, hi] = ao_optimize(scObj, inits{i}, prm, 'eq1');
+                if hi(end) > best
+                    best = hi(end);  T = Ti;  p = pi_;  q = qi;  hist = hi;
+                end
+            end
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+        case 'FPA_eq_ean'
+            T = Tupa;
+            scObj = sc;  scObj.anDir = true;
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+            [p, q] = power_opt(scObj, T, prm, 'eq1');
         case 'MA_null'
             T = eve_nulling_positions(sc, inits, prm);
             [p, q] = power_opt(sc, T, prm, 'full');

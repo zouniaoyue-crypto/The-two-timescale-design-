@@ -42,18 +42,25 @@
 % version is commit dad0691). Round rev-25 (adopted review items, Dec. 2026): changes are
 % wrapped in \rev{...} (red), or start with \revon in the revised cells of displays.
 % Round rev-26 (adopted screening items D-x/AI-x, Dec. 2026): changes are wrapped in
-% \revb{...} (blue); deletions are listed in the change log. The default \revisionmarkfalse
-% gives the clean submission layout; set \revisionmarktrue to show both rounds in color.
+% \revb{...} (blue); deletions are listed in the change log. Round rev-27 (MA with steered AN
+% adopted as the proposed design, Dec. 2026): changes are wrapped in \revc{...} (magenta), or
+% start with \revcon in the revised cells of displays; deletions are listed in
+% review/CHANGELOG.md. The default \revisionmarkfalse gives the clean submission layout; set
+% \revisionmarktrue to show all three rounds in color.
 \newif\ifrevisionmark
 \revisionmarkfalse
 \ifrevisionmark
   \newcommand{\rev}[1]{{\color{red}#1}}
   \newcommand{\revon}{\color{red}}
   \newcommand{\revb}[1]{{\color{blue}#1}}
+  \newcommand{\revc}[1]{{\color{magenta}#1}}
+  \newcommand{\revcon}{\color{magenta}}
 \else
   \newcommand{\rev}[1]{#1}
   \newcommand{\revon}{}
   \newcommand{\revb}[1]{#1}
+  \newcommand{\revc}[1]{#1}
+  \newcommand{\revcon}{}
 \fi
 
 \begin{document}
@@ -289,28 +296,32 @@ Problem (P1) is a nonconvex stochastic optimization problem. Specifically, its o
 \section{Transmission Design and Ergodic Secrecy Rate Approximation}\label{sec:analysis}
 % =============================================================================
 
-\subsection{ZF Beamforming and Null-Space AN}\label{sec:zfan}
+\subsection{ZF Beamforming and \revc{Steered} Null-Space AN}\label{sec:zfan}
 
-\revb{Instead of} optimizing the beamforming vectors and the AN covariance matrix for every realization of $\bH(\bt)$, we adopt ZF beamforming with null-space AN, which requires only the instantaneous CSI of the LUs and causes neither inter-user interference nor AN interference to the LUs. Specifically, the beamforming vector of the $m$-th LU is given by $\bw_m=\sqrt{p_m}\,\wb_m$, where $p_m\ge0$ is the power allocated to the $m$-th LU, and
+\revb{Instead of} optimizing the beamforming vectors and the AN covariance matrix for every realization of $\bH(\bt)$, we adopt ZF beamforming with null-space AN, which causes neither inter-user interference nor AN interference to the LUs. Specifically, the beamforming vector of the $m$-th LU is given by $\bw_m=\sqrt{p_m}\,\wb_m$, where $p_m\ge0$ is the power allocated to the $m$-th LU, and
 \begin{equation}\label{eq:zf}
 \wb_m\triangleq\frac{\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\be_m}{\big\|\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\be_m\big\|}
 \end{equation}
-is the normalized ZF beamforming vector. Moreover, we transmit the AN isotropically in the $(N-M)$-dimensional null space of $\bH^{\mathrm H}(\bt)$ with the covariance matrix $\bSig=q\PHp$~\cite{Zhou2010,ZhuTWC2014}, where $q\ge0$ is the AN power per dimension, and
+is the normalized ZF beamforming vector. Moreover, \revc{the AN is transmitted in} the $(N-M)$-dimensional null space of $\bH^{\mathrm H}(\bt)$~\cite{Zhou2010,ZhuTWC2014}, \revc{whose orthogonal projector is given by}
 \begin{equation}\label{eq:an}
-\PHp\triangleq\bI_N-\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\bH^{\mathrm H}(\bt)
+\PHp\triangleq\bI_N-\bH(\bt)\big(\bH^{\mathrm H}(\bt)\bH(\bt)\big)^{-1}\bH^{\mathrm H}(\bt)\revc{.}
 \end{equation}
-is the orthogonal projector onto this null space. \rev{Here and hereafter, the dependence on $\bt$ is omitted when it is clear from the context, as for $\wb_m$ and $\PHp$.} Since $\tr(\PHp)=N-M$, \revb{the total AN power} $(N-M)q$ is the same in every CI. \rev{Although the statistical CSI of Eve is available, the AN is not steered toward Eve, since the isotropic AN requires no CSI of Eve and also degrades eavesdroppers unknown to the BS~\cite{Goel2008,Zhou2010}.}
+\revc{Since the statistical CSI of Eve is available at the BS, we steer the AN toward the LoS component of Eve within this null space, i.e., $\bSig=q\,\ue(\bt)\ue^{\mathrm H}(\bt)$, where $q\ge0$ is the AN power, and}
+\begin{equation}\label{eq:ue}
+\revcon\ue(\bt)\triangleq\frac{\PHp\gb(\bt)}{\|\PHp\gb(\bt)\|}
+\end{equation}
+\revc{is the normalized projection of $\gb(\bt)$ onto the null space.} \rev{Here and hereafter, the dependence on $\bt$ is omitted when it is clear from the context, as for $\wb_m$\revc{,} $\PHp$\revc{, and $\ue$}.} \revc{Since $\|\ue\|=1$, the transmit power of the AN is $\tr(\bSig)=q$ in every CI. Moreover, for any $\bSig\succeq\mathbf 0$ with $\bSig=\PHp\bSig\PHp$ and $\tr(\bSig)=q$, it can be verified that $\gb^{\mathrm H}\bSig\gb\le q\|\PHp\gb\|^2$, with equality for the steered AN. Hence, among all null-space AN covariance matrices with the same power, the steered AN maximizes the AN power that Eve receives via its LoS component.}
 
-\revb{We further adopt a long-term power allocation, where} the powers $\bp\triangleq[p_1,\ldots,p_M]^{\mathrm T}$ and $q$ remain fixed within a frame and are optimized jointly with $\bt$ \rev{at the beginning of the frame} based on the statistical CSI, whereas only $\wb_m$ and $\PHp$ are updated in each CI according to $\bH(\bt)$. Then, the SINRs in~\eqref{eq:sinr_gen} and~\eqref{eq:sinre_gen} become
+\revb{We further adopt a long-term power allocation, where} the powers $\bp\triangleq[p_1,\ldots,p_M]^{\mathrm T}$ and $q$ remain fixed within a frame and are optimized jointly with $\bt$ \rev{at the beginning of the frame} based on the statistical CSI, whereas only $\wb_m$ and \revc{$\ue$} are updated in each CI according to $\bH(\bt)$. Then, the SINRs in~\eqref{eq:sinr_gen} and~\eqref{eq:sinre_gen} become
 \begin{align}
 \gamma_m&=\frac{p_m|\bh_m^{\mathrm H}(\bt)\wb_m|^2}{\sigma_m^2}=\frac{p_m}{\sigma_m^2\big[(\bH^{\mathrm H}(\bt)\bH(\bt))^{-1}\big]_{m,m}},\label{eq:snr}\\
-\gamma_{\mathrm{e},m}&=\frac{p_m|\bg^{\mathrm H}(\bt)\wb_m|^2}{q\,\bg^{\mathrm H}(\bt)\PHp\bg(\bt)+\sigma_{\mathrm e}^2}.\label{eq:sinre}
+\gamma_{\mathrm{e},m}&=\frac{p_m|\bg^{\mathrm H}(\bt)\wb_m|^2}{\revcon q\,|\bg^{\mathrm H}(\bt)\ue|^2+\sigma_{\mathrm e}^2}.\label{eq:sinre}
 \end{align}
 With~\eqref{eq:snr} and~\eqref{eq:sinre}, the ergodic rates in~\eqref{eq:ergodic} depend on $\bt$ and the powers and are thus denoted by $R_m(\bt,p_m)$ and $R_{\mathrm{e},m}(\bt,p_m,q)$, respectively. Adopting this design in (P1), we obtain the following problem:
 \begin{subequations}\label{eq:P2}
 \begin{align}
 (\mathrm{P2}):\ \max_{\bt,\bp,q}\ \ & \sum_{m=1}^{M}\big[R_m(\bt,p_m)-R_{\mathrm{e},m}(\bt,p_m,q)\big]^+\label{eq:P2obj}\\
-\mathrm{s.t.}\ \ & \sum_{m=1}^{M}p_m+(N-M)q\le\Ptot,\label{eq:P2pow}\\
+\mathrm{s.t.}\ \ & \sum_{m=1}^{M}p_m+\revcon q\le\Ptot,\label{eq:P2pow}\\
 & p_m\ge0,\ \forall m\in\mathcal M,\quad q\ge0,\label{eq:P2pos}\\
 & \eqref{eq:P1region},\ \eqref{eq:P1dist}.\nonumber
 \end{align}
@@ -340,20 +351,20 @@ where the upper bound is attained if the LoS component of the $m$-th LU is ortho
 
 \subsection{Ergodic Wiretap Rate of Eve}\label{sec:eve}
 
-\rev{Whereas} $\gamma_m$ in~\eqref{eq:snr} depends on $\bH(\bt)$ only through $[(\bH^{\mathrm H}(\bt)\bH(\bt))^{-1}]_{m,m}$, $\gamma_{\mathrm{e},m}$ in~\eqref{eq:sinre} depends on the projections of $\bg(\bt)$ onto $\wb_m$ and onto the null space of $\bH^{\mathrm H}(\bt)$. \revb{The squared norms of these projections,}
+\rev{Whereas} $\gamma_m$ in~\eqref{eq:snr} depends on $\bH(\bt)$ only through $[(\bH^{\mathrm H}(\bt)\bH(\bt))^{-1}]_{m,m}$, $\gamma_{\mathrm{e},m}$ in~\eqref{eq:sinre} depends on the projections of $\bg(\bt)$ onto $\wb_m$ and \revc{$\ue$}. \revb{The squared norms of these projections,}
 \begin{equation}\label{eq:XY}
-X_m\triangleq|\bg^{\mathrm H}(\bt)\wb_m|^2,\quad Y\triangleq\bg^{\mathrm H}(\bt)\PHp\bg(\bt),
+X_m\triangleq|\bg^{\mathrm H}(\bt)\wb_m|^2,\quad \revcon Y\triangleq|\bg^{\mathrm H}(\bt)\ue|^2,
 \end{equation}
-\revb{determine} the confidential signal power and the AN power received by Eve, respectively. Let $\tilde\beta_{\mathrm e}\triangleq\beta_{\mathrm e}/(\kappa_{\mathrm e}+1)$ denote the power of the NLoS component of Eve, and let $\bar X_m$ and $\bar Y$ denote the LoS counterparts of $X_m$ and $Y$, which are obtained by replacing $\bg(\bt)$ with $\gb(\bt)$. \rev{Let the columns of $\bU\in\mathbb C^{N\times(N-M)}$ form an orthonormal basis of the null space of $\bH^{\mathrm H}(\bt)$. Then, $\PHp=\bU\bU^{\mathrm H}$ and $Y=\|\bU^{\mathrm H}\bg(\bt)\|^2$. Since $\wb_m$ lies in the column space of $\bH(\bt)$ and $\gtl$ is independent of $\bH(\bt)$, the entries of $[\wb_m,\bU]^{\mathrm H}\bg(\bt)$ are, for a given $\bH(\bt)$, independent complex Gaussian variables with variance $\tilde\beta_{\mathrm e}$. Hence, $2X_m/\tilde\beta_{\mathrm e}$ and $2Y/\tilde\beta_{\mathrm e}$ are noncentral chi-square distributed with $2$ and $2(N-M)$ degrees of freedom and noncentrality parameters $2\kappa_{\mathrm e}\bar X_m$ and $2\kappa_{\mathrm e}\bar Y$, respectively, whose means yield}
+\revb{determine} the confidential signal power and the AN power received by Eve, respectively. Let $\tilde\beta_{\mathrm e}\triangleq\beta_{\mathrm e}/(\kappa_{\mathrm e}+1)$ denote the power of the NLoS component of Eve, and let $\bar X_m$ and $\bar Y$ denote the LoS counterparts of $X_m$ and $Y$, which are obtained by replacing $\bg(\bt)$ with $\gb(\bt)$\revc{, where $\bar Y=\gb^{\mathrm H}(\bt)\PHp\gb(\bt)$ by~\eqref{eq:ue}}. \revc{Since $\wb_m$ and $\ue$ lie in the column space of $\bH(\bt)$ and in its orthogonal complement, respectively, and $\gtl$ is independent of $\bH(\bt)$, the entries of $[\wb_m,\ue]^{\mathrm H}\bg(\bt)$ are, for a given $\bH(\bt)$, independent complex Gaussian variables with variance $\tilde\beta_{\mathrm e}$. Hence, $2X_m/\tilde\beta_{\mathrm e}$ and $2Y/\tilde\beta_{\mathrm e}$ are noncentral chi-square distributed with $2$ degrees of freedom and noncentrality parameters $2\kappa_{\mathrm e}\bar X_m$ and $2\kappa_{\mathrm e}\bar Y$, respectively, whose means yield}
 \begin{align}
 \E\{X_m|\bH(\bt)\}&=\tilde\beta_{\mathrm e}\big(\kappa_{\mathrm e}\bar X_m+1\big),\label{eq:EX}\\
-\E\{Y|\bH(\bt)\}&=\tilde\beta_{\mathrm e}\big(\kappa_{\mathrm e}\bar Y+N-M\big).\label{eq:EY}
+\E\{Y|\bH(\bt)\}&=\tilde\beta_{\mathrm e}\big(\kappa_{\mathrm e}\bar Y+\revcon1\big).\label{eq:EY}
 \end{align}
 
 Following~\cite[Lemma~1]{ZhangJSTSP2014}, we approximate $R_{\mathrm{e},m}(\bt,p_m,q)$ by replacing $X_m$ and $Y$ in~\eqref{eq:sinre} with $\E\{X_m\}$ and $\E\{Y\}$, respectively, which is accurate when $X_m$ and $Y$ concentrate around their means. Taking the expectations of~\eqref{eq:EX} and~\eqref{eq:EY} over $\Htl$ then yields
 \begin{align}
 &R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
-&\quad\approx\log_2\bigg(1+\frac{p_m\big(\kappa_{\mathrm e}\E\{\bar X_m\}+1\big)}{q\big(\kappa_{\mathrm e}\E\{\bar Y\}+N-M\big)+\zeta_{\mathrm e}^{-1}}\bigg),\label{eq:Re0}
+&\quad\approx\log_2\bigg(1+\frac{p_m\big(\kappa_{\mathrm e}\E\{\bar X_m\}+1\big)}{q\big(\kappa_{\mathrm e}\E\{\bar Y\}+\revcon1\big)+\zeta_{\mathrm e}^{-1}}\bigg),\label{eq:Re0}
 \end{align}
 where $\zeta_{\mathrm e}\triangleq\tilde\beta_{\mathrm e}/\sigma_{\mathrm e}^2$.
 
@@ -380,7 +391,7 @@ Substituting~\eqref{eq:cm} and~\eqref{eq:d} into~\eqref{eq:Re0}, we approximate 
 R_{\mathrm{e},m}(\bt,p_m,q)&\approx\hat R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
 &\triangleq\log_2\bigg(1+\frac{\xi_m(\bt)\,p_m}{q\,\psi(\bt)+\zeta_{\mathrm e}^{-1}}\bigg),\label{eq:Re}
 \end{align}
-where $\xi_m(\bt)\triangleq\kappa_{\mathrm e}c_m(\bt)+1$ and $\psi(\bt)\triangleq\kappa_{\mathrm e}d(\bt)+N-M$ represent the normalized confidential signal power for the $m$-th LU and the normalized AN power received by Eve, respectively. Unlike~\eqref{eq:Rm} and the approximations in~\cite{ZhangJSTSP2014,ZhengTCOM2025}, which involve only the diagonal entries of $\bOm(\bt)$, \eqref{eq:Re} captures the LoS correlations between Eve and the LUs through $\bv(\bt)$. \revb{The accuracy of~\eqref{eq:cm} and~\eqref{eq:d} is characterized as follows, and that of~\eqref{eq:Re} is verified in Section~\ref{sec:sim_acc}.}
+where $\xi_m(\bt)\triangleq\kappa_{\mathrm e}c_m(\bt)+1$ and $\psi(\bt)\triangleq\kappa_{\mathrm e}d(\bt)+\revc{1}$ represent the normalized confidential signal power for the $m$-th LU and the normalized AN power received by Eve, respectively. Unlike~\eqref{eq:Rm} and the approximations in~\cite{ZhangJSTSP2014,ZhengTCOM2025}, which involve only the diagonal entries of $\bOm(\bt)$, \eqref{eq:Re} captures the LoS correlations between Eve and the LUs through $\bv(\bt)$. \revb{The accuracy of~\eqref{eq:cm} and~\eqref{eq:d} is characterized as follows, and that of~\eqref{eq:Re} is verified in Section~\ref{sec:sim_acc}.}
 
 \begin{proposition}\label{prop:eve}
 For any $\bt$, $c_m(\bt)$ and $d(\bt)$ lie in $[0,N]$. If $\kappa_m=0$, $\forall m\in\mathcal M$, then $c_m(\bt)=\E\{\bar X_m\}=1$ and $d(\bt)=\E\{\bar Y\}=N-M$. If the LoS components of the LUs are linearly independent, then $c_m(\bt)-\E\{\bar X_m\}$ and $d(\bt)-\E\{\bar Y\}$ vanish as $\kappa_m\to\infty$, $\forall m\in\mathcal M$, with fixed ratios $\kappa_m/\kappa_1>0$.
@@ -398,7 +409,7 @@ See \rev{Appendix~\ref{app:prop}}.
 \end{align}
 \revb{By reshaping these correlations, the MAs improve the secrecy performance as follows.}
 
-\textit{1) Decorrelation among the LUs and from Eve:} By~\eqref{eq:etabound}, decorrelating the LoS component of each LU from those of the other LUs raises $\eta_m(\bt)$ toward its upper bound, which enhances the ergodic rates of the LUs. For secure transmission, the MAs offer two additional mechanisms: a smaller $c_m(\bt)$ reduces the confidential signal power received by Eve, and a larger $d(\bt)$ increases the AN power that it receives. For a given $\bPhi(\bt)$, both effects are strongest if the LoS component of Eve is orthogonal to those of all \rev{LUs} with $\kappa_m>0$, \rev{i.e., $\bv(\bt)=\mathbf 0$}. In contrast, if $\ba_{\mathrm e}\approx\ba_i$, the phases in~\eqref{eq:corrEve} are nearly zero over the compact aperture of an FPA array, \rev{and thus the FPA} cannot decorrelate Eve from LU~$i$. If $\kappa_{\mathrm e}=0$, \revb{i.e., the channel of Eve has no LoS component, then} $\xi_m(\bt)=1$ and $\psi(\bt)=N-M$. In this case, the approximate wiretap rate in~\eqref{eq:Re} does not depend on $\bt$, and the MAs can enhance the secrecy only by decorrelating the LUs.
+\textit{1) Decorrelation among the LUs and from Eve:} By~\eqref{eq:etabound}, decorrelating the LoS component of each LU from those of the other LUs raises $\eta_m(\bt)$ toward its upper bound, which enhances the ergodic rates of the LUs. For secure transmission, the MAs offer two additional mechanisms: a smaller $c_m(\bt)$ reduces the confidential signal power received by Eve, and a larger $d(\bt)$ increases the AN power that it receives. \revc{The latter mechanism is strengthened by the steered AN. For comparison, it can be verified that the isotropic AN $\bSig=q\PHp/(N-M)$~\cite{Zhou2010}, which spreads its power evenly over the null space, yields~\eqref{eq:Re} with $\psi(\bt)$ replaced by $\kappa_{\mathrm e}d(\bt)/(N-M)+1$. Hence, steering the AN multiplies the position-dependent term of $\psi(\bt)$ by $N-M$.} For a given $\bPhi(\bt)$, both effects are strongest if the LoS component of Eve is orthogonal to those of all \rev{LUs} with $\kappa_m>0$, \rev{i.e., $\bv(\bt)=\mathbf 0$}. In contrast, if $\ba_{\mathrm e}\approx\ba_i$, the phases in~\eqref{eq:corrEve} are nearly zero over the compact aperture of an FPA array, \rev{and thus the FPA} cannot decorrelate Eve from LU~$i$. If $\kappa_{\mathrm e}=0$, \revb{i.e., the channel of Eve has no LoS component, then} $\xi_m(\bt)=1$ and $\psi(\bt)=\revc{1}$. In this case, the approximate wiretap rate in~\eqref{eq:Re} does not depend on $\bt$, and the MAs can enhance the secrecy only by decorrelating the LUs.
 
 \textit{2) Single LU:} Let $\rho_1(\bt)\triangleq|\hb_1^{\mathrm H}(\bt)\gb(\bt)|/N\in[0,1]$ denote the normalized LoS correlation between Eve and LU~$1$. If $M=1$, then $\bPhi(\bt)=N(\kappa_1+1)$ \revb{is independent of $\bt$, and so is $\eta_1(\bt)$}, \rev{i.e.,} the MAs provide no rate gain for a single LU~\cite{ZhengTCOM2025}. However, for $M=1$, \eqref{eq:cm} reduces to
 \begin{equation}\label{eq:c1}
@@ -406,16 +417,16 @@ c_1(\bt)=\frac{\kappa_1N\rho_1^2(\bt)+1}{\kappa_1+1},
 \end{equation}
 and $d(\bt)$ in~\eqref{eq:d} becomes a decreasing affine function of $c_1(\bt)$. Hence, if $\kappa_1>0$ and $\kappa_{\mathrm e}>0$, a smaller $\rho_1(\bt)$ \revb{decreases $c_1(\bt)$ and increases $d(\bt)$}, which decreases the approximate wiretap rate in~\eqref{eq:Re} for any $p_1>0$ and $q\ge0$. \revb{Any feasible $\bt$ with $\rho_1(\bt)=0$ thus maximizes the approximate secrecy rate of the LU, and, unlike its ergodic rate, the ergodic secrecy rate of a single LU can be enhanced by the MAs, as confirmed in Fig.~\ref{fig:param}(a).}
 
-\rev{\textit{3) Reduced AN power at high SNR:} \revb{We consider} equal power among the LUs, i.e., $p_m=\alpha\Ptot/M$ and $q=(1-\alpha)\Ptot/(N-M)$, where $\alpha\in(0,1)$ denotes the power fraction of the confidential signals. As $\Ptot\to\infty$, the approximate secrecy rate of the $m$-th LU satisfies}
+\rev{\textit{3) Reduced AN power at high SNR:} \revb{We consider} equal power among the LUs, i.e., $p_m=\alpha\Ptot/M$ and $q=\revc{(1-\alpha)\Ptot}$, where $\alpha\in(0,1)$ denotes the power fraction of the confidential signals. As $\Ptot\to\infty$, the approximate secrecy rate of the $m$-th LU satisfies}
 \begin{align}
 &\hat R_m(\bt,p_m)-\hat R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
 &\quad=\log_2\frac{\Ptot\eta_m(\bt)}{M}-\log_2\Big(\frac{1}{\alpha}+\frac{\Xi_m(\bt)}{1-\alpha}\Big)+o(1),\label{eq:highsnr}
 \end{align}
-\rev{where $\Xi_m(\bt)\triangleq(N-M)\xi_m(\bt)/(M\psi(\bt))$ is proportional to the ratio of the normalized confidential signal power to the normalized AN power received by Eve. The second term in~\eqref{eq:highsnr} is the rate loss due to eavesdropping, which does not grow with $\Ptot$. \revb{The high-SNR slope of the approximate ESSR is thus} $M$ regardless of $\bt$, and the antenna positions affect only its constant terms. Since the first term in~\eqref{eq:highsnr} does not depend on $\alpha$, the optimal $\alpha$ minimizes the sum of the rate losses. Setting the derivative of this sum w.r.t. $\alpha$ to zero yields}
+\rev{where $\Xi_m(\bt)\triangleq\revc{\xi_m(\bt)/(M\psi(\bt))}$ is proportional to the ratio of the normalized confidential signal power to the normalized AN power received by Eve. The second term in~\eqref{eq:highsnr} is the rate loss due to eavesdropping, which does not grow with $\Ptot$. \revb{The high-SNR slope of the approximate ESSR is thus} $M$ regardless of $\bt$, and the antenna positions affect only its constant terms. Since the first term in~\eqref{eq:highsnr} does not depend on $\alpha$, the optimal $\alpha$ minimizes the sum of the rate losses. Setting the derivative of this sum w.r.t. $\alpha$ to zero yields}
 \begin{equation}\label{eq:alphastar}
 \sum_{m=1}^{M}\frac{\alpha^2\Xi_m(\bt)-(1-\alpha)^2}{1-\alpha+\alpha\Xi_m(\bt)}=0,
 \end{equation}
-\rev{whose left-hand side has the same sign as this derivative. \revb{Since each summand in~\eqref{eq:alphastar} increases with both $\alpha$ and $\Xi_m(\bt)$, this left-hand side increases from $-M$ to $M$ as $\alpha$ increases from $0$ to $1$. Hence, the optimal $\alpha^\star$ is the unique root of~\eqref{eq:alphastar}, which can be found by bisection, and it decreases as $\Xi_m(\bt)$ increases.} In particular, if $\Xi_m(\bt)=\Xi$ for all $m$, e.g., for $M=1$, then $\alpha^\star=1/(1+\sqrt{\Xi})$. Therefore, by decreasing $c_m(\bt)$ and increasing $d(\bt)$, the MAs decrease $\Xi_m(\bt)$ and thus increase $\alpha^\star$, which reduces the power required for the AN. These mechanisms motivate the joint optimization of $\bt$, $\bp$, and $q$ based on the approximate ESSR, as formulated next.}
+\rev{whose left-hand side has the same sign as this derivative. \revb{Since each summand in~\eqref{eq:alphastar} increases with both $\alpha$ and $\Xi_m(\bt)$, this left-hand side increases from $-M$ to $M$ as $\alpha$ increases from $0$ to $1$. Hence, the optimal $\alpha^\star$ is the unique root of~\eqref{eq:alphastar}, which can be found by bisection, and it decreases as $\Xi_m(\bt)$ increases.} In particular, if $\Xi_m(\bt)=\Xi$ for all $m$, e.g., for $M=1$, then $\alpha^\star=1/(1+\sqrt{\Xi})$. Therefore, by decreasing $c_m(\bt)$ and increasing $d(\bt)$, the MAs decrease $\Xi_m(\bt)$ and thus increase $\alpha^\star$, which reduces the power required for the AN. \revc{Compared with the isotropic AN, the steered AN further decreases $\Xi_m(\bt)$ through a larger $\psi(\bt)$.} These mechanisms motivate the joint optimization of $\bt$, $\bp$, and $q$ based on the approximate ESSR, as formulated next.}
 
 \subsection{Approximate ESSR Maximization Problem}\label{sec:discussion}
 
@@ -444,21 +455,21 @@ For a given $\bt$, (P3) reduces to
 \end{subequations}
 where $\eta_{\mathrm{e},m}(\bt,q)\triangleq\xi_m(\bt)/(q\psi(\bt)+\zeta_{\mathrm e}^{-1})$ denotes the effective channel gain of Eve for the $m$-th LU, which decreases with $q$. Problem (P3.1) is nonconvex, since \rev{$f_m(\bt,p_m,q)$, i.e., the $m$-th term of its objective,} is not jointly concave in $p_m$ and $q$. To \rev{tackle} it, we derive the optimal $\bp$ for a given $q$ and then optimize $q$ by a one-dimensional search.
 
-For a given $q\in[0,q_{\max})$, where $q_{\max}\triangleq\Ptot/(N-M)$, let $\mathcal M_{\mathrm a}(q)\triangleq\{m\in\mathcal M\,|\,\eta_m(\bt)>\eta_{\mathrm{e},m}(\bt,q)\}$ denote the set of LUs that can achieve positive secrecy rates. The derivative of $f_m$ w.r.t. $p_m$ is given by
+For a given $q\in\revc{[0,\Ptot)}$, let $\mathcal M_{\mathrm a}(q)\triangleq\{m\in\mathcal M\,|\,\eta_m(\bt)>\eta_{\mathrm{e},m}(\bt,q)\}$ denote the set of LUs that can achieve positive secrecy rates. The derivative of $f_m$ w.r.t. $p_m$ is given by
 \begin{equation}\label{eq:fm1}
 \frac{\partial f_m}{\partial p_m}=\frac{\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)}{\ln2\,\big(1+\eta_m(\bt)p_m\big)\big(1+\eta_{\mathrm{e},m}(\bt,q)p_m\big)}.
 \end{equation}
-By~\eqref{eq:fm1}, $f_m(\bt,p_m,q)$ does not increase with $p_m\ge0$ for $m\notin\mathcal M_{\mathrm a}(q)$, \revb{and $p_m^\star=0$ for these LUs}. For $m\in\mathcal M_{\mathrm a}(q)$, $f_m(\bt,p_m,q)$ is strictly increasing and strictly concave in $p_m\ge0$. Hence, the optimization of $\{p_m\}_{m\in\mathcal M_{\mathrm a}(q)}$ is a convex problem with the same structure as the power allocation over parallel wiretap channels in~\cite{Gopala2008,Liang2008}. \rev{Since this problem is strictly feasible for $q<q_{\max}$, the Karush--Kuhn--Tucker conditions are necessary and sufficient for its optimality~\cite{Boyd2004}. With $\nu\ge0$ denoting the Lagrange multiplier associated with~\eqref{eq:P2pow}, these conditions require $\partial f_m/\partial p_m\le\nu$ at $p_m=p_m^\star$, with equality if $p_m^\star>0$. By~\eqref{eq:fm1}, $\partial f_m/\partial p_m=\nu$} is a quadratic equation in $p_m$, whose positive root \rev{gives} the secrecy water-filling solution for $m\in\mathcal M_{\mathrm a}(q)$~\cite{Gopala2008,Liang2008}
+By~\eqref{eq:fm1}, $f_m(\bt,p_m,q)$ does not increase with $p_m\ge0$ for $m\notin\mathcal M_{\mathrm a}(q)$, \revb{and $p_m^\star=0$ for these LUs}. For $m\in\mathcal M_{\mathrm a}(q)$, $f_m(\bt,p_m,q)$ is strictly increasing and strictly concave in $p_m\ge0$. Hence, the optimization of $\{p_m\}_{m\in\mathcal M_{\mathrm a}(q)}$ is a convex problem with the same structure as the power allocation over parallel wiretap channels in~\cite{Gopala2008,Liang2008}. \rev{Since this problem is strictly feasible for $q<\revc{\Ptot}$, the Karush--Kuhn--Tucker conditions are necessary and sufficient for its optimality~\cite{Boyd2004}. With $\nu\ge0$ denoting the Lagrange multiplier associated with~\eqref{eq:P2pow}, these conditions require $\partial f_m/\partial p_m\le\nu$ at $p_m=p_m^\star$, with equality if $p_m^\star>0$. By~\eqref{eq:fm1}, $\partial f_m/\partial p_m=\nu$} is a quadratic equation in $p_m$, whose positive root \rev{gives} the secrecy water-filling solution for $m\in\mathcal M_{\mathrm a}(q)$~\cite{Gopala2008,Liang2008}
 \begin{equation}\label{eq:wf}
 \revon p_m^\star=\bigg[\frac{1}{2}\bigg(\sqrt{\Delta_m^2+\frac{4\Delta_m}{\nu\ln2}}-\Delta_m\bigg)-\frac{1}{\eta_m(\bt)}\bigg]^+,
 \end{equation}
 where $\Delta_m\triangleq1/\eta_{\mathrm{e},m}(\bt,q)-1/\eta_m(\bt)>0$, and $[\cdot]^+$ yields $p_m^\star=0$ if $\eta_m(\bt)-\eta_{\mathrm{e},m}(\bt,q)\le\nu\ln2$, i.e., if \rev{$\partial f_m/\partial p_m\le\nu$} at $p_m=0$. As $\eta_{\mathrm{e},m}(\bt,q)\to0$, \eqref{eq:wf} reduces to the classic water-filling solution $[1/(\nu\ln2)-1/\eta_m(\bt)]^+$. Otherwise, its water level, i.e., the first term in~\eqref{eq:wf}, is lower than $1/(\nu\ln2)$ and decreases as $\eta_{\mathrm{e},m}(\bt,q)$ increases. Since $\sum_{m\in\mathcal M_{\mathrm a}(q)}p_m^\star$ is continuous and nonincreasing in $\nu$, the $\nu$ that satisfies~\eqref{eq:P2pow} with equality is found by bisection.
 
-Let $F^\star(q)$ denote the maximum of the objective of (P3.1) over $\bp$ for a given $q$. \revb{Increasing $q$ reduces the effective channel gains of Eve but leaves less power for the confidential signals. The AN power per dimension is therefore optimized by the one-dimensional search}
+Let $F^\star(q)$ denote the maximum of the objective of (P3.1) over $\bp$ for a given $q$. \revb{Increasing $q$ reduces the effective channel gains of Eve but leaves less power for the confidential signals. The AN power is therefore optimized by the one-dimensional search}
 \begin{equation}\label{eq:qsearch}
- q^\star=\arg\max_{0\le q\le q_{\max}}F^\star(q)\revb{.}
+ q^\star=\arg\max_{0\le q\le\revcon\Ptot}F^\star(q)\revb{.}
 \end{equation}
-\revb{Since $F^\star(q)$ is not guaranteed to be unimodal, \eqref{eq:qsearch} is tackled by a grid search with $Q$ points over $[0,q_{\max}]$.}
+\revb{Since $F^\star(q)$ is not guaranteed to be unimodal, \eqref{eq:qsearch} is tackled by a grid search with $Q$ points over \revc{$[0,\Ptot]$}.}
 
 \subsection{Antenna Position Optimization for Given $\bp$ and $q$}\label{sec:position}
 
@@ -589,12 +600,12 @@ For Algorithm~\ref{alg:ao}, the grid spacing in Stage~1 is $\lambda/10$, the bac
 
 The proposed design is compared with the following benchmark schemes:
 \begin{itemize}
+\item \revc{\textit{MA with isotropic AN:} The AN is transmitted isotropically in the null space of $\bH^{\mathrm H}(\bt)$, i.e., $\bSig=q\PHp/(N-M)$~\cite{Zhou2010}, and the antenna positions and the power allocation are optimized by Algorithm~\ref{alg:ao} with $\psi(\bt)$ replaced by $\kappa_{\mathrm e}d(\bt)/(N-M)+1$ (see Section~\ref{sec:insight}).}
 \item \textit{Rate-oriented MA:} The antenna positions are optimized to maximize the approximate ergodic sum rate of the LUs in~\eqref{eq:Rm} with $p_m=\Ptot/M$, without considering Eve~\cite{ZhengTCOM2025}. For a fair comparison, this problem is tackled by the position update in Section~\ref{sec:position} with the same initializations. For these positions, the power allocation is optimized \rev{as in Section~\ref{sec:power}}.
 \item \textit{FPA:} The BS adopts the $2\times(N/2)$ UPA with $\lambda/2$ spacing, and the power allocation is optimized \rev{as in Section~\ref{sec:power}}.
-\item \textit{FPA with steered AN:} The FPA transmits the AN with the covariance matrix $\bSig=(N-M)q\,\bu_{\mathrm e}(\bt)\bu_{\mathrm e}^{\mathrm H}(\bt)$, where $\bu_{\mathrm e}(\bt)\triangleq\PHp\gb(\bt)/\|\PHp\gb(\bt)\|$ steers the AN toward the LoS component of Eve within the null space of $\bH^{\mathrm H}(\bt)$. Since this AN increases the LoS part of the AN power received by Eve by a factor of $N-M$, $\psi(\bt)$ is replaced by $(N-M)(\kappa_{\mathrm e}d(\bt)+1)$ \rev{in the power allocation in Section~\ref{sec:power}}.
-\item \textit{MA and FPA with equal power:} The MAs and the FPA allocate the same power $p_m=q=\Ptot/N$ to \rev{all} $N$ spatial streams without power optimization, and the antenna positions of the MAs are optimized by Algorithm~\ref{alg:ao} under this power allocation.
-\item \textit{MA and FPA without AN:} The MAs and the FPA transmit no AN by setting $q=0$, and the antenna positions of the MAs are optimized accordingly by Algorithm~\ref{alg:ao}.
+\item \textit{MA and FPA with equal power:} The MAs and the FPA allocate the same power \revc{$p_m=q=\Ptot/(M+1)$ to the $M$ confidential signals and the AN} without power optimization, and the antenna positions of the MAs are optimized by Algorithm~\ref{alg:ao} under this power allocation.
 \end{itemize}
+\revc{Except for the MA with isotropic AN, all benchmark schemes adopt the steered AN in Section~\ref{sec:zfan}. Hence, the MA with isotropic AN, the rate-oriented MA, and the FPA differ from the proposed design in the AN, the criterion of the antenna positions, and the antenna movement, respectively, whereas the schemes with equal power evaluate the long-term power allocation.}
 
 \subsection{Convergence and Accuracy}\label{sec:sim_acc}
 
@@ -602,7 +613,7 @@ The proposed design is compared with the following benchmark schemes:
 \centering
 \subfloat[]{\includegraphics[width=\columnwidth]{fig5a_essr_snr}\label{fig:snr_essr}}\hfil
 \subfloat[]{\includegraphics[width=\columnwidth]{fig5b_an_fraction}\label{fig:snr_an}}
-\caption{(a) ESSR and (b) optimized AN power fraction $(N-M)q/\Ptot$ versus the transmit SNR $\Ptot/\sigma^2$. The horizontal dotted line in (b) shows the high-SNR prediction $1-\alpha^\star$ of the proposed design, where $\alpha^\star$ is the root of~\eqref{eq:alphastar} for its antenna positions optimized at $30$~dB.}
+\caption{(a) ESSR and (b) optimized AN power fraction \revc{$q/\Ptot$} versus the transmit SNR $\Ptot/\sigma^2$. The horizontal dotted line in (b) shows the high-SNR prediction $1-\alpha^\star$ of the proposed design, where $\alpha^\star$ is the root of~\eqref{eq:alphastar} for its antenna positions optimized at $30$~dB.}
 \label{fig:snr}
 \end{figure*}
 
@@ -612,13 +623,12 @@ Fig.~\ref{fig:acc} compares the ergodic sum rates of the LUs and Eve achieved by
 
 \subsection{Secrecy Performance Versus Transmit SNR}\label{sec:sim_snr}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\subfloat[]{\includegraphics[width=\columnwidth]{fig6a_essr_power_eq}\label{fig:power_eq}}\hfil
-\subfloat[]{\includegraphics[width=\columnwidth]{fig6b_essr_power_noan}\label{fig:power_noan}}
-\caption{ESSR versus the transmit SNR $\Ptot/\sigma^2$ for the MAs and the FPA (a) with the power allocation in Section~\ref{sec:power} or with equal power $p_m=q=\Ptot/N$ and (b) with or without AN ($q=0$).}
+\includegraphics[width=\columnwidth]{fig6_essr_power_eq}
+\caption{ESSR versus the transmit SNR $\Ptot/\sigma^2$ for the MAs and the FPA with the power allocation in Section~\ref{sec:power} or with equal power \revc{$p_m=q=\Ptot/(M+1)$}.}
 \label{fig:power}
-\end{figure*}
+\end{figure}
 
 \begin{figure*}[t]
 \centering

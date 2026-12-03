@@ -6,7 +6,10 @@ function [p, q, Gbest] = power_opt(sc, T, prm, mode)
 %   mode = 'fix'   : equal power with the fixed power-splitting factor alpha = prm.alphaFix
 %                    (no power optimization; supplementary benchmark)
 %   mode = 'eq'    : equal power on all N spatial streams, p_m = q = P_tot/N, i.e.,
-%                    alpha = M/N (no power optimization; benchmarks of Section V)
+%                    alpha = M/N (no power optimization; isotropic-AN benchmarks before rev-27)
+%   mode = 'eq1'   : equal power on the M confidential signals and the AN, i.e., p_m = P_tot/(M+1)
+%                    and total AN power (N - M) q = P_tot/(M+1), alpha = M/(M+1) (no power
+%                    optimization; equal-power benchmarks with steered AN in Fig. 6, rev-27)
 %
 %   The one-dimensional search uses a coarse grid followed by a fine grid around the
 %   best coarse point (both with prm.nGrid points).
@@ -29,8 +32,12 @@ switch mode
         [alpha, Gbest] = search1d(G, 0, 1, prm.nGrid);
         p = alpha*P/M*ones(M,1);
         q = (1 - alpha)*P/(N - M);
-    case {'fix', 'eq'}
-        if strcmp(mode, 'eq'), alpha = M/N; else, alpha = prm.alphaFix; end
+    case {'fix', 'eq', 'eq1'}
+        switch mode
+            case 'eq',  alpha = M/N;
+            case 'eq1', alpha = M/(M + 1);
+            otherwise,  alpha = prm.alphaFix;
+        end
         Gbest = Gepa(alpha);
         p = alpha*P/M*ones(M,1);
         q = (1 - alpha)*P/(N - M);

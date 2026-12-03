@@ -8,6 +8,10 @@
 %   Results (.mat) and figures (.pdf/.eps/.png/.fig in MATLAB, .png in Octave) are
 %   written to ./results. To re-draw the figures without re-running, use replot_all.
 %   The scripts are independent and can be run in parallel MATLAB sessions.
+%   Since rev-27, the proposed design is the MA with steered AN ('MA_ean'); the benchmark
+%   schemes are listed in main_schemes.m (Figs. 5, 7, 8) and pa_schemes.m (Fig. 6). The former
+%   Fig. 6(b) (without AN) and the text checks of the isotropic-AN design (grid spacing, Eve
+%   independent of the LUs, mechanisms) moved to the supplementary part.
 
 QUICK = false;
 SUPPLEMENTARY = false;
@@ -20,20 +24,21 @@ if QUICK
     prm.numDrops = 3;  prm.S = 2000;  prm.numInit = 2;  prm.aoMaxIter = 20;
 end
 t0 = tic;
-fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates
-fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 1
-extra_grid_check(prm);              % Sec. V-A: Stage-1 grid spacing halved (20 drops)
-extra_mm_compare(prm);              % suppl. (not quoted since rev-21): Stage 2 vs. the surrogate of [ZhengTCOM2025]
-fig5_snr(prm);                      % Figs. 5 and 6(a): ESSR, AN power, and power allocation vs. SNR
-extra_no_an(prm);                   % Fig. 6(b): ESSR without AN vs. SNR (same drops as fig5_snr)
-extra_ean_check(prm);               % suppl. (not quoted since rev-21): AN power of the FPA with steered AN vs. an oracle search
-table_mechanisms(prm);              % Sec. V-C (text): LoS correlation, leakage, and AN at Eve of the designs (20 dB)
-extra_random_eve(prm, 3);           % Sec. V-C (text): AoDs of Eve independent of the LUs, M = 3
+fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates (proposed design)
+fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 1 (proposed design)
+fig5_snr(prm);                      % Figs. 5 and 6: ESSR, AN power, and power allocation vs. SNR
 fig7_region(prm);                   % Fig. 7(a): ESSR vs. region size
 extra_num_antennas(prm);            % Fig. 7(b): ESSR vs. number of MAs
 extra_num_users(prm);               % Fig. 8(a): ESSR vs. the number of LUs
-fig8_rician(prm);                   % Fig. 8(b) and Sec. V-D (text): ESSR vs. the Rician factors
-if SUPPLEMENTARY                    % not reported in main.tex
+fig8_rician(prm, 'b');              % Fig. 8(b): ESSR vs. the Rician factor of Eve
+if SUPPLEMENTARY                    % not reported in main.tex (isotropic-AN design before rev-27)
+    extra_grid_check(prm);          %   Stage-1 grid spacing halved (20 drops)
+    extra_mm_compare(prm);          %   Stage 2 vs. the surrogate of [ZhengTCOM2025]
+    extra_no_an(prm);               %   former Fig. 6(b): ESSR without AN vs. SNR
+    extra_ean_check(prm);           %   AN power of the FPA with steered AN vs. an oracle search
+    table_mechanisms(prm);          %   LoS correlation, leakage, and AN at Eve of the designs (20 dB)
+    extra_random_eve(prm, 3);       %   AoDs of Eve independent of the LUs, M = 3
+    fig8_rician(prm, 'a');          %   ESSR vs. the common Rician factor
     extra_as_region(prm);           %   AS with candidates spanning the region
     extra_as_swap_check(prm);       %   AS swap search vs. exhaustive search, N <= 10 (rev-7 footnote)
     extra_random_eve(prm, 1);       %   AoDs of Eve independent of the LUs, M = 1

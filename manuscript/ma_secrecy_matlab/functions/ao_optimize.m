@@ -1,7 +1,9 @@
 function [T, p, q, hist, iters] = ao_optimize(sc, T0, prm, mode)
 %AO_OPTIMIZE  Two-timescale AO algorithm (Algorithm 1 of main.tex).
 %   mode = 'full' (proposed), 'noan' (q = 0), 'epa' (equal user power, alpha searched),
-%   'fix' (equal user power, fixed alpha) or 'eq' (p_m = q = P_tot/N); see power_opt.m.
+%   'fix' (equal user power, fixed alpha), 'eq' (p_m = q = P_tot/N) or 'eq1' (p_m = P_tot/(M+1),
+%   total AN power P_tot/(M+1)); see power_opt.m. With sc.anDir = true, the objective is that of
+%   the steered AN (proposed design since rev-27).
 %   Returns the optimized positions T (N x 2), powers p (M x 1), AN power per dimension q,
 %   and the objective history hist. The optional output iters(k) holds the iterate
 %   (T, p, q) after k - 1 AO iterations (iters(1): initialization), e.g., for the Monte
@@ -10,7 +12,7 @@ function [T, p, q, hist, iters] = ao_optimize(sc, T0, prm, mode)
 if nargin < 4, mode = 'full'; end
 % With equal user power ('epa', 'fix', 'eq'), an LU cannot be switched off, so that the
 % operator [.]^+ cannot be dropped (Section III-E) and the objective is the sum of [.]^+ terms.
-plus = any(strcmp(mode, {'epa', 'fix', 'eq'}));
+plus = any(strcmp(mode, {'epa', 'fix', 'eq', 'eq1'}));
 T = T0;
 [p, q] = power_opt(sc, T, prm, mode);
 hist = objective_F(sc, T, p, q, plus);

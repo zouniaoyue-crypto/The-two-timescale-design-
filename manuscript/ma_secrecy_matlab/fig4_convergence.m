@@ -16,6 +16,8 @@ function res = fig4_convergence(prm)
 %   (Result files of rev-7 also contain res.essrIt, the Monte Carlo ESSR of the iterates for
 %   N = 8, 20 dB, which was removed from Fig. 3 in rev-8 and is no longer computed.)
 %   For N = 12, the UPA initialization is a 3 x 4 UPA with lambda/2 spacing.
+%   Since rev-27, all runs use the objective of the proposed design with steered AN
+%   (sc.anDir = true).
 
 if nargin < 1, prm = default_params(); end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
@@ -35,6 +37,7 @@ for iN = 1:numel(res.Nlist)
         t0 = tic;
         for dI = 1:D
             sc = gen_scenario(pr, prm.seed + dI);
+            sc.anDir = true;                                   % proposed design (rev-27)
             T0 = upa_positions(sc.N, rc(1), rc(2), 0.5);
             [~, ~, ~, h] = ao_optimize(sc, T0, pr, 'full');
             res.hist(iN, iP, dI, :) = h;

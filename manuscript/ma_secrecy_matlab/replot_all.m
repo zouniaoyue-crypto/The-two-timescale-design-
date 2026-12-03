@@ -19,7 +19,7 @@ end
 if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    close all; disp('replotted Fig. 4'); end
 if ~isempty(R.fig4_convergence), plot_fig4(R.fig4_convergence); close all; disp('replotted Fig. 3'); end
 if ~isempty(R.fig5_snr)
-    plot_fig5(R.fig5_snr);  plot_fig6(R.fig5_snr, R.extra_no_an);  close all;  disp('replotted Figs. 5 and 6');
+    plot_fig5(R.fig5_snr);  plot_fig6(R.fig5_snr);  close all;  disp('replotted Figs. 5 and 6');
 end
 if ~isempty(R.fig7_region)
     plot_fig7(R.fig7_region, R.extra_num_antennas);  close all;  disp('replotted Fig. 7');
