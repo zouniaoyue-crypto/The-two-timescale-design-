@@ -361,7 +361,7 @@ X_m\triangleq|\bg^{\mathrm H}(\bt)\wb_m|^2,\quad \revcon Y\triangleq|\bg^{\mathr
 \E\{Y|\bH(\bt)\}&=\tilde\beta_{\mathrm e}\big(\kappa_{\mathrm e}\bar Y+\revcon1\big).\label{eq:EY}
 \end{align}
 
-Following~\cite[Lemma~1]{ZhangJSTSP2014}, we approximate $R_{\mathrm{e},m}(\bt,p_m,q)$ by replacing $X_m$ and $Y$ in~\eqref{eq:sinre} with $\E\{X_m\}$ and $\E\{Y\}$, respectively, which is accurate when $X_m$ and $Y$ concentrate around their means. Taking the expectations of~\eqref{eq:EX} and~\eqref{eq:EY} over $\Htl$ then yields
+Following~\cite[Lemma~1]{ZhangJSTSP2014}, we approximate $R_{\mathrm{e},m}(\bt,p_m,q)$ by replacing $X_m$ and $Y$ in~\eqref{eq:sinre} with $\E\{X_m\}$ and $\E\{Y\}$, respectively, which is accurate when $X_m$ and $Y$ concentrate around their means. \revc{Since the conditional variance of $Y$ is $\tilde\beta_{\mathrm e}^2(2\kappa_{\mathrm e}\bar Y+1)$, the ratio of its standard deviation to its mean in~\eqref{eq:EY} decreases from one to zero as $\kappa_{\mathrm e}\bar Y$ increases. Hence, the AN power received by Eve concentrates around its mean when the LoS component of Eve within the null space dominates.} Taking the expectations of~\eqref{eq:EX} and~\eqref{eq:EY} over $\Htl$ then yields
 \begin{align}
 &R_{\mathrm{e},m}(\bt,p_m,q)\nonumber\\
 &\quad\approx\log_2\bigg(1+\frac{p_m\big(\kappa_{\mathrm e}\E\{\bar X_m\}+1\big)}{q\big(\kappa_{\mathrm e}\E\{\bar Y\}+\revcon1\big)+\zeta_{\mathrm e}^{-1}}\bigg),\label{eq:Re0}
