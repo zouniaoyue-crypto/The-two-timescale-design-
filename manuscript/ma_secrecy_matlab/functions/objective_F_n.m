@@ -33,7 +33,11 @@ c   = (abs(w).^2 + N*o2)./om;                                            % c_m
 d   = (N - vOv).*(N - M)./(N - M + N*tr);                                % d
 eta = repmat(sc.zeta*(N - M), 1, K)./(N*om);
 xi  = sc.kappa_e*c + 1;
-psi = sc.kappa_e*d + N - M;
+if isfield(sc, 'anDir') && sc.anDir
+    psi = (N - M)*(sc.kappa_e*d + 1);                % steered AN (rate_coeffs.m; sim. verification)
+else
+    psi = sc.kappa_e*d + N - M;                      % isotropic null-space AN
+end
 Rb  = log2(1 + eta.*repmat(p, 1, K));
 Re  = log2(1 + xi.*repmat(p, 1, K)./repmat(q*psi + sc.sbe, M, 1));
 if plusFlag

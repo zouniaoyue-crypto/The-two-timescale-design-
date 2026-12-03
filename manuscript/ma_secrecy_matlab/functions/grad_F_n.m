@@ -8,6 +8,8 @@ function grad = grad_F_n(sc, T, p, q, n, act)
 %   dOm/du  = -Om (dl_n l_n^H + l_n dl_n^H) Om
 %   act (optional, M x 1 logical): only the terms of the LUs with act(m) = true are
 %   differentiated (gradient of the minorizer sum_{m in act} f_m of sum_m [f_m]^+).
+%   sc.anDir = true: AN steered toward the LoS component of Eve (psi_dir, rate_coeffs.m),
+%   used by the 'MA_ean' scheme of the simulation-verification document.
 
 N = sc.N;  M = sc.M;  ke = sc.kappa_e;  k0 = 2*pi/sc.lambda;
 p = p(:);
@@ -17,7 +19,11 @@ g   = geo_quantities(sc, T);
 eta = sc.zeta * (N - M) ./ (N * g.om);
 Om  = g.Om;  om = g.om;  tr = g.tr;  w = g.w;  v = g.v;  c = g.c;  vOv = g.vOv;
 chi = p .* (ke*c + 1);                    % chi_m = xi_m p_m
-Ups = q*(ke*g.d + N - M) + sc.sbe;        % Upsilon = q psi + sbar_e^2
+if isfield(sc, 'anDir') && sc.anDir                % steered AN: psi_dir = (N-M)(kappa_e d + 1)
+    gD = N - M;  Ups = q*(N - M)*(ke*g.d + 1) + sc.sbe;
+else                                               % isotropic AN: psi = kappa_e d + N - M
+    gD = 1;      Ups = q*(ke*g.d + N - M) + sc.sbe;   % Upsilon = q psi + sbar_e^2
+end
 
 tn  = T(n,:).';
 ln  = sqrt(sc.kappa) .* exp(-1j*k0*(sc.au.'*tn));   % M x 1
@@ -39,6 +45,6 @@ for k = 1:2
     dvOv = 2*real(w'*dv) + real(v'*dOm*v);
     dd   = -g.gam*(dvOv + N*(N - vOv)*dtr/(N - M + N*tr));
     grad(k) = sum(w8.*(p.*deta./(1 + eta.*p) - ke*p.*dc./(chi + Ups) ...
-                       + ke*q*chi*dd./(Ups*(chi + Ups)))) / log(2);
+                       + ke*q*gD*chi*dd./(Ups*(chi + Ups)))) / log(2);
 end
 end

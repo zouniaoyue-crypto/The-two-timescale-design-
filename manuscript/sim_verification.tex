@@ -1,0 +1,112 @@
+% !TEX program = pdflatex
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8
+% =============================================================================
+%  Simulation verification document (standalone; NOT merged into main.tex)
+%  Companion of main.tex: MA with steered AN and single-stage upper bound.
+%  Compile with pdfLaTeX in manuscript/ (uses notation.tex and ma_secrecy_matlab/results/).
+%  Figures: ma_secrecy_matlab/sv_plot.m; numbers and tables: ma_secrecy_matlab/sv_numbers.m.
+% =============================================================================
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\interdisplaylinepenalty=2500
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\graphicspath{{ma_secrecy_matlab/results/}}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\input{notation}
+\newcommand{\psid}{\psi_{\mathrm{dir}}}
+\newcommand{\ue}{\mathbf u_{\mathrm e}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\Roman{table}}
+
+\begin{document}
+\title{Simulation Verification: MA With Steered AN and\\ Single-Stage Upper Bound}
+\author{Companion document of ``Two-Timescale Secure Transmission for Movable Antenna-Enabled Multiuser Downlink With Statistical Eavesdropper CSI'' (internal; not merged into the manuscript)}
+\markboth{Simulation verification (internal working document)}{}
+\maketitle
+
+%SUMMARY%
+
+\section{Purpose and Scope}\label{sec:scope}
+This document answers two questions that a reviewer may raise about Section~V of the manuscript, by adding the corresponding schemes to the comparison figures:
+\begin{enumerate}
+\item Since the statistical CSI of Eve is known at the BS, why is the AN not steered toward Eve, i.e., would an \emph{MA with steered AN} outperform the proposed design, which uses isotropic null-space AN?
+\item How far is the proposed two-timescale design from a \emph{single-stage} design, which re-optimizes the antenna positions and the transmission in every CI from the instantaneous CSI?
+\end{enumerate}
+The manuscript is not modified. All curves of the schemes of the manuscript are the stored curves of \texttt{main\_preview.pdf}, and the new curves are computed on the same random drops (seeds), so that every comparison is paired. Equation, figure and section numbers without the prefix S refer to the manuscript. Figs.~\ref{fig:sv_snr}--\ref{fig:sv_param} redraw the comparison figures of the manuscript (Figs.~5, 7 and 8), and Fig.~\ref{fig:sv_aod} adds a robustness experiment. All numbers in this document are recomputed from the result files by \texttt{sv\_numbers.m}.
+
+\section{Added Schemes and Settings}\label{sec:schemes}
+\subsection{MA With Steered AN}\label{sec:ean}
+The FPA with steered AN of Section~V-A is extended to the MAs. The AN is steered toward the LoS component of Eve within the null space of $\bH^{\mathrm H}(\bt)$, i.e.,
+\begin{equation}\label{eq:sv_sigma}
+\bSig=(N-M)\,q\,\ue(\bt)\ue^{\mathrm H}(\bt),\quad \ue(\bt)\triangleq\frac{\PHp\gb(\bt)}{\|\PHp\gb(\bt)\|},
+\end{equation}
+which has the same total power $(N-M)q$ as the isotropic AN and requires the same CSI (the instantaneous CSI of the LUs and the AoD of Eve). Since $|\gb^{\mathrm H}(\bt)\ue(\bt)|^2=\bar Y$, the steps of (22)--(29) give the conditional mean $\beta_{\mathrm e}(\kappa_{\mathrm e}\bar Y+1)/(\kappa_{\mathrm e}+1)$ of $|\bg^{\mathrm H}(\bt)\ue(\bt)|^2$ for a given $\bH(\bt)$, so that $\psi(\bt)$ in (29) is replaced by
+\begin{equation}\label{eq:sv_psid}
+\psid(\bt)\triangleq(N-M)\big(\kappa_{\mathrm e}d(\bt)+1\big)=\psi(\bt)+(N-M-1)\kappa_{\mathrm e}d(\bt).
+\end{equation}
+Hence, for the same $\bt$, $\bp$ and $q$, the steered AN delivers at least the same average AN power to Eve as the isotropic AN, with equality for $N-M=1$. The positions and the power allocation are optimized by Algorithm~1 with $\psi(\bt)$ replaced by $\psid(\bt)$ in (34), in the Stage-1 evaluations, and in the gradient (51), where the derivative of $\psid(\bt)$ is $N-M$ times that of $\psi(\bt)$; the extended objective and gradient were checked against direct evaluation and central finite differences (relative errors below $10^{-8}$). The initializations, grid, tolerances and Monte Carlo evaluation are those of Section~V-A. To separate the effect of steering the AN from that of re-optimizing the positions, the proposed positions combined with the steered AN (power allocation re-optimized with $\psid(\bt)$) are also reported in Table~\ref{tab:steered}.
+
+\subsection{Single-Stage Design: Feasibility}\label{sec:feas}
+A single-stage design re-optimizes the antenna positions and the transmission in every CI from the instantaneous CSI. Since Eve is passive, its instantaneous CSI remains unknown, and the single-stage design can use only the statistical CSI of Eve, as the proposed design does; the additional information is the instantaneous CSI of the LUs. Its feasibility is limited in four respects.
+\begin{enumerate}
+\item \emph{CSI over the region:} the instantaneous CSI of the LUs is needed at every candidate position in every CI, i.e., at $|\mathcal G|=1681$ grid points for $A=4\lambda$, whereas the proposed design needs it only at the $N$ current positions.
+\item \emph{Movement and computation in every CI:} the MAs must be moved, and the position optimization repeated, in every CI, which is excluded if the movement delay exceeds the coherence time (Section~I).
+\item \emph{Channel model:} the NLoS components in (2) and (3) are spatially uncorrelated, which defines the channel only at the antenna positions. If every grid point had an independent channel, a per-CI search would select ever better fading values on finer grids, so that the ``upper bound'' would grow without limit. A spatially consistent model is therefore required.
+\item \emph{Optimality:} even with perfect CSI, the per-CI problem is nonconvex, and a searched solution is a benchmark rather than a strict bound.
+\end{enumerate}
+Consequently, the single-stage design cannot serve as a practical benchmark under the assumptions of the manuscript, but it is well defined as an \emph{idealized performance upper bound} (CSI over the region without overhead, no movement delay) under a spatially consistent channel model. It is implemented as follows.
+\begin{itemize}
+\item \emph{Channel:} the NLoS components of the LUs and Eve are independent 3D-isotropic scattering fields over the region with the correlation $\mathrm{sinc}(2d/\lambda)$ between points at distance $d$, drawn independently in every CI. The correlation is zero at multiples of $\lambda/2$, as assumed in the manuscript; the LoS components, path losses and Rician factors are unchanged.
+\item \emph{Per-CI design:} starting from the corresponding two-timescale design, two AO rounds of an exhaustive search of each MA over the feasible points of the $\lambda/10$ grid and of the power allocation of Section~IV-A (with the instantaneous LU gains) maximize the per-CI secrecy sum rate, where the wiretap rates use the conditional means of Lemma~1 for the instantaneous $\bH(\bt)$. Both the isotropic and the steered AN are designed, and the better of the two is retained for each drop, so that the curve bounds both two-timescale designs.
+\item \emph{Evaluation:} exact LU rates in every CI and exact wiretap rates by Monte Carlo simulation over the NLoS field of Eve (64 samples per CI); 100 CIs per drop; the first 50 drops (Fig.~\ref{fig:sv_snr}(a)) or 30 drops (other figures) of the manuscript.
+\item \emph{Consistency:} the two-timescale designs are also evaluated under this channel model on the same drops (Table~\ref{tab:single}), which shows that the change of the NLoS model hardly affects them, so that the bound can be drawn together with the stored curves.
+\end{itemize}
+The bound is shown (black solid line without markers) in the ESSR figures versus the SNR, $A$, $N$, $M$ and $\kappa_{\mathrm e}$. It is not shown for the AN power fraction (Fig.~\ref{fig:sv_snr}(b)), which is not a performance measure, for the power-allocation and AN ablations of Fig.~6, for the convergence and accuracy results of Figs.~3 and 4, or for the robustness experiment, which concerns imperfect CSI.
+
+\subsection{Robustness to the AoD of Eve}\label{sec:aodset}
+Since the steered AN relies on the direction of Eve more directly than the isotropic AN, the designs are also evaluated when the AoD of Eve known at the BS deviates from the true one by an error of up to $0.5$~rad in a random direction; all designs use the erroneous AoD and are evaluated for the true one (20~dB, default parameters, 100 drops).
+
+\section{Results}\label{sec:results}
+%RESULTS%
+
+\section{Discussion and Options}\label{sec:discussion}
+%DISCUSSION%
+
+\begin{figure*}[!t]
+\centering
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig5a_essr_snr}}\hfil
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig5b_an_fraction}}
+\caption{Counterpart of Fig.~5 with the MA with steered AN and the single-stage bound: (a) ESSR and (b) optimized AN power fraction versus the transmit SNR.}
+\label{fig:sv_snr}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig7a_essr_region}}\hfil
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig7b_essr_antennas}}
+\caption{Counterpart of Fig.~7: ESSR versus (a) the side length $A$ of the movable region with $N=8$ and (b) the number of antennas $N$ with $A=4\lambda$.}
+\label{fig:sv_region}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig8a_essr_users}}\hfil
+\subfloat[]{\includegraphics[width=\columnwidth]{sv_fig8b_essr_kappae}}
+\caption{Counterpart of Fig.~8: ESSR versus (a) the number of LUs $M$ and (b) the Rician factor $\kappa_{\mathrm e}$ of Eve with $\kappa_m=10$~dB.}
+\label{fig:sv_param}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{sv_fig9_essr_aod_error}
+\caption{ESSR versus the AoD error of Eve at the BS (all designs use the erroneous AoD; $\Ptot/\sigma^2=20$~dB).}
+\label{fig:sv_aod}
+\end{figure}
+
+%TABLES%
+
+\end{document}

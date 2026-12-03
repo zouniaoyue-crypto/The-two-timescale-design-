@@ -25,6 +25,13 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %     'FPA_full' - compact lambda/2 UPA + {p_m}, q optimized (Sec. IV-A power allocation)
 %     'FPA_eq'   - compact lambda/2 UPA + equal power p_m = q = P_tot/N
 %     'FPA_noAN' - compact lambda/2 UPA + {p_m}, no AN (q = 0)
+%     'MA_ean'   - MA with steered AN (simulation-verification document, not in main.tex):
+%                  Algorithm 1 run with the steered-AN objective psi_dir (sc.anDir = true in
+%                  rate_coeffs.m, objective_F_n.m, grad_F_n.m), i.e., positions and {p_m}, q
+%                  jointly optimized for the AN steered toward the LoS component of Eve within
+%                  the null space (best of the same initializations as 'MA_full')
+%     'MA_eanP'  - positions of 'MA_full' (listed before it in schemes) + steered AN; {p_m}, q
+%                  by the Sec. IV-A power allocation with psi_dir (verification document only)
 %     'FPA_ean'  - compact lambda/2 UPA with steered AN (AN steered toward the LoS
 %                  component of Eve within the null space; rate_coeffs.m, mc_rates.m),
 %                  {p_m}, q by the Sec. IV-A power allocation with psi_dir
@@ -65,6 +72,24 @@ for k = 1:numel(schemes)
                     best = hi(end);  T = Ti;  p = pi_;  q = qi;  hist = hi;
                 end
             end
+        case 'MA_ean'
+            % MA with steered AN: Algorithm 1 with the steered-AN objective (psi_dir)
+            scObj = sc;  scObj.anDir = true;
+            best = -inf;
+            for i = 1:numel(inits)
+                [Ti, pi_, qi, hi] = ao_optimize(scObj, inits{i}, prm, 'full');
+                if hi(end) > best
+                    best = hi(end);  T = Ti;  p = pi_;  q = qi;  hist = hi;
+                end
+            end
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+        case 'MA_eanP'
+            % proposed positions + steered AN (power allocation re-optimized with psi_dir)
+            assert(exist('out', 'var') && isfield(out, 'MA_full'), 'MA_eanP requires MA_full first');
+            T = out.MA_full.T;
+            scObj = sc;  scObj.anDir = true;
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+            [p, q] = power_opt(scObj, T, prm, 'full');
         case 'MA_rate'
             T = rate_oriented_positions(sc, inits, prm);
             [p, q] = power_opt(sc, T, prm, 'full');
