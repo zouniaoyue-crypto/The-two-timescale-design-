@@ -2,7 +2,7 @@ function plot_fig5(res, limKeys)
 %PLOT_FIG5  Fig. 5: (a) ESSR and (b) optimized AN power fraction versus the transmit SNR
 %   for the schemes in main_schemes.m, each panel with a one-column legend (four rows)
 %   inside the axes (rev-14: the inset of (a) is removed). Panel (b) also shows the
-%   high-SNR prediction 1 - alpha* of the AN power fraction (eq. (34) of main.tex,
+%   high-SNR prediction 1 - alpha* of the AN power fraction (eq. (35) of main.tex since rev-27,
 %   an_highsnr.m) for the design at the highest SNR, i.e., the predicted saturation
 %   level, as a thin dotted horizontal line over the whole axis in the color of the
 %   scheme (explained in the caption, no legend entry). Since rev-17, only the prediction
