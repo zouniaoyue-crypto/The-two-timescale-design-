@@ -152,4 +152,17 @@ show('V-D', 'gain over the FPA increasing in M (1 = yes)', tf(diff(gF) > 0), 'in
 ok = true;
 for v = r.values(:).', ok = ok && all(E(r, v, 'MA_ean') > cellfun(@(k) E(r, v, k), keys(2:end))); end
 show('V-D', 'proposed above all benchmark schemes for all M (1 = yes)', double(ok), 'for all considered numbers of LUs');
+% ---------------- Section V-D: Fig. 7(b) (Rician factor of Eve) ----------------
+r = f8b;  ep = arrayfun(@(v) E(r, v, 'MA_ean'), r.values);
+show('V-D', 'proposed ESSR increasing in kappa_e (1 = yes)', tf(diff(ep) > 0), 'increases');
+show('V-D', 'increase of the proposed ESSR from -10 dB to 20 dB (bps/Hz)', ep(end) - ep(1), '2.64');
+rng_ = cellfun(@(k) max(r.essr(:, col(r, k))) - min(r.essr(:, col(r, k))), keys(2:end));
+show('V-D', 'largest range of a benchmark ESSR over kappa_e (bps/Hz)', max(rng_), '1.21');
+gR = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_rate_ean'), r.values);
+show('V-D', 'gain over the rate-oriented MA at kappa_e = -10 dB (bps/Hz)', gR(1), '0.54');
+show('V-D', 'this gain increasing in kappa_e up to 5 dB (1 = yes)', tf(diff(gR(r.values <= 5)) > 0), 'decreases as kappa_e decreases');
+show('V-D', 'MA with isotropic AN minus proposed at kappa_e = -10 dB (bps/Hz)', -mean(dd(r, -10, 'MA_ean', 'MA_full')), '0.47');
+ok = true;
+for v = r.values(r.values >= -5).', ok = ok && all(E(r, v, 'MA_ean') > cellfun(@(k) E(r, v, k), keys(2:end))); end
+show('V-D', 'proposed above all benchmark schemes for kappa_e >= -5 dB (1 = yes)', double(ok), 'implied (MA with isotropic AN better only at -10 dB)');
 end

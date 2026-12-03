@@ -20,9 +20,9 @@ if nargin >= 2 && ~isempty(resB)
     [Y, keys] = pick_schemes(resB, 'essr');
     ax = plot_schemes(resB.values, Y, keys);
     label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'ESSR (bps/Hz)');
-    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [10 22], 'YTick', 10:2:22);
+    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 24], 'YTick', 12:2:24);   % rev-27
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-    place_legend(ax, legend_rows(items, 1), 'sw');
+    place_legend(ax, legend_rows(items, 1), 'se');                  % rev-27
     save_figure('fig8b_essr_kappae');
 end
 end
