@@ -1,0 +1,407 @@
+rev-29 修订方案（待审阅，尚未修改稿件）
+================================================================
+
+对象：manuscript/main.tex（rev-28 版，14 页）及 ma_secrecy_matlab 中的作图代码
+范围：Part II 的 9 项宏观问题，另附 4 条我在分析中发现的同类问题（第 10 节）
+状态：本文件只是方案。main.tex、图和代码均未改动；您确认或调整后再实施。
+需要您拍板的决策点汇总在第 11 节（D1–D7），每项都给出了推荐选项。
+
+
+0. 总体执行原则
+----------------------------------------------------------------
+0.1 修订标记
+  - 先清除稿件中全部历史标记：\rev{}（红）、\revb{}（蓝）、\revc{}（品红）及开关
+    \revon/\revcon，共 123 处，只去掉包裹、保留文字。清除后与当前干净版逐词比对，
+    确认正文不变。
+  - 本轮新增或修改的内容统一用 \rev{} 标红；交付的 PDF 以 \revisionmarktrue 编译。
+  - 图片本身无法着色：凡新增、重组或重画的图，图题标红，并在 CHANGELOG 中注明。
+  - 纯删除（例如删掉一个 "(see Section ...)"）在 PDF 中不可见，逐条记入
+    review/CHANGELOG.md。
+0.2 数值可追溯
+  - Section V 的每个数字仍由 verify_numbers.m 从 results/*.mat 逐项核对。
+  - 新增仿真另存新结果文件，不覆盖已有文件。
+0.3 构建要求
+  - 0 错误、0 未定义引用、无 >1 pt 的 overfull box。
+  - 预计页数 14–15 页：多一张单栏图，删去式 (52) 的独立公式行。
+0.4 交付
+  - 按您的要求只返回一个 PDF（本轮红色标记版）。
+  - 仓库内同步更新干净版 main_preview.pdf、readme、ISSUES/CHANGELOG。
+
+
+1. 拉丁缩写 "i.e.," / "e.g.,"（II-1）
+----------------------------------------------------------------
+统计：正文与脚注共 23 处（i.e. 17 处，e.g. 6 处），图题中没有。
+判断：问题成立。其中多数 "i.e." 只是给符号补一句同义解释，最自然的做法是改用
+"with/where/which" 从句、括号符号或直接给出定义。
+目标：全部改写为 0 处。逐条方案如下（行号为当前 main.tex 行号）：
+
+ #  行    原文要点                                    改写（英文）
+ 1  212   footnote: "can be obtained, e.g., from      "can be obtained from prior knowledge of its location, by
+          prior knowledge..."                          sensing its direction [..], or from its historical signals ..."
+                                                       （去掉 e.g.，列举本身即示例）
+ 2  309   "...within this null space, i.e.,           "...within this null space by setting Σ = q u_e u_e^H, where ..."
+          Σ = q u_e u_e^H, where ..."
+ 3  371   "approximate the inverse of this Gram       "approximate the inverse of this Gram matrix by the inverse of
+          matrix by Ω(t), i.e., the inverse of its     its mean, Ω(t)."
+          mean."
+ 4  381   "...of the remainder I_N−Π(t), i.e.,        "We instead approximate E{I_N−P⊥} by Π(t)+χ(t)(I_N−Π(t)), where
+          E{I_N−P⊥} ≈ Π+χ(I_N−Π), whose ..."           the fraction χ(t)∈[0,1] of the remainder I_N−Π(t) accounts for the
+                                                       NLoS components."，后接原 "whose eigenvalues ..." 一句
+ 5  412a  "orthogonal to those of all LUs with κ_m>0,  "both effects are strongest when v(t)=0, which holds if the LoS
+          i.e., v(t)=0."                               component of Eve is orthogonal to those of all LUs with κ_m>0."
+ 6  412b  "...replaced by κ_e d/(N−M)+1, i.e., the     句号断开："... replaced by κ_e d(t)/(N−M)+1. Hence, the steered AN
+          steered AN multiplies ..."                   multiplies the position-dependent term of ψ(t) by N−M."
+ 7  412c  "If κ_e = 0, i.e., the channel of Eve has    "If the channel of Eve has no LoS component (κ_e = 0), then ..."
+          no LoS component, then ..."
+ 8  414   "...and so is η_1(t), i.e., the MAs          "...and so is η_1(t). As a result, the MAs provide no rate gain
+          provide no rate gain ..."                    for a single LU [..]."
+ 9  420   "equal power among the LUs, i.e.,            "Let p_m = αP_tot/M for all m and q = (1−α)P_tot, where α∈(0,1)
+          p_m=αP/M and q=(1−α)P, where ..."            denotes the power fraction of the confidential signals."
+10  429   "if Ξ_m(t)=Ξ for all m, e.g., for M=1,       "In particular, for M = 1 or, more generally, if Ξ_m(t) = Ξ for
+          then α*=..."                                 all m, then α* = 1/(1+√Ξ)."
+11  456   "since f_m(t,p_m,q), i.e., the m-th term of  "since the m-th term of its objective, denoted by f_m(t,p_m,q),
+          its objective, is not jointly concave ..."   is not jointly concave in p_m and q."
+12  466a  "p_m*=0 if η_m−η_e,m ≤ ν ln2, i.e., if       "[·]^+ yields p_m*=0 if ∂f_m/∂p_m ≤ ν at p_m = 0, which is
+          ∂f_m/∂p_m ≤ ν at p_m=0."                     equivalent to η_m − η_e,m ≤ ν ln 2."
+13  466b  "its water level, i.e., the first term in    "Otherwise, the first term in (39), which acts as the water level,
+          (39), is lower than ..."                     is lower than 1/(ν ln2) and decreases as η_e,m increases."
+14  525a  "bounded by N+3 lines, i.e., the four sides  "is a convex polygon bounded by the four sides of C and the N−1
+          of C and the N−1 lines in (48)."             lines in (48)."，后文改为 "its projections onto these N+3 lines"
+15  525b  "projection ... onto P_n^(k), i.e., a        "..., which amounts to a projected gradient ascent step with step
+          projected gradient ascent step ..."          size 1/δ_n [..]."
+16  597   "close to that of LU 1, i.e., θ_e = ...      "close to that of LU 1, with θ_e = θ_1+0.1cosτ and
+          and φ_e = ..."                               φ_e = φ_1+0.1sinτ in radians, where ..."
+17  603   "transmitted isotropically in the null      "The AN covariance matrix is Σ = qP⊥/(N−M) [..], which spreads
+          space of H^H(t), i.e., Σ = qP⊥/(N−M) ..."    the AN power evenly over the null space of H^H(t), and ..."
+18  621   "underestimates the wiretap rate, e.g., by   "..., and the error reaches 0.69 bps/Hz for κ = −5 dB, because ..."
+          0.69 bps/Hz for κ = −5 dB, because ..."      （若 Fig. 4 按第 5 节重组，数值不变，仍取自 fig3_accuracy.mat）
+19  634   "nearly orthogonal to the null space of      "..., which results in a small d(t)."
+          H^H(t), i.e., d(t) is small."
+20  636   "less power to the AN than the other         拆成两句："...than the other schemes. At 30 dB, its AN power
+          schemes, e.g., the fraction 0.17 at 30 dB    fraction is 0.17, compared with 0.28 for the MA with isotropic AN
+          compared with ..."                           and 0.36 for the FPA."
+21  638   "equal power on the M confidential signals   "equal power allocation p_m = q = P_tot/(M+1) over the M
+          and the AN, i.e., p_m = q = P/(M+1), ..."    confidential signals and the AN, for which ..."（该段按第 8 节重写）
+22  650   "outperforms all benchmark schemes for all   "..., and its gain over the FPA remains 1.64 bps/Hz even for
+          considered A, e.g., the FPA by 1.64 bps/Hz   A = 1.5λ."
+          even for A = 1.5λ."
+23  652   "can reduce the number of antennas and RF    "These results show that the proposed design achieves a higher
+          chains required for a target ESSR, e.g., to  ESSR than the FPA with half as many antennas and RF chains."
+          one half of that required by the FPA."       （与上一句 N=6 对 N=12 的事实严格对应，不外推）
+
+附带建议（可选，见 D6）：全文 "respectively" 23 处，同属模板化连接词。建议只保留真正需要
+一一对应的地方（约 8–10 处），其余改为直接并列。
+
+
+2. 冗余交叉引用（II-2）
+----------------------------------------------------------------
+统计：Section/Appendix 引用约 30 处，其中括号式 "(see ...)" 11 处、"as in Section ..." 3 处；
+另有 2 处从分析部分前向引用仿真图。
+判断：问题成立。Section V 中 6 次 "(see Section III-D)" 或 "in Section III-D" 最典型：
+读者此时已读过 III-D，机制名称本身就足以指代。
+原则：
+  (a) 保留结构性引用：引言的路线图 [102]、问题后的过渡 [293]、证明指针 "See Appendix A" [400]、
+      梯度附录指针 [533]。
+  (b) 删除括号式 "(see ...)"；确有必要的改写为内容指称（直接点出机制或量的名字）。
+  (c) 分析部分不再前向引用仿真图；仿真部分自然会给出验证。
+  (d) Algorithm 1 的步骤改为引用公式号（与 skill 规范一致）。
+逐条：
+ 行      现状                                             处理
+ 329     "...in Sections III-B and III-C, respectively."  改为 "...are approximated in closed form next."（去掉节号与 respectively）
+ 381     "(see (53))"（前向引用附录公式）                 改为给出理由："...satisfies 0 ⪯ Π(t) ≺ I_N by the matrix inversion lemma."
+ 394     "...and that of (30) is verified in Section V-B." 删除该分句
+ 418     "as confirmed in Fig. 7(a)."                     删除（Fig. 9 段落已陈述该结论）
+ 440     "(Section III-B)" 与 "(Proposition 1)"           删去 "(Section III-B)"；"(Proposition 1)" 改为 "by Proposition 1"
+ 445     "in Sections IV-A and IV-B, respectively"        改为 "Hence, we alternately optimize the power allocation and the antenna positions as follows."
+ 491     "(see Fig. 3)" 及其前的经验性断言               删除括号，并把 "which slows down the AO iterations and yields a lower objective
+                                                          value" 改为不依赖仿真的表述 "...may stop at a local maximum close to the
+                                                          current position."（经验证据留在 V-B）
+ 543/554 Algorithm 第 2、14 行 "by the power allocation   改为 "by (39) and (40)"
+         in Section IV-A"
+ 568     "The power allocation in Section IV-A requires"  改为 "The power allocation requires"
+ 603     benchmark 1 末尾 "(see Section III-D)"           删除
+ 604     "by the position update in Section IV-B"         改为 "by the two-stage position update of Algorithm 1"
+ 604/605 两处 "optimized as in Section IV-A"              合并到列表后的总结句："...and the power allocation of each benchmark scheme
+                                                          is optimized for its antenna positions."
+ 607     "the steered AN in Section III-A"                改为 "the steered AN"
+ 621     "(see Section III-C)"；"predicted in Section     删除括号；改为 "toward its LoS-dominant limit M log2(N/(N−M)) = 2.03 bps/Hz"
+         III-B"
+ 634     "(see Fig. 5(b))"；"the two additional           改为 "since the optimized AN power fraction in Fig. 5(b), and thus ..."；
+         mechanisms in Section III-D"；末尾 "(see         "...exploits the reduced confidential signal power and the increased AN
+         Section III-D)"                                  power at Eve"；删除末尾括号
+ 636     "(see Section III-D)"                            删除
+ 638     "the power allocation in Section IV-A"           改为 "the optimized power allocation"
+ 652     "(see Section III-D)"                            删除
+ 654     "(see Section III-D)"                            删除，句子自足："For M = 1, the approximate rate of the LU does not depend on the antenna positions."
+ 656     "consistent with the case of κ_e = 0 in Section  改为 "consistent with the analysis for κ_e = 0"；括号删除，改为
+         III-D"；"(see Fig. 4(b))"                       "...which is not captured by (30) for a weak LoS component of Eve."
+ 667     附录 A "(see Section III-C)"                     删除（"invariant to the column scaling" 本身自足）
+结果：Section/Appendix 引用由约 30 处降至约 8 处（引言路线图、问题过渡句、证明与附录指针）；括号式 "(see ...)" 降为 0。
+
+
+3. 附录 B 的位置与梯度的呈现顺序（II-3）
+----------------------------------------------------------------
+现状：
+  - IV-B 在 (47) 处写 "where the gradient ∇F is given at the end of this subsection"。
+  - 梯度段落 "Gradient of F(t_n):"（式 (50)）位于 IV-B 末尾。
+  - 附录 B 含 7 个式子 (56)–(62)，约半栏，全部是链式求导：η_m、η_e,m → ω_m、c_m、d → l_n、v、Ω。
+
+3.1 前向引用 "given at the end of this subsection" 是否合理？
+  结论：不合理，建议取消。从审稿人角度看有三点理由：
+  (1) ∇F 在 (47) 的代理函数中首次出现，是 (47)–(49) 推导的必要组成部分。读者在验证 (47)
+      和投影步 (49) 时需要知道 ∇F 是什么、能否在 O(M^2) 内计算。推迟到小节末尾，等于让读者
+      先接受一个未定义的量。
+  (2) 推迟的初衷是不打断 "代理函数 → 线性化约束 → 投影求解" 这条 MM 链。但把 (50) 紧接在
+      (47) 之后只插入约 4 行，而且它本身就是对 (47) 中一个记号的定义。这比读者翻到小节末尾
+      再翻回来的阅读代价小得多。
+  (3) IEEE 稿件的通行写法是 "where ∇F(t_n^(k)) is given by (50)"，并紧随其后给出；同一小节
+      内的前向引用通常被视为行文顺序与逻辑顺序不一致。
+  方案：取消 "Gradient of F(t_n):" 小标题段，把内容紧接 (47) 之后改写为：
+    "where ∇_{t_n}F = [∂F/∂x_n, ∂F/∂y_n]^T is obtained by the chain rule as
+       ∂F/∂x_n = (1/ln2) Σ_m ( ... ),                                       (50)
+     with all quantities evaluated at t_n^(k). The derivative ∂F/∂y_n follows by replacing
+     x_n, [a_m]_1, and [a_e]_1 with y_n, [a_m]_2, and [a_e]_2, respectively, and the
+     derivatives of η_m and η_e,m are derived in Appendix B."
+  然后接原 (48) 的约束线性化。公式编号整体不变，只是 (50) 在页面上前移。
+
+3.2 附录 B 是否并入正文？
+  结论：不建议并入，保留附录 B，但缩短其引导句。理由：
+  (1) 内容是常规链式求导，不产生新的结构性结论；按您的数学风格（compress routine algebra
+      into an appendix），属于应放附录的材料。
+  (2) IV-B 已有 (41)–(50) 共 10 个显示公式；并入后增至 17 个，Stage 1/Stage 2 的算法主线会被
+      冲淡。
+  (3) 正文需要的只是 "梯度可由秩一结构在 O(M^2) 内计算" 这一结论，复杂度段已经说明，并
+      引用 (45) 和附录中的 (60)。审稿人核验时通过 "derived in Appendix B" 即可找到全部细节。
+  (4) 页数基本中性；并入后正文更长，而附录 B 本身只有半栏。
+  备选（供参考，不推荐）：只把 (56)–(57) 两式移入正文，以显示梯度对 c_m（降低）与 d（增大）
+  的反向作用，与 III-D 的两个机制呼应。但 III-D 已充分阐述这两个机制，再写一遍属于重复。
+  结论：采用 3.1 的前移方案，附录 B 保留（D5）。
+
+
+4. 式 (52) 的排版（II-4）
+----------------------------------------------------------------
+现状：复杂度表达式单独占两行显示 (52)，跨行断开，视觉生硬，且后文不再引用 (52)。
+方案：删除显示公式，改为两句行内表达。按每次 AO 迭代给出，避免一个过长的行内式：
+  "Hence, each AO iteration requires $\mathcal O(N|\mathcal G|(M^2+N)+N\IMM\Idelta(M^2+N^3)+Q\Ib M)$
+   operations, where $\IMM$ is the average number of MM iterations for each MA and $\Idelta$ is the
+   average number of backtracking steps in each MM iteration. The overall complexity is $\IAO$ times
+   this amount, where $\IAO$ is the number of AO iterations."
+  说明：
+  - 前文各分项的复杂度保持不变。
+  - 删除 eq:cplx 标签后，后续公式编号减 1：附录 (53)–(62) 变为 (52)–(61)。
+  - 正文中对附录公式的引用（如 (60)）自动更新，readme 中的公式对照表同步修改。
+
+
+5. 子图的拆分与重组（II-5）
+----------------------------------------------------------------
+判断标准：
+  (i)  共享横轴、同一实验、彼此解释的面板，宜组合；
+  (ii) 横轴不同、各自独立的参数扫描，宜拆成单栏图，放在各自讨论段附近。
+在 IEEE 双栏版式中，单栏图浮动更灵活，总占用面积与 figure* 的双面板基本相同。
+
+Fig. 3（收敛）：单图，图本身不变，只改图题（见第 7 节）。
+
+Fig. 4（精度验证）：重点分析
+  现状：(a) 横轴 SNR，(b) 横轴 κ；两图都把 LUs 与 Eve 画在同一纵轴上（0–40 和 0–25 bps/Hz）。
+  按 "至少共享一个轴" 的标准，它在形式上可以组合（共享纵轴含义）。但真正的问题不在于组合本身，
+  而在于按扫描变量分组导致的纵轴尺度错配：
+  - Eve 的遍历窃听和速率只有 0.3–2.2 bps/Hz，被压缩在图底部。
+  - 本文最核心的新推导 (30) 的精度几乎无法目视检验。
+  - 正文强调的 κ = −5 dB 处 0.69 bps/Hz 误差（MC 2.16 对近似 1.47）在图上只有约 1 mm。
+  结论：应按节点（LUs / Eve）分组，并统一横轴。推荐方案 A0：
+  - Fig. 4(a)：LUs 的遍历和速率 versus κ；Fig. 4(b)：Eve 的遍历窃听和速率 versus κ。
+    两图共享横轴 κ = κ_m = κ_e（−5 至 20 dB，P_tot/σ^2 = 20 dB）。
+  - 纵轴各自取合适范围：(a) 约 18–25 bps/Hz，(b) 约 0–2.5 bps/Hz。这样 (20) 的系统性低估及其
+    随 κ 增大、趋近 2.03 bps/Hz 的间隙，以及 (30) 在弱 LoS 下的偏差都清晰可见。
+  - 数据全部来自现有 fig3_accuracy.mat 的 vsK，无需新仿真。
+  - 原 Fig. 4(a)（versus SNR）中的信息改为正文一句话，数值取自同一文件的 vsP，可追溯：
+    κ = 10 dB 时，在 0–30 dB 范围内 (30) 的误差不超过 0.045 bps/Hz，(20) 的间隙由 0.97 增至
+    1.78 bps/Hz。
+  - 图题："Ergodic sum rates of the LUs and Eve versus the Rician factor."（符合 "xxx and xxx versus xxx"）
+  备选 A1：在 A0 基础上，每个面板再画 P_tot/σ^2 = 10 dB 与 30 dB 两组曲线，用以在图中保留 SNR
+  维度。需新增约 10 个精度点（每点 100 个 drop，AO + 10^4 次 MC，估计 1–2 小时）。缺点：Eve
+  面板中不同 SNR 的曲线几乎重合（κ = 10 dB 时 0.85 对 0.93），标记互相遮挡。
+  备选 A2：保持现有分组，只改图例和图题。不推荐：Eve 的验证依旧不可读。
+
+Fig. 5（SNR）：保留组合。
+  (a) ESSR 与 (b) AN 功率比例共享横轴 SNR、同一组方案与图例，且 (b) 直接解释 (a) 中增益随 SNR
+  的变化，属于标准的 "同一实验两个指标" 组合。
+  图题："ESSR and AN power fraction versus the transmit SNR."；(b) 的闭式解呈现见第 9 节。
+
+Fig. 6（区域边长 A / 天线数 N）：拆分为两张单栏图。
+  两个横轴互不相关，各自在独立段落讨论，纵轴范围也不同（16–26 与 10–26）。
+  拆成 "ESSR versus the side length of the movable region" 和 "ESSR versus the number of antennas"。
+
+Fig. 7（用户数 M / Eve 的 Rician 因子 κ_e）：拆分为两张单栏图，理由同上。
+
+拆分/新增后的编号（若采纳第 8 节推荐的新图）：
+  Fig. 3 收敛 | Fig. 4 (a)(b) 精度 | Fig. 5 (a)(b) SNR | Fig. 6 新：ESSR vs AN 功率比例 |
+  Fig. 7 区域边长（原 6(a)）| Fig. 8 天线数（原 6(b)）| Fig. 9 用户数（原 7(a)）|
+  Fig. 10 κ_e（原 7(b)）
+  （若不新增 Fig. 6，则后续图号依次减 1。）正文中所有 Fig. 引用、readme 的图–文件对照同步更新。
+  作图代码只改输出与图例布局，不改数据。
+
+
+6. 子图标注格式（II-6）
+----------------------------------------------------------------
+现状：所有子图都用 \subfloat[]{...}，图下只有孤立的 "(a)"、"(b)"。
+方案：
+  - 统一为 IEEEtran/subfig 的标准格式 "(a) 简短名词短语"，例如 \subfloat[LUs]{...} 显示为
+    "(a) LUs"。子标题不加句号，与图题首字母大写规则一致。
+  - 拆分后只剩 Fig. 4 和 Fig. 5 两个多面板图：
+      Fig. 4：(a) LUs        (b) Eve
+      Fig. 5：(a) ESSR       (b) AN power fraction
+  - 子标题只说明该面板 "是什么"，不重复横轴变量（横轴已在图题 "versus ..." 中）。
+  - 正文统一用 "Fig. 4(a)" 引用。
+
+
+7. 图题的精简与规范（II-7）
+----------------------------------------------------------------
+原则：
+  - 图题只写 "画了什么 versus 什么"。
+  - 仿真细节（实现次数、初始化、默认参数）移入正文。
+  - 图例已经表达的线型含义（markers/lines/dotted）一律不在图题中重复。
+新图题：
+  Fig. 3：  "Convergence behavior of Algorithm 1."
+            移入正文：只显示以 UPA 初始化的运行（UPA 缩写只在 V-A 定义一次）；
+            "MM only" 指不含 Stage 1 网格搜索的 Algorithm 1。V-B 已有对应句子，补足即可。
+  Fig. 4：  "Ergodic sum rates of the LUs and Eve versus the Rician factor."
+            移入正文："...averaged over 10^4 channel realizations"，写在 V-B 首句。
+  Fig. 5：  "ESSR and AN power fraction versus the transmit SNR."
+            原 (b) 中关于虚线 1−α* 的解释移入图例与正文（第 9 节）。
+  Fig. 6：  "ESSR versus the AN power fraction."（新图，见第 8 节）
+  Fig. 7：  "ESSR versus the side length of the movable region."（N = 8 为默认值，不再写）
+  Fig. 8：  "ESSR versus the number of antennas."（A = 4λ 为默认值）
+  Fig. 9：  "ESSR versus the number of LUs."
+  Fig. 10： "ESSR versus the Rician factor of Eve."（κ_m = 10 dB 已在 V-A 默认值和该段首句中说明）
+图题中统一不再写符号（如 $\Ptot/\sigma^2$、$A$、$N$），符号由坐标轴标签给出，保持简洁一致。
+
+
+8. 功率分配增益是否展示不足（II-8）
+----------------------------------------------------------------
+8.1 这一质疑是否成立？
+  成立，而且有两层：
+  (1) 展示层面：IV-A（KKT、secrecy water-filling、q 的一维搜索）与 III-D 3)（高 SNR 闭式 α*）
+      占了相当篇幅，但 Section V 中功率分配的增益只出现在一句文字里，且没有任何图。
+  (2) 数值层面（rev-27 结果，fig5_snr.mat，100 drops）：默认对称场景下，优化功率相对
+      "等功率 p_m = q = P_tot/(M+1)" 的增益，对本文方案只有 0.26–0.31 bps/Hz（约 1–6%）；
+      对 FPA 为 0.29–0.83 bps/Hz（0 dB 时 0.83，约 32%）。原因是默认场景下等功率的 AN 比例
+      1/(M+1) = 0.25 恰好接近最优值 0.15–0.17。
+      这也是 rev-27 删去原 Fig. 6 的原因：两条 MA 曲线在 0–35 bps/Hz 的纵轴上几乎重合
+      （I691）。若直接把 "等功率" 曲线加进 Fig. 5(a)，只会在图上强化 "功率分配没用" 的印象。
+  因此，问题的关键不是 "加一条 benchmark 曲线"，而是选择一个能正确反映功率分配作用的实验：
+  - AN 功率必须随 SNR 和天线位置自适应；
+  - 偏离最优值（不加 AN，或 AN 过多）代价很大；
+  - 但在最优点附近 ESSR 较平坦。
+
+8.2 候选实验比较
+  (A) 【推荐】新增单栏图 "ESSR versus the AN power fraction q/P_tot"
+      设置：P_tot/σ^2 = 20 dB（默认值）；Fig. 5 的四种方案、同一图例；横轴 q/P_tot ∈ [0, 0.8]。
+      每种方案的天线位置固定为其设计结果；对每个 q，LU 功率由 (39) 的 secrecy water-filling
+      给出，ESSR 用 Monte Carlo 评估；各方案的优化工作点 (q*/P_tot, ESSR) 用实心标记标出。
+      能直观呈现的信息：
+        ① 不加 AN（q = 0）时 ESSR 大幅下降，AN 功率不可或缺；
+        ② 最优点在内部，AN 过多同样损失明显；
+        ③ 本文方案与 FPA 的最优比例明显不同（约 0.18 对 0.36），说明 AN 功率必须与天线位置
+           联合优化。这正是 "joint power and position optimization" 的直观证据；
+        ④ 与 Fig. 5(b) 和 (35) 相互印证。
+      小规模预演（仅用于本方案，6 个 drop、500 次实现，不进入稿件；脚本与输出见
+      review/experiments/rev29_pilot_pa.*）：
+        方案            SNR     q=0     最优 ESSR(q*/P)     q/P=0.4    q/P=0.8
+        本文方案        20 dB   12.94   21.97 (0.18)        21.22      16.91
+        FPA             20 dB    9.17   16.90 (0.36)        16.88      13.89
+        本文方案        30 dB   13.69   31.90 (0.18)        31.16      26.80
+        FPA             30 dB    9.72   26.65 (0.36)        26.65      23.64
+      在 20 dB 下，不加 AN 使本文方案损失约 9 bps/Hz。对本文方案而言，若把 AN 比例取为 FPA 的
+      最优值附近（0.4），损失约 0.75 bps/Hz；对 FPA 取本文方案的最优值附近（0.15），损失约
+      0.7 bps/Hz。
+      成本：100 drops × 4 方案 × 1 个 SNR，估计 30–60 分钟（Octave）；新结果文件
+      results/fig6_an_fraction.mat，以及新脚本 fig6_an_fraction.m 与 plot 函数。
+      配套正文：V-C 末段改写为围绕新图的一段，同时保留等功率的两组数字（0.26–0.31、0.83，
+      来自现有数据），说明默认场景下等功率的 AN 比例恰好接近最优。这样写诚实，也能化解审稿人
+      "增益很小" 的追问。
+  (B) 增益分解图（零成本，现有数据）
+      纵轴为 "相对 FPA + 等功率的 ESSR 增益"，三条曲线：联合优化、仅位置（MA + 等功率）、
+      仅功率（FPA + 优化功率），横轴 SNR。
+      在 30 dB 时三者约为 5.35 / 5.09 / 0.50 bps/Hz，在 0 dB 时约为 1.80 / 1.54 / 0.83。
+      优点：直接回答 "联合优化 vs 单独优化"。
+      缺点：使用派生指标；结论是 "位置贡献远大于功率"，对功率分配篇幅的辩护力弱于 (A)。
+  (C) 异构路径损耗场景（ESSR versus 路径损耗差 spread，同 rev-7 删除的旧 Fig. 8）
+      最能体现逐用户 secrecy water-filling 的价值。旧版（isotropic AN）在 spread = 20 dB、
+      10 dB SNR 时增益约 0.65 bps/Hz（14%）。
+      缺点：引入新场景；需全部重跑（steered AN）；篇幅 +1 图。
+  (D) 在 Fig. 5(a) 中加入 "MA/FPA + 等功率" 曲线：不推荐，曲线重合（见 8.1）。
+  推荐：(A)。(B) 可作为其替代（若您希望零新增仿真）。(C) 不建议本轮加入；若审稿人追问逐用户
+  分配的价值，可作为回复材料。
+
+
+9. Fig. 4 图例与 Fig. 5(b) 闭式解的呈现（II-9）
+----------------------------------------------------------------
+9.1 Fig. 4 图例 "LUs, approx. (20)"
+  问题：
+  - "节点, 方法" 的拼接不够规范；小写缩写 "approx." 显得随意。
+  - 每个图例都要同时编码节点和方法，图例因此有 4 项。
+  方案：
+  - 按第 5 节重组为 (a) LUs、(b) Eve 后，节点由子标题表达，每个面板的图例只剩两项：
+      (a) "Simulation"（仅标记）与 "Approximation (20)"（仅线）
+      (b) "Simulation" 与 "Approximation (30)"
+  - "Simulation"/"Approximation" 是 IEEE 中最常见的成对命名。由于 (20) 和 (30) 不是精确结果，
+    用 "Approximation" 而非 "Analytical" 更准确；保留式号，便于与正文对应。
+  - 若选择备选 A2（不重组），则改为 "LUs: simulation"、"LUs: approximation (20)"、
+    "Eve: simulation"、"Eve: approximation (30)"。
+9.2 Fig. 5(b) 高 SNR 闭式解 1−α* 的呈现
+  现状：
+  - 一条红色点线，只对应本文方案在 30 dB 位置下的 1−α*；
+  - 图例中没有它，解释只在图题里。
+  可选呈现方式比较：
+  (i)  保留水平线并加入图例：简单。但水平线会被几乎重合的实线覆盖，看不清；
+       且只验证了一种方案。
+  (ii) 每种方案各画一条水平渐近线：4 条线叠在饱和段上，与 FPA 的虚线线型冲突，较乱。
+  (iii)【推荐】采纳并扩展您的 "用点标注" 思路：
+       - 对四种方案，在 P_tot/σ^2 = 20、25、30 dB（高 SNR 区）各画一个同色 "×" 标记，其值为按
+         该 SNR 下各方案优化位置计算的 1−α*（(35)，isotropic AN 用其对应的 ψ）。
+       - 图例增加一项黑色 "×"："High-SNR limit 1−α*, (35)"。
+       理由：
+       - 点的语义准确：α* 依赖于位置，而位置随 SNR 优化，所以每个 SNR 对应一个预测值。
+       - "×" 落在各曲线的空心标记内，形成 "⊗"，一眼就能看出吻合，不额外占用线条。
+       - 同时验证四种方案，直接支撑正文 "AN 比例更小源于更小的 Ξ_m" 的解释，比只验证本文方案
+         更有说服力。
+       - 只在高 SNR 区作标记，避免在低 SNR 区出现与曲线无关的离群点（闭式解本就不适用）。
+       - 数据已在 fig5_snr.mat 的 anpred 中，无需新仿真。
+       30 dB 下的数值（预测/实际）：本文方案 0.177/0.168，MA with isotropic AN 0.286/0.276，
+       rate-oriented MA 0.316/0.302，FPA 0.370/0.357。
+       正文相应改为一句："The markers × show the high-SNR limit 1−α* in (35), evaluated at the
+       optimized positions of each scheme, which closely predicts the saturation level of every
+       scheme."（数值写入时由 verify_numbers 核对。）
+
+
+10. 分析中发现的同类问题（独立判断，建议一并处理）
+----------------------------------------------------------------
+10.1 UPA 缩写在 Fig. 3 图题与 V-A 正文中重复定义 → 只在 V-A 定义一次（随第 7 节完成）。
+10.2 Algorithm 1 步骤引用节号 → 改为引用 (39)、(40)（已列入第 2 节）。
+10.3 IV-B 中 "which slows down the AO iterations and yields a lower objective value (see Fig. 3)"
+     是放在算法设计里的经验断言 → 改为不依赖仿真的表述，证据留在 V-B（已列入第 2 节）。
+10.4 "respectively" 23 处（见第 1 节附带建议）。
+
+
+11. 需要您确认的决策点
+----------------------------------------------------------------
+D1 Fig. 4：A0（按 LUs/Eve 重组，横轴 κ，现有数据）【推荐】/ A1（再加 10、30 dB 两组曲线，需新仿真）/
+   A2（不重组，只改图例图题）
+D2 Fig. 6、Fig. 7：各拆成两张单栏图【推荐】/ 保持组合，仅按 "ESSR versus xxx and xxx" 改图题
+D3 功率分配：(A) 新增 "ESSR versus AN power fraction" 单栏图【推荐】/ (B) 增益分解图 /
+   (C) 异构路径损耗场景 / 仅保留文字
+D4 Fig. 5(b)：四种方案在 20–30 dB 的 "×" 闭式解标记 + 图例项【推荐】/ 只标本文方案 /
+   水平渐近线 + 图例项
+D5 附录 B：保留，梯度 (50) 前移至 (47) 之后【推荐】/ 并入正文
+D6 "respectively"：顺带精简至必要处【推荐】/ 本轮不动
+D7 交付：单个红色标记版 PDF【按您的要求】；仓库同步更新干净版 main_preview.pdf
+
+实施顺序（确认后）：
+  ① 清除历史标记并比对；
+  ② 文字修改（第 1–4、10 节）；
+  ③ 作图代码与新仿真（第 5–9 节）；
+  ④ 正文中的图段落与数字（verify_numbers 新增核对项）；
+  ⑤ 编译检查（错误、引用、overfull）；
+  ⑥ readme、ISSUES、CHANGELOG；
+  ⑦ 提交 "rev-29: ..."，推送；交付 PDF。

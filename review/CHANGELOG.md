@@ -897,3 +897,10 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 |---|---|---|---|
 | I695 | manuscript/main.tex:79 (abstract) | "ZF beamforming and null-space AN steered toward the line-of-sight (LoS) component of Eve are adapted to ..."; "validate the derived approximation for a non-negligible LoS component of Eve" | consistency with Secs. III and V-B (Fig. 4(b)) |
 | I695 | manuscript/main.tex:95-99 (contributions) | BS adapts ZF beamforming and steered null-space AN; contribution 1: steered AN multiplies the position-dependent part of the AN power at Eve by the null-space dimension; contribution 3: accuracy qualified for a non-negligible LoS component of Eve | same |
+
+## Round rev-29a — revision plan for the macro checklist (author request); no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I697-I706 | review/rev29_plan.txt | Chinese revision plan for checklist items II.1-II.9 plus four related findings; decisions D1-D7 | author asked for a plan before any revision |
+| I704 | review/experiments/rev29_pilot_pa.m, rev29_pilot_pa.txt | pilot (6 drops, 500 realizations; plan only, not quoted in main.tex): ESSR versus the AN power fraction for MA_ean and FPA_ean at 10/20/30 dB | evidence for the recommended power-allocation figure |
