@@ -890,3 +890,10 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | I687, I689 | main.tex:661 (Conclusion) | steered AN in the summary sentence; N - M amplification; "unless the LoS component of Eve is weak"; AN fraction below the benchmark schemes; future work adds imperfect statistical CSI of Eve | consistency with Sec. V |
 | — | ma_secrecy_matlab: evaluate_schemes.m, power_opt.m ('eq1'), ao_optimize.m, scheme_style.m, main_schemes.m, pa_schemes.m, accuracy_point.m, fig4_convergence.m, fig5_snr.m, plot_fig3/5/6/7/8.m, run_all.m, replot_all.m, verify_numbers.m (rewritten), readme.tex/pdf | new schemes 'MA_rate_ean', 'MA_eq_ean', 'FPA_eq_ean'; proposed = 'MA_ean'; Fig. 4 legend (20)/(30); axis ranges; all results regenerated (100 drops, same seeds); runs split into parallel parts for runtime (identical seeds and results) | code/document sync |
 | — | ma_secrecy_matlab/results: fig3_accuracy, fig4_convergence, fig5_snr, fig7_region, extra_num_antennas(_N*), extra_num_users(_M*), fig8_rician_b (.mat/.png); fig6_essr_power_eq.png (supplementary) | regenerated | all figures from the current code |
+
+## Round rev-28 — abstract and introduction wording for the steered AN (author approval of I695); marks: \revc{}
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I695 | manuscript/main.tex:79 (abstract) | "ZF beamforming and null-space AN steered toward the line-of-sight (LoS) component of Eve are adapted to ..."; "validate the derived approximation for a non-negligible LoS component of Eve" | consistency with Secs. III and V-B (Fig. 4(b)) |
+| I695 | manuscript/main.tex:95-99 (contributions) | BS adapts ZF beamforming and steered null-space AN; contribution 1: steered AN multiplies the position-dependent part of the AN power at Eve by the null-space dimension; contribution 3: accuracy qualified for a non-negligible LoS component of Eve | same |
