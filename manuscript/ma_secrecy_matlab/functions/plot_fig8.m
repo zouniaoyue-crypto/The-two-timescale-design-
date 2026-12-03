@@ -1,5 +1,6 @@
 function plot_fig8(resU, resB)
-%PLOT_FIG8  Fig. 8 (two panels, schemes of main_schemes.m, default SNR):
+%PLOT_FIG8  Since rev-29, Figs. 9 and 10 of main.tex (two single-column figures; before rev-29,
+%   Fig. 7(a)(b)); files fig8a_essr_users and fig8b_essr_kappae (schemes of main_schemes.m, default SNR):
 %   (a) ESSR versus the number of LUs M with N = 8 (resU, extra_num_users.m), two-column
 %       legend in the upper-left area, with the y-axis extended to 45 bps/Hz so that the
 %       legend clears the curves (in the lower-right area, it would cover the curves at M = 1);

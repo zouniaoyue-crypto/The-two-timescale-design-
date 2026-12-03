@@ -11,7 +11,7 @@ here = fileparts(mfilename('fullpath'));
 if isempty(here), here = pwd; end
 addpath(here);  addpath(fullfile(here, 'functions'));
 R = struct();
-for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig7_region', ...
+for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig6_an_fraction', 'fig7_region', ...
          'extra_num_antennas', 'fig8_rician_b', 'extra_single_user', 'extra_pa_spread_10dB', ...
          'extra_num_users', 'extra_eve_aod_error', 'extra_eve_beta', 'extra_no_an'}
     R.(f{1}) = load_results(f{1});
@@ -22,11 +22,12 @@ if ~isempty(R.fig5_snr)
     plot_fig5(R.fig5_snr);  close all;  disp('replotted Fig. 5');
     if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  close all;  disp('replotted the equal-power figure'); end
 end
+if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); close all; disp('replotted Fig. 6 (rev-29)'); end
 if ~isempty(R.fig7_region)
-    plot_fig7(R.fig7_region, R.extra_num_antennas);  close all;  disp('replotted Fig. 6 (files fig7*)');
+    plot_fig7(R.fig7_region, R.extra_num_antennas);  close all;  disp('replotted Figs. 7 and 8 (files fig7*)');
 end
 if ~isempty(R.fig8_rician_b) || ~isempty(R.extra_num_users)
-    plot_fig8(R.extra_num_users, R.fig8_rician_b);  close all;  disp('replotted Fig. 7 (files fig8*)');
+    plot_fig8(R.extra_num_users, R.fig8_rician_b);  close all;  disp('replotted Figs. 9 and 10 (files fig8*)');
 end
 if SUPPLEMENTARY && ~isempty(R.extra_single_user)
     plot_offset(R.extra_single_user);  close all;  disp('replotted the AoD-offset figure');

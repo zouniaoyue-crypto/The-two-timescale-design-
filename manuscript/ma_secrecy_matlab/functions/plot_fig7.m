@@ -1,6 +1,8 @@
 function plot_fig7(resA, resN)
-%PLOT_FIG7  Fig. 7: (a) ESSR versus the side length A of the movable region (resA,
-%   fig7_region.m); (b) ESSR versus the number of MAs N (resN, extra_num_antennas.m).
+%PLOT_FIG7  Since rev-29, Figs. 7 and 8 of main.tex (two single-column figures; before rev-29,
+%   Fig. 6(a)(b)): file fig7a_essr_region = ESSR versus the side length A of the movable region
+%   (resA, fig7_region.m); file fig7b_essr_antennas = ESSR versus the number of MAs N (resN,
+%   extra_num_antennas.m). The comments below refer to the files as panels (a) and (b).
 %   Both panels show the schemes in main_schemes.m (proposed, rate-oriented MA, FPA with
 %   steered AN, and FPA), as in Figs. 5 and 8. Each panel has its own two-column legend
 %   inside the axes: (a) in the upper-left area, (b) in the lower-right area, below the

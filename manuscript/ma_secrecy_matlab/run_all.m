@@ -27,10 +27,12 @@ t0 = tic;
 fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates (proposed design)
 fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 1 (proposed design)
 fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR, AN power, and equal power vs. SNR
-fig7_region(prm);                   % Fig. 6(a) (files fig7*): ESSR vs. region size
-extra_num_antennas(prm);            % Fig. 6(b): ESSR vs. number of MAs
-extra_num_users(prm);               % Fig. 7(a) (files fig8*): ESSR vs. the number of LUs
-fig8_rician(prm, 'b');              % Fig. 7(b): ESSR vs. the Rician factor of Eve
+fig6_an_fraction(prm);              % Fig. 6 (rev-29): ESSR vs. the AN power fraction at 20 dB (same drops as Fig. 5;
+                                    %   parallel parts: fig6_an_fraction(prm, 1:25), ..., then fig6_an_fraction_merge)
+fig7_region(prm);                   % Fig. 7 (file fig7a_essr_region): ESSR vs. region size
+extra_num_antennas(prm);            % Fig. 8 (file fig7b_essr_antennas): ESSR vs. number of MAs
+extra_num_users(prm);               % Fig. 9 (file fig8a_essr_users): ESSR vs. the number of LUs
+fig8_rician(prm, 'b');              % Fig. 10 (file fig8b_essr_kappae): ESSR vs. the Rician factor of Eve
 if SUPPLEMENTARY                    % not reported in main.tex (isotropic-AN design before rev-27)
     extra_grid_check(prm);          %   Stage-1 grid spacing halved (20 drops)
     extra_mm_compare(prm);          %   Stage 2 vs. the surrogate of [ZhengTCOM2025]

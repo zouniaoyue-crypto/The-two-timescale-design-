@@ -1,5 +1,6 @@
 function res = fig5_snr(prm)
-%FIG5_SNR  Figs. 5 and 6 of main.tex versus P_tot/sigma^2, averaged over prm.numDrops
+%FIG5_SNR  Fig. 5 of main.tex and the equal-power numbers of Sec. V-C (rev-29: Fig. 6 of main.tex
+%   is fig6_an_fraction.m) versus P_tot/sigma^2, averaged over prm.numDrops
 %   drops: Fig. 5 (a) ESSR (Monte Carlo) and (b) optimized AN power fraction (N-M) q / P_tot
 %   with its high-SNR prediction (an_highsnr.m) for the schemes in main_schemes.m (proposed,
 %   rate-oriented MA, FPA with steered AN, and FPA); Fig. 6(a) ESSR of the 2 x 2
