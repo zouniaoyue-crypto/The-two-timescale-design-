@@ -1,5 +1,6 @@
 function res = table_mechanisms(prm)
-%TABLE_MECHANISMS  Section V-C of main.tex (text): secrecy mechanisms of the designs at the default
+%TABLE_MECHANISMS  Section V-C of main.tex (text; rev-30: rho1 of the FPA, the rate-oriented MA, and the
+%   proposed design is quoted): secrecy mechanisms of the designs at the default
 %   point (N = 8, M = 3, A = 4 lambda, 20 dB; the same drops as fig5_snr.m; the text quotes
 %   rho1, xi of LU 1, and psi for the FPA, the rate-oriented MA, and the proposed design;
 %   the other quantities are stored for reference). For each scheme
@@ -9,7 +10,9 @@ function res = table_mechanisms(prm)
 %     etaN   effective ZF gain eta_m(t) normalized by its upper bound zeta_m (N-M)(kappa_m+1)
 %            in (eq:etabound), averaged over the LUs (LoS decorrelation of the LUs)
 %     xi     normalized confidential signal power received by Eve, xi_m(t) = kappa_e c_m(t) + 1 (per LU)
-%     psi    normalized AN power received by Eve psi(t) = kappa_e d(t) + N - M
+%     psi    normalized AN power received by Eve in code units: kappa_e d(t) + N - M for the
+%            isotropic AN and (N - M)(kappa_e d(t) + 1) for the steered AN (rev-30: all schemes
+%            of main_schemes.m except 'MA_full' use the steered AN)
 %     Xi     leakage-to-AN ratio Xi_m(t) = (N-M) xi_m(t) / (M psi(t)) of (eq:highsnr) (per LU)
 %     (for the FPA with steered AN, psi = psi_dir; rate_coeffs.m)
 %     ReMC / ReApprox  Eve sum rate by Monte Carlo / by (eq:Re) (accuracy of the approximation)
@@ -33,7 +36,7 @@ for dI = 1:D
     k0 = 2*pi/sc.lambda;
     for k = 1:K
         r = out.(schemes{k});  T = r.T;  N = size(T, 1);
-        scK = sc;  if strcmp(schemes{k}, 'FPA_ean'), scK.anDir = true; end   % psi_dir
+        scK = sc;  if any(strcmp(schemes{k}, {'MA_ean', 'MA_rate_ean', 'FPA_ean'})), scK.anDir = true; end   % steered AN: psi_dir
         [eta, xi, psi] = rate_coeffs(scK, T);
         res.rho1(dI, k) = abs(exp(1j*k0*(T*sc.au(:, 1)))' * exp(1j*k0*(T*sc.ae))) / N;
         res.etaN(dI, k) = mean(eta(:) ./ (sc.zeta(:) * (N - M) .* (sc.kappa(:) + 1)));

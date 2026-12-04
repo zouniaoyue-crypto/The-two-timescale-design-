@@ -1,17 +1,20 @@
 function c = fig_palette()
-%FIG_PALETTE  Colors of all figures: four muted hues (brick red, steel blue, teal, ochre)
-%   and a charcoal for the reference FPA. One color identifies one scheme in all figures
-%   (Figs. 3 and 5-8: red for the proposed design and Algorithm 1), the line style identifies the
-%   array type, and black is reserved for analytical marks. All pairs of these colors pass
-%   the OKLab separation checks under normal vision and simulated color-vision deficiency,
-%   and the contrast check against white; every series also has its own marker, so that
-%   the figures remain readable in grayscale print.
-c.red    = hex('B03A2E');     % proposed design, Algorithm 1 (Fig. 3), Eve (Fig. 4)
-c.blue   = hex('2E6DB4');     % rate-oriented MA, LUs (Fig. 4)
+%FIG_PALETTE  Colors of all figures (rev-30). The four series colors of main.tex follow the
+%   vector figures of reference [24] of main.tex (ZhangICC2026): red #ED1C24, navy #2151A3,
+%   near-black #231F20, and magenta #B94D9D. Each color is paired with one line style and
+%   one hollow marker (scheme_style.m), as in [24], so that every curve stays distinguishable
+%   in grayscale print: proposed design (red, solid, triangle up), rate-oriented MA (navy,
+%   dashed, triangle down), FPA (near-black, dotted, circle), MA with isotropic AN (magenta,
+%   dash-dotted, square). In Fig. 4 the LUs are navy and Eve is red; in Fig. 3 the transmit
+%   SNRs of 10 and 20 dB are navy and red. Teal, ochre, purple, and dark gray are used only
+%   by the supplementary scripts, which are not in main.tex.
+c.red    = hex('ED1C24');     % proposed design, Eve (Fig. 4), 20 dB (Fig. 3)
+c.blue   = hex('2151A3');     % navy: rate-oriented MA, LUs (Fig. 4), 10 dB (Fig. 3)
+c.magenta = hex('B94D9D');    % MA with isotropic AN
 c.teal   = hex('2A9D8F');     % FPA with steered AN (APS, AS in the supplementary scripts)
 c.ochre  = hex('C7852B');     % supplementary scripts only (Eve-nulling MA, sparse FPA)
-c.gray   = hex('3D3D3D');     % charcoal: FPA (reference), MM only (Fig. 3)
-c.black  = [0 0 0];           % analytical marks (high-SNR prediction, Fig. 5(b))
+c.gray   = hex('231F20');     % near-black: FPA, legend samples of Fig. 3
+c.black  = [0 0 0];           % marker edges and the legend star (Fig. 6)
 c.purple = hex('7B5EA7');     % supplementary only: equal power, optimized alpha
 c.dark   = [0.23 0.23 0.23];  % supplementary only: equal power, alpha = 0.5
 end

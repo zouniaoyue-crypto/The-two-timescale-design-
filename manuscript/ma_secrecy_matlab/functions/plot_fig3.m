@@ -12,9 +12,9 @@ xl = {'Transmit SNR {\itP}_{tot}/{\it\sigma}^2 (dB)', 'Rician factor {\it\kappa}
 data = {res.vsP, res.vsK};  xv = {res.Pvec, res.Kvec};
 files = {'fig3a_accuracy_snr', 'fig3b_accuracy_kappa'};
 ylims = {[0 40], [0 25]};  yt = {0:5:40, 0:5:25};
-lu  = struct('name', 'LUs: simulation',   'color', c.blue, 'ls', 'none', 'marker', 's',    'lw', 1.0, 'mfc', 'w');
+lu  = struct('name', 'LUs: Monte Carlo',  'color', c.blue, 'ls', 'none', 'marker', 'v',    'lw', 1.0, 'mfc', 'w');
 luA = struct('name', 'LUs: approximation (20)', 'color', c.blue, 'ls', '-',    'marker', 'none', 'lw', 1.0, 'mfc', 'w');
-ev  = struct('name', 'Eve: simulation',   'color', c.red,  'ls', 'none', 'marker', '^',    'lw', 1.0, 'mfc', 'w');
+ev  = struct('name', 'Eve: Monte Carlo',  'color', c.red,  'ls', 'none', 'marker', '^',    'lw', 1.0, 'mfc', 'w');
 evA = struct('name', 'Eve: approximation (30)', 'color', c.red,  'ls', '--',   'marker', 'none', 'lw', 1.0, 'mfc', 'w');
 for sweep = 1:2
     X = xv{sweep};  Y = data{sweep};

@@ -22,12 +22,15 @@ if ~isempty(R.fig5_snr)
     plot_fig5(R.fig5_snr);  close all;  disp('replotted Fig. 5');
     if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  close all;  disp('replotted the equal-power figure'); end
 end
-if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); close all; disp('replotted Fig. 6 (rev-29)'); end
+if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); close all; disp('replotted Fig. 6'); end
 if ~isempty(R.fig7_region)
     plot_fig7(R.fig7_region, R.extra_num_antennas);  close all;  disp('replotted Figs. 7 and 8 (files fig7*)');
 end
-if ~isempty(R.fig8_rician_b) || ~isempty(R.extra_num_users)
-    plot_fig8(R.extra_num_users, R.fig8_rician_b);  close all;  disp('replotted Figs. 9 and 10 (files fig8*)');
+if ~isempty(R.fig8_rician_b)                   % rev-30: Fig. 9 (the figure on M was removed)
+    plot_fig8([], R.fig8_rician_b);  close all;  disp('replotted Fig. 9 (file fig8b_essr_kappae)');
+end
+if SUPPLEMENTARY && ~isempty(R.extra_num_users)
+    plot_fig8(R.extra_num_users, []);  close all;  disp('replotted the figure on M (not in main.tex since rev-30)');
 end
 if SUPPLEMENTARY && ~isempty(R.extra_single_user)
     plot_offset(R.extra_single_user);  close all;  disp('replotted the AoD-offset figure');

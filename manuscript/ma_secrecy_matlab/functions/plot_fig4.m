@@ -33,8 +33,10 @@ set(ax, 'YLim', [0 24], 'YTick', 0:4:24);
 label_axes(ax, 'Number of iterations', 'Objective value of (P3) (bps/Hz)');
 % SNR labels in the color of their curves, right-aligned above each group
 for iP = 1:numel(res.Plist)
-    top = max(squeeze(mean(res.hist(:, iP, :, end), 3)));          % highest converged value
-    text(29.5, top + 1.5, sprintf('{\\itP}_{tot}/{\\it\\sigma}^2 = %d dB', res.Plist(iP)), 'Parent', ax, ...
+    vals = squeeze(mean(res.hist(:, iP, :, end), 3));            % converged values for each N
+    yLab = max(vals) + 1.4;                                        % above the curves of this SNR
+    if yLab + 0.8 > 24, yLab = mean(vals); end                     % else between them (rev-30)
+    text(29.5, yLab, sprintf('{\\itP}_{tot}/{\\it\\sigma}^2 = %d dB', res.Plist(iP)), 'Parent', ax, ...
          'FontName', s.font, 'FontSize', s.fsLegend, 'Color', colP{iP}, ...
          'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
 end

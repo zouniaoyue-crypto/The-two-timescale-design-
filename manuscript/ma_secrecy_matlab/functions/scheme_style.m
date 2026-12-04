@@ -1,13 +1,11 @@
 function st = scheme_style(key)
 %SCHEME_STYLE  Legend name, color, line style, line width, marker, and marker face of each
-%   scheme. The same scheme is drawn identically in all figures: the color identifies the
-%   scheme (fig_palette.m), the line style the array type (solid: MAs with continuous
-%   positions; dash-dotted: discrete positions (APS, AS; supplementary scripts only);
-%   dashed: fixed arrays, i.e., the FPA and the FPA with steered AN; dotted: equal power
-%   or without AN), and each scheme has its own hollow marker (circle, square, triangle,
-%   diamond). The proposed design is distinguished by its color and a thicker line (1.4 pt
-%   versus 1.0 pt). The variants of Fig. 6 (with equal power) keep the color of their
-%   counterpart and are drawn with dotted lines and filled markers.
+%   scheme. The same scheme is drawn identically in all figures. Since rev-30, the four
+%   schemes of main.tex follow the color, line-style, and marker pairs of reference [24]
+%   (fig_palette.m): proposed design (red, solid 1.3 pt, hollow triangle up), MA with
+%   isotropic AN (magenta, dash-dotted, hollow square), rate-oriented MA (navy, dashed,
+%   hollow triangle down), and FPA (near-black, dotted, hollow circle). The remaining keys
+%   keep their earlier styles and are used only by the supplementary scripts.
 %   Since rev-27, the proposed design is the MA with steered AN ('MA_ean'); the benchmark
 %   schemes of main.tex are 'MA_full' (MA with isotropic AN, the proposed design before
 %   rev-27), 'MA_rate_ean' (rate-oriented MA), 'FPA_ean' (FPA), and, in Fig. 6, 'MA_eq_ean'
@@ -16,10 +14,10 @@ function st = scheme_style(key)
 c = fig_palette();
 switch key
     % schemes of main.tex (rev-27)
-    case 'MA_ean',    st = mk('Proposed',               c.red,    '-',  'o', 1.4);
-    case 'MA_full',   st = mk('MA with isotropic AN',   c.teal,   '-',  '^', 1.0);
-    case 'MA_rate_ean', st = mk('Rate-oriented MA',     c.blue,   '-',  's', 1.0);
-    case 'FPA_ean',   st = mk('FPA',                    c.gray,   '--', 'd', 1.0);
+    case 'MA_ean',    st = mk('Proposed',               c.red,    '-',  '^', 1.3);
+    case 'MA_full',   st = mk('MA with isotropic AN',   c.magenta, '-.', 's', 1.0);
+    case 'MA_rate_ean', st = mk('Rate-oriented MA',     c.blue,   '--', 'v', 1.0);
+    case 'FPA_ean',   st = mk('FPA',                    c.gray,   ':',  'o', 1.0);
     case 'MA_eq_ean', st = mk('MA with equal power',    c.red,    ':',  'o', 1.0);  st.mfc = c.red;
     case 'FPA_eq_ean', st = mk('FPA with equal power',  c.gray,   ':',  'd', 1.0);  st.mfc = c.gray;
     % isotropic-AN variants and supplementary schemes (not in main.tex since rev-27)

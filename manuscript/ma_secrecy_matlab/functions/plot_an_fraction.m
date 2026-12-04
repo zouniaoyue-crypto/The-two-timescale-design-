@@ -19,13 +19,13 @@ for k = numel(keys):-1:1                         % reverse order: the proposed d
     plot_curve(ax, res.fr(onGrid), res.essr(onGrid, k), stMark);
 end
 optSt = struct('name', ['Optimized {\itq}^{' star '}'], 'color', c.black, 'ls', 'none', ...
-               'marker', 'p', 'lw', 1.0, 'mfc', c.black);
+               'marker', 'p', 'lw', 0.5, 'mfc', c.black, 'ms', 8);
 for k = numel(keys):-1:1
     st = scheme_style(keys{k});
-    stOpt = optSt;  stOpt.color = st.color;  stOpt.mfc = st.color;
-    plot_curve(ax, res.opt(1, k), res.opt(2, k), stOpt);
+    stOpt = optSt;  stOpt.color = st.color;  stOpt.mfc = st.color;  stOpt.ms = 8;
+    plot_curve(ax, res.opt(1, k), res.opt(2, k), stOpt, 'MarkerEdgeColor', c.black, 'LineWidth', 0.5);
 end
-label_axes(ax, 'AN power fraction {\itq}/{\itP}_{tot}', 'ESSR (bps/Hz)');
+label_axes(ax, 'AN power fraction {\itq}/{\itP}_{tot}', 'Ergodic secrecy sum rate (bps/Hz)');
 set(ax, 'XLim', [0 0.8], 'XTick', 0:0.1:0.8, 'YLim', [4 24], 'YTick', 4:4:24);
 items = [cellfun(@scheme_style, keys, 'UniformOutput', false), {optSt}];
 place_legend(ax, legend_rows(items, 1), 'se');

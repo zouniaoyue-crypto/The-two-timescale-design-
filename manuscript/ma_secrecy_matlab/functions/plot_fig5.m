@@ -1,22 +1,18 @@
-function plot_fig5(res, limKeys)
-%PLOT_FIG5  Fig. 5: (a) ESSR and (b) optimized AN power fraction versus the transmit SNR
-%   for the schemes in main_schemes.m, each panel with a one-column legend inside the axes.
-%   Panel (b) also marks the high-SNR limit 1 - alpha* of the AN power fraction (eq. (35) of
-%   main.tex, an_highsnr.m, res.anpred) evaluated at the optimized positions of each scheme
-%   at the same SNR, as crosses in the color of the scheme at the SNRs in hiSNR (rev-29: all
-%   four schemes at 20, 25, and 30 dB, explained by one black legend entry; before rev-29,
-%   a dotted horizontal line for the proposed design only, explained in the caption).
-%   limKeys: schemes whose limits are marked (default: all schemes of the figure).
-if nargin < 2 || isempty(limKeys), limKeys = main_schemes(); end
-hiSNR = [20 25 30];                                     % high-SNR regime (dB)
-star = char([226 139 134]);  minus = char([226 136 146]);  % UTF-8 of U+22C6 and U+2212
+function plot_fig5(res)
+%PLOT_FIG5  Fig. 5: (a) ESSR and (b) optimized AN power fraction q/P_tot versus the transmit
+%   SNR for the schemes in main_schemes.m, each panel with a one-column legend inside the axes.
+%   rev-30 (decision D3): panel (b) shows the high-SNR approximation 1 - alpha* of the AN power
+%   fraction (eq:alphastar of main.tex, numbered (34) since rev-30; an_highsnr.m, res.anpred)
+%   for the proposed design only, as a thin red dotted line over the whole SNR axis at its
+%   value for the positions optimized at the highest SNR (30 dB), drawn below the curves
+%   (rev-29 marked all four schemes with crosses at 20, 25, and 30 dB).
 xl = 'Transmit SNR {\itP}_{tot}/{\it\sigma}^2 (dB)';
 keys = main_schemes();
 s = fig_style();  c = fig_palette();
 % (a) ESSR
 [Y, keysA] = pick_schemes(res, 'essr', keys);
 ax = plot_schemes(res.values, Y, keysA);
-label_axes(ax, xl, 'ESSR (bps/Hz)');
+label_axes(ax, xl, 'Ergodic secrecy sum rate (bps/Hz)');
 set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 40], 'YTick', 0:5:40);
 place_legend(ax, legend_rows(cellfun(@scheme_style, keysA, 'UniformOutput', false), 1), 'nw');
 save_figure('fig5a_essr_snr');
@@ -25,20 +21,17 @@ save_figure('fig5a_essr_snr');
 ax = plot_schemes(res.values, Y, keysB);
 st = cellfun(@scheme_style, keysB, 'UniformOutput', false);
 rows = legend_rows(st, 1);
-if isfield(res, 'anpred')
-    [P, keysP] = pick_schemes(res, 'anpred', limKeys);
-    iHi = find(ismember(res.values, hiSNR));
-    limSt = struct('name', ['High-SNR limit 1 ' minus ' {\it\alpha}^{' star '} by (35)'], ...
-                   'color', c.black, 'ls', 'none', 'marker', 'x', 'lw', 1.0, 'mfc', 'none', 'ms', s.ms + 1);
-    for k = numel(keysP):-1:1                            % crosses in the color of each scheme
-        sk = scheme_style(keysP{k});
-        sk = setfield(limSt, 'color', sk.color);
-        plot_curve(ax, res.values(iHi), P(iHi, k), sk);
-    end
-    rows = legend_rows([st, {limSt}], 1);
+if isfield(res, 'anpred')                               % rev-30: proposed design only, as a line
+    P = res.anpred(:, strcmp(res.schemes, 'MA_ean'));
+    yHi = P(end);                                        % 1 - alpha* at the highest SNR
+    apSt = struct('name', 'Proposed: high-SNR approx. (34)', 'color', c.red, 'ls', ':', ...
+                  'marker', 'none', 'lw', 0.8, 'mfc', 'none');
+    h = plot_curve(ax, res.values([1 end]), [yHi yHi], apSt);
+    ch = get(ax, 'Children');  set(ax, 'Children', [ch(ch ~= h); h]);   % below the curves
+    rows = legend_rows([st, {apSt}], 1);
 end
-label_axes(ax, xl, 'AN power fraction');
-set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.6], 'YTick', 0:0.1:0.6);   % rev-27: max fraction 0.36
+label_axes(ax, xl, 'AN power fraction {\itq}/{\itP}_{tot}');
+set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.7], 'YTick', 0:0.1:0.7);   % rev-30: max fraction 0.36, legend above the curves
 place_legend(ax, rows, 'nw');
 save_figure('fig5b_an_fraction');
 end

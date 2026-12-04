@@ -11,7 +11,7 @@ function plot_fig8(resU, resB)
 if nargin >= 1 && ~isempty(resU)
     [Y, keys] = pick_schemes(resU, 'essr');
     ax = plot_schemes(resU.values, Y, keys);
-    label_axes(ax, 'Number of LUs {\itM}', 'ESSR (bps/Hz)');
+    label_axes(ax, 'Number of LUs {\itM}', 'Ergodic secrecy sum rate (bps/Hz)');
     set(ax, 'XLim', resU.values([1 end]), 'XTick', resU.values, 'YLim', [0 45], 'YTick', 0:5:45);
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'nw');
@@ -20,7 +20,7 @@ end
 if nargin >= 2 && ~isempty(resB)
     [Y, keys] = pick_schemes(resB, 'essr');
     ax = plot_schemes(resB.values, Y, keys);
-    label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'ESSR (bps/Hz)');
+    label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'Ergodic secrecy sum rate (bps/Hz)');
     set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 24], 'YTick', 12:2:24);   % rev-27
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'se');                  % rev-27
