@@ -1,0 +1,822 @@
+rev-30 全局修订方案（待审阅；本轮不改稿件与代码）
+================================================================
+
+审阅对象
+  - 稿件：review/rev29_marked.pdf（即您批注的 Reviewed_by_me.pdf，14 页）及 manuscript/main.tex。
+  - 批注：共 124 处，全部为本轮人工审阅意见：
+      · 黄色高亮 + 批注：有意见的文字；
+      · 橙红删除线：建议删除的文字；
+      · PDF 中的红色正文为 rev-29 的修订痕迹，不计入本轮批注。
+  - 对标文献：[24] X. Zhang et al., "Broadcast Confidential Messages With FASs: Fundamental Limits and
+    Two-Timescale Design," ICC 2026。已通读全文，并从矢量图中提取 Fig. 1–3 的颜色与线型。
+
+输出约定
+  - 按稿件章节顺序组织，每个单元包含三部分：
+      ①【批注评审】批注要点，以及我的独立结论（采纳 / 修改后采纳 / 不采纳），附理由；
+      ②【主动审查与联动】未审章节中发现的问题、防御性写作、跨节连锁影响；
+      ③【修改方案】可直接执行的做法，并给出关键句的英文草稿。
+  - 不逐条回复批注。被否决或改写后采纳的批注，在每节中说明理由，并在第 11 节汇总。
+  - 需要您拍板的事项列在第 12 节（D1–D8），每项附推荐选项。
+
+
+0. 全局判断与修订主线
+----------------------------------------------------------------
+0.1 从批注中提炼的审稿标准（据此主动审查第 II–IV 节与附录 A）
+  S1 删除防御性措辞。例如 "with guaranteed convergence"、"to avoid poor local maxima ..."、贡献中的
+     渐近精确性说明。保留推导必需的严谨条件，如 KKT 充分性前提、单调性依据。
+  S2 贡献段不出现引用，也不放细节性结果。结果性结论留在正文与结论。
+  S3 仿真讨论只写图中看得见、或能由前文分析直接推出的结论。看不见的数字一律删除。
+     数字只保留对结论有支撑作用的，其余改为趋势表述。
+  S4 每个图段的首句统一为 "Fig. X shows the Y versus Z for ..."。
+  S5 原因解释要直观，指明出处，不用 "(see Section ...)" 式机械引用。
+  S6 术语先定义后使用。避免自造复合词；IEEE 标准复合词（high-SNR、position-dependent）保留。
+  S7 不写过细的实现参数（迭代次数、搜索点数、初始化组数等）。
+  S8 文献评述要严谨：准确写出相关工作做了什么、没做什么，令读者能感知研究空白。
+  S9 结论要短：问题、方法、主要发现、展望，不罗列仿真细节。
+
+0.2 主线调整（引起多处连锁修改）
+  (1) 定位重写。以 [24] 为最接近工作，明确三点差异：
+      · 外部被动 Eve 且只知其统计 CSI，而 [24] 中由其余用户合谋窃听；
+      · 采用 AN，而 [24] 无 AN；
+      · 天线位置连续可调且有最小间距约束，而 [24] 为离散端口选择。
+      由此重写引言第 3–4 段、贡献段、摘要首句，并同步结论。
+  (2) 删减。删除 "单 LU" 分析（III-D 2)）与 Fig. 9（ESSR vs M），删除 V-C 的等功率段落，
+      删除命题 1 中未被使用的取值范围结论（[0,N]）。
+      摘要、贡献、结论中的 "even for a single LU" 同步删除。
+  (3) 结构。附录 B 并入第 IV-B 节，放在 "秩一结构" 之后、Stage 1 之前，作为 "高效计算" 模块。
+      附录只保留附录 A，并重写。
+  (4) 精度表述。摘要、贡献中含义不清的 "for a non-negligible LoS component of Eve" 改为与仿真一致、
+      可读的 "unless the LoS component of Eve is weak"（Fig. 10/新 Fig. 9 已核实）。
+  (5) 图形。全部仿真图改用 [24] 的配色与 "颜色 + 线型 + 标记" 三重编码（见第 7 节）。
+  (6) 文风。全文 "Moreover" 共 16 处，降到 ≤5；"By (x)," / "As ..." / "Since ..." 开头的句子分散改写，
+      避免连续同构。
+
+
+1. 标题、摘要、关键词
+----------------------------------------------------------------
+①【批注评审】
+  - 首句 "are adapted to the instantaneous CSI of the LUs"（高亮）：修改后采纳。
+    steered AN 同时依赖 LU 的瞬时 CSI（零空间）与 Eve 的统计 CSI（LoS 方向），
+    "adapt ... to the instantaneous CSI of the LUs" 既不完整，也拗口。改为 "based on"，并点明两类 CSI 的分工。
+  - "a closed-form approximation" 是否改为 "closed-form approximate expression"：不采纳。
+    前者是 IEEE 高频规范说法，更简洁，含义相同。
+  - 洞见句（"This approximation reveals ... even for a single LU"）是否保留：修改后采纳。
+    该句是本文区别于速率导向 MA 设计的物理依据，值得放在摘要中；但删去 "even for a single LU"，
+    与删除 III-D 2) 的决定一致。
+  - "with guaranteed convergence" 删除：采纳（S1）。收敛性在 IV-C 节交代即可。
+  - "confidential-signal powers" 属自造复合词：采纳，改为 "the powers of the confidential signals"。
+  - "for a given AN power, which is optimized by a one-dimensional search" 指代歧义：采纳。
+    "which" 可被误读为指 "a given AN power"。改成两个并列分句。
+  - "Each antenna position is first selected by a grid search ..." 与 AO 脱节：采纳。
+    改为 AO 内部的两个交替步骤，同句呈现，逻辑上从属于 AO。
+  - "for a non-negligible LoS component of Eve" 含义不清：采纳，按 0.2(4) 改写。
+②【主动审查与联动】
+  - 摘要第二句已有 "subject to the transmit power and antenna position constraints"，约束表述符合导师
+    风格（泛称约束类别），保留。
+  - 与引言贡献、结论的措辞需逐词统一："ZF beamforming and null-space AN steered toward the LoS component
+    of Eve"、"statistical CSI of the LUs and Eve"。
+③【修改方案】（约 180 词，句式与导师模板一致）
+  This paper investigates two-timescale secure transmission for a movable antenna (MA)-enabled multiuser
+  downlink with a passive eavesdropper (Eve), where zero-forcing (ZF) beamforming and null-space artificial
+  noise (AN) steered toward the line-of-sight (LoS) component of Eve are updated based on the instantaneous
+  channel state information (CSI) of the legitimate users (LUs). Specifically, the antenna positions and the
+  long-term power allocation between the confidential signals and the AN are jointly optimized based on the
+  statistical CSI of the LUs and Eve to maximize the ergodic secrecy sum rate (ESSR), subject to the transmit
+  power and antenna position constraints. To tackle this stochastic nonconvex problem, we first derive a
+  closed-form approximation of the ergodic wiretap rate by projecting the channel of Eve onto the ZF
+  beamformers and the AN null space, which captures the channel correlations between Eve and the LUs. This
+  approximation shows that, besides decorrelating the LUs, the MAs can reduce the confidential signal power
+  and increase the AN power received by Eve. Then, an alternating optimization algorithm is developed to
+  maximize the approximate ESSR. For given antenna positions, the powers of the confidential signals are
+  obtained in semi-closed form by secrecy water-filling, and the AN power is optimized by a one-dimensional
+  search. For a given power allocation, each antenna position is updated by a grid search followed by
+  minorization--maximization. Simulation results show that the proposed design outperforms the benchmark
+  schemes unless the LoS component of Eve is weak.
+  关键词：不变。
+
+
+2. 引言（I）
+----------------------------------------------------------------
+2.1 第 1 段：PLS 与多天线技术
+①【批注评审】
+  - "In multi-antenna systems" 是否改为 MIMO：修改后采纳。
+    沿用 [24] 的写法，以 "多天线的空间自由度" 引出 beamforming 与 AN。不必改成 MIMO：本文为 MISO
+    下行，"multi-antenna" 更准确。
+  - "secure beamforming ... to enhance the reception ..., and AN ... to degrade it at Eve"：采纳。
+    secure beamforming 的作用是 "导向 LU 并限制泄露"，不只是增强 LU 接收。后半句为省略句，语法虽可接受，
+    但读起来别扭。改为两个主谓完整的分句。
+  - "and" 是否改为 "or"：不采纳。
+    空间可分性受限需要两个条件同时成立：Eve 方向接近某 LU，且 LoS 主导。在富散射环境中，即使方向接近，
+    信道也能去相关。改成 "or" 会改变技术含义。
+  - "without additional radio-frequency (RF) chains" 删除：采纳。与 PLS 动机关系不大。
+  - "this separability" 措辞：采纳，改为 "to decorrelate the channels of the LUs and Eve"。
+  - 是否从 "Recently, movable antennas (MAs)" 处分段：采纳。
+    新第 2 段专门介绍 MA 及其主要应用方向，并作为过渡引出 MA 赋能 PLS（见 2.2）。
+③【修改方案】
+  P1：Physical layer security (PLS) exploits the randomness and spatial characteristics of wireless channels
+  to protect confidential messages against eavesdropping [1]–[3]. By exploiting the spatial degrees of freedom
+  of multiple antennas, secure beamforming [4] steers the confidential signals toward the legitimate users
+  (LUs) while limiting their leakage to the eavesdropper (Eve), and artificial noise (AN) [5], [6] further
+  degrades the reception at Eve. However, both techniques rely on the spatial separability between the LUs
+  and Eve, which is limited for a conventional fixed-position antenna (FPA) array when Eve is located in a
+  direction close to that of an LU and the line-of-sight (LoS) path dominates [2].
+
+2.2 新第 2 段：MA 概念与应用方向；第 3 段：MA 赋能 PLS
+①【批注评审】
+  - 拆段后增加对 MA 文献的简要介绍，以理顺过渡：采纳。只使用已有引用，并调整引用位置。
+  - "For MA-enabled PLS" 前缺铺垫：采纳。第 3 段以一句主题句起笔。
+  - "AN has further been combined with MAs in [14], [15], and ... characterized in [16]" 表达差：采纳。
+    按 "CSI 假设" 主题分组（参照写作规范的主题式综述），每个分句写清做了什么。
+  - "[12], [14]–[16]" 是否改为 "the above work"：修改后采纳。
+    用 "these works"（复数）；同时删除前文重复的 [16]（您的删除线）。
+  - "an issue often overlooked in MA-enabled PLS designs [21]" 是否需要转折：采纳，用 "whereas"。
+    已核对 [21] 第 2.2.2 节原文 "most of these investigations assume that the latency of antenna movement
+    is negligible or tolerable"，可据此准确表述。
+②【主动审查与联动】
+  - 第 2 段新增的应用方向，只用原有引用：[7] 概念、[8] 建模、[9] MIMO 容量、[10] 多用户、[11] 零陷与
+    满阵列增益。实施时需逐条核对引用内容与句意的对应，尤其不能把 [22] 近场等无关文献错放。
+③【修改方案】
+  P2：Recently, movable antennas (MAs) have emerged as a promising technique to reshape wireless channels by
+  adjusting the antenna positions within a given region [7], [8]. By exploiting this new spatial degree of
+  freedom, MAs have been shown to increase the capacity of multiple-input multiple-output systems [9],
+  improve the sum rate of multiuser communications [10], and achieve full array gain with null steering
+  [11]. The same flexibility can be exploited to decorrelate the channels of the LUs and Eve, which has
+  motivated MA-enabled PLS designs [12]–[17].
+  P3：Existing MA-enabled PLS designs differ mainly in the CSI that they assume. The transmit beamforming and
+  the antenna positions have been jointly optimized with perfect channel state information (CSI) [12] or
+  without the instantaneous CSI of the eavesdroppers [13], and the AN covariance matrix has been further
+  optimized with the antenna positions in [14], [15]. With the statistical CSI of a multi-antenna Eve, the
+  ergodic secrecy rate of MA systems has been characterized in [16], and in [17], the direction of Eve is
+  estimated by sensing to design a robust beamformer. However, the antenna positions in these works are
+  optimized based on the instantaneous CSI of the LUs, which has to be acquired over the entire movable
+  region [18]. Because this CSI varies across channel coherence intervals (CIs), re-optimizing and
+  repositioning the antennas in each CI incur high operational complexity [19]. Moreover, the instantaneous
+  CSI becomes outdated if the antenna movement delay exceeds the coherence time [20], whereas most MA-enabled
+  PLS designs assume that this delay is negligible [21].
+  （注：[17] 的原句 "worst-case secrecy rate based on an LoS channel model of Eve" 视篇幅可保留。
+   实施时核对 [14] 是否确为 "AN 协方差与位置联合优化"；如不确切，沿用原表述 "AN has been combined with MAs"。）
+
+2.3 第 4 段：双时间尺度工作与最接近工作 [24]、研究空白
+①【批注评审】
+  - "without considering eavesdropping" 改为 "the presence of Eve"：采纳。
+    用 "without considering the presence of an eavesdropper"。
+  - "ergodic-rate approximations ... cannot characterize the secrecy performance ..." 过冗：采纳，压缩为一句。
+    "single user no rate gain" 的论点从引言删除，与 0.2(2) 一致。
+  - 连字符问题（ergodic-rate vs ergodic rate）：采纳。
+    IEEE 常用名词修饰名词的写法，不加连字符；统一改为 "approximations of the ergodic rate"。
+    贡献 3 中的 "wiretap-rate approximation" 同步修改。
+  - "[18], [19]" 重复引用删除：采纳。"(FASs)" 删除：采纳（该缩写不再复用）。
+  - 关于 [24] 的描述 "读者无法感知其研究空白"：采纳，这是本节的关键修改。
+    通读 [24] 后，其要点为：
+      · 多用户 MISO 保密广播，每个用户的消息由其余 U−1 个用户合谋窃听，没有外部 Eve；
+      · 采用 RZF/ZF，不使用 AN；
+      · 端口为离散集合，二值选择松弛后用 Frank–Wolfe 求解；
+      · 遍历保密和速率由随机矩阵理论在大系统渐近区间给出（需解不动点方程）；
+      · RZF 正则化因子用一维搜索。
+    据此写清它与本文的三点差异（外部被动 Eve 及其统计 CSI、AN、连续位置）。
+  - 研究空白句中的 "ergodic wiretap rate" 是否改为 ESSR：不采纳。
+    LU 的遍历速率近似已有 [18], [19]，真正缺失的是外部 Eve 的遍历窃听速率对连续位置的刻画；
+    ESSR 只是两者之差。写 "ergodic wiretap rate" 更精确地指向本文贡献 1。
+  - "has not been characterized based on the statistical CSI of the LUs" 不严谨：采纳。
+    窃听速率依赖 LU 与 Eve 双方的统计 CSI，原句只写 "of the LUs" 有误。
+②【主动审查与联动】
+  - 定位改变后：
+      · 摘要首句强调 "passive Eve"；
+      · 贡献 1 突出 "外部 Eve 的窃听速率与位置相关性"；
+      · 结论首句与展望同步调整。
+  - 第 II 节系统模型本就是单天线外部被动 Eve，无需修改；仅在第 II-A 节首段明确 "external passive Eve"
+    （可选一词）。
+③【修改方案】
+  P4：Two-timescale designs reduce the frequency of antenna movement and the CSI acquisition overhead of MA
+  systems by optimizing the antenna positions based on the statistical CSI and adapting the beamforming to
+  the instantaneous CSI [18], [19], [22], [23]. For instance, the antenna positions have been optimized to
+  maximize the ergodic sum rate of a multiuser downlink with maximum-ratio transmission or zero-forcing (ZF)
+  beamforming in [19] and of a multiuser uplink with linear and nonlinear receivers in [18]. However, these
+  works do not consider the presence of an eavesdropper, and their approximations of the ergodic rate depend
+  on the antenna positions only through the channel correlations among the users, which cannot capture the
+  channel correlations between the users and Eve that govern the secrecy performance [2]. For fluid antenna
+  systems, a two-timescale design has been developed in [24] to maximize the ergodic secrecy sum rate (ESSR)
+  of confidential broadcasting, where the message of each user is wiretapped by the other users and the
+  antenna ports are selected from a finite set based on statistical CSI. In contrast to [24], an external
+  passive Eve, whose instantaneous CSI is unavailable, calls for AN to degrade its reception, and the
+  continuous antenna positions of MAs, subject to minimum-distance constraints, are not covered by discrete
+  port selection. To the best of our knowledge, the ergodic wiretap rate of an external Eve has not been
+  characterized as a function of the continuous antenna positions based on the statistical CSI of the LUs
+  and Eve, and thus the two-timescale design of MAs for multiuser secure transmission remains unexplored.
+  （注："In contrast to [24]" 一句是差异化定位的核心，[24] 的事实均已在原文中核对。
+   若篇幅偏紧，可删去 "subject to minimum-distance constraints"。）
+
+2.4 第 5 段：本文工作与贡献
+①【批注评审】
+  - "based on statistical CSI" 是谁的统计 CSI：采纳，写明 "of the LUs and Eve"。
+  - "adapts ZF beamforming and ... to the instantaneous CSI of the LUs in each CI" 表达错误：采纳。
+    改为 "in each CI, the BS employs ... based on ..."。
+  - 贡献中的引用 [18],[19],[25] 与 [26],[27] 删除：采纳（S2）。
+    与已有近似的比较放在第 III-C 节正文，那里已有 "Unlike (20) and the approximations in [25], [19]"。
+  - 删除 "Its position-dependent terms are asymptotically exact ..." 与 "Unlike existing ergodic-rate
+    approximations"：采纳（S1）。渐近精确性由命题 1 承担。
+  - 删除 "Compared with isotropic AN ... At high SNR, ... AN power fraction"：采纳。属于结果，应在正文中给出。
+  - 删除 "with guaranteed convergence"、"to avoid poor local maxima caused by ..."：采纳（S1）。
+    动机保留在 IV-B 节。
+  - "for a non-negligible LoS component of Eve" 不清：采纳，按 0.2(4)。
+③【修改方案】
+  In this paper, we jointly optimize the antenna positions and the long-term power allocation for an
+  MA-enabled multiuser downlink based on the statistical CSI of the LUs and Eve to maximize the ESSR, where,
+  in each CI, the base station (BS) employs ZF beamforming and null-space AN steered toward the LoS component
+  of Eve based on the instantaneous CSI of the LUs. The main contributions are summarized as follows.
+  • We derive a closed-form approximation of the ergodic wiretap rate by projecting the channel of Eve onto
+    the ZF beamformers and the AN null space. This approximation captures the LoS correlations between Eve
+    and the LUs and reveals that the MAs can reduce the confidential signal power and increase the AN power
+    received by Eve.
+  • We develop an alternating optimization (AO) algorithm to maximize the approximate ESSR. For given antenna
+    positions, the power allocation is obtained by secrecy water-filling combined with a one-dimensional
+    search over the AN power. For a given power allocation, each antenna position is first selected by a grid
+    search and then refined by minorization--maximization (MM), whose subproblem is solved in closed form.
+  • Simulation results show that the proposed design outperforms the benchmark schemes unless the LoS
+    component of Eve is weak, and it achieves the ESSR of the FPA with half as many antennas.
+  （"half as many antennas" 有 N=6 MA 对 N=12 FPA 的数据支撑，见 6.5。）
+
+2.5 Notation 段
+①【批注评审】
+  - 整段过度严谨、带 AI 痕迹，常识性内容删除：采纳。
+②【主动审查】逐项核对正文是否用到：
+    j：仅在 (1)、(31)、(32) 中出现，属常识 → 删除。
+    O(·) / o(·)：标准符号，删除定义。
+    ∇：在 (47) 处首次使用时给出 → 删除。
+    |·|：其 "集合基数" 义只在复杂度 |G| 处使用 → 改为在该处写 "the number |G| of grid points"。
+    [x]^+：仅 (10)、(36)、(39) 使用 → 保留。
+    X^{1/2}（对角阵逐元素开方）：非常规，保留。
+    e_m、I_N、CN、tr、diag、‖·‖、Re、E、⪰：保留。
+③【修改方案】（约 3.5 行，参照 [24] 及 IEEE 同领域写法）
+  Notation: Vectors and matrices are denoted by bold lowercase and uppercase letters, respectively.
+  (·)^T, (·)^*, and (·)^H denote the transpose, conjugate, and conjugate transpose. [x]_i and [X]_{i,k}
+  denote the i-th entry of x and the (i,k)-th entry of X, X^{1/2} is the entrywise square root of a
+  nonnegative diagonal matrix X, I_N is the N×N identity matrix, and e_m is the m-th column of I_M.
+  CN(0, C) denotes the circularly symmetric complex Gaussian distribution with covariance matrix C.
+  tr(·), diag(·), ‖·‖, Re{·}, and E{·} denote the trace, a diagonal matrix, the Euclidean norm, the real
+  part, and the expectation, respectively. X_1 ⪰ X_2 (X_1 ≻ X_2) means that X_1 − X_2 is positive
+  semidefinite (definite), and [x]^+ ≜ max{x, 0}.
+
+
+3. 第 II 节 系统模型与问题描述（未人工审阅，主动审查）
+----------------------------------------------------------------
+①【批注评审】无。
+②【主动审查与防御性写作】
+  - II-A 统计 CSI 段：
+      · "In contrast, the instantaneous CSI of Eve is unavailable, since a passive Eve transmits no pilots,
+        whereas its statistical CSI can be obtained without its cooperation." 与脚注 2 重复论证 → 压缩。
+      · 脚注 2 说明如何获取 Eve 的统计 CSI，是关键假设的支撑，审稿人必问 → 保留，不属于防御性写作。
+  - II-B："The symbols s_1,…,s_M and the AN z are mutually independent." 可并入 (4) 之后的 where 从句。
+  - II-C 协议段末句（防御性、与引言重复）："Since the MAs are moved once per frame and H(t) is estimated
+    at the current positions after the movement, this protocol avoids per-CI repositioning, CSI acquisition
+    over the entire region C, and CSI outdated by the movement delay." 引言第 3–4 段已论证这三点 → 删除。
+  - (P1) 后的解释（防御性、重复约束本身）："Moreover, the constraints in (11c) confine the MAs to C, and those
+    in (11d) separate any two MAs by at least a minimum distance D_min to mitigate their mutual coupling."
+    → 压缩为 "where D_min is the minimum distance between MAs to mitigate mutual coupling"。
+  - 难点陈述段（"Problem (P1) is a nonconvex stochastic ..."）符合导师 "问题后立即说明难点与路线" 的要求
+    → 保留。
+③【修改方案】按上述删改，其余句子不动。预计节省约 6 行。
+
+
+4. 第 III 节 传输设计与 ESSR 近似（未人工审阅，主动审查）
+----------------------------------------------------------------
+4.1 III-A ZF 与 steered 零空间 AN
+②【主动审查与防御性写作】
+  - "Since ‖u_e‖=1, the transmit power of the AN is tr(Σ)=q in every CI." 属常识，"q is the AN power"
+    已说明 → 删除。
+  - steered AN 的最优性说明（"for any Σ ⪰ 0 with Σ = P⊥ΣP⊥ ... maximizes the AN power that Eve receives via
+    its LoS component"）是设计依据，不属于防御性写作；两句压缩为一句。
+  - "Since this design is a feasible choice ..., the optimal value of (P2) is a lower bound on that of (P1)."
+    显而易见，为防御性 → 删除。
+③【修改方案】III-A 共删除 2 句、合并 1 句。
+
+4.2 III-B LU 的遍历速率
+②【主动审查】
+  - "When the LoS components of the LUs dominate ... approaches log2(N/(N−M)) in the high-SNR regime, which
+    does not depend on t." 是 V-B 中 2.03 bps/Hz 的理论出处，必须保留，否则批注所指 "数字突兀" 无法解决。
+    但需改写，使 V-B 能自然引用（见 6.3）。
+  - (21) 的上下界是 III-D 1) 的机理依据 → 保留。
+③【修改方案】首句压缩，明确写出 "the error of (20) for each LU approaches log2(N/(N−M)) at high SNR"，
+  便于 V-B 引用 "M log2(N/(N−M))"。
+
+4.3 III-C Eve 的遍历窃听速率
+②【主动审查与防御性写作】
+  - 集中性论证（条件方差 → 变异系数 → 集中）共两句，是 V-B 精度局限的理论依据 → 保留，压缩为一句。
+  - "The eigenvalues of this approximation lie in [0,1] like those of the exact mean." 为辅助说明 → 并入前句
+    作从句。
+  - 命题 1 的 "For any t, c_m(t) and d(t) lie in [0, N]."：经检索全文，未在任何推导、算法或仿真中使用，
+    仅作合理性佐证，属防御性内容 → 从命题与附录 A 中删除（D6），附录 A 可缩短约 40%。
+③【修改方案】删除命题 1 的取值范围部分。保留 Rayleigh 与 LoS 渐近两个结论，它们是真正的新精确结论，
+  符合 "少而精的定理" 原则。
+
+4.4 III-D MA 的保密机理
+①【批注评审】（相关批注在 V-D 与摘要中）
+  删除 Fig. 9 并连带删除单 LU 结论：采纳。见 6.5 的分析。
+②【主动审查】
+  - 1) 段过长，一段混合了 "LU 去相关、Eve 去相关、steered AN 放大、κ_e=0 特例" 四件事 → 拆为两段：
+      · 第一段：去相关机理；
+      · 第二段：steered AN 的放大作用，以及 κ_e=0 特例。
+  - steered AN 的放大作用要给出直观解释，作为 V-D 节 #114、#115 两处说理的源头：
+    isotropic AN 把功率均分到 N−M 维零空间，沿 Eve LoS 方向的只有 1/(N−M)；
+    steered AN 全部对准该方向，故 ψ 中与位置相关的项放大 N−M 倍。
+  - 2) "Single LU" 整段删除，包括 (33) 与 ρ_1 的定义。
+    "the MAs provide no rate gain for a single LU [19]" 一并删除；引言中的该论点已按 2.3 删除。
+  - 3) 高 SNR 分析在此定义 "AN power fraction 1−α = q/P_tot"（批注 #91、#92 的根本解决办法）。
+    "which includes the case of M = 1" 随单 LU 删除而删去。
+③【修改方案】按上述拆段与删除；(34)、(35) 保留。删除 (33) 后，后续公式编号减 1（实施时统一校验）。
+
+4.5 III-E 近似问题 (P3)
+②【主动审查与防御性写作】
+  "The objective function of (P3) is in closed form and depends only on the statistical CSI. When the LoS
+  components ... asymptotically exact by Proposition 1. Problem (P3) is therefore adopted as the design
+  objective." 属轻度防御性的辩护段 → 压缩为一句：
+  "Since its objective is in closed form and depends only on the statistical CSI, (P3) is adopted as the
+  design problem, whose accuracy is supported by Proposition 1."
+
+
+5. 第 IV 节 AO 算法（部分批注 + 主动审查）
+----------------------------------------------------------------
+5.1 IV-A 功率分配
+①【批注评审】
+  - "Since F*(q) is not guaranteed to be unimodal, (40) is tackled by a grid search with Q points over
+    [0,P_tot]." 是否冗余：修改后采纳。
+    该句说明了求解方式（网格而非二分或黄金分割）及其原因。收敛性论证（"accepted only if it does not
+    decrease"）与复杂度 O(QI_bM) 都依赖它，因此不能删除；但可并入 (40) 的引出句，作为一个从句。
+②【主动审查】
+  - KKT 充分性前提（"strictly feasible for q < P_tot"）是严谨性必需，不属于防御性写作 → 保留。
+  - 经典注水退化与水位说明，是有洞见的解释 → 保留，可压缩。
+③【修改方案】
+  "...The AN power is therefore optimized by the one-dimensional search (40), which is performed over a grid
+  of Q points in [0, P_tot], since F*(q) may be multimodal."
+
+5.2 IV-B 天线位置优化（含附录 B 并入）
+①【批注评审】
+  - 候选集 "∪{t_n^cur}" 是否多余、显得防御：不采纳。
+    把当前位置纳入候选集，保证 Stage 1 不降低目标值；IV-C 的单调收敛证明正依赖此点
+    （"because the current position is among the candidates"）。删除后收敛性无法成立。
+    改进方式：在 (46) 处用半句点明作用，去掉防御感：
+    "...at all candidates in G_n ∪ {t_n^cur}, where the current position is included so that the objective
+    value does not decrease."
+  - "Hence, the grid spacing is set to a fraction of λ/2." 为何：采纳，补全推理。
+    前句已说明相位随 t_n 变化的周期不短于 λ/2；网格间距取 λ/2 的分数，可在每个周期内采到多个点，
+    不致漏掉峰值。正文写明 "such as λ/10 in Section V"，与 V-A 呼应。
+  - 附录 B 移入正文以体现工作量：采纳，并给出更合理的放置位置（D2）。
+    不建议插在 (47) 与 (49) 之间：约 10 行求导会打断 MM 推导链。
+    推荐放在秩一结构 (43)–(45) 之后、Stage 1 之前，形成 "Efficient evaluation" 模块：
+      · 链式法则 (48)，加原附录 B 的 (55)–(61)；
+      · 这些导数正是对 (43)–(45) 的求导，逻辑上同属 "由秩一结构以 O(M²) 计算 F 与 ∇F"；
+      · Stage 1 与 Stage 2 都调用该模块，(47) 中的 ∇F 已先行定义，无任何前向引用；
+      · 也回应了 rev-29 "不要放到小节末尾" 的要求。
+②【主动审查】
+  - Algorithm 1 第 8 行折行（"Stage 2: Update ... with backtracking on δ_n."）影响美观
+    → 改为 "Stage 2: Update t_n^(k+1) by (50) with backtracking."。
+  - "The parameter δ_n is determined by backtracking [32], which avoids the small steps caused by a loose
+    global bound on the Lipschitz constant." 后半句是选择回溯法的理由，可接受 → 压缩。
+③【修改方案】
+  IV-B 的新顺序：
+    (P3.2) → (P3.2.n) → 难点与两阶段策略
+    → Efficient evaluation：(43)–(45)，并给出 "the gradient ... by the chain rule" (48) 与导数 (原 55–61)，
+      末句 "∂F/∂y_n is obtained in the same way and is omitted for brevity."
+    → Stage 1 → Stage 2 → backtracking。
+  附录 B 删除，附录只剩 "Appendix: Proof of Proposition 1"。
+
+5.3 IV-C 总算法、收敛与复杂度
+①【批注评审】
+  - 复杂度要求 "以最简形式给出总复杂度"：采纳。
+    以 A=4λ、λ/10 网格为例，|G|=41²=1681，N|G|M² ≈ 1.2×10⁵，远大于 QI_bM ≈ 7.4×10³，
+    因此功率分配项可略去。总复杂度写为：
+    "Overall, the complexity of Algorithm 1 is O(I_AO N(|G|(M²+N)+I_MM I_δ N³)), where ... and the
+    power allocation, which requires O(Q I_b M) operations per AO iteration, is negligible in comparison."
+  - "stochastic" 删除：修改后采纳。[33] 确为基于信道样本的随机 SCA，删掉该词会丢失对比理由。
+    改写为 "Unlike the two-timescale design in [33], which relies on channel samples, this complexity does
+    not depend on the number of channel realizations."
+②【主动审查】
+  - "Since (P3) is nonconvex, Algorithm 1 can be run from several feasible initial positions, and the best
+    solution is retained." 属轻度防御性。但 V-A 删去初始化细节后，这是唯一交代多起点的地方 → 保留，
+    改为 "...is run from several feasible initial positions in practice"。
+  - 收敛性四句是证明链，不属于防御性写作 → 保留，合并一句。
+
+
+6. 第 V 节 仿真结果
+----------------------------------------------------------------
+6.0 V 节引言
+①【批注评审】"versus other benchmarks"：采纳。
+③【修改方案】"In this section, we first verify the convergence of Algorithm 1 and the accuracy of the derived
+  approximation, and then compare the proposed design with the benchmark schemes for different transmit SNRs
+  and system parameters."
+
+6.1 V-A 仿真设置与基准方案
+①【批注评审】
+  - 删除 "Q = 41"、"I_b = 60"：采纳（S7）。
+    二分法收敛到容差即可；I_b 仅以符号保留在复杂度中。
+  - 删除初始化句（"Algorithm 1 is run from the 2×(N/2) UPA ... two sets of random feasible positions"）：
+    采纳。UPA 缩写改在 FPA 条目中定义。
+  - "All ESSRs are evaluated by Monte Carlo ..." 读者会困惑：修改后采纳。
+    您的理解需澄清：优化用闭式近似 (P3)，评估则对精确 SINR 下的瞬时保密速率做样本平均。
+    后者就是遍历期望的无偏估计，即 "真实 ESSR"，并非近似。应在正文写清 "设计用近似，评估用精确值"。
+  - 各方案的功率设置未交代，且不应另起一段：采纳。
+    把功率与 AN 的设置写入各条目，删除 "The rate-oriented MA and the FPA also adopt ..." 一段。
+    "每个基准只与所提方案有一个组件不同" 的思路是该段唯一有价值的信息，改为放在列表的引导句中。
+  - 速率导向 MA 为何要考虑 AN（它不考虑 Eve）：解释性采纳。
+    该基准只在 "位置准则" 上不考虑 Eve，以隔离位置准则的作用；AN 与功率分配与所提方案相同。
+    若不加 AN，其 ESSR 在高 SNR 会崩塌（Fig. 6 中 q=0 时显著下降），对比将失去意义。条目中需写明这一点。
+  - 速率导向 MA 用 p_m = P_tot/M 是否会被质疑：保留，并补出处。
+    已核对 [19] 原文：ZF 情形采用等功率 p_m = P_tot/M（其式 (34)），并在脚注说明联合功率分配增益有限、
+    留作未来工作。因此写 "with equal power p_m = P_tot/M as in [19]" 即可。
+    另外，这些位置确定后，其功率仍按与所提方案相同的保密注水优化，该基准在功率上并不吃亏。
+  - 删除 "with ψ(t) replaced by κ_e d(t)/(N−M)+1"：修改后采纳，改为 "optimized by Algorithm 1 for this AN"。
+    ψ 的具体形式已在 III-D 给出。
+  - 删除 "with the same initializations"：采纳。
+③【修改方案】
+  Unless otherwise specified, ...（参数句保留 λ/10、δ0、ε_in、ε，删除 Q、I_b 与初始化句）.
+  All designs are obtained from (P3) based on the statistical CSI, whereas their ESSRs are evaluated by
+  averaging the exact secrecy rates with the SINRs in (17) and (18) over 10^3 channel realizations and then
+  over 100 random AoD realizations, which are common to all schemes.
+  To isolate the gains of the AN steering, the secrecy-oriented antenna positions, and the antenna movement,
+  the proposed design is compared with the following benchmark schemes, each of which differs from it in one
+  component:
+  • MA with isotropic AN: The AN is spread evenly over the null space of H^H(t) with Σ = qP⊥/(N−M) [6], and
+    the antenna positions and the power allocation are optimized by Algorithm 1 for this AN.
+  • Rate-oriented MA: The antenna positions are optimized to maximize the approximate ergodic sum rate of the
+    LUs in (20) with equal power p_m = P_tot/M as in [19], without considering Eve. For a fair comparison,
+    this problem is tackled by the two-stage position update of Algorithm 1, and the steered AN and the power
+    allocation of the proposed design are applied to the resulting positions.
+  • FPA: The BS adopts a 2×(N/2) uniform planar array (UPA) with λ/2 spacing, for which the steered AN and the
+    power allocation are optimized as in the proposed design.
+
+6.2 V-B 收敛性（Fig. 3）
+①【批注评审】删除 "for N ∈ {8,12} and P_tot/σ² ∈ {10,20} dB ... 3×4 antennas for N = 12" 与 "labeled"：采纳。
+  这些信息图中的图例与标注已经给出。
+③【修改方案】
+  Fig. 3 shows the objective value of (P3) versus the number of iterations of Algorithm 1. ...（保留单调、
+  三次迭代、约 15 次收敛的表述）... The "MM only" curves, obtained by Algorithm 1 without this grid search,
+  increase more slowly and remain lower at both SNRs, because ...
+
+6.3 V-B 近似精度（Fig. 4）
+①【批注评审】
+  - "Fig. 4 compares ..., which are obtained by ..., with their approximations ..." 存在语法歧义：采纳。
+    "which" 可指 design 或 rates，且 "compare X with Y" 被长插入语隔开。
+  - "for κ ≥ 10 dB" 的位置：采纳。改为 "in Fig. 4(a) and in Fig. 4(b) for κ ≥ 10 dB"。
+  - 2.03 bps/Hz "很突兀"：采纳。rev-29 删除了交叉引用，导致来源丢失。
+    改为在句内点明其来源（Wishart 近似在 LoS 主导时的高 SNR 误差）。
+  - "LoS-dominant" 疑为自造词：修改后采纳。
+    该词在文献中常见（如 "LoS-dominant channels"），并非自造；但为照顾可读性，改为 "strong LoS components"。
+    附录 A 的小标题同改。
+  - "although this gap approaches a constant independent of t" 图中看不出：采纳，从 V-B 删除。
+    该性质是 III-B 的分析结论，已由 III-E 用来论证采用 (P3)。
+  - "except for κ = −5 dB" 删除具体数值：修改后采纳，改为 "except for the weakest LoS component"。
+  - "As κ decreases, (30) increasingly underestimates ..."（高亮无批注）：补全物理原因。
+③【修改方案】
+  Fig. 4 shows the ergodic sum rates of the LUs and Eve versus the transmit SNR and the Rician factor at the
+  antenna positions and powers of the proposed design, where the Monte Carlo results over 10^4 channel
+  realizations are compared with the approximations in (20) and (30). For Eve, (30) closely matches the Monte
+  Carlo results in Fig. 4(a) and in Fig. 4(b) for κ ≥ 10 dB. As κ decreases, the AN power received by Eve is
+  increasingly dominated by its fluctuating NLoS part, and (30) underestimates the ergodic wiretap rate by up
+  to 0.69 bps/Hz. For the LUs, (20) underestimates the ergodic sum rate, and the gap grows with κ toward
+  M log2(N/(N−M)) = 2.03 bps/Hz, which is the high-SNR error of the Wishart approximation in (20) for strong
+  LoS components. Consequently, the approximate ESSR is lower than the actual ESSR except for the weakest LoS
+  component.
+
+6.4 V-C 安全性能与功率分配（Fig. 5、Fig. 6）
+①【批注评审】
+  - 图段首句统一为 "Fig. X shows ... versus ..."：采纳，适用于全部图段（S4）。
+  - "and the same steered AN"（问号）：采纳，删除。
+    新基准条目已写明三者共用 steered AN 与功率分配，此处不必重复。
+  - "and thus nearly orthogonal to the null space of H^H(t)" 表达差：采纳，改为直观的投影说法。
+  - "reduces the confidential signal power" 如何确定：采纳，补充论据。
+    一是理论依据：由 (27)、(29)，Eve 与 LU 去相关会减小 c_m、增大 d。
+    二是数值证据（推荐，D5）：用当前方案重跑 table_mechanisms.m（约 12 分钟），
+    给出 20 dB 下 Eve–LU1 的平均 LoS 归一化相关 ρ_1 在 FPA、速率导向 MA 与所提方案下的对比，一句话即可。
+    此外，Fig. 6 中 q=0 时所提方案仍比 FPA 高 3.40 bps/Hz，而速率导向 MA 与 FPA 持平，
+    这直接证明了 "减小泄露功率" 一点。
+  - "approach constants" 应与前文 (34) 衔接：采纳。
+  - 给出 AN 占比具体数值 → 只写趋势：采纳。已核对：10–30 dB 下排序恒为
+    所提 < isotropic AN < 速率导向 MA < FPA。
+  - "markers ×" 表达差，"× in Fig. 5(b)" 重复：采纳，重写。
+    "high-SNR" 疑为自造词：不采纳，"high-SNR regime/approximation" 是 IEEE 标准用法。
+    删除 "exceeds ... by at most 0.014" 一句：采纳。
+  - "AN power fraction" 未先定义：采纳。在 III-D 3) 与 Fig. 5(b) 段首次出现处都写明 q/P_tot。
+  - Fig. 5(b) 与 Fig. 6 是否合并为一张图：不采纳（D8），改为加强两者的衔接。
+    · 两者横轴不同（SNR 与 AN 占比），AN 占比在一图中是纵轴、在另一图中是横轴，轴向互换会增加读图负担；
+    · Fig. 5(a) 与 5(b) 共享 SNR 横轴且来自同一仿真，文中 "增益随 SNR 增大，因为 5(b) 的 AN 占比增大"
+      直接依赖二者并排。
+    · 改进方式：Fig. 6 紧排在 Fig. 5 之后；正文写明 "the stars in Fig. 6 correspond to the 20 dB points in
+      Fig. 5(b)"；两图配色、标记完全一致。
+  - Fig. 6 段 "at 20 dB" 改为 "with"：采纳（用 "for P_tot/σ² = 20 dB" 亦可）。
+  - "where the antenna positions ... are fixed and, for each q, the powers of the LUs are given by (39)"
+    是否显而易见：修改后采纳。
+    "位置固定" 必须交代，否则读者不知道是否对每个 q 重新优化位置；删去 "(39)" 分句。
+  - "whereas the rate-oriented MA does not, which confirms ..." 口语化：采纳，改为两句。
+  - 删除 "With the AN power fraction of 0.35 ... 0.60 bps/Hz"，并把 "Hence, the AN power should be ..." 改为
+    含 "to achieve a higher ESSR" 的表述：采纳。
+  - 删除 "Near its optimum ... 0.24 bps/Hz"：采纳。
+  - 删除整个等功率段落：采纳。
+    Fig. 6 已直观展示功率分配的作用（无 AN 时大幅下降、最优占比随位置变化），等功率数值属冗余。
+    结论中 "complementary gains" 的论据改由 Fig. 6 给出：所提方案在任意 q 下都优于 FPA（位置增益），
+    且每条曲线有内点最优（功率增益）。
+  - Fig. 6 的最优点标记 "*" 是否优于实心五角星：不采纳，保留五角星，理由三点：
+    · ① 星号 "*" 是线型标记，笔画细、面积小，在单栏 3.5 in 图中不醒目，且与 × 形态相近，易混；
+    · ② 实心五角星与空心曲线标记形成 "实心 vs 空心" 的对比，一眼可辨 "最优点"；
+    · ③ 图例 "Optimized q^⋆" 中的 ⋆ 本身就是五角星，标记与符号语义一致。
+    美化：星形改为 "方案色填充 + 0.5 pt 黑色描边"，尺寸 8 pt，以免与 □、▽ 标记重叠时糊在一起。
+③【修改方案】
+  Fig. 5(a)：
+    Fig. 5(a) shows the ESSR versus the transmit SNR for all schemes. The proposed design achieves the highest
+    ESSR over the entire SNR range, and its gain over the MA with isotropic AN increases with the SNR, since
+    the optimized AN power fraction in Fig. 5(b), and thus the impact of the AN direction, increases. Although
+    the rate-oriented MA uses the same movable region, its gain over the FPA is smaller than that of the
+    proposed design, because its positions decorrelate only the LUs in (31). In contrast, the proposed design
+    also decorrelates the LoS components of Eve and LU 1 in (32), which, by (27) and (29), reduces the
+    confidential signal power and increases the AN power received by Eve. [可选证据句：At 20 dB, the average
+    normalized LoS correlation between Eve and LU 1 is reduced from x for the FPA to y for the proposed design.]
+    For the FPA, the LoS channel of Eve is nearly parallel to that of LU 1 and thus has only a small
+    projection onto the null space of H^H(t), where the AN resides. Hence, even the steered AN delivers little
+    power to Eve. At high SNR, the ESSR gains of the proposed design approach constants, which agrees with
+    (34): the antenna positions and the AN direction affect only the constant term of the ESSR, not its slope.
+  Fig. 5(b)：
+    Fig. 5(b) shows the optimized AN power fraction q/P_tot versus the transmit SNR. The fraction increases
+    with the SNR and saturates. In the moderate-to-high SNR regime, the proposed design allocates the smallest
+    fraction to the AN, followed by the MA with isotropic AN, the rate-oriented MA, and the FPA, owing to its
+    smaller Ξ_m(t) in (34), which results from both its optimized positions and the steered AN. Moreover, the
+    saturation level of the proposed design is accurately predicted by the high-SNR approximation 1−α^⋆ in (35).
+  Fig. 6：
+    Fig. 6 shows the ESSR versus the AN power fraction q/P_tot for P_tot/σ² = 20 dB, with the antenna
+    positions of each scheme fixed at their optimized values. The optimized operating points, which
+    correspond to the 20 dB points in Fig. 5(b), lie close to the maxima of the curves. Without AN, the ESSR of
+    the proposed design decreases from 22.10 to 13.37 bps/Hz, and that of the FPA from 17.42 to 9.97 bps/Hz,
+    since the wiretap SINR is then limited only by the noise. Even without AN, the proposed design outperforms
+    the FPA by 3.40 bps/Hz, whereas the rate-oriented MA performs similarly to the FPA. This gain is therefore
+    attributed to the decorrelation of Eve from the LUs. As q/P_tot increases beyond its optimized value, the
+    ESSR decreases, since less power is left for the confidential signals. Moreover, the optimized AN power
+    fraction depends on the antenna positions and ranges from 0.17 for the proposed design to 0.35 for the
+    FPA. Hence, to achieve a higher ESSR, the AN power should be optimized jointly with the antenna positions.
+  （全部数字已有结果文件支撑；删除的数字同步从 verify_numbers.m 中移除。）
+
+6.5 V-D 系统参数的影响（Fig. 7–10，删除 Fig. 9 后重新编号）
+①【批注评审】
+  - Fig. 7（区域边长）：
+    · "Whereas ..." 起句被认为错误：修改后采纳。
+      该句语法无误，但按您偏好改为 "It can be seen that ..., whereas ..." 句式，把对比放在后半句。
+    · "AN 占比从 0.31 降到 0.11" 图中不可见：采纳，删除。
+      "so that the AN direction becomes less important" 无证据：采纳，删除。
+      "from 1.85 ... to 0.93" 只说 "decreases"：采纳。
+    · 补出您指出的 "缺失的原因"：采纳。
+      区域增大后两种 MA 都能更好地使 Eve 与 LU 去相关，Ξ_m 变小；由 (35)，最优 AN 占比随之减小，
+      于是 AN 方向的影响下降，steered AN 相对 isotropic AN 的增益减小。
+      这是由 III-D 3) 的分析推出的原因，不依赖图中不可见的数字。
+  - Fig. 8（天线数）：
+    · "Obviously, a larger N would provide ..."：修改后采纳。
+      IEEE 文风忌用 "Obviously"（绝对化，带审稿风险），改为 "As expected, all schemes benefit from a larger
+      N, which provides ..."。
+    · "position-dependent" 疑为自造：不采纳，这是标准复合形容词。
+      但其所在原因句 "since the steered AN multiplies the position-dependent term of ψ by N−M" 确实难懂：
+      采纳，改为 1/(N−M) 的直观解释（见 4.4）；"For the same reason" 随之改写为承接句。
+    · "halve"、"RF chains" 是否准确：保留词汇，修正句式。
+      "halve" 为标准英语动词，IEEE 论文常见；图 1 中每个 MA 各接一个 RF 链，
+      "天线数减半即 RF 链减半" 成立。但 "a target ESSR" 泛化过度（只有 N=6 对 N=12 一组数据），
+      改为具体比较。
+  - Fig. 9（用户数 M）是否删除：采纳删除，并连带删除 III-D 2) 单 LU 结论（D1）。理由五点：
+      · ① 该图随 M 的变化信息量有限；
+      · ② M=1 的结论（速率导向 MA 与 FPA 相同、所提方案更优）与 III-D 2) 吻合，但它只是机理 1)
+        "Eve 去相关" 的特例；
+      · ③ Fig. 6 中 q=0 的对比已直接证明 Eve 去相关的独立增益；
+      · ④ steered AN 随 N−M 变化的规律已由 Fig. 8 展示；
+      · ⑤ 可节省约半页，图减至 9 幅。
+    若您希望保留单 LU 结论，备选做法：删除 Fig. 9，但保留 III-D 2)，在 V-D 用一句话给出 M=1 的数值。
+    比较后我认为不如整体删除简洁。
+    若坚持只删一幅图，各图信息量依次为 Fig. 9 < Fig. 7 < Fig. 10 < Fig. 8。
+    Fig. 7、Fig. 8 是 MA 领域审稿人的 "必看图"，不宜删除。
+  - Fig. 10（Eve 莱斯因子，删除后为 Fig. 9）：
+    · "By (30)," 一类句首过多：修改后采纳。
+      改为 "It follows from (30) that ..."，同时全文分散 "By/As/Since" 句首。
+    · "consistent with the analysis for κ_e = 0" 找不到出处：采纳，改为句内直接给出内容。
+    · isotropic AN 胜出的原因分析表达欠佳：采纳，改为 "两点原因" 结构。
+      第二点用 "窃听速率对 AN 功率是凸函数，由 Jensen 不等式，功率起伏会增大遍历窃听速率" 说清：
+      已验证 log2(1+a/(x+b)) 对 x 是凸函数。
+③【修改方案】
+  Fig. 7：Fig. 7 shows the ESSR versus the side length A of the movable region, where A = 1.5λ is the smallest
+    side length that accommodates the FPA. It can be seen that the ESSRs of the MA schemes increase with A,
+    since a larger region provides more spatial degrees of freedom for decorrelating the LoS components,
+    whereas that of the FPA remains constant. Since the rate-oriented MA exploits the enlarged region only to
+    decorrelate the LUs, its ESSR increases more slowly, and it outperforms the MA with isotropic AN only for
+    A ≤ 2λ. As A increases, the gain of the proposed design over the MA with isotropic AN decreases. This is
+    because a larger region allows both designs to decorrelate Eve from the LUs more effectively, which
+    reduces Ξ_m(t) and, by (35), the optimal AN power fraction, so that steering the AN brings less benefit.
+    Nevertheless, the proposed design outperforms all benchmark schemes for all considered A, and its gain
+    over the FPA remains 1.64 bps/Hz even for A = 1.5λ.
+  Fig. 8：Fig. 8 shows the ESSR versus the number of antennas N. As expected, all schemes benefit from a larger
+    N, which provides a larger array gain and more dimensions for the AN. For N = 4, the proposed design
+    coincides with the MA with isotropic AN, since the null space is one-dimensional. As N increases, the gain
+    of the steered AN over the isotropic AN grows to 2.39 bps/Hz for N = 16. This is because the isotropic AN
+    spreads its power evenly over the N−M dimensions of the null space, so that only a fraction 1/(N−M) of it
+    is received by Eve via its LoS component, whereas the steered AN directs all of its power along this
+    component. As this advantage grows with N, the rate-oriented MA, which also adopts the steered AN,
+    outperforms the MA with isotropic AN for N ≥ 12. Since the aperture of the FPA grows with N, ... decreases
+    with N. Nevertheless, the proposed design with N = 6 MAs achieves a higher ESSR than the FPA with N = 12
+    antennas, which halves the number of antennas and thus the number of RF chains.
+  Fig. 9（原 Fig. 10）：Fig. 9 shows the ESSR versus the Rician factor κ_e of Eve with κ_m = 10 dB. ... It
+    follows from (30) that the approximate wiretap SINR approaches p_m ξ_m(t)/(q ψ(t)) at high SNR, where
+    κ_e c_m(t) dominates ξ_m(t) and κ_e d(t) dominates ψ(t) as κ_e increases. ... Conversely, as κ_e
+    decreases, the gain of the proposed design over the rate-oriented MA decreases to 0.54 bps/Hz at
+    κ_e = −10 dB, since (30) does not depend on t for κ_e = 0. At κ_e = −10 dB, the MA with isotropic AN even
+    outperforms the proposed design by 0.47 bps/Hz for two reasons. First, for a weak LoS component of Eve,
+    steering the AN toward it increases the AN power received by Eve only slightly. Second, the steered AN
+    occupies a single dimension of the null space, so that the AN power received by Eve fluctuates more than
+    that of the isotropic AN. Since the wiretap rate is convex in the AN power, these fluctuations increase
+    the ergodic wiretap rate, which (30) does not capture. Overall, the proposed design is most beneficial
+    when the channel of Eve has a strong LoS component.
+
+
+7. 仿真图形美学方案（对标 [24] Fig. 1–3）
+----------------------------------------------------------------
+7.1 [24] 的视觉要素（取自其矢量 PDF，非目测）
+  - 四对 "颜色 + 线型 + 标记" 三重编码，每条曲线在彩色与灰度打印下都可区分：
+      红  #ED1C24  实线    空心 △
+      藏蓝 #2151A3  虚线    空心 ▽
+      近黑 #231F20  点线    空心 ○
+      品红 #B94D9D  点划线  空心 □
+  - 浅灰实线网格 #E1E2E3（双轴主网格），坐标轴与刻度为深灰 #4C4D4E，细线，全框，刻度朝内。
+  - 每个数据点都画空心标记，标记线较粗、尺寸适中；数据线为中等粗细。
+  - 图例在坐标区内左上角：白底、细深色边框、紧凑行距。
+  - 精度验证图（其 Fig. 1）：解析结果只画线、仿真结果只画标记（"Ana." / "Sim."）。
+  - 纵轴标签写全称（"Ergodic secrecy sum rate (bit/s/Hz)"），不用缩写。
+  - 不借鉴的部分：
+      · [24] 图内用 Computer Modern 字体，与正文 Times 不一致。本文继续用 Times（Liberation Serif），
+        字号 9 pt（轴）/ 8 pt（图例），符合 IEEE 图形规范。
+      · [24] 三图并排各约 2.3 in，是会议版式；期刊单栏 3.5 in 更易读，保持不变。
+
+7.2 本文方案（fig_palette.m / scheme_style.m / fig_style.m 统一修改，所有图一致）
+  方案映射（与 [24] 的四对编码一一对应）：
+    Proposed               红 #ED1C24，实线 1.3 pt，空心 △
+    MA with isotropic AN   品红 #B94D9D，点划线 1.0 pt，空心 □
+    Rate-oriented MA       藏蓝 #2151A3，虚线 1.0 pt，空心 ▽
+    FPA                    近黑 #231F20，点线 1.0 pt，空心 ○
+  通用样式：
+    · 标记 5.5 pt，标记线宽 1.0 pt，每个数据点都画；
+    · 网格 #E1E2E3、0.5 pt，置于底层；
+    · 坐标轴 #4C4D4E、0.5 pt，全框，刻度朝内；
+    · 图例白底，边框 #4C4D4E、0.5 pt，单列，放在空白处；
+    · ESSR 图的纵轴统一写作 "Ergodic secrecy sum rate (bps/Hz)"（D7）。
+  各图：
+    Fig. 3（收敛）：
+      10 dB 用藏蓝、20 dB 用红；N=8 实线，N=12 虚线；MM only 用同色点线；图内 SNR 文字标注保留。
+    Fig. 4（精度，按 [24] Fig. 1 惯例）：
+      LU：藏蓝实线（approximation (20)）+ 藏蓝空心 ▽（Monte Carlo）；
+      Eve：红色虚线（approximation (30)）+ 红色空心 △（Monte Carlo）。
+      图例改为 "LUs: Monte Carlo"、"LUs: approximation (20)"、"Eve: Monte Carlo"、"Eve: approximation (30)"
+      （采纳批注：与正文 "Monte Carlo simulations" 一致）。
+    Fig. 5(a)(b)、Fig. 6、Fig. 7、Fig. 8、Fig. 9：按上述方案映射。
+    Fig. 5(b) 的闭式解：
+      · 图例名 "limit" 是否正确：采纳修改。1−α^⋆ 是等功率假设下高 SNR 近似目标的最优解，
+        并非严格的极限（与实际饱和值约差 0.01），故不称 "limit"。
+      · 是否为每个基准都画 ×：不采纳（D3）。
+        原因：4 个方案 × 3 个 SNR 共 12 个 × 与空心标记几乎重合（差距仅约 1 mm），形成难以辨认的 "⊗" 团；
+        而文中只需要证明 (35) 对所提方案有效。
+      · 新方案（参照 [24] "解析结果只画线、不画标记" 的惯例）：
+        只为所提方案画一条红色 0.8 pt 细点线（无标记），横跨整个 SNR 轴，作为渐近线；
+        图例为 "Proposed: high-SNR approx. (35)"。曲线随 SNR 增大贴近该线，是标准的渐近线读法。
+        其余三个方案不画。
+    Fig. 6：
+      最优点改为 "方案色填充五角星 + 0.5 pt 黑边，8 pt"；图例 "Optimized q^⋆" 用黑色星。
+      曲线在 0.1 整数倍处画标记（不变）。
+  子图标题与图题（采纳批注 #78–#81）：
+    子图标题写完整描述，主图题改为概括性短句，避免重复：
+    Fig. 4 主图题 "Accuracy of the approximations in (20) and (30)."
+      子图 "(a) Ergodic sum rates of the LUs and Eve versus the transmit SNR"，
+           "(b) Ergodic sum rates of the LUs and Eve versus the Rician factor"。
+    Fig. 5 主图题 "Secrecy performance and AN power allocation versus the transmit SNR."
+      子图 "(a) ESSR versus the transmit SNR"，"(b) Optimized AN power fraction versus the transmit SNR"。
+    其余单栏图不变（"ESSR versus ..."）。
+  图 1、图 2（示意图）：LU 用蓝、Eve 用红，可选择对齐上述藏蓝与红色，不改结构。
+
+7.3 实现
+  修改 fig_palette.m、scheme_style.m、fig_style.m、plot_fig3.m、plot_fig4.m、plot_fig5.m、
+  plot_an_fraction.m，运行 replot_all，所有图从已有结果重画，无需重新仿真。
+  若采纳 D5，另需重跑 table_mechanisms.m（约 12 分钟）。
+
+
+8. 第 VI 节 结论
+----------------------------------------------------------------
+①【批注评审】
+  - 删除首句中的 "and the AN was steered ... null space"：采纳。
+  - 整段冗长、细节过多、缺少逻辑与美感：采纳，按 "问题 → 洞见 → 方法 → 发现 → 展望" 重写，约 120 词。
+  - "will" 改为 "can readily"：不采纳。
+    推广到多个多天线 Eve 并不平凡，"can readily" 属于过度承诺。改为 "Future work includes ..."。
+  - "s, to" 改为 "or"：采纳。删除 "and to spatially correlated NLoS channels with imperfect CSI of the LUs"：采纳。
+③【修改方案】
+  This paper investigated two-timescale secure transmission for an MA-enabled multiuser downlink with a
+  passive Eve, where the antenna positions and the long-term power allocation were optimized based on
+  statistical CSI. We derived a closed-form approximation of the ergodic wiretap rate, which showed that,
+  besides decorrelating the LUs, the MAs can reduce the confidential signal power and increase the AN power
+  received by Eve. Based on this approximation, we developed an AO algorithm that combines secrecy
+  water-filling and a one-dimensional search over the AN power with a two-stage antenna position update.
+  Simulation results showed that the proposed design outperforms the benchmark schemes unless the LoS
+  component of Eve is weak and achieves the ESSR of the FPA with half as many antennas. Future work includes
+  extending this design to multiple multi-antenna eavesdroppers or imperfect statistical CSI of Eve.
+
+
+9. 附录 A（命题 1 的证明）：重构方案
+----------------------------------------------------------------
+①【批注评审】
+  - 整体可读性与文风差（大段高亮）：采纳，重写。
+②【防御性写作与可读性问题】
+  - "Range" 部分整段：证明的是命题 1 中未被使用的取值范围（见 4.3）→ 删除。
+    其中 Cauchy–Schwarz、"and then use N ≥ 1"、"Φ ⪰ N I_M implies 0 < tr(Ω) ≤ M/N and thus
+    1−χ ∈ [1−M/N, 1)" 等琐碎步骤随之消失。
+  - 小标题 "Range:"、"Rayleigh fading:"、"LoS-dominant LUs:" 风格生硬，且 "LoS-dominant" 被批注
+    → 改为编号段落 "1) Rayleigh fading" 与 "2) Strong LoS components"，每段先用一句话说明要证明什么。
+  - 长句堆叠，"which gives"、"which implies" 连用 → 改用 IEEE 高频句式：
+    "It follows from ... that"、"Since ..., we have"、"Therefore"、"As a result"。
+  - "a property inherited by w̄_m and P⊥" → "and so are the distributions of w̄_m and P⊥"。
+  - 每个极限步骤写明依据，且只写一次：尺度不变性 + 满秩处连续性 → 几乎处处收敛 → 有界 → 控制收敛定理。
+③【修改方案】（英文草稿，供审阅）
+  Since w̄_m and P⊥ are invariant to the column scaling by B^{1/2} in (18), we assume B = I_M without loss of
+  generality, so that H = L + H̃ and E{H^H H} = Φ.
+  1) Rayleigh fading: If κ_m = 0 for all m ∈ M, then L = 0 and Φ = N I_M, and it follows from (27) and (29)
+  that c_m = 1 and d = N − M. In this case, the distribution of H = H̃ is invariant to left multiplication by
+  any unitary matrix, and so are the distributions of w̄_m and P⊥. Hence, w̄_m is uniformly distributed on the
+  unit sphere, which yields E{X̄_m} = ‖ḡ‖²/N = 1. Similarly, E{P⊥} commutes with every unitary matrix and is
+  thus a scaled identity matrix, which equals (1 − M/N) I_N since tr(P⊥) = N − M. Therefore, E{Ȳ} = N − M.
+  2) Strong LoS components: Let κ_m = r_m κ_1 with fixed r_m > 0, and define K_0 ≜ diag(r_1, …, r_M) and
+  L_0 ≜ H̄ K_0^{1/2}, which has full column rank if the LoS components of the LUs are linearly independent.
+  As κ_1 → ∞, H/√κ_1 → L_0 almost surely. Since w̄_m and P⊥ are invariant to the scaling of H and continuous at
+  full-column-rank matrices, they converge almost surely to w̄_m^∞ and P⊥_∞, which are given by (12) and (13)
+  with H replaced by L_0. Because X̄_m and Ȳ are bounded by ‖ḡ‖² = N, the dominated convergence theorem
+  yields E{X̄_m} → |ḡ^H w̄_m^∞|² and E{Ȳ} → ḡ^H P⊥_∞ ḡ.
+  It remains to show that c_m and d have the same limits. Since κ_1 Ω → (L_0^H L_0)^{-1}, we have
+  Π → I_N − P⊥_∞ and χ → 0, which yields d → ḡ^H P⊥_∞ ḡ by (29). Moreover, N[Ω²]_{m,m} = O(κ_1^{-2}) and
+  ω_m = O(κ_1^{-1}), so that (27) yields
+     c_m → |[(L_0^H L_0)^{-1} L_0^H ḡ]_m|² / [(L_0^H L_0)^{-1}]_{m,m} = |ḡ^H w̄_m^∞|².
+  This completes the proof.
+  篇幅：由约 1.1 栏降到约 0.6 栏。公式只保留极限式一处，(52)、(53) 删除，编号顺延。
+
+
+10. 跨节联动与一致性清单（实施时逐项勾验）
+----------------------------------------------------------------
+  C1 单 LU 删除：
+     III-D 2)、(33)、ρ_1 定义、摘要与贡献及结论中的 "even for a single LU"、引言中的单用户论点、
+     V-D 的 Fig. 9 段落与图、verify_numbers 中 Fig. 9 的检查、readme 图表映射。
+  C2 [24] 定位：
+     摘要首句（passive Eve）、引言第 3–4 段、贡献段首句、结论首句与展望。
+  C3 精度表述 "unless the LoS component of Eve is weak"：
+     摘要末句、贡献 3、结论、V-D 结论句，四处一致，且与新 Fig. 9（κ_e=−10 dB）数据一致。
+  C4 AN 占比定义：III-D 3) 首次定义 q/P_tot，并在 V-C 与 Fig. 5(b)、Fig. 6 的轴标签处统一。
+  C5 基准描述：
+     V-A 条目写明 AN 与功率分配；V-C 删去 "the same steered AN"；V-D 中 "which also adopts the steered AN"。
+  C6 附录 B 并入 IV-B：
+     全部公式重新编号；复杂度段 "by (45) and (59)" 的引用随之更新；
+     代码注释（grad_F_n.m、position_sweep.m）与 readme 公式表同步。
+  C7 命题 1 范围删除：命题陈述、附录 A、III-C "0 ⪯ Π ≺ I_N" 的出处（改为 "by the matrix inversion lemma"
+     已自足）。
+  C8 删除的数字：0.17/0.28/0.36、0.014、0.60、0.24、0.31→0.11、1.85→0.93、等功率 0.26–0.31 与 0.83、
+     Fig. 9 各数。verify_numbers.m 中对应的检查同步移除，其余数字仍全部可追溯。
+  C9 Notation 删项：j、O/o、∇、|·| 在首次使用处是否仍可理解（∇ 在 (47) 处给出定义，|G| 写全）。
+  C10 文风：Moreover 16 → ≤5；"By/As/Since" 句首分散；全文再查一次 i.e./e.g.（保持 rev-29 的 2 处）。
+  C11 图：配色统一后，正文对线型与标记的描述（如 "stars"）与图一致；图例名称与正文术语一致
+      （"Monte Carlo"、"approximation"、"high-SNR approx."）。
+  C12 页数预计：删除约 0.9 页，增加约 0.3 页（引言第 2 段、附录 B 并入），由 14 页降至约 13 页。
+
+
+11. 不采纳或改写后采纳的批注汇总（附理由）
+----------------------------------------------------------------
+  不采纳：
+    - "closed-form approximate expression"：原表述是标准说法。
+    - "and" 改 "or"（引言）：会改变技术条件，两条件需同时成立。
+    - "ergodic wiretap rate" 改 ESSR（研究空白句）：前者精确指向缺失部分。
+    - 删除候选集中的当前位置：收敛性证明依赖它，改为用半句说明其作用。
+    - "high-SNR"、"position-dependent" 为自造词：均为 IEEE 标准复合词。
+    - 用 "*" 替代五角星：理由见 6.4。
+    - Fig. 5(b) 与 Fig. 6 合图：轴向互换、拆散共享横轴的 5(a)(b)，改为加强衔接。
+    - "can readily"：过度承诺。
+    - 为每个方案画高 SNR 近似：12 个标记几乎重合，改为只画所提方案的渐近线。
+  改写后采纳：
+    - "LoS-dominant"：非自造，但改为 "strong LoS components"。
+    - "Obviously"：改为 "As expected"。
+    - "stochastic"：改为 "which relies on channel samples"。
+    - "the above work"：改为 "these works"。
+    - 网格搜索句：并入 (40) 引出句，保留原因。
+    - Monte Carlo 评估：保留并澄清 "设计用近似、评估用精确值"。
+    - 速率导向 MA 的 AN 与等功率：保留，并在条目中写明理由与出处 [19]。
+
+
+12. 需要您确认的决策点（括号内为推荐）
+----------------------------------------------------------------
+  D1 删除 Fig. 9（M）及 III-D 2) 单 LU 结论（推荐删除）/ 只删图并保留单 LU 分析 / 都保留
+  D2 附录 B 并入位置：秩一结构之后、Stage 1 之前的 "Efficient evaluation" 模块（推荐）/ 紧接 (48) 之后
+  D3 Fig. 5(b) 闭式解：只画所提方案的红色细点线渐近线、图例 "Proposed: high-SNR approx. (35)"（推荐）
+     / 所提方案 3 个 × / 四方案 ×（现状）
+  D4 配色：完全采用 [24] 四对编码（所提方案改为红实线 △）（推荐）/ 只换颜色、保留现有标记
+  D5 机理证据：重跑 table_mechanisms.m，在 V-C 加一句 ρ_1 对比（推荐）/ 只用 (27)、(29) 与 Fig. 6 的理论加
+     仿真论据
+  D6 删除命题 1 的取值范围结论（推荐）/ 保留
+  D7 ESSR 图纵轴改为 "Ergodic secrecy sum rate (bps/Hz)"（推荐）/ 保留 "ESSR (bps/Hz)"
+  D8 Fig. 5(b) 与 Fig. 6 不合并、加强衔接（推荐）/ 合并为一张双子图
+
+实施顺序（确认后）
+  ① 清除 rev-29 的红色标记；
+  ② 依次修订摘要、引言、II–IV（含附录 B 并入）、V、结论、附录 A；
+  ③ 图形代码改配色并重画；如选 D5，先重跑 table_mechanisms；
+  ④ verify_numbers 同步；
+  ⑤ 编译检查（0 错误、0 未定义引用、无 >1 pt overfull）；
+  ⑥ 更新 readme、ISSUES、CHANGELOG；
+  ⑦ 提交 "rev-30: ..."，推送；交付单个红色标记版 PDF。

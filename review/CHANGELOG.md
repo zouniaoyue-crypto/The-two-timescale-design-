@@ -922,3 +922,9 @@ Simulations: all Section V results rerun in Octave 8.4 (100 drops, 10³ channel 
 | — | ma_secrecy_matlab/results: fig6_an_fraction.mat/.png (new), fig3a/b_accuracy (legend), fig5b_an_fraction (x markers) | regenerated; replot_all reproduces all other PNGs byte for byte | — |
 | — | ma_secrecy_matlab/readme.tex/.pdf | figure numbering (Figs. 3-10), new script, equation table ((48)-(51), App. B (55)-(61), complexity unnumbered), Fig. 4/5(b)/6 notes | documentation |
 | — | review/rev29_marked.pdf, manuscript/main_preview.pdf | marked (red) and clean builds, 14 pages, 0 errors, 0 undefined references, 0 overfull boxes | delivery |
+
+## Round rev-30a — global revision plan for the annotated rev-29 PDF (124 annotations) and reference [24]; no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I707-I714 | review/rev30_plan.txt | Chinese plan by section: annotation verdicts (adopt/modify/reject with reasons), proactive audit of Secs. II-IV and App. A (defensive writing), [24]-based positioning and figure style (vector colors extracted from its PDF), decisions D1-D8 | author asked for a plan before implementation |
