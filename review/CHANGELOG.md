@@ -967,3 +967,41 @@ Deletions are not shown in the marked PDF (review/rev30_marked.pdf) and are list
 | - | ma_secrecy_matlab/replot_all.m, readme.tex/.pdf, functions/geo_quantities.m, grad_F_n.m, position_sweep.m, check_implementation.m | replot_all draws Fig. 9 only (figure on M under SUPPLEMENTARY); readme: figure map, equation table (rev-30 numbers), palette and scheme styles, table_mechanisms, per-figure notes; stale equation/appendix references in code comments updated | consistency |
 | - | manuscript/main_preview.pdf, review/rev30_marked.pdf | clean build and red-marked build (\revisionmarktrue): 13 pages (14 before), 0 errors, 0 undefined references, 0 overfull boxes | deliverables |
 | - | second polish (main.tex:84, 409-429, 494-569, 633, 655) | after an independent read of the compiled PDF: no "These designs" without antecedent, varied openers (Because/As instead of repeated Since), "the definitions ... give" instead of a second "By", one-sentence convergence chain, "Accordingly, the average normalized LoS correlation ... is reduced from ... to ..."; "Moreover" 2, i.e. 2, e.g. 0, banned words 0 | author request (reviewer pass and second polish) |
+
+## Round rev-31 — independent full review and refinement (author request, Dec. 2026); marks: \rev{} (red); all rev-30 marks removed
+
+Deletions and typesetting-only changes are not shown in the marked PDF (review/rev31_marked.pdf) and are listed here. Equation and figure numbers are unchanged from rev-30; no number, equation content, assumption or claim was changed, and no reference was added.
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| - | manuscript/main.tex:40-46 | 98 rev-30 \rev{} wrappers removed (marked rev-30 version: review/rev30_marked.pdf, commit 24d96f9); preamble comment updated for rev-31 | author convention: mark only this round |
+| I717 | main.tex:88 | "investigate the two-timescale secure transmission of" -> "investigate two-timescale secure transmission for" | article and preposition |
+| I718 | main.tex:97 | Notation: "The i-th entry of a vector and the (i,k)-th entry of a matrix are denoted by [.]_i and [.]_{i,k}, respectively, and (.)^{1/2} denotes the entrywise square root of a nonnegative diagonal matrix" (bold x and X deleted) | x is the transmit signal in (4) |
+| I718 | main.tex:203 | "collect its LoS and NLoS components" -> "collect the normalized LoS channel vectors and the NLoS components of the LUs" | antecedent of "its"; H-bar holds the normalized LoS vectors |
+| I717 | main.tex:273, 275 | "estimates H(t) and adapts ... to it" -> "estimates H(t), based on which the beamforming vectors and the AN covariance matrix are updated"; "Accordingly, the ESSR maximization problem is formulated as" -> "The ESSR maximization problem is then formulated as" | same type as I707 (abstract); "Accordingly" did not mark a consequence |
+| I720 | main.tex:278-281, 284 | (P1): "Sigma(.) >= 0" moved from (11b) to a second row under the max (\substack); (11d) "for all n, i in N, n != i" -> "for all n != i" (both marked in red); "the constraints in (11b) hold" -> "the power constraint in (11b) holds" | tags of (11b) and (11d) were set on separate lines; index set already given by (11c); number agreement after the move |
+| I717 | main.tex:313 | ", which is made explicit by writing R_m(t,p_m) ..." -> ", and are thus denoted by R_m(t,p_m) ..." | sentential which |
+| I717 | main.tex:334 | "Following [18], [19]" -> "As in [18], [19]"; ", which gives" -> "to obtain" | sentential which; loose line (underfull hbox) removed |
+| I718 | main.tex:339 | "high-SNR regime" -> "high signal-to-noise ratio (SNR) regime" | SNR used before its definition |
+| I718 | main.tex:347 | "[(H^H(t)H(t))^{-1}]_{m,m}" -> "the m-th diagonal entry of (H^H(t)H(t))^{-1}" | nested brackets in running text |
+| I717 | main.tex:357, 364, 368 | ", which is accurate" -> ", and this approximation is accurate"; ", which gives" -> "and obtain"; "the numerator and the denominator in (26) can be evaluated in closed form, which leads to" -> "evaluating the numerator and the denominator in (26) in closed form yields" | sentential which |
+| I717 | main.tex:374 | "so that its eigenvalues lie in [0, 1]" -> "so that the eigenvalues of this approximation lie in [0, 1]" | ambiguous "its" |
+| I718 | main.tex:378 | arguments (t) dropped in "Y-bar = g-bar^H P g-bar", "||g-bar||^2 = N" and "g-bar^H Pi g-bar = v^H Omega v" | convention of Sec. III-A ("the dependence on t is omitted") |
+| I717 | main.tex:405, 418 | ", which enhances" -> "and thus enhances"; ", which reduces the AN power fraction" -> ", thereby reducing the AN power fraction" | sentential which |
+| I718 | main.tex:445 | "the m-th term of its objective, denoted by f_m(t,p_m,q)," -> "the m-th term of its objective, f_m(t,p_m,q)," | f_m already defined |
+| I717 | main.tex:472 | "we optimize t_n ..., which leads to the subproblem" -> "we update t_n ... by solving the subproblem" | sentential which |
+| I717 | main.tex:480, 494 | "Both stages rely on the following efficient evaluation of F(t_n), and Stage 2 also uses its gradient"; ", which is required in Stage 2," deleted from the gradient sentence | the purpose is stated once, before the derivation |
+| I717 | main.tex:489 | "collect the terms of the other MAs and do not depend on t_n" -> "collect the terms that do not depend on t_n" | ungrammatical |
+| - | main.tex:516 | extra blank line before "Stage 1 (grid search)" removed | source tidiness (no output change) |
+| I719 | main.tex:518 | "Using (44)" -> "Using (42)-(44)" | the evaluation uses all three |
+| I717 | main.tex:529 | "is a global lower bound on it [18], which yields the linear constraints" -> "... [18]. Replacing ||t_n - t_i||^2 by this lower bound yields the linear constraints" | sentential which; the step is stated |
+| I719, I717 | main.tex:537 | "shows that (56) is the Euclidean projection" -> "shows that t_n^(k+1) in (56) is the Euclidean projection"; ", which amounts to" -> ", so that each MM iteration amounts to" | a point is a projection; sentential which |
+| I719 | main.tex:600 | "the exact SINRs in (15) and (16)" -> "the exact SINRs in (6) and (8)" | (16) assumes the steered AN, so the benchmark with isotropic AN is evaluated by (8); the general pair (6) and (8) covers all schemes |
+| I717 | main.tex:602, 605, 606 | "the following benchmark schemes" -> "three benchmark schemes"; rate-oriented MA: "the resulting positions are combined with the steered AN and the power allocation of Section IV-A"; FPA: "which is combined with the steered AN and the power allocation of Section IV-A" | count stated; parallel items |
+| I717 | main.tex:641 | "In the moderate-to-high SNR regime" -> "For transmit SNRs of at least 10 dB" | traceable to verify_numbers (V-C ordering row) |
+| I717 | main.tex:654, 663 | ". This is because a larger region" -> ", because a larger region"; "This is because the isotropic AN" -> "The reason is that the isotropic AN" | bare "This" (supervisor rule) |
+| I717 | main.tex:670, 677, 681 | Conclusion ", which showed" -> "and showed"; Appendix ", which yields" -> ", so that" and ", which yields" -> ", and thus" | sentential which |
+| I721 | main.tex:738-746 | bibliography reordered to first-citation order: [25] Zhu 2014, [26] Gopala 2008, [27] Zhang 2014, [28] Horn 2013, [29] Liang 2008 (entries unchanged) | IEEE numbering by first citation |
+| I722 | main.tex:23-24; figure/src/fig1_system.tex, fig2_protocol.tex; figure/fig1_system.*, fig2_protocol.* | fblue #2E6DB4 -> #2151A3 and fred #B03A2E -> #ED1C24; standalone PDF/EPS/SVG regenerated (python3 figure/src/make_figures.py) | same navy/red as the simulation figures ([24] palette, rev-30 D4) |
+| - | ma_secrecy_matlab/readme.tex/.pdf | palette row: Figs. 1 and 2 use the same navy/red since rev-31 | consistency |
+| - | manuscript/main_preview.pdf, review/rev31_marked.pdf | clean and red-marked builds (\revisionmarktrue): 13 pages, 0 errors, 0 undefined references, 0 overfull boxes, 0 underfull hboxes; 2 underfull vboxes from column balancing on pages 9 and 10 (pre-existing); verify_numbers: all checks pass, no number changed | deliverables, hard rules 3 and 5 |

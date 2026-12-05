@@ -1,54 +1,53 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="244.056pt" height="107.514pt" viewBox="0 0 244.056 107.514">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="244.008pt" height="107.514pt" viewBox="0 0 244.008 107.514">
 <title>Fig. 2. Two-timescale transmission protocol (CI: coherence interval).</title>
 <desc>Editable reconstruction of fig2_protocol.pdf (geometry from the PDF; text in Times New Roman).</desc>
-<rect x="1.294" y="21.868" width="82.206" height="22.676" fill="#E2EBF4" stroke="#204C7E" stroke-width="0.498" stroke-miterlimit="10"/>
+<rect x="1.243" y="21.868" width="82.206" height="22.676" fill="#E0E7F2" stroke="#173972" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="4.317" y="30.733" font-family="Times New Roman" font-size="7.97" fill="#000000">Optimize</text>
-  <text x="36.771" y="30.733" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
-  <text x="43.357" y="30.733" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">and powers</text>
-  <text x="17.091" y="39.699" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">(statistical CSI)</text>
+  <text x="24.222" y="30.733" font-family="Times New Roman" font-size="7.97" fill="#000000">Optimize</text>
+  <text x="56.676" y="30.733" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
+  <text x="17.043" y="39.699" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">(statistical CSI)</text>
 </g>
-<rect x="83.5" y="21.868" width="28.346" height="22.676" fill="#F5F8FB" stroke="#204C7E" stroke-width="0.498" stroke-miterlimit="10"/>
+<rect x="83.449" y="21.868" width="28.346" height="22.676" fill="#F4F6FA" stroke="#173972" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="88.493" y="31.339" font-family="Times New Roman" font-size="7.97" fill="#000000">Move</text>
-  <text x="89.701" y="40.305" font-family="Times New Roman" font-size="7.97" fill="#000000">MAs</text>
+  <text x="88.445" y="31.339" font-family="Times New Roman" font-size="7.97" fill="#000000">Move</text>
+  <text x="89.653" y="40.305" font-family="Times New Roman" font-size="7.97" fill="#000000">MAs</text>
 </g>
-<rect x="111.846" y="21.868" width="25.513" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="117.103" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">CI 1</text>
-<rect x="137.359" y="21.868" width="25.509" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="142.615" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">CI 2</text>
-<rect x="179.879" y="21.868" width="34.016" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="184.641" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Last CI</text>
+<rect x="111.795" y="21.868" width="25.513" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
+<text x="117.055" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">CI 1</text>
+<rect x="137.309" y="21.868" width="25.513" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
+<text x="142.567" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">CI 2</text>
+<rect x="179.828" y="21.868" width="34.016" height="22.676" fill="#F0F0F0" stroke="#595959" stroke-width="0.498" stroke-miterlimit="10"/>
+<text x="184.594" y="35.868" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Last CI</text>
 <g>
-  <path d="M 167.343 33.032 C 167.343 32.765 167.123 32.592 166.903 32.592 C 166.652 32.592 166.464 32.796 166.464 33.016 C 166.464 33.298 166.683 33.471 166.903 33.471 C 167.154 33.471 167.343 33.267 167.343 33.032 Z" fill="#000000"/>
-  <path d="M 171.105 33.032 C 171.105 32.765 170.886 32.592 170.666 32.592 C 170.415 32.592 170.226 32.796 170.226 33.016 C 170.226 33.298 170.446 33.471 170.666 33.471 C 170.917 33.471 171.105 33.267 171.105 33.032 Z" fill="#000000"/>
-  <path d="M 174.868 33.032 C 174.868 32.765 174.648 32.592 174.428 32.592 C 174.177 32.592 173.989 32.796 173.989 33.016 C 173.989 33.298 174.209 33.471 174.428 33.471 C 174.68 33.471 174.868 33.267 174.868 33.032 Z" fill="#000000"/>
+  <path d="M 167.295 33.032 C 167.295 32.765 167.075 32.592 166.855 32.592 C 166.604 32.592 166.416 32.796 166.416 33.016 C 166.416 33.298 166.635 33.471 166.855 33.471 C 167.106 33.471 167.295 33.267 167.295 33.032 Z" fill="#000000"/>
+  <path d="M 171.057 33.032 C 171.057 32.765 170.838 32.592 170.618 32.592 C 170.367 32.592 170.178 32.796 170.178 33.016 C 170.178 33.298 170.398 33.471 170.618 33.471 C 170.869 33.471 171.057 33.267 171.057 33.032 Z" fill="#000000"/>
+  <path d="M 174.82 33.032 C 174.82 32.765 174.6 32.592 174.38 32.592 C 174.129 32.592 173.941 32.796 173.941 33.016 C 173.941 33.298 174.161 33.471 174.381 33.471 C 174.632 33.471 174.82 33.267 174.82 33.032 Z" fill="#000000"/>
 </g>
-<line x1="213.895" y1="33.204" x2="223.324" y2="33.204" fill="none" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
-<polygon points="225.941,33.204 222.225,31.803 223.45,33.204 222.225,34.609" fill="#4C4C4C" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="227.893" y="35.878" font-family="Times New Roman" font-size="7.97" fill="#4C4C4C">time</text>
-<path d="M 1.294 19.031 C 1.89 17.838 3.287 17.038 5.277 17.038 L 103.61 17.038 C 105.599 17.038 106.996 16.241 107.592 15.048 C 108.193 16.241 109.586 17.038 111.579 17.038 L 209.908 17.038 C 211.902 17.038 213.295 17.838 213.895 19.031" fill="none" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
+<line x1="213.844" y1="33.204" x2="223.278" y2="33.204" fill="none" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
+<polygon points="225.891,33.204 222.175,31.803 223.399,33.204 222.175,34.609" fill="#4C4C4C" stroke="#4C4C4C" stroke-width="0.498" stroke-miterlimit="10"/>
+<text x="227.845" y="35.878" font-family="Times New Roman" font-size="7.97" fill="#4C4C4C">time</text>
+<path d="M 1.243 19.031 C 1.844 17.838 3.237 17.038 5.23 17.038 L 103.559 17.038 C 105.553 17.038 106.949 16.241 107.546 15.048 C 108.142 16.241 109.539 17.038 111.533 17.038 L 209.862 17.038 C 211.855 17.038 213.248 17.838 213.844 19.031" fill="none" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="14.592" y="9.752" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One frame (large timescale):</text>
-  <text x="111.029" y="9.752" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
-  <text x="117.616" y="9.752" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">and powers updated once</text>
+  <text x="34.497" y="9.752" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One frame (large timescale):</text>
+  <text x="130.935" y="9.752" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
+  <text x="137.521" y="9.752" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">updated once</text>
 </g>
-<line x1="111.846" y1="44.544" x2="16.883" y2="62.971" fill="none" stroke="#737373" stroke-width="0.448" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
-<line x1="137.359" y1="44.544" x2="213.895" y2="62.971" fill="none" stroke="#737373" stroke-width="0.448" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
-<rect x="16.883" y="62.971" width="62.363" height="22.676" fill="#DFF0EE" stroke="#1D6E64" stroke-width="0.498" stroke-miterlimit="10"/>
+<line x1="111.795" y1="44.544" x2="16.837" y2="62.971" fill="none" stroke="#737373" stroke-width="0.448" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
+<line x1="137.309" y1="44.544" x2="213.845" y2="62.971" fill="none" stroke="#737373" stroke-width="0.448" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
+<rect x="16.837" y="62.971" width="62.363" height="22.676" fill="#DFF0EE" stroke="#1D6E64" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="34.117" y="71.547" font-family="Times New Roman" font-size="7.97" fill="#000000">Estimate</text>
-  <text x="39.068" y="80.513" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">H</text>
-  <text x="46.678" y="80.513" font-family="Times New Roman" font-size="7.97" fill="#000000">(</text>
-  <text x="49.971" y="80.513" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
-  <text x="53.768" y="80.513" font-family="Times New Roman" font-size="7.97" fill="#000000">)</text>
+  <text x="34.069" y="71.547" font-family="Times New Roman" font-size="7.97" fill="#000000">Estimate</text>
+  <text x="39.02" y="80.513" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">H</text>
+  <text x="46.63" y="80.513" font-family="Times New Roman" font-size="7.97" fill="#000000">(</text>
+  <text x="49.923" y="80.513" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">t</text>
+  <text x="53.72" y="80.513" font-family="Times New Roman" font-size="7.97" fill="#000000">)</text>
 </g>
-<rect x="79.246" y="62.971" width="134.649" height="22.676" fill="#F5E9D9" stroke="#956420" stroke-width="0.498" stroke-miterlimit="10"/>
+<rect x="79.2" y="62.971" width="134.645" height="22.676" fill="#F5E9D9" stroke="#956420" stroke-width="0.498" stroke-miterlimit="10"/>
 <g>
-  <text x="97.226" y="72.487" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Beamforming and AN design;</text>
-  <text x="102.036" y="81.454" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">downlink data transmission</text>
+  <text x="97.178" y="72.487" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">Beamforming and AN design;</text>
+  <text x="101.988" y="81.454" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">downlink data transmission</text>
 </g>
-<path d="M 16.883 88.48 C 17.48 89.677 18.877 90.474 20.87 90.474 L 111.403 90.474 C 113.396 90.474 114.793 91.27 115.389 92.467 C 115.986 91.27 117.383 90.474 119.376 90.474 L 209.908 90.474 C 211.902 90.474 213.295 89.677 213.895 88.48" fill="none" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
-<text x="9.111" y="101.472" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One CI (small timescale): beamforming vectors and AN updated</text>
+<path d="M 16.837 88.48 C 17.433 89.677 18.83 90.474 20.82 90.474 L 111.356 90.474 C 113.349 90.474 114.742 91.27 115.343 92.467 C 115.939 91.27 117.332 90.474 119.325 90.474 L 209.862 90.474 C 211.855 90.474 213.248 89.677 213.845 88.48" fill="none" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
+<text x="9.063" y="101.472" font-family="Times New Roman" font-size="7.97" word-spacing="0.797" fill="#000000">One CI (small timescale): beamforming vectors and AN updated</text>
 </svg>

@@ -21,27 +21,27 @@
 <circle cx="52.828" cy="66.767" r="0.548" fill="#333333"/>
 <circle cx="52.828" cy="64.471" r="0.548" fill="#333333"/>
 <text x="29.812" y="97.376" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000">BS</text>
-<polygon points="82.877,96.744 82.877,31.545 80.318,30.566 80.318,95.764" fill="#CDDCED" stroke="#193C63" stroke-width="0.448" stroke-linejoin="round"/>
-<polygon points="82.877,31.545 112.639,20.209 110.08,19.229 80.318,30.566" fill="#E2EBF4" stroke="#193C63" stroke-width="0.448" stroke-linejoin="round"/>
+<polygon points="82.877,96.744 82.877,31.545 80.318,30.566 80.318,95.764" fill="#CAD5E9" stroke="#122D5A" stroke-width="0.448" stroke-linejoin="round"/>
+<polygon points="82.877,31.545 112.639,20.209 110.08,19.229 80.318,30.566" fill="#E0E7F2" stroke="#122D5A" stroke-width="0.448" stroke-linejoin="round"/>
 <g>
-  <polygon points="82.877,96.744 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F6F9FC"/>
-  <polygon points="82.877,91.961 95.434,91.961 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F5F8FB"/>
-  <polygon points="82.877,87.177 107.992,87.177 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F4F7FB"/>
-  <polygon points="82.877,82.394 112.639,82.394 112.639,20.209 82.877,31.545" fill="#F3F7FB"/>
-  <polygon points="82.877,77.61 112.639,77.61 112.639,20.209 82.877,31.545" fill="#F2F6FA"/>
-  <polygon points="82.877,72.827 112.639,72.827 112.639,20.209 82.877,31.545" fill="#F1F5FA"/>
-  <polygon points="82.877,68.043 112.639,68.043 112.639,20.209 82.877,31.545" fill="#F0F5FA"/>
-  <polygon points="82.877,63.26 112.639,63.26 112.639,20.209 82.877,31.545" fill="#EFF4F9"/>
-  <polygon points="82.877,58.476 112.639,58.476 112.639,20.209 82.877,31.545" fill="#EEF3F9"/>
-  <polygon points="82.877,53.693 112.639,53.693 112.639,20.209 82.877,31.545" fill="#EDF2F8"/>
-  <polygon points="82.877,48.909 112.639,48.909 112.639,20.209 82.877,31.545" fill="#ECF2F8"/>
-  <polygon points="82.877,44.126 112.639,44.126 112.639,20.209 82.877,31.545" fill="#EBF1F8"/>
-  <polygon points="82.877,39.342 112.639,39.342 112.639,20.209 82.877,31.545" fill="#EAF0F7"/>
-  <polygon points="82.877,34.559 112.639,34.559 112.639,20.209 82.877,31.545" fill="#E9F0F7"/>
-  <polygon points="112.639,29.775 112.639,20.209 87.524,29.775" fill="#E8EFF7"/>
-  <polygon points="112.639,24.992 112.639,20.209 100.082,24.992" fill="#E7EEF6"/>
+  <polygon points="82.877,96.744 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F5F8FB"/>
+  <polygon points="82.877,91.961 95.434,91.961 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F4F7FA"/>
+  <polygon points="82.877,87.177 107.992,87.177 112.639,85.407 112.639,20.209 82.877,31.545" fill="#F3F6FA"/>
+  <polygon points="82.877,82.394 112.639,82.394 112.639,20.209 82.877,31.545" fill="#F2F5F9"/>
+  <polygon points="82.877,77.61 112.639,77.61 112.639,20.209 82.877,31.545" fill="#F1F4F9"/>
+  <polygon points="82.877,72.827 112.639,72.827 112.639,20.209 82.877,31.545" fill="#F0F3F9"/>
+  <polygon points="82.877,68.043 112.639,68.043 112.639,20.209 82.877,31.545" fill="#EFF2F8"/>
+  <polygon points="82.877,63.26 112.639,63.26 112.639,20.209 82.877,31.545" fill="#EEF1F8"/>
+  <polygon points="82.877,58.476 112.639,58.476 112.639,20.209 82.877,31.545" fill="#EDF1F7"/>
+  <polygon points="82.877,53.693 112.639,53.693 112.639,20.209 82.877,31.545" fill="#ECF0F7"/>
+  <polygon points="82.877,48.909 112.639,48.909 112.639,20.209 82.877,31.545" fill="#EBEFF6"/>
+  <polygon points="82.877,44.126 112.639,44.126 112.639,20.209 82.877,31.545" fill="#EAEEF6"/>
+  <polygon points="82.877,39.342 112.639,39.342 112.639,20.209 82.877,31.545" fill="#E9EDF6"/>
+  <polygon points="82.877,34.559 112.639,34.559 112.639,20.209 82.877,31.545" fill="#E8ECF5"/>
+  <polygon points="112.639,29.775 112.639,20.209 87.524,29.775" fill="#E7EBF5"/>
+  <polygon points="112.639,24.992 112.639,20.209 100.082,24.992" fill="#E6EAF4"/>
 </g>
-<polygon points="82.877,96.744 112.639,85.407 112.639,20.209 82.877,31.545" fill="none" stroke="#193C63" stroke-width="0.598" stroke-linejoin="round"/>
+<polygon points="82.877,96.744 112.639,85.407 112.639,20.209 82.877,31.545" fill="none" stroke="#122D5A" stroke-width="0.598" stroke-linejoin="round"/>
 <line x1="97.76" y1="91.074" x2="97.76" y2="25.879" fill="none" stroke="#999999" stroke-width="0.349" stroke-linejoin="round" stroke-dasharray="2.989 1.993"/>
 <line x1="82.877" y1="64.145" x2="112.639" y2="52.808" fill="none" stroke="#999999" stroke-width="0.349" stroke-linejoin="round" stroke-dasharray="2.989 1.993"/>
 <line x1="112.639" y1="52.808" x2="115.394" y2="51.758" fill="none" stroke="#333333" stroke-width="0.448" stroke-linejoin="round"/>
@@ -102,8 +102,8 @@
 <line x1="132.483" y1="54.65" x2="164.318" y2="97.81" fill="none" stroke="#8C8C8C" stroke-width="0.498" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
 <line x1="179.727" y1="101.337" x2="205.135" y2="89.941" fill="none" stroke="#8C8C8C" stroke-width="0.498" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
 <polygon points="207.522,88.871 203.556,89.114 205.249,89.89 204.704,91.669" fill="#8C8C8C" stroke="#8C8C8C" stroke-width="0.498" stroke-miterlimit="10"/>
-<line x1="132.483" y1="54.65" x2="204.559" y2="27.924" fill="none" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
-<polygon points="207.239,26.933 202.952,26.906 204.724,27.866 204.007,29.747" fill="#2E6DB4" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
+<line x1="132.483" y1="54.65" x2="204.559" y2="27.924" fill="none" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
+<polygon points="207.239,26.933 202.952,26.906 204.724,27.866 204.007,29.747" fill="#2151A3" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
 <g>
   <text x="163.419" y="39.089" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000" transform="rotate(-20.344 163.419 39.089)">h</text>
   <text x="168.889" y="38.241" font-family="Times New Roman" font-size="5.977" fill="#000000" transform="rotate(-20.344 168.889 38.241)">1</text>
@@ -111,8 +111,8 @@
   <text x="175.484" y="34.616" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000" transform="rotate(-20.344 175.484 34.616)">t</text>
   <text x="179.044" y="33.296" font-family="Times New Roman" font-size="7.97" fill="#000000" transform="rotate(-20.344 179.044 33.296)">)</text>
 </g>
-<line x1="132.483" y1="54.65" x2="204.622" y2="85.047" fill="none" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
-<polygon points="207.255,86.156 204.148,83.201 204.782,85.113 202.972,85.995" fill="#2E6DB4" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
+<line x1="132.483" y1="54.65" x2="204.622" y2="85.047" fill="none" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
+<polygon points="207.255,86.156 204.148,83.201 204.782,85.113 202.972,85.995" fill="#2151A3" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
 <g>
   <text x="160.063" y="74.758" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000" transform="rotate(22.847 160.063 74.758)">h</text>
   <text x="164.541" y="78.099" font-family="Times New Roman" font-size="5.977" font-style="italic" fill="#000000" transform="rotate(22.847 164.541 78.099)">M</text>
@@ -120,8 +120,8 @@
   <text x="175.548" y="81.282" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000" transform="rotate(22.847 175.548 81.282)">t</text>
   <text x="179.047" y="82.757" font-family="Times New Roman" font-size="7.97" fill="#000000" transform="rotate(22.847 179.047 82.757)">)</text>
 </g>
-<line x1="132.483" y1="54.65" x2="204.328" y2="49.806" fill="none" stroke="#B03A2E" stroke-width="0.697" stroke-miterlimit="10"/>
-<polygon points="207.177,49.614 203.078,48.372 204.504,49.794 203.282,51.393" fill="#B03A2E" stroke="#B03A2E" stroke-width="0.697" stroke-miterlimit="10"/>
+<line x1="132.483" y1="54.65" x2="204.328" y2="49.806" fill="none" stroke="#ED1C24" stroke-width="0.697" stroke-miterlimit="10"/>
+<polygon points="207.177,49.614 203.078,48.372 204.504,49.794 203.282,51.393" fill="#ED1C24" stroke="#ED1C24" stroke-width="0.697" stroke-miterlimit="10"/>
 <g>
   <text x="172.249" y="59.808" font-family="Times New Roman" font-size="7.97" font-weight="bold" fill="#000000" transform="rotate(-3.856 172.249 59.808)">g</text>
   <text x="177.255" y="59.471" font-family="Times New Roman" font-size="7.97" fill="#000000" transform="rotate(-3.856 177.255 59.471)">(</text>
@@ -129,11 +129,11 @@
   <text x="184.329" y="58.994" font-family="Times New Roman" font-size="7.97" fill="#000000" transform="rotate(-3.856 184.329 58.994)">)</text>
 </g>
 <rect x="209.446" y="20.209" width="7.653" height="12.755" rx="1.294" ry="1.294" fill="#FFFFFF" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
-<rect x="210.437" y="21.486" width="5.67" height="9.436" fill="#A1BDDD"/>
+<rect x="210.437" y="21.486" width="5.67" height="9.436" fill="#9BB1D6"/>
 <ellipse cx="213.271" cy="31.996" rx="0.566" ry="0.509" fill="#737373"/>
 <text x="220.774" y="29.194" font-family="Times New Roman" font-size="7.97" word-spacing="0.796" fill="#000000">LU 1</text>
 <rect x="209.446" y="43.168" width="7.653" height="12.759" rx="1.296" ry="1.296" fill="#FFFFFF" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
-<rect x="210.437" y="44.445" width="5.67" height="9.44" fill="#C46B62"/>
+<rect x="210.437" y="44.445" width="5.67" height="9.44" fill="#F2555B"/>
 <ellipse cx="213.271" cy="54.955" rx="0.566" ry="0.509" fill="#737373"/>
 <text x="220.774" y="52.155" font-family="Times New Roman" font-size="7.97" fill="#000000">Eve</text>
 <g>
@@ -142,17 +142,17 @@
   <path d="M 213.26 73.173 C 213.025 73.173 212.837 73.376 212.837 73.627 C 212.837 73.862 213.025 74.066 213.26 74.066 C 213.511 74.066 213.715 73.862 213.715 73.627 C 213.715 73.376 213.511 73.173 213.26 73.173 Z" fill="#000000"/>
 </g>
 <rect x="209.446" y="80.16" width="7.653" height="12.759" rx="1.296" ry="1.296" fill="#FFFFFF" stroke="#000000" stroke-width="0.498" stroke-miterlimit="10"/>
-<rect x="210.437" y="81.438" width="5.67" height="9.44" fill="#A1BDDD"/>
+<rect x="210.437" y="81.438" width="5.67" height="9.44" fill="#9BB1D6"/>
 <ellipse cx="213.271" cy="91.948" rx="0.566" ry="0.509" fill="#737373"/>
 <g>
   <text x="220.774" y="89.208" font-family="Times New Roman" font-size="7.97" fill="#000000">LU</text>
   <text x="234.187" y="89.208" font-family="Times New Roman" font-size="7.97" font-style="italic" fill="#000000">M</text>
 </g>
-<line x1="9.174" y1="117.152" x2="18.082" y2="117.152" fill="none" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
-<polygon points="20.938,117.152 16.93,115.64 18.258,117.152 16.93,118.669" fill="#2E6DB4" stroke="#2E6DB4" stroke-width="0.697" stroke-miterlimit="10"/>
+<line x1="9.174" y1="117.152" x2="18.082" y2="117.152" fill="none" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
+<polygon points="20.938,117.152 16.93,115.64 18.258,117.152 16.93,118.669" fill="#2151A3" stroke="#2151A3" stroke-width="0.697" stroke-miterlimit="10"/>
 <text x="25.45" y="118.777" font-family="Times New Roman" font-size="6.974" word-spacing="0.697" fill="#000000">LoS path to an LU</text>
-<line x1="85.71" y1="117.152" x2="94.617" y2="117.152" fill="none" stroke="#B03A2E" stroke-width="0.697" stroke-miterlimit="10"/>
-<polygon points="97.474,117.152 93.465,115.64 94.793,117.152 93.465,118.669" fill="#B03A2E" stroke="#B03A2E" stroke-width="0.697" stroke-miterlimit="10"/>
+<line x1="85.71" y1="117.152" x2="94.617" y2="117.152" fill="none" stroke="#ED1C24" stroke-width="0.697" stroke-miterlimit="10"/>
+<polygon points="97.474,117.152 93.465,115.64 94.793,117.152 93.465,118.669" fill="#ED1C24" stroke="#ED1C24" stroke-width="0.697" stroke-miterlimit="10"/>
 <text x="101.985" y="118.777" font-family="Times New Roman" font-size="6.974" word-spacing="0.697" fill="#000000">LoS path to Eve</text>
 <line x1="159.412" y1="117.152" x2="168.844" y2="117.152" fill="none" stroke="#8C8C8C" stroke-width="0.498" stroke-miterlimit="10" stroke-dasharray="2.989 1.993"/>
 <polygon points="171.458,117.152 167.743,115.753 168.97,117.152 167.743,118.555" fill="#8C8C8C" stroke="#8C8C8C" stroke-width="0.498" stroke-miterlimit="10"/>
