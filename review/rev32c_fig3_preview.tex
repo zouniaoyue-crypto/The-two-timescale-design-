@@ -1,0 +1,113 @@
+% Preview of the redesigned Fig. 3 (rev-32c candidate; NOT part of main.tex).
+% Compile in review/:  pdflatex rev32c_fig3_preview.tex  (twice). Panels are read from
+% manuscript/ma_secrecy_matlab/results/ (fig4a_convergence*, fig4b_grid*, fig4ab_legend_sc),
+% produced by manuscript/ma_secrecy_matlab/fig4_redesign_replot.m. Print or view at 100 %.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{xcolor}
+\graphicspath{{../manuscript/ma_secrecy_matlab/results/}}
+\input{../manuscript/notation}
+\newcommand{\note}[1]{\textcolor{blue!70!black}{[#1]}}
+\renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.9}
+\markboth{Preview of Fig.~3 (rev-32c candidate, not part of the manuscript)}{Preview of Fig.~3 (rev-32c candidate, not part of the manuscript)}
+
+\begin{document}
+\pagestyle{headings}
+
+% ---------------------------------------------------------------- Option S1
+\setcounter{figure}{2}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.66\columnwidth]{fig4ab_legend_sc}\\[-2pt]
+\subfloat[Convergence]{\includegraphics[width=0.49\columnwidth]{fig4a_convergence_sc}\label{fig:s1a}}\hfil
+\subfloat[Grid resolution]{\includegraphics[width=0.49\columnwidth]{fig4b_grid_sc}\label{fig:s1b}}
+\caption{Convergence of Algorithm~1 and impact of the grid resolution in Stage~1 for
+$\Ptot/\sigma^2=20$~dB. \note{Option S1, one column: panels drawn for half the column width
+(1.72~in, 7-pt text) with a shared legend.}}
+\end{figure}
+
+\noindent\note{This preview shows the candidate Fig.~3 at its printed size in the IEEEtran
+journal layout. Options S1--S3 fit one column; Option~D is the two-column layout of decision D1.
+All panels are drawn from the same 100-drop results; the text below is the draft of
+Section~V-B, which is not yet in the manuscript.}
+
+\subsection*{B. Convergence and Accuracy}
+
+Fig.~3(a) shows the objective value of (P3) versus the number of iterations of Algorithm~1 for
+$\Ptot/\sigma^2=20$~dB. For both $N=8$ and $N=12$, the objective value averaged over the AoD
+realizations increases monotonically and attains more than $90\%$ of its total increase in the
+first iteration, because the grid search in Stage~1 moves each MA directly to the best feasible
+grid point. With $\epsilon=10^{-4}$, Algorithm~1 terminates after about $10$ iterations on
+average. In contrast, the MM-only variant, obtained by Algorithm~1 without the grid search,
+increases more slowly and remains $0.84$ and $0.58$~bps/Hz lower after $20$ iterations for $N=8$
+and $N=12$, respectively, because the MM updates stop at a nearby local maximum.
+
+Fig.~3(b) shows the converged objective value versus the number of grid points $|\mathcal G|$ in
+Stage~1, where the grid spacing decreases from $2\lambda$ to $\lambda/32$ and the horizontal lines
+indicate the MM-only variant. Even the $3\times3$ grid with the spacing $2\lambda$ yields a higher
+objective value than the MM-only variant, and the objective value increases with $|\mathcal G|$
+until the spacing reaches $\lambda/4$, which samples each period of the phases in (31) and (32) at
+least twice. For spacings between $\lambda/4$ and $\lambda/32$, the objective value changes by less
+than $0.02$~bps/Hz for both $N=8$ and $N=12$. Although a coarser grid reduces the complexity of
+Stage~1, which grows linearly with $|\mathcal G|$, it requires more AO iterations, e.g., about $13$
+and $22$ for the spacing $2\lambda$ compared with about $10$ for $\lambda/10$, and attains a lower
+objective value. Hence, any spacing of at most $\lambda/4$ attains the saturated objective value,
+and the spacing $\lambda/10$ adopted in this section is a conservative choice.
+
+% ---------------------------------------------------------------- Option S2
+\setcounter{figure}{2}
+\begin{figure}[!t]
+\centering
+\subfloat[Objective value versus the number of iterations]{\includegraphics[width=0.49\columnwidth]{fig4a_convergence}}\hfil
+\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=0.49\columnwidth]{fig4b_grid}}
+\caption{Convergence of Algorithm~1 and impact of the grid resolution in Stage~1 for
+$\Ptot/\sigma^2=20$~dB. \note{Option S2, one column: the full-size panels of Option~D scaled to
+half width; text shrinks to about 4.4~pt.}}
+\end{figure}
+
+Fig.~4 shows the ergodic sum rates of the LUs and Eve versus the transmit SNR and the Rician factor
+$\kappa\triangleq\kappa_m=\kappa_{\mathrm e}$ at the antenna positions and powers of the proposed
+design, where the Monte Carlo results over $10^4$ channel realizations are compared with the
+approximations in (20) and (30). For Eve, (30) closely matches the Monte Carlo results in
+Fig.~4(a) and in Fig.~4(b) for $\kappa\ge10$~dB. As $\kappa$ decreases, the AN power received by Eve
+is increasingly dominated by its fluctuating NLoS part, and (30) underestimates the ergodic wiretap
+rate by up to $0.69$~bps/Hz. For the LUs, (20) underestimates the ergodic sum rate, and the gap
+grows with $\kappa$ toward $M\log_2(N/(N-M))=2.03$~bps/Hz, which equals the high-SNR error of (20)
+summed over the LUs for strong LoS components. Consequently, the approximate ESSR is lower than the
+actual ESSR except for the weakest LoS component. \note{Unchanged paragraph of the manuscript,
+shown as body text next to the figures.}
+
+% ---------------------------------------------------------------- Option D (decision D1)
+\setcounter{figure}{2}
+\begin{figure*}[!t]
+\centering
+\subfloat[Objective value versus the number of iterations]{\includegraphics[width=\columnwidth]{fig4a_convergence}}\hfil
+\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=\columnwidth]{fig4b_grid}}
+\caption{Convergence of Algorithm~1 and impact of the grid resolution in Stage~1 for
+$\Ptot/\sigma^2=20$~dB. \note{Option D, two columns (decision D1): one-column panels with their
+own legends, as Figs.~4 and~5.}}
+\end{figure*}
+
+
+% ---------------------------------------------------------------- Option S3
+\setcounter{figure}{2}
+\begin{figure}[!t]
+\centering
+\subfloat[Objective value versus the number of iterations]{\includegraphics[width=\columnwidth]{fig4a_convergence}}\\
+\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=\columnwidth]{fig4b_grid}}
+\caption{Convergence of Algorithm~1 and impact of the grid resolution in Stage~1 for
+$\Ptot/\sigma^2=20$~dB. \note{Option S3, one column: full-size panels stacked.}}
+\end{figure}
+
+\subsection*{C. Secrecy Performance and Power Allocation}
+
+Fig.~5(a) shows the ESSR versus the transmit SNR for all schemes. The proposed design achieves the highest ESSR over the entire SNR range, and its gain over the MA with isotropic AN increases with the SNR, since the optimized AN power fraction in Fig.~5(b), and thus the impact of the AN direction, increases. Although the rate-oriented MA uses the same movable region, its gain over the FPA is smaller than that of the proposed design, because its antenna positions are optimized to reduce only the LoS correlations among the LUs in~(31). In contrast, the proposed design also decorrelates the LoS components of Eve and LU~$1$ in~(32). This decorrelation reduces $c_m(\bt)$ in~(27) and increases $d(\bt)$ in~(29), and thus reduces the confidential signal power and increases the AN power received by Eve. Accordingly, the average normalized LoS correlation $|\hb_1^{\mathrm H}(\bt)\gb(\bt)|/N$ between Eve and LU~$1$ at $20$~dB is reduced from $0.98$ for the FPA and $0.83$ for the rate-oriented MA to $0.53$ for the proposed design. For the FPA, the LoS channel of Eve is thus nearly parallel to that of LU~$1$ and has only a small projection onto the null space of $\bH^{\mathrm H}(\bt)$, where the AN resides, so that even the steered AN delivers little power to Eve. At high SNR, the ESSR gains of the proposed design approach constants, since the antenna positions and the AN direction affect only the constant terms in~(33) rather than the high-SNR slope.
+
+Fig.~5(b) shows the optimized AN power fraction $q/\Ptot$ versus the transmit SNR. For all schemes, the fraction increases with the SNR and saturates. {For transmit SNRs of at least $10$~dB}, the proposed design allocates the smallest fraction to the AN, followed by the MA with isotropic AN, the rate-oriented MA, and the FPA, owing to its smaller $\Xi_m(\bt)$ in~(33), which results from both its optimized positions and the steered AN. In addition, the optimized AN power fraction of the proposed design approaches the high-SNR approximation $1-\alpha^\star$ obtained from~(34) as the SNR increases.
+
+\noindent\note{Unchanged paragraphs of Section~V-C, shown as body text around the figures.}
+
+\end{document}
