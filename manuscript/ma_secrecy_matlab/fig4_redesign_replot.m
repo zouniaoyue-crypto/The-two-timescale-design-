@@ -1,15 +1,13 @@
 function fig4_redesign_replot(mmStyleA, mmStyleB)
-%FIG4_REDESIGN_REPLOT  Redesign candidate of Fig. 3 (rev-32c/d; not yet in main.tex): draws
-%   both panels from the stored results as one-column panels with their own legends
-%   (fig4a_convergence, fig4b_grid), which are placed side by side at half the column width
-%   in the one-column layout chosen by the author (option S2, rev-32d) and at the full column
-%   width in a figure*, and writes the numbers of the draft text of Sec. V-B to
-%   results/fig4_redesign_numbers.txt.
+%FIG4_REDESIGN_REPLOT  Fig. 3 of main.tex (rev-32): draws both panels from the stored results
+%   as one-column panels with their own legends (fig4a_convergence, fig4b_grid), which main.tex
+%   places side by side at half the column width (layout S2), and writes the numbers of the
+%   text of Sec. V-B to results/fig4_redesign_numbers.txt (checked by verify_numbers.m).
 %   mmStyleA, mmStyleB: styles of the MM-only curves in (a) and (b) (see plot_fig4a.m and
-%   plot_fig4b.m; default 'dashed' for both).
+%   plot_fig4b.m; default 'dashed' for both, the style of main.tex).
 %   Inputs: fig4_convergence.mat (Algorithm 1), fig4a_mm_only.mat (MM only, N = 8, 12),
-%   fig4b_grid_N8.mat and fig4b_grid_N12.mat (grid sweep). The existing Fig. 3 files
-%   (fig4_convergence.png, plot_fig4.m) are not touched.
+%   fig4b_grid_N8.mat and fig4b_grid_N12.mat (grid sweep). The single-panel Fig. 3 of rev-31
+%   (plot_fig4.m, fig4_convergence.png) was removed in rev-32.
 if nargin < 1 || isempty(mmStyleA), mmStyleA = 'dashed'; end
 if nargin < 2 || isempty(mmStyleB), mmStyleB = 'dashed'; end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));

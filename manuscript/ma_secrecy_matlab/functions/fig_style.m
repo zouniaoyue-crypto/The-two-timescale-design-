@@ -32,7 +32,8 @@ s.margins   = [0.48 0.44 0.12 0.08];   % axes margins [left bottom right top] (i
 s.legRow    = 0.15;                % legend row height (in)
 s.legTok    = 0.22;                % length of the line samples in legends (in)
 s.legGap    = 0.10;                % horizontal gap between legend columns (in)
-% Optional preset (rev-32c), off by default: MA_FIG_PRESET = 'compact' gives panels for two
+% Optional preset (rev-32c), off by default and not used by main.tex (rev-32 places the one-column
+% panels of Fig. 3 at 0.49\columnwidth instead): MA_FIG_PRESET = 'compact' gives panels for two
 % subfigures side by side within one column (final size 1.72 x 1.6 in, 7-pt text). Since
 % Octave's qt toolkit does not render figures lower than about 2.4 in correctly, such a panel
 % is drawn at s.scale = 2 times its final size (all lengths, fonts, lines and markers scaled)

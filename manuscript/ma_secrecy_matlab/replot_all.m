@@ -17,7 +17,10 @@ for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig6_an_fraction', 'f
     R.(f{1}) = load_results(f{1});
 end
 if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    close all; disp('replotted Fig. 4'); end
-if ~isempty(R.fig4_convergence), plot_fig4(R.fig4_convergence); close all; disp('replotted Fig. 3'); end
+if ~isempty(R.fig4_convergence) && exist(fullfile(results_dir(), 'fig4a_mm_only.mat'), 'file') ...
+        && exist(fullfile(results_dir(), 'fig4b_grid_N12.mat'), 'file')
+    fig4_redesign_replot();  close all;  disp('replotted Fig. 3 (files fig4a_convergence, fig4b_grid)');
+end
 if ~isempty(R.fig5_snr)
     plot_fig5(R.fig5_snr);  close all;  disp('replotted Fig. 5');
     if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  close all;  disp('replotted the equal-power figure'); end

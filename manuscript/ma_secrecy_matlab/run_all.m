@@ -25,7 +25,10 @@ if QUICK
 end
 t0 = tic;
 fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates (proposed design)
-fig4_convergence(prm);              % Fig. 3: convergence of Algorithm 1 (proposed design)
+fig4_convergence(prm);              % Fig. 3(a): Algorithm 1 trajectories (proposed design)
+fig4a_mm_only(prm);                 % Fig. 3(a): MM-only trajectories, N = 8 and 12 (rev-32)
+fig4b_grid(prm, 8);  fig4b_grid(prm, 12);   % Fig. 3(b): objective vs. number of grid points (rev-32)
+fig4_redesign_replot();             % Fig. 3: draws both panels (files fig4a_convergence, fig4b_grid)
 fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR, AN power, and equal power vs. SNR
 fig6_an_fraction(prm);              % Fig. 6 (rev-29): ESSR vs. the AN power fraction at 20 dB (same drops as Fig. 5;
                                     %   parallel parts: fig6_an_fraction(prm, 1:25), ..., then fig6_an_fraction_merge)

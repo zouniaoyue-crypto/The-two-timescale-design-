@@ -1,5 +1,8 @@
 function res = fig4_convergence(prm)
-%FIG4_CONVERGENCE  Fig. 3 of main.tex: convergence of Algorithm 1.
+%FIG4_CONVERGENCE  Fig. 3(a) of main.tex: convergence of Algorithm 1 (since rev-32 the figure
+%   shows the 20 dB trajectories for N = 8 and 12, together with the MM-only trajectories of
+%   fig4a_mm_only.m; Fig. 3(b) comes from fig4b_grid.m; both panels are drawn by
+%   fig4_redesign_replot.m. The 10 dB runs and the random initializations stay in the results.)
 %   Objective value of (P3) versus the number of AO iterations, averaged over
 %   prm.numDrops random drops (the same drops as in Figs. 5-7), for four settings
 %   (N, P_tot/sigma^2) in {8, 12} x {10, 20} dB, with the UPA initialization. To show the
@@ -63,5 +66,6 @@ for iN = 1:numel(res.Nlist)
     end
 end
 save(fullfile(results_dir(), 'fig4_convergence.mat'), 'res', 'prm', '-v7');
-plot_fig4(res);
+% Fig. 3 is drawn by fig4_redesign_replot.m (rev-32), which also needs fig4a_mm_only.mat and
+% fig4b_grid_N8.mat, fig4b_grid_N12.mat; the single-panel plot_fig4.m was removed.
 end

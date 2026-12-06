@@ -3,28 +3,28 @@ Fig. 3(a), P_tot/sigma^2 = 20 dB, 100 drops
           after 20 iterations: Algorithm 1 20.338, MM only 19.495, gap 0.843; MM-only share after 1 iteration 0.605
   N = 12: Algorithm 1 share of the 50-iteration increase after 1 iteration 0.944; mean stop iteration (eps = 1e-4) 9.0
           after 20 iterations: Algorithm 1 22.916, MM only 22.337, gap 0.579; MM-only share after 1 iteration 0.548
-Fig. 3(b), P_tot/sigma^2 = 20 dB, 100 drops; spacings (lambda): 1.333 1 0.5 0.25 0.125 0.1 0.0625 0.05
-  N =  8: |G|      16     25     81    289   1089   1681   4225   6561
-          Algorithm 1  20.069 20.161 20.280 20.308 20.326 20.325 20.321 20.325
+Fig. 3(b), P_tot/sigma^2 = 20 dB, 100 drops; spacings (lambda): 2 1 0.5 0.25 0.125 0.1 0.0625 0.0404
+  N =  8: |G|       9     25     81    289   1089   1681   4225  10000
+          Algorithm 1  19.908 20.161 20.280 20.308 20.326 20.325 20.321 20.325
           MM only 19.769 (AO iterations 33.1)
           spread for spacings <= lambda/4: 0.0179 (20.308 to 20.326)
-          share of the rise from the coarsest grid to lambda/10 reached at 1 lambda: 0.359
-          share of the rise from the coarsest grid to lambda/10 reached at 0.5 lambda: 0.823
-          share of the rise from the coarsest grid to lambda/10 reached at 0.25 lambda: 0.932
-          share of the rise from the coarsest grid to lambda/10 reached at 0.125 lambda: 1.002
-          Algorithm 1 minus MM only: 0.300 (coarsest grid, |G| = 16), 0.556 (lambda/10)
-          AO iterations of Algorithm 1:   14.0  11.9   9.9  10.6  10.1   9.9   9.5   9.7
-          grid search only (not plotted):  19.590 19.812 20.215 20.248 20.282 20.290 20.301 20.308
-          run time of Algorithm 1 (s, this machine):   0.73  0.63  0.53  0.55  0.54  0.55  0.62  0.76
-  N = 12: |G|      16     25     81    289   1089   1681   4225   6561
-          Algorithm 1  22.709 22.776 22.886 22.904 22.908 22.908 22.909 22.913
+          share of the rise from the coarsest grid to lambda/10 reached at 1 lambda: 0.606
+          share of the rise from the coarsest grid to lambda/10 reached at 0.5 lambda: 0.891
+          share of the rise from the coarsest grid to lambda/10 reached at 0.25 lambda: 0.958
+          share of the rise from the coarsest grid to lambda/10 reached at 0.125 lambda: 1.001
+          Algorithm 1 minus MM only: 0.139 (coarsest grid, |G| = 9), 0.556 (lambda/10)
+          AO iterations of Algorithm 1:   12.9  11.9   9.9  10.6  10.1   9.9   9.5   9.4
+          grid search only (not plotted):  19.175 19.812 20.215 20.248 20.282 20.290 20.301 20.306
+          run time of Algorithm 1 (s, this machine):   0.71  0.65  0.55  0.56  0.55  0.56  0.64  0.92
+  N = 12: |G|       9     25     81    289   1089   1681   4225  10000
+          Algorithm 1  22.594 22.776 22.886 22.904 22.908 22.908 22.909 22.914
           MM only 22.538 (AO iterations 31.9)
-          spread for spacings <= lambda/4: 0.0084 (22.904 to 22.913)
-          share of the rise from the coarsest grid to lambda/10 reached at 1 lambda: 0.339
-          share of the rise from the coarsest grid to lambda/10 reached at 0.5 lambda: 0.887
-          share of the rise from the coarsest grid to lambda/10 reached at 0.25 lambda: 0.979
+          spread for spacings <= lambda/4: 0.0093 (22.904 to 22.914)
+          share of the rise from the coarsest grid to lambda/10 reached at 1 lambda: 0.581
+          share of the rise from the coarsest grid to lambda/10 reached at 0.5 lambda: 0.928
+          share of the rise from the coarsest grid to lambda/10 reached at 0.25 lambda: 0.987
           share of the rise from the coarsest grid to lambda/10 reached at 0.125 lambda: 0.999
-          Algorithm 1 minus MM only: 0.171 (coarsest grid, |G| = 16), 0.371 (lambda/10)
-          AO iterations of Algorithm 1:   15.9  14.2   9.5   9.7   8.7   9.0   8.7   8.9
-          grid search only (not plotted):  22.109 22.399 22.882 22.874 22.884 22.882 22.894 22.900
-          run time of Algorithm 1 (s, this machine):   1.03  0.90  0.60  0.61  0.58  0.62  0.76  0.93
+          Algorithm 1 minus MM only: 0.056 (coarsest grid, |G| = 9), 0.371 (lambda/10)
+          AO iterations of Algorithm 1:   21.6  14.2   9.5   9.7   8.7   9.0   8.7   8.9
+          grid search only (not plotted):  21.693 22.399 22.882 22.874 22.884 22.882 22.894 22.894
+          run time of Algorithm 1 (s, this machine):   1.45  0.93  0.62  0.63  0.59  0.63  0.76  1.18

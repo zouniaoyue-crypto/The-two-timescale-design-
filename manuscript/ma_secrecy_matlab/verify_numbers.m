@@ -84,26 +84,37 @@ end
 % ========================= Part 2: numbers quoted in the text =========================
 fprintf('\n=== Part 2: numbers and comparisons quoted in Section V ===\n');
 tf = @(b) double(all(b(:)));                       % 1 if the stated comparison holds
-% ---------------- Section V-B: convergence (Fig. 3) ----------------
-fr3 = zeros(numel(cv.Nlist), numel(cv.Plist));  stp = fr3;  mmLow = true;
-for iN = 1:numel(cv.Nlist)
-    for iP = 1:numel(cv.Plist)
-        h = squeeze(mean(cv.hist(iN, iP, :, :), 3));
-        fr3(iN, iP) = (h(4) - h(1))/(h(end) - h(1));      % increase within three iterations
-        stp(iN, iP) = mean(cv.itStop(iN, iP, :));
-    end
+% ---------------- Section V-B: convergence and grid resolution (Fig. 3, rev-32) ----------------
+mo = ld('fig4a_mm_only');  g8 = ld('fig4b_grid_N8');  g12 = ld('fig4b_grid_N12');  GR = {g8, g12};
+iP = find(cv.Plist == 20);  sh1 = zeros(1, 2);  stp = sh1;  gap20 = sh1;  mmLow = true;
+for iN = 1:2
+    h = squeeze(mean(cv.hist(iN, iP, :, :), 3));  hm = squeeze(mean(mo.histMM(iN, :, :), 2));
+    sh1(iN) = (h(2) - h(1))/(h(end) - h(1));            % share of the 50-iteration increase after one iteration
+    stp(iN) = mean(cv.itStop(iN, iP, :));               % mean stop iteration for epsilon = prm.aoTol
+    gap20(iN) = h(21) - hm(21);                         % Algorithm 1 minus MM only after 20 iterations
+    mmLow = mmLow && all(hm(2:21) < h(2:21));
 end
-for iP = 1:numel(cv.Plist)
-    hm = squeeze(mean(cv.histMM(iP, :, :), 2));  h = squeeze(mean(cv.hist(1, iP, :, :), 3));
-    mmLow = mmLow && all(hm(2:end) < h(2:end));
+d = diff(cv.hist, 1, 4);  dm = diff(mo.histMM, 1, 3);
+show('V-B', 'N values of Fig. 3 (8 and 12; 1 = yes)', tf(isequal(cv.Nlist(:).', [8 12]) && isequal(mo.Nlist(:).', [8 12])), 'N = 8 and N = 12');
+show('V-B', 'objective nondecreasing in every run, Algorithm 1 and MM only (1 = yes)', tf([d(:) >= -1e-9; dm(:) >= -1e-9]), 'increases monotonically');
+show('V-B', 'smallest share of the total increase after the first iteration (20 dB)', min(sh1), 'more than 90%');
+show('V-B', 'largest mean number of iterations until the stopping criterion (20 dB)', max(stp), 'fewer than 10 iterations on average');
+show('V-B', 'MM only below Algorithm 1 at iterations 1-20, N = 8 and 12 (1 = yes)', double(mmLow), 'converge slowly; remain lower than those of Algorithm 1');
+show('V-B', 'Algorithm 1 minus MM only after 20 iterations, N = 8 (bps/Hz)', gap20(1), '0.84');
+show('V-B', 'Algorithm 1 minus MM only after 20 iterations, N = 12 (bps/Hz)', gap20(2), '0.58');
+show('V-B', 'grid sizes |G| from 9 (3 x 3) to 10^4 (100 x 100); lambda/4 -> 289, lambda/10 -> 1681 (1 = yes)', ...
+     tf(isequal(g8.G([1 end]), [9 1e4]) && g8.G(g8.steps == 1/4) == 289 && g8.G(g8.steps == 1/10) == 1681 && isequal(g8.G, g12.G)), '9 ... 10^4, 289, 1681');
+for iN = 1:2
+    r = GR{iN};  a = mean(r.F, 2).';  m = mean(r.Fmm);  it = mean(r.it, 2).';  pl = a(r.steps <= 1/4 + 1e-12);
+    lab = sprintf('N = %d', r.N);
+    show('V-B', ['3 x 3 grid minus MM only (bps/Hz), ' lab], a(1) - m, 'even the 3 x 3 grid yields a higher objective value than MM only');
+    show('V-B', ['objective increasing from 3 x 3 to lambda/4 (1 = yes), ' lab], tf(diff(a(r.steps >= 1/4 - 1e-12)) > 0), 'coarser grids attain lower objective values; saturation at lambda/4');
+    show('V-B', ['spread of the objective for spacings <= lambda/4 (bps/Hz), ' lab], max(pl) - min(pl), 'less than 0.02');
+    show('V-B', ['AO iterations for the 3 x 3 grid, ' lab], it(1), 'about 13 (N = 8) and 22 (N = 12)');
+    show('V-B', ['AO iterations of the 3 x 3 and 5 x 5 grids above those of all spacings <= lambda/4 (1 = yes), ' lab], ...
+         tf(min(it(1:2)) > max(it(r.steps <= 1/4 + 1e-12))), 'the coarsest grids also require more AO iterations');
+    show('V-B', ['AO iterations for lambda/10, ' lab], it(r.steps == 1/10), 'fewer than 10');
 end
-d = diff(cv.hist, 1, 4);
-show('V-B', 'N values of Fig. 3 (8 and 12; 1 = yes)', tf(isequal(cv.Nlist(:).', [8 12])), 'N in {8, 12}');
-show('V-B', 'SNRs of Fig. 3 (10 and 20 dB; 1 = yes)', tf(isequal(cv.Plist(:).', [10 20])), 'P_tot/sigma^2 in {10, 20} dB');
-show('V-B', 'objective nondecreasing in every run (1 = yes)', tf(d >= -1e-9), 'increases monotonically');
-show('V-B', 'smallest fraction of the total increase within three iterations', min(fr3(:)), 'most of its increase within three iterations');
-show('V-B', 'largest mean number of iterations until the stopping criterion', max(stp(:)), 'converges within about 15 iterations');
-show('V-B', 'MM only below Algorithm 1 at every iteration, both SNRs (1 = yes)', double(mmLow), 'increases more slowly and remains lower');
 % ---------------- Section V-B: accuracy (Fig. 4) ----------------
 eP = acc.vsP(:, 4) - acc.vsP(:, 3);  eK = acc.vsK(:, 4) - acc.vsK(:, 3);
 show('V-B', 'max |Eve approx. - MC| in Fig. 4(a) (bps/Hz)', max(abs(eP)), 'closely matches in Fig. 4(a)');

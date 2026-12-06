@@ -41,5 +41,5 @@ fprintf('extra_fig4_mm10: 10 dB MM only, %d drops (%.0f s): F = %.3f -> %.3f\n',
         mean(hMM(iP10, :, 1)), mean(hMM(iP10, :, end)));
 prm = prmF;                                      % keep the parameters of the original run
 save(f, 'res', 'prm', '-v7');
-plot_fig4(res);
+% Fig. 3 is drawn by fig4_redesign_replot.m since rev-32 (plot_fig4.m removed).
 end
