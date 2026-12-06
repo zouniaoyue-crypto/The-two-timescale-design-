@@ -1005,3 +1005,10 @@ Deletions and typesetting-only changes are not shown in the marked PDF (review/r
 | I722 | main.tex:23-24; figure/src/fig1_system.tex, fig2_protocol.tex; figure/fig1_system.*, fig2_protocol.* | fblue #2E6DB4 -> #2151A3 and fred #B03A2E -> #ED1C24; standalone PDF/EPS/SVG regenerated (python3 figure/src/make_figures.py) | same navy/red as the simulation figures ([24] palette, rev-30 D4) |
 | - | ma_secrecy_matlab/readme.tex/.pdf | palette row: Figs. 1 and 2 use the same navy/red since rev-31 | consistency |
 | - | manuscript/main_preview.pdf, review/rev31_marked.pdf | clean and red-marked builds (\revisionmarktrue): 13 pages, 0 errors, 0 undefined references, 0 overfull boxes, 0 underfull hboxes; 2 underfull vboxes from column balancing on pages 9 and 10 (pre-existing); verify_numbers: all checks pass, no number changed | deliverables, hard rules 3 and 5 |
+
+## Round rev-32a — Fig. 3 redesign analysis (author request); no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I723, I724 | review/rev32_fig3_plan.md | recommended plan with checklist (axes, curves and markers, figure* layout, captions, draft V-B text, code and records), alternatives and decisions D1-D5 | author request (analysis only) |
+| I723, I724 | review/rev32_fig3/ | pilot scripts (pilot_grid.m, pilot_q.m, analyze_grid.py; repository functions used read-only), pilot results (20 drops: n8p20, n8p10, n12p20, q_n8p20), mock-up script and true-size mock-up mock_fig3_pair.png ((a) from fig4_convergence.mat, (b) from the pilot, labeled as pilot data) | traceability of the numbers in the plan; pilot numbers are not for the paper |
