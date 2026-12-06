@@ -1,0 +1,21 @@
+N = 8 (100 drops): MM only 19.7693
+  spacing   4.0000  |G|      4  Algorithm 1 19.7454  grid only 18.5229
+  spacing   2.0000  |G|      9  Algorithm 1 19.9081  grid only 19.1745
+  spacing   1.0000  |G|     25  Algorithm 1 20.1608  grid only 19.8115
+  spacing   0.5000  |G|     81  Algorithm 1 20.2797  grid only 20.2151
+  spacing   0.2500  |G|    289  Algorithm 1 20.3077  grid only 20.2484
+  spacing   0.1250  |G|   1089  Algorithm 1 20.3257  grid only 20.2818
+  spacing   0.1000  |G|   1681  Algorithm 1 20.3251  grid only 20.2899
+  spacing   0.0625  |G|   4225  Algorithm 1 20.3211  grid only 20.3011
+  spacing   0.0312  |G|  16641  Algorithm 1 20.3190  grid only 20.3163
+N = 12 (100 drops): MM only 22.5379
+  spacing   4.0000  |G|      4  Algorithm 1 22.4803  grid only 21.1840
+  spacing   2.0000  |G|      9  Algorithm 1 22.5936  grid only 21.6935
+  spacing   1.0000  |G|     25  Algorithm 1 22.7765  grid only 22.3988
+  spacing   0.5000  |G|     81  Algorithm 1 22.8859  grid only 22.8817
+  spacing   0.2500  |G|    289  Algorithm 1 22.9042  grid only 22.8736
+  spacing   0.1250  |G|   1089  Algorithm 1 22.9083  grid only 22.8839
+  spacing   0.1000  |G|   1681  Algorithm 1 22.9085  grid only 22.8824
+  spacing   0.0625  |G|   4225  Algorithm 1 22.9094  grid only 22.8944
+  spacing   0.0312  |G|  16641  Algorithm 1 22.9139  grid only 22.9093
+(a) at iteration 20: Alg1 N=8 20.3382, N=12 22.9161; MM N=8 19.4951, N=12 22.3375

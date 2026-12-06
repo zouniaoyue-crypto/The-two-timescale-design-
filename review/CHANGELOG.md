@@ -1012,3 +1012,11 @@ Deletions and typesetting-only changes are not shown in the marked PDF (review/r
 |---|---|---|---|
 | I723, I724 | review/rev32_fig3_plan.md | recommended plan with checklist (axes, curves and markers, figure* layout, captions, draft V-B text, code and records), alternatives and decisions D1-D5 | author request (analysis only) |
 | I723, I724 | review/rev32_fig3/ | pilot scripts (pilot_grid.m, pilot_q.m, analyze_grid.py; repository functions used read-only), pilot results (20 drops: n8p20, n8p10, n12p20, q_n8p20), mock-up script and true-size mock-up mock_fig3_pair.png ((a) from fig4_convergence.mat, (b) from the pilot, labeled as pilot data) | traceability of the numbers in the plan; pilot numbers are not for the paper |
+
+## Round rev-32b — Fig. 3 reviewer analysis and candidate plots (author questions after D1-D3); no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I725 | review/rev32b_fig3_candidates.md | analysis of (a) symmetry, the dips of the pilot curves (paired statistics over 100 drops), the risk of grid search only, the value of MM only, and the N = 8 / N = 12 idea; recommendation (a) 4 curves + (b) b3; updated specification, caption, draft V-B text; decisions D6-D9 | author request (analysis only) |
+| I725 | review/rev32_fig3/ (pilot_mm.m, cand_plots.m, diagnose_e2.py, make_sheets.sh, e1_*.mat, e2_*.mat, cand_table.txt, sheet_*.png) | 100-drop scratch runs with the repository functions used read-only (MM only, N = 12, 50 iterations; grid sweep 4 lambda to lambda/32 for N = 8 and 12 with Algorithm 1, grid search only and MM only); scratch setup checked against the stored fig4_convergence.mat (max difference 1e-14); candidate sheets (a-i/a-ii, b1-b6, recommended pair) | traceability of the numbers in the analysis |
+| I723 | review/rev32_fig3_plan.md:1 | note that the 20-drop pilot numbers and the (b) design are superseded by rev32b_fig3_candidates.md | avoid stale numbers |

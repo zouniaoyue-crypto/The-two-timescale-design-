@@ -1,5 +1,9 @@
 # Fig. 3 redesign: analysis and plan (rev-32a; analysis only)
 
+> **Superseded in part by `rev32b_fig3_candidates.md`.** The 20-drop pilot numbers below are replaced
+> by 100-drop results, and the content of panel (b) changed: Algorithm 1 for N = 8 and 12 from 2 lambda
+> to lambda/32, without grid search only or MM only. Panel (a) gains `MM only, N = 12`.
+
 No manuscript, figure or simulation code was changed. The numbers below come from
 `results/fig4_convergence.mat` (100 drops, the data of the current Fig. 3) and from reduced pilots
 run with the repository functions read-only. The pilot scripts, their outputs and the mock-up are in
