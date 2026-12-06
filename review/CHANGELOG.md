@@ -1033,3 +1033,15 @@ Deletions and typesetting-only changes are not shown in the marked PDF (review/r
 | I726 | manuscript/ma_secrecy_matlab/results/ (new files) | fig4a_convergence.png, fig4b_grid.png, fig4a_convergence_sc.png, fig4b_grid_sc.png, fig4ab_legend_sc.png, fig4a_mm_only.mat, fig4b_grid_N8.mat, fig4b_grid_N12.mat, fig4_redesign_numbers.txt; results equal the rev-32b scratch runs exactly; fig4_convergence.png (used by main.tex) unchanged | candidate figures |
 | I726 | review/rev32c_fig3_preview.tex/.pdf, review/rev32c_fig3_preview.md, review/rev32_fig3/preview_*.png, trial_build.py, trial_{D,S1,S3}_pages9-10.pdf | IEEEtran preview at print size (S1 compact, S2 scaled, S3 stacked, D figure*), draft V-B text with D9, trial builds of the manuscript (temporary copies, 13 pages each) | author request (preview, no merge) |
 | - | manuscript/main.tex | not changed; readme, verify_numbers, run_all/replot_all to be updated at the merge | author request: do not merge yet |
+
+## Round rev-32d — Fig. 3 in layout S2: guides removed, x-axis [10, 10^4], MM-only style comparison; main.tex not changed
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I727 | manuscript/ma_secrecy_matlab/fig4b_grid.m:2-8, 25, 53 | grid set 4 lambda/3 (4 x 4 grid), lambda, lambda/2, lambda/4, lambda/8, lambda/10, lambda/16, lambda/20 (\|G\| = 16 ... 6561); re-run for N = 8 and 12, 100 drops | all points within the x-axis [10, 10^4] requested by the author |
+| I727 | manuscript/ma_secrecy_matlab/functions/plot_fig4b.m | lambda/2 and lambda/10 guide lines and labels removed; x-axis [10, 10^4] with a range check; option mmStyle ('dashed' default, 'dotted', 'dotcirc'); option name | author request; style comparison |
+| I727 | manuscript/ma_secrecy_matlab/functions/plot_fig4a.m | option mmStyle ('dashed' default, 'dashcirc', 'dotted', 'dotcirc') and name; MM-only curves drawn below Algorithm 1 | style comparison |
+| I727 | manuscript/ma_secrecy_matlab/fig4_redesign_replot.m | draws the full-size panels only (layout S2 uses them at half width; compact S1 outputs dropped), MM-only style arguments (default dashed), numbers relative to the coarsest grid | layout S2 |
+| I727 | manuscript/ma_secrecy_matlab/fig4_redesign_styles.m (new) | variants A-D of both panels as results/fig4a_style_*.png, fig4b_style_*.png (temporary, removed at the merge) | author request (comparison) |
+| I727 | manuscript/ma_secrecy_matlab/results/ | fig4a_convergence.png, fig4b_grid.png redrawn (variant B), fig4b_grid_N8/N12.mat and fig4_redesign_numbers.txt updated; fig4a_convergence_sc.png, fig4b_grid_sc.png, fig4ab_legend_sc.png removed (layout S1 not chosen); fig4_convergence.png unchanged | layout S2 |
+| I727 | review/rev32d_fig3_styles_preview.tex/.pdf, review/rev32d_fig3_styles.md, review/rev32_fig3/styles_ABCD_zoom300dpi.png | print-size comparison of variants A-D in layout S2 with the updated draft text; recommendation B; legibility caution for S2 | author request |

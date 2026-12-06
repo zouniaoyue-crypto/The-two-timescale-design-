@@ -2,8 +2,10 @@ function res = fig4b_grid(prm, N)
 %FIG4B_GRID  Fig. 3(b) of main.tex, redesign candidate (rev-32c; not yet in main.tex):
 %   converged objective value of (P3) versus the number of grid points |G| of Stage 1 of
 %   Algorithm 1, for N MAs at P_tot/sigma^2 = 20 dB. The grid spacings res.steps (in lambda)
-%   are fractions of lambda/2 and coarser multiples, from the 3 x 3 grid (2 lambda) to
-%   lambda/32, i.e., |G| = 9 ... 16641 for A = 4 lambda; lambda/10 is the setting of Sec. V-A.
+%   run from the 4 x 4 grid (spacing 4 lambda/3) through lambda, lambda/2 and its fractions to
+%   lambda/20, i.e., |G| = 16 ... 6561 for A = 4 lambda, so that all points lie within the
+%   x-axis [10, 10^4] of Fig. 3(b) (rev-32d; rev-32c used 2 lambda ... lambda/32, |G| = 9 ...
+%   16641); lambda/10 is the setting of Sec. V-A.
 %   Every run uses the default stopping rule (prm.aoTol, prm.aoMaxIter), the UPA
 %   initialization with lambda/2 spacing and the steered AN, on the drops of all figures.
 %   One file per N (results/fig4b_grid_N<N>.mat), so that N = 8 and N = 12 can run in
@@ -20,7 +22,7 @@ if nargin < 2 || isempty(N), N = prm.N; end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
 res.N     = N;
 res.P_dB  = 20;
-res.steps = [2 1 1/2 1/4 1/8 1/10 1/16 1/32];
+res.steps = [4/3 1 1/2 1/4 1/8 1/10 1/16 1/20];
 D = prm.numDrops;  S = numel(res.steps);
 pr = prm;  pr.N = N;  pr.P_dB = res.P_dB;
 rc = [ceil(N/4), 4];                                             % 2 x 4 or 3 x 4 UPA
@@ -48,7 +50,7 @@ for dI = 1:D
         fprintf('fig4b_grid: N = %d, %d of %d drops (%.0f s)\n', N, dI, D, toc(t0));
     end
 end
-fprintf('fig4b_grid: N = %d: Algorithm 1 %.3f (2 lambda) -> %.3f (lambda/10), MM only %.3f\n', ...
+fprintf('fig4b_grid: N = %d: Algorithm 1 %.3f (coarsest grid) -> %.3f (lambda/10), MM only %.3f\n', ...
         N, mean(res.F(1, :)), mean(res.F(res.steps == 1/10, :)), mean(res.Fmm));
 save(fullfile(results_dir(), sprintf('fig4b_grid_N%d.mat', N)), 'res', 'prm', '-v7');
 end
