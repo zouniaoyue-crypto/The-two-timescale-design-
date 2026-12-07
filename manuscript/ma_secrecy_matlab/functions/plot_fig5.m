@@ -13,7 +13,7 @@ s = fig_style();  c = fig_palette();
 [Y, keysA] = pick_schemes(res, 'essr', keys);
 ax = plot_schemes(res.values, Y, keysA);
 label_axes(ax, xl, 'Ergodic secrecy sum rate (bps/Hz)');
-set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 40], 'YTick', 0:5:40);
+set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 35], 'YTick', 0:5:35);   % rev-33: max 32 bps/Hz
 place_legend(ax, legend_rows(cellfun(@scheme_style, keysA, 'UniformOutput', false), 1), 'nw');
 save_figure('fig5a_essr_snr');
 % (b) AN power fraction
@@ -31,7 +31,7 @@ if isfield(res, 'anpred')                               % rev-30: proposed desig
     rows = legend_rows([st, {apSt}], 1);
 end
 label_axes(ax, xl, 'AN power fraction {\itq}/{\itP}_{tot}');
-set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.7], 'YTick', 0:0.1:0.7);   % rev-30: max fraction 0.36, legend above the curves
+set(ax, 'XLim', [res.values(1) res.values(end)], 'XTick', res.values, 'YLim', [0 0.7], 'YTick', 0:0.1:0.7);   % max fraction 0.36; the five-row legend needs the range up to 0.7 (rev-33: 0.6 lets it touch the FPA marker at 20 dB)
 place_legend(ax, rows, 'nw');
 save_figure('fig5b_an_fraction');
 end

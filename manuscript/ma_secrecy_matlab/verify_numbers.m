@@ -86,12 +86,11 @@ fprintf('\n=== Part 2: numbers and comparisons quoted in Section V ===\n');
 tf = @(b) double(all(b(:)));                       % 1 if the stated comparison holds
 % ---------------- Section V-B: convergence and grid resolution (Fig. 3, rev-32) ----------------
 mo = ld('fig4a_mm_only');  g8 = ld('fig4b_grid_N8');  g12 = ld('fig4b_grid_N12');  GR = {g8, g12};
-iP = find(cv.Plist == 20);  sh1 = zeros(1, 2);  stp = sh1;  gap20 = sh1;  mmLow = true;
+iP = find(cv.Plist == 20);  sh1 = zeros(1, 2);  stp = sh1;  mmLow = true;
 for iN = 1:2
     h = squeeze(mean(cv.hist(iN, iP, :, :), 3));  hm = squeeze(mean(mo.histMM(iN, :, :), 2));
     sh1(iN) = (h(2) - h(1))/(h(end) - h(1));            % share of the 50-iteration increase after one iteration
     stp(iN) = mean(cv.itStop(iN, iP, :));               % mean stop iteration for epsilon = prm.aoTol
-    gap20(iN) = h(21) - hm(21);                         % Algorithm 1 minus MM only after 20 iterations
     mmLow = mmLow && all(hm(2:21) < h(2:21));
 end
 d = diff(cv.hist, 1, 4);  dm = diff(mo.histMM, 1, 3);
@@ -99,21 +98,19 @@ show('V-B', 'N values of Fig. 3 (8 and 12; 1 = yes)', tf(isequal(cv.Nlist(:).', 
 show('V-B', 'objective nondecreasing in every run, Algorithm 1 and MM only (1 = yes)', tf([d(:) >= -1e-9; dm(:) >= -1e-9]), 'increases monotonically');
 show('V-B', 'smallest share of the total increase after the first iteration (20 dB)', min(sh1), 'more than 90%');
 show('V-B', 'largest mean number of iterations until the stopping criterion (20 dB)', max(stp), 'fewer than 10 iterations on average');
-show('V-B', 'MM only below Algorithm 1 at iterations 1-20, N = 8 and 12 (1 = yes)', double(mmLow), 'converge slowly; remain lower than those of Algorithm 1');
-show('V-B', 'Algorithm 1 minus MM only after 20 iterations, N = 8 (bps/Hz)', gap20(1), '0.84');
-show('V-B', 'Algorithm 1 minus MM only after 20 iterations, N = 12 (bps/Hz)', gap20(2), '0.58');
+show('V-B', 'MM only below Algorithm 1 at iterations 1-20, N = 8 and 12 (1 = yes)', double(mmLow), 'converge slowly; remain below those of Algorithm 1 (rev-33: 0.84/0.58 removed from the text)');
 show('V-B', 'grid sizes |G| from 9 (3 x 3) to 10^4 (100 x 100); lambda/4 -> 289, lambda/10 -> 1681 (1 = yes)', ...
      tf(isequal(g8.G([1 end]), [9 1e4]) && g8.G(g8.steps == 1/4) == 289 && g8.G(g8.steps == 1/10) == 1681 && isequal(g8.G, g12.G)), '9 ... 10^4, 289, 1681');
 for iN = 1:2
-    r = GR{iN};  a = mean(r.F, 2).';  m = mean(r.Fmm);  it = mean(r.it, 2).';  pl = a(r.steps <= 1/4 + 1e-12);
+    r = GR{iN};  a = mean(r.F, 2).';  m = mean(r.Fmm);  it = mean(r.it, 2).';  pl = a(r.G >= 289);
     lab = sprintf('N = %d', r.N);
     show('V-B', ['3 x 3 grid minus MM only (bps/Hz), ' lab], a(1) - m, 'even the 3 x 3 grid yields a higher objective value than MM only');
-    show('V-B', ['objective increasing from 3 x 3 to lambda/4 (1 = yes), ' lab], tf(diff(a(r.steps >= 1/4 - 1e-12)) > 0), 'coarser grids attain lower objective values; saturation at lambda/4');
-    show('V-B', ['spread of the objective for spacings <= lambda/4 (bps/Hz), ' lab], max(pl) - min(pl), 'less than 0.02');
+    show('V-B', ['objective increasing from 3 x 3 to lambda/4 (1 = yes), ' lab], tf(diff(a(r.G <= 289)) > 0), 'increases and then saturates; coarse grids yield lower objective values');
+    show('V-B', ['spread of the objective for |G| >= 289 (bps/Hz), ' lab], max(pl) - min(pl), 'for |G| >= 289, varies by less than 0.02');
     show('V-B', ['AO iterations for the 3 x 3 grid, ' lab], it(1), 'about 13 (N = 8) and 22 (N = 12)');
-    show('V-B', ['AO iterations of the 3 x 3 and 5 x 5 grids above those of all spacings <= lambda/4 (1 = yes), ' lab], ...
-         tf(min(it(1:2)) > max(it(r.steps <= 1/4 + 1e-12))), 'the coarsest grids also require more AO iterations');
-    show('V-B', ['AO iterations for lambda/10, ' lab], it(r.steps == 1/10), 'fewer than 10');
+    show('V-B', ['AO iterations of the 3 x 3 and 5 x 5 grids above those of all grids with |G| >= 289 (1 = yes), ' lab], ...
+         tf(min(it(1:2)) > max(it(r.G >= 289))), 'the coarsest grids also require more AO iterations');
+    show('V-B', ['AO iterations for the default grid |G| = 1681, ' lab], it(r.G == 1681), 'fewer than 10 in both cases');
 end
 % ---------------- Section V-B: accuracy (Fig. 4) ----------------
 eP = acc.vsP(:, 4) - acc.vsP(:, 3);  eK = acc.vsK(:, 4) - acc.vsK(:, 3);
@@ -124,8 +121,6 @@ show('V-B', 'largest underestimation of the wiretap sum rate (kappa = -5 dB) (bp
 gLU = acc.vsK(:, 1) - acc.vsK(:, 2);
 show('V-B', 'LU sum-rate gap of (20) increasing in kappa (1 = yes)', tf(diff(gLU) > 0), 'grows with the Rician factor');
 show('V-B', 'limit M log2(N/(N-M)) (bps/Hz)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
-lowP = acc.vsP(:, 6) < acc.vsP(:, 5);  lowK = acc.vsK(:, 6) < acc.vsK(:, 5);
-show('V-B', 'approx. ESSR below MC ESSR in all cases except kappa = -5 dB (1 = yes)', tf([lowP; lowK(acc.Kvec ~= -5); ~lowK(acc.Kvec == -5)]), 'lower except for the weakest LoS component (kappa = -5 dB)');
 % ---------------- Section V-C: Fig. 5 ----------------
 best = true;
 for v = f5.values(:).'
@@ -163,10 +158,8 @@ e6 = @(k, x) f6.essr(abs(f6.fr - x) < 1e-9, c6(k));
 show('V-C', 'Fig. 6: SNR (dB)', f6.P_dB, '20 dB');
 show('V-C', 'Fig. 6: optimized points equal to Fig. 5 at 20 dB, max |difference| (bps/Hz)', max(abs(f6.opt(2, :) - cellfun(@(k) E(f5, 20, k), f6.schemes))), 'same designs as Fig. 5');
 show('V-C', 'Fig. 6: max |optimized ESSR - curve maximum| over the schemes (bps/Hz)', max(abs(f6.opt(2, :) - max(f6.essr, [], 1))), 'lie close to the maxima of the curves');
-show('V-C', 'Fig. 6: proposed, optimized ESSR (bps/Hz)', f6.opt(2, c6('MA_ean')), '22.10');
-show('V-C', 'Fig. 6: proposed, ESSR without AN (bps/Hz)', e6('MA_ean', 0), '13.37');
-show('V-C', 'Fig. 6: FPA, optimized ESSR (bps/Hz)', f6.opt(2, c6('FPA_ean')), '17.42');
-show('V-C', 'Fig. 6: FPA, ESSR without AN (bps/Hz)', e6('FPA_ean', 0), '9.97');
+drop = arrayfun(@(k) f6.opt(2, k) - f6.essr(abs(f6.fr) < 1e-9, k), 1:numel(f6.schemes));
+show('V-C', 'Fig. 6: smallest ESSR loss without AN over the schemes (bps/Hz)', min(drop), 'the ESSRs of all schemes drop sharply (rev-33)');
 show('V-C', 'Fig. 6: proposed minus FPA without AN (bps/Hz)', e6('MA_ean', 0) - e6('FPA_ean', 0), '3.40');
 show('V-C', 'Fig. 6: rate-oriented MA minus FPA without AN (bps/Hz)', e6('MA_rate_ean', 0) - e6('FPA_ean', 0), 'performs similarly to the FPA');
 decr = true;
@@ -174,8 +167,7 @@ for k = 1:numel(f6.schemes)
     y = f6.essr(f6.fr > f6.opt(1, k), k);  decr = decr && all(diff(y) < 0);
 end
 show('V-C', 'Fig. 6: ESSR decreasing beyond the optimized fraction, all schemes (1 = yes)', double(decr), 'the ESSR decreases');
-show('V-C', 'Fig. 6: smallest optimized AN fraction (proposed)', f6.opt(1, c6('MA_ean')), '0.17');
-show('V-C', 'Fig. 6: largest optimized AN fraction (FPA)', f6.opt(1, c6('FPA_ean')), '0.35');
+show('V-C', 'Fig. 6: range of the optimized AN fractions over the schemes', max(f6.opt(1, :)) - min(f6.opt(1, :)), 'differs among the schemes (rev-33)');
 show('V-C', 'Fig. 6: proposed and FPA are the extremes of the optimized fractions (1 = yes)', tf(f6.opt(1, c6('MA_ean')) == min(f6.opt(1, :)) && f6.opt(1, c6('FPA_ean')) == max(f6.opt(1, :))), 'ranges from 0.17 to 0.35');
 % ---------------- Section V-D: Fig. 7 (side length of the region; Fig. 6(a) before rev-29) ----------------
 r = f7a;
@@ -205,9 +197,12 @@ rr = arrayfun(@(v) E(r, v, 'MA_rate_ean') > E(r, v, 'MA_full'), r.values);
 show('V-D', 'rate-oriented MA above MA with isotropic AN exactly for N >= 12 (1 = yes)', tf(rr == (r.values >= 12)), 'for N >= 12');
 gF = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'FPA_ean'), r.values);
 show('V-D', 'gain over the FPA decreasing in N (1 = yes)', tf(diff(gF) < 0), 'decreases with N');
-show('V-D', 'proposed (N = 6) minus FPA (N = 12) (bps/Hz)', E(r, 6, 'MA_ean') - E(r, 12, 'FPA_ean'), 'outperforms (> 0)');
-show('V-VI', 'proposed (N = 4) minus FPA (N = 8) (bps/Hz)', E(r, 4, 'MA_ean') - E(r, 8, 'FPA_ean'), 'conclusion: can outperform the FPA with twice as many antennas (> 0)');
-show('V-VI', 'proposed (N = 8) minus FPA (N = 16) (bps/Hz)', E(r, 8, 'MA_ean') - E(r, 16, 'FPA_ean'), 'not claimed (< 0): hence "can" and the N = 6 example');
+show('V-D', 'proposed (N = 6) minus FPA (N = 12) (bps/Hz)', E(r, 6, 'MA_ean') - E(r, 12, 'FPA_ean'), 'comparable (rev-33, D2)');
+d612 = squeeze(r.essrDrops(r.values == 6, col(r, 'MA_ean'), :) - r.essrDrops(r.values == 12, col(r, 'FPA_ean'), :));
+show('V-D', 'paired difference N = 6 MA vs N = 12 FPA: standard error over the drops (bps/Hz)', std(d612)/sqrt(numel(d612)), 'comparable: |mean| below two standard errors');
+show('V-D', 'share of drops with the N = 6 MA above the N = 12 FPA', mean(d612 > 0), 'comparable (not uniformly higher)');
+show('V-VI', 'proposed (N = 4) minus FPA (N = 8) (bps/Hz)', E(r, 4, 'MA_ean') - E(r, 8, 'FPA_ean'), 'conclusion: comparable to the FPA with twice as many antennas');
+show('V-VI', 'proposed (N = 8) minus FPA (N = 16) (bps/Hz)', E(r, 8, 'MA_ean') - E(r, 16, 'FPA_ean'), 'conclusion: comparable to the FPA with twice as many antennas');
 % ---------------- Section V-D: Fig. 9 (Rician factor of Eve; Fig. 10 in rev-29) ----------------
 r = f8b;  ep = arrayfun(@(v) E(r, v, 'MA_ean'), r.values);
 show('V-D', 'proposed ESSR increasing in kappa_e (1 = yes)', tf(diff(ep) > 0), 'increases');

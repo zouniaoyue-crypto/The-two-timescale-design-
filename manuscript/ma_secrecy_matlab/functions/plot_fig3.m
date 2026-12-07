@@ -1,4 +1,4 @@
-function plot_fig3(res)
+function plot_fig3(res, variant)
 %PLOT_FIG3  Fig. 4: accuracy of the closed-form ergodic rates at the designs of the proposed
 %   scheme, (a) versus the transmit SNR and (b) versus the Rician factor. Each panel shows
 %   the ergodic sum rate of the LUs (blue, main.tex eq:Rm) and the ergodic wiretap sum rate of Eve
@@ -7,6 +7,12 @@ function plot_fig3(res)
 %   rev-29: legend names 'LUs: simulation', 'LUs: approximation (20)', 'Eve: simulation', and
 %   'Eve: approximation (30)' (the panels keep the sweep grouping, option A2 of review/rev29_plan.txt).
 %   res.vsP / res.vsK columns: [LU MC, LU closed form, Eve MC, Eve closed form, ...].
+%   variant: '' (default; the files of main.tex) or 'gapnote' (rev-33 candidate for the author, not
+%   used by main.tex): panel (b) additionally marks the gap of the LUs at the largest Rician factor
+%   with a double arrow and its high-SNR limit M log2(N/(N-M)) of Section III-B; axes unchanged;
+%   saved as fig3a/fig3b_..._gapnote. The limit is passed as res.luLimit (bps/Hz).
+if nargin < 2 || isempty(variant), variant = ''; end
+note = strcmpi(variant, 'gapnote');
 s = fig_style();  c = fig_palette();
 xl = {'Transmit SNR {\itP}_{tot}/{\it\sigma}^2 (dB)', 'Rician factor {\it\kappa} (dB)'};
 data = {res.vsP, res.vsK};  xv = {res.Pvec, res.Kvec};
@@ -28,6 +34,15 @@ for sweep = 1:2
     else                                           % between the curves of the LUs and Eve
         place_legend(ax, {{lu}, {luA}, {ev}, {evA}}, 'sw', 0.05, 0.42);
     end
-    save_figure(files{sweep});
+    if note && sweep == 2                         % rev-33 candidate: gap of the LUs and its limit
+        x0 = X(end) - 0.04*(X(end) - X(1));  y1 = Y(end, 2) + 0.12;  y2 = Y(end, 1) - 0.12;
+        plot(ax, [x0 x0], [y1 y2], '-', 'Color', c.blue, 'LineWidth', 0.6);
+        plot(ax, x0, y2, 'Marker', '^', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
+        plot(ax, x0, y1, 'Marker', 'v', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
+        text(ax, x0 + 0.2, Y(end, 2) - 1.4, {'LUs: gap \rightarrow {\itM} log_2({\itN}/({\itN}−{\itM}))', ...
+             sprintf('= %.2f bps/Hz', res.luLimit)}, 'HorizontalAlignment', 'right', ...
+             'VerticalAlignment', 'top', 'FontName', s.font, 'FontSize', s.fsLegend, 'Color', c.blue);
+    end
+    if note, save_figure([files{sweep} '_gapnote']); else, save_figure(files{sweep}); end
 end
 end
