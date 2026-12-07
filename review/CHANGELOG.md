@@ -1065,3 +1065,11 @@ Deletions and typesetting-only changes are not shown in the marked PDF (review/r
 | I728 | manuscript/ma_secrecy_matlab/readme.tex | Fig. 3 entries updated (new scripts fig4a_mm_only.m, fig4b_grid.m, fig4_redesign_replot.m; plot_fig4a.m and plot_fig4b.m; removed files; colors; figure map; figure description; run times); the figure-map table is now a longtable (it no longer fits on one page); readme.pdf rebuilt | documentation |
 | - | manuscript/main_candidates.tex | not changed: this rev-8c record still names the removed fig4_convergence.png; its committed PDF is unaffected | note |
 | - | manuscript/main_preview.pdf, review/rev32_marked.pdf | clean and red-marked builds (\revisionmarktrue): 13 pages, 0 errors, 0 undefined references, 0 overfull boxes, 0 underfull hboxes; 2 underfull vboxes from column balancing on pages 9 and 10 (pre-existing); Fig. 3 at the top of page 9 with its discussion on the same page; verify_numbers: all checks pass | deliverables, hard rules 3 and 5 |
+
+## Round rev-33a — global revision plan for the annotated rev-32 PDF (88 annotations); no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I729-I733 | review/rev33_plan.txt | Chinese plan by section: annotation verdicts (adopt/modify/reject with reasons), proactive audit of Secs. III-V to the standards distilled from the annotations, defensive-writing records D-1 to D-12, writing-quality records W-1 to W-11, cross-section checklist, decisions D1-D11; figure plans (Fig. 2 protocol, Fig. 4 stacked axes, Fig. 5 axis ranges) in the palette of rev-30 | author asked for a plan before implementation |
+| I729-I733 | review/rev33_annotations.txt | text of the 88 annotations (highlighted text, comment, page) extracted from the author's annotated PDF | traceability of the verdicts |
+

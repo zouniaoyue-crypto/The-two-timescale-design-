@@ -1,0 +1,276 @@
+#1 p1 Highlight color=(1.0, 0.82, 0.0) y=330 x=312
+   TEXT: with perfect CSI [14] or without the CSI of Eve [15].
+   NOTE: Only "[14], [15]." is enough? Because "with xxx and without xxx" repeats the content of the previous sentence.
+#2 p1 Highlight color=(1.0, 0.82, 0.0) y=199 x=49
+   TEXT: investigates two-timescale secure trans- Abstr
+mission
+   NOTE: Would "investigates a two-timescale secure transmission design" better?
+#3 p1 StrikeOut color=(1.0, 0.28, 0.11) y=222 x=49
+   TEXT: with a passive eavesdropper (Eve)
+   NOTE: The previous security transmission has already described the scenario. Is it possible to delete the repetition?
+#4 p1 Highlight color=(0.98, 0.92, 0.34) y=222 x=49
+   TEXT: zero-forcing (ZF) beamforming and null-space artificial noise (AN) steered toward the line-of-sight (LoS) component of Eve are updated based on the instantaneous channel state information (CSI) of the legitimate users (LUs)
+   NOTE: The logical flow should be structured as follows: a one-sentence introduction to MA, followed by an overview of existing challenges, specifically the difficulty in acquiring Eve's CSI and the high complexity associated with frequent antenna movement. Next, present the proposed solution, detailing the dual time-scale framework developed for the target system, with a clear distinction between the utilization of instantaneous CSI and statistical CSI. Then, address the complexity of the formulated problem, noting that this section may be omitted if deemed unnecessary. Finally, introduce the proposed xxx. Accordingly, please revise the abstract by integrating insights from the existing abstract and the full content of the article.
+#5 p1 Highlight color=(0.98, 0.92, 0.34) y=202 x=58
+   TEXT: Abstract
+#6 p1 Highlight color=(0.98, 0.92, 0.34) y=331 x=49
+   TEXT: projecting the channel of Eve onto the ZF beamformers and the AN null space.
+   NOTE: Here, the method of xxx should be introduced.
+#7 p1 StrikeOut color=(1.0, 0.28, 0.11) y=341 x=49
+   TEXT: This approximation captures the channel correlations between Eve and the LUs and shows that, besides decorrelating the LUs, the MAs can reduce the confidential signal power and increase the AN power received by Eve
+   NOTE: Redundancy
+#8 p1 Highlight color=(0.98, 0.92, 0.34) y=381 x=147
+   TEXT: on al
+   NOTE: (AO)
+#9 p1 StrikeOut color=(1.0, 0.28, 0.11) y=451 x=49
+   TEXT: unless the LoS component of Eve is wea
+   NOTE: weak,even damaged the appeal of this article. / It is necessary to combine the results from the simulation part with a clause or a sentence.
+#10 p1 Highlight color=(0.98, 0.92, 0.34) y=576 x=95
+   TEXT: degrees of freedom
+   NOTE: (DoF), similarly hereinafter
+#11 p1 Highlight color=(0.98, 0.92, 0.34) y=672 x=91
+   TEXT: and
+   NOTE: Is "or" better?
+#12 p1 Highlight color=(0.98, 0.92, 0.34) y=660 x=93
+   TEXT: y wh
+   NOTE: Would ", especially when" be better?
+#13 p1 Highlight color=(0.98, 0.92, 0.34) y=719 x=158
+   TEXT: degree of freedom
+   NOTE: The same question as above
+#14 p1 Highlight color=(0.98, 0.92, 0.34) y=201 x=312
+   TEXT: multiple-input multiple output
+   NOTE: multiple- (Is"-" necesarry?) input multipleoutput (MIMO)
+#15 p1 Highlight color=(0.98, 0.92, 0.34) y=225 x=433
+   TEXT: and
+   NOTE: Would "shown to and achieve" appropriate?
+#16 p1 Highlight color=(0.98, 0.92, 0.34) y=237 x=382
+   TEXT: . S
+   NOTE: Moreover, due to the fact that the antenna positions can be xxxx.
+#17 p1 Highlight color=(0.98, 0.92, 0.34) y=368 x=478
+   TEXT: in [16], and in [17]
+   NOTE: Not a good presentation.Can it be better?
+#18 p1 Highlight color=(0.98, 0.92, 0.34) y=345 x=442
+   TEXT: With
+   NOTE: "With" +"the statistical CSI of a / multi-antenna Eve". Is this kind of expression accepted in IEEE?
+#19 p1 Highlight color=(0.98, 0.92, 0.34) y=380 x=312
+   TEXT: the direction of Eve is estimated by sensing for the robust design of the beamformer and the antenna positions.
+   NOTE: [16] No perception and robust beamforming were carried out. Please state them separately.
+#20 p1 Highlight color=(0.98, 0.92, 0.34) y=488 x=312
+   TEXT: whereas most MA-enabled PLS designs assume that this delay is negligible or tolerable
+   NOTE: Redundancy. Here, a subordinate clause can be added to emphasize that the delay cannot be ignored. Moreover, this can also conveniently incorporate the reference [21].
+#21 p1 Highlight color=(0.98, 0.92, 0.34) y=608 x=312
+   TEXT: where the approximations of the ergodic rate for ZF beamforming and detection depend on the antenna positions only through the channel correlations among the users.
+   NOTE: This subordinate clause has two issues: One is whether adding it to this sentence will cause ambiguity in the reference (whether "where" refers to [18] or [19]? ) ； Is the statement "The approximations of the ergodic rate for ZF beamforming and detection depend solely on the antenna positions, through the channel correlations among the users" accurate? And also, let's analyze whether it is necessary to include such detailed information here. Would it be better to have a more broad perspective?
+#22 p1 Highlight color=(0.98, 0.92, 0.34) y=655 x=312
+   TEXT: whose channel correlations with the users also affect the secrecy performance
+   NOTE: And the corresponding adjustment for the previous sentence
+#23 p1 Highlight color=(0.98, 0.92, 0.34) y=703 x=312
+   TEXT: where the message of each user is wiretapped by the other users rather than by an external eavesdropper, and no AN is employed
+   NOTE: The description here is correct. However, a natural thought is that this clause criticizes [24], but it fails to explain why these deficiencies are important. Therefore, it is necessary for you to analyze the content presented here.
+#24 p2 Highlight color=(0.98, 0.92, 0.34) y=82 x=125
+   TEXT: and thus
+   NOTE: Is there a clear causal relationship here?
+#25 p2 Highlight color=(0.98, 0.92, 0.34) y=219 x=69
+   TEXT: by projecting the channel of Eve onto the ZF beamformers and the AN null space
+   NOTE: Repetition.
+#26 p2 StrikeOut color=(1.0, 0.28, 0.11) y=143 x=95
+   TEXT: steered toward the LoS component of Eve
+#27 p2 Highlight color=(0.98, 0.92, 0.34) y=157 x=195
+   TEXT: s.
+   NOTE: Would it be better to add  " and the long term Los component of Eve" here?
+#28 p2 StrikeOut color=(1.0, 0.28, 0.11) y=303 x=165
+   TEXT: namely
+#29 p2 Highlight color=(0.98, 0.92, 0.34) y=267 x=69
+   TEXT: Through the LoS correlations between Eve and the LUs, this approximation reveals two secrecy mechanisms of the MAs besides decorrelating the LUs, namely reducing the confidential signal power and increasing the AN power received by Eve.
+   NOTE: It requires a better expression.
+#30 p2 Highlight color=(0.98, 0.92, 0.34) y=231 x=69
+   TEXT: Together with the approximate ergodic rates of the LUs, it converts the stochastic ESSR maximization problem into a determinis tic problem based on the statistical CSI
+   NOTE: Here, it should be discussed how the approximation was traversed and what methods were employed.
+#31 p2 Highlight color=(0.98, 0.92, 0.34) y=398 x=150
+   TEXT: reduce to
+   NOTE: reduce to what? What about the subject?
+#32 p2 StrikeOut color=(1.0, 0.28, 0.11) y=446 x=69
+   TEXT: Since the objective function is in closed form, the complexity of the algorithm does not depend on the number of channel realizations.
+#33 p2 StrikeOut color=(1.0, 0.28, 0.11) y=506 x=69
+   TEXT: each of which differs from the proposed design in one component
+#34 p2 StrikeOut color=(1.0, 0.28, 0.11) y=530 x=97
+   TEXT: unless the LoS component of Eve is weak
+   NOTE: Defensive writing
+#35 p2 Highlight color=(0.98, 0.92, 0.34) y=398 x=69
+   TEXT: The MM iterations reduce to Euclidean projections onto convex polygons, and both stages of the position up date avoid matrix inversions by exploiting the rank-one dependence of the LoS Gram matrix on each antenna position
+   NOTE: Not good. It should be reanalysed.
+#36 p2 Highlight color=(0.98, 0.92, 0.34) y=496 x=312
+   TEXT: We assume that the size of C is much smaller than the propagation distance. Under this far-field condition, the angles of departure (AoDs) and the amplitudes of the LoS paths are approximately identical for all positions in C, whereas their phases vary with the antenna positions [8]
+   NOTE: A more concise version:"Under the far-field assumption, the AoD and amplitude of each LoS path remain approximately constant over \(\mathcal{C}\), whereas its phase varies with the antenna position [8]."
+#37 p2 StrikeOut color=(1.0, 0.28, 0.11) y=628 x=460
+   TEXT: [19]
+#38 p2 Highlight color=(0.98, 0.92, 0.34) y=592 x=312
+   TEXT: Since the propagation distance of this LoS path for the n-th MA differs by tT
+nam from that for the origin of C [8], the normalized LoS channel vector from the BS to the m-th LU is given b
+   NOTE: The expression “the propagation distance of this LoS path for the n-th MA” is somewhat awkward. Consider using “the propagation distance from the n-th MA to the m-th LU” for clarity, with a corresponding revision to “that for the origin of C.” Moreover, please clarify the sign of the propagation distance difference to ensure consistency with the subsequent phase expression.
+#39 p2 Highlight color=(0.98, 0.92, 0.34) y=682 x=312
+   TEXT: Following [18], [19], we model the channel from the BS to the m-th LU as a Rician fading channel given by
+   NOTE: Consider rephrasing this sentence to avoid the repeated use of “channel” and improve conciseness. For instance, "Following [18], [19], we model the channel from the BS to the \(m\)th LU as Rician fading, given by" or "Following [18], [19], the Rician fading channel from the BS to the \(m\)th LU is modeled as"
+#40 p3 Highlight color=(0.98, 0.92, 0.34) y=58 x=126
+   TEXT: path loss
+   NOTE: large-scale fading coefficient
+#41 p3 StrikeOut color=(1.0, 0.28, 0.11) y=298 x=178
+   TEXT: As in
+#42 p3 Highlight color=(0.98, 0.92, 0.34) y=298 x=207
+   TEXT: [13]
+   NOTE: Put it at the end of the sentence.
+#43 p3 StrikeOut color=(1.0, 0.28, 0.11) y=298 x=223
+   TEXT: , [19],
+   NOTE: repeated
+#44 p3 Highlight color=(0.98, 0.92, 0.34) y=130 x=49
+   TEXT: where βe, κe, and ˜g ∼CN(0, IN) are defined in the same way as in (2), and ¯g(t) is given by (1) with am replaced by ae ≜ [cos θe sin ϕe, sin θe]T for the elevation and azimuth AoDs θe and ϕe of Eve.
+˜˜
+   NOTE: The recommended revised version: where \(\beta_e\), \(\kappa_e\), and \(\tilde{\mathbf g}\) are defined analogously to their counterparts in (2), with \(\tilde{\mathbf g}\sim\mathcal{CN}(\mathbf 0,\mathbf I_N)\), and \(\bar{\mathbf g}(\mathbf t)\) is given by (1) with \(\mathbf a_m\) replaced by \(\mathbf a_e\triangleq[\cos\theta_e\sin\phi_e,\sin\theta_e]^T\). Here, \(\theta_e\) and \(\phi_e\) denote the elevation and azimuth AoDs of the LoS path from the BS to Eve, respectively.
+#45 p3 Highlight color=(0.98, 0.92, 0.34) y=226 x=49
+   TEXT: and let ¯H(t) ≜[ ¯ ¯h1(t), . . . , ¯ ¯hM(t)] and ˜H ≜[ ˜ ˜h1, . . . , ˜ ˜hM] collect the normalized LoS channel vectors and the NLoS components of the LUs, respectively.
+   NOTE: The recommended revised version:"with \(\bar{\mathbf H}(\mathbf t)\triangleq[\bar{\mathbf h}_1(\mathbf t),\ldots,\bar{\mathbf h}_M(\mathbf t)]\) and \(\tilde{\mathbf H}\triangleq[\tilde{\mathbf h}_1,\ldots,\tilde{\mathbf h}_M]\) collecting the normalized LoS channel vectors and the NLoS components, respectively."
+#46 p3 Highlight color=(0.98, 0.92, 0.34) y=274 x=77
+   TEXT: path losses
+   NOTE: large-scale fading coefficient
+#47 p3 Highlight color=(0.98, 0.92, 0.34) y=274 x=49
+   TEXT: constitute the statistical CSI
+   NOTE: characterize the statistical CSI
+#48 p3 Highlight color=(0.98, 0.92, 0.34) y=693 x=49
+   TEXT: 1In each CI, the instantaneous CSI of the LUs can be estimated from uplink pilots by exploiting the channel reciprocity of time-division duplexing. For ease of exposition, this estimation is assumed to be perfect.
+   NOTE: The recommended revised version:"In each CI, the instantaneous CSI of the LUs can be estimated from uplink pilots by exploiting channel reciprocity in time-division duplexing systems. For ease of exposition, perfect channel estimation is assumed."
+#49 p3 Highlight color=(0.98, 0.92, 0.34) y=723 x=49
+   TEXT: can be obtained from prior knowledge of its location, by sensing its direction [17], or from its historical signals if it is an untrusted node.
+   NOTE: The recommended revised version:"can be inferred from prior knowledge of its location, sensing its direction [17], or its past transmissions if Eve is an untrusted node."
+#50 p3 Highlight color=(0.98, 0.92, 0.34) y=59 x=447
+   TEXT: t updated once
+   NOTE: Is there a lack of power allocation?
+#51 p3 Highlight color=(0.98, 0.92, 0.34) y=476 x=298
+   TEXT: ,
+   NOTE: .
+#52 p3 Highlight color=(0.98, 0.92, 0.34) y=482 x=49
+   TEXT: with s1, . . . , sM and z being mutually independent.
+   NOTE: The symbols \(s_1,\ldots,s_M\) and the AN vector \(\mathbf z\) are mutually independent.
+#53 p3 Highlight color=(0.98, 0.92, 0.34) y=494 x=142
+   TEXT: by
+   NOTE: at
+#54 p3 Highlight color=(0.98, 0.92, 0.34) y=621 x=171
+   TEXT: by
+   NOTE: at
+#55 p3 Highlight color=(0.98, 0.92, 0.34) y=673 x=49
+   TEXT: worst case
+   NOTE: worst-case
+#56 p3 Highlight color=(0.98, 0.92, 0.34) y=672 x=292
+   TEXT: of
+   NOTE: intended for the other LUs
+#57 p3 StrikeOut color=(1.0, 0.28, 0.11) y=204 x=312
+   TEXT: the other LUs
+#58 p3 Highlight color=(0.98, 0.92, 0.34) y=346 x=365
+   TEXT: of
+   NOTE: at
+#59 p3 Highlight color=(0.98, 0.92, 0.34) y=262 x=312
+   TEXT: Since the instantaneous CSI of Eve is unknown, the conf dential message of each LU is encoded over many CIs, which experience independent realizations of the NLoS components.
+   NOTE: We assume that the confidential message for each LU is encoded across many CIs with independent realizations of the NLoS components.
+#60 p3 Highlight color=(0.98, 0.92, 0.34) y=298 x=312
+   TEXT: Let Rm ≜E{log2(1 + γm)},
+Re,m ≜E{log2(1 + γe,m)} (9) denote
+   NOTE: Please rephrase it. Do not include the formula in the sentence.
+#61 p3 Highlight color=(0.98, 0.92, 0.34) y=358 x=312
+   TEXT: Then, the ergodic secrecy rate Rsec
+m ≜
+�
+Rm −Re,m
+�+
+(10) is achievable for the m-th LU [25], [26], and the ESSR is is achievable for the
+given by �M
+m=1 Rsec
+m .
+   NOTE: Please rephrase it. Do not include the formula in the sentence.
+#62 p3 Highlight color=(0.98, 0.92, 0.34) y=691 x=341
+   TEXT: Ptot is
+   NOTE: in (11b)
+#63 p3 Highlight color=(0.98, 0.92, 0.34) y=703 x=312
+   TEXT: Dmin is
+   NOTE: in (11c)
+#64 p3 Highlight color=(0.98, 0.92, 0.34) y=703 x=312
+   TEXT: between MAs to mitigate their mutual coupling
+   NOTE: between any two adjacentMAs for avoiding the coupling effect
+#65 p3 Highlight color=(0.98, 0.92, 0.34) y=485 x=312
+   TEXT: protocol in
+   NOTE: illustrated in
+#66 p3 Highlight color=(0.98, 0.92, 0.34) y=485 x=312
+   TEXT: each consisting of many CIs with constant statistical CSI
+   NOTE: each comprising multiple CIs over which the statistical CSI remains unchanged
+#67 p3 Highlight color=(0.98, 0.92, 0.34) y=532 x=312
+   TEXT: In each CI of the frame, the BS estimates H(t), based on which the beamforming vectors and the AN covariance matrix are updated.
+   NOTE: In contrast, the beamforming vectors and the AN covariance matrix are updated in each CI based on the instantaneous CSI of the LUs and the statistic CSI of  Eve.
+#68 p3 Highlight color=(0.98, 0.92, 0.34) y=521 x=421
+   TEXT: I,
+   NOTE: CSI  of both the LUs and Eve,
+#69 p4 Highlight color=(0.98, 0.92, 0.34) y=493 x=49
+   TEXT: Here and hereafter, the dependence on t is omitted when it is clear from the context, as for ¯w m, P⊥, and ue.
+   NOTE: It won't take up much space. It is recommended to include the entire text.
+#70 p4 Highlight color=(0.98, 0.92, 0.34) y=82 x=184
+   TEXT: with respect to
+   NOTE: with respect to (w.r.t). Here / and hereafter
+#71 p4 Highlight color=(0.98, 0.92, 0.34) y=94 x=49
+   TEXT: In addition, the beamforming vectors and the AN covariance matrix need to be optimized for every realization of H(t).
+   NOTE: This issue, as "Furthermore", seems to have no relation to "Problem (P1) is a nonconvex stochastic optimization problem". Lack of logical thinking ability
+#72 p4 Highlight color=(0.98, 0.92, 0.34) y=539 x=49
+   TEXT: it can be verified that ¯gHΣ¯g ≤q∥P⊥¯g∥2 with equality for the steered AN, which therefore maximizes the AN power that Eve receives via its LoS component for a given AN power.
+#73 p4 Highlight color=(0.98, 0.92, 0.34) y=296 x=49
+   TEXT: and ¯w ¯wm ≜
+H(t)
+�
+HH(t)H(t)
+�−1
+−1 em ��H(t)
+�
+HH(t)H(t)
+�−1 em �� (12) is the normalized ZF beamforming vector
+   NOTE: Please rephrase it. Do not include the formula in the sentence.
+#74 p4 Highlight color=(0.98, 0.92, 0.34) y=450 x=49
+   TEXT: , and ue(t) ≜
+P⊥¯g(t)
+∥P⊥¯g(t)∥
+(14) is the normalized projection of ¯g(t) onto the null space
+   NOTE: Please rephrase it. Do not include the formula in the sentence.
+#75 p4 Highlight color=(1.0, 0.82, 0.0) y=221 x=49
+   TEXT: Instead of optimizing the beamforming vectors and the AN covariance matrix for every realization of (t), we adopt ZF H( beamforming with null-space AN, which causes neither inter- user interference nor AN interference to the LUs.
+   NOTE: Refer to the writing and rationale given here for zero-forcing beamforming (for reference only; how to adapt it to my manuscript still needs to be analyzed specifically based on the context): “To simplify the above highly non-convex problem, we adopt the zero-forcing (ZF)-based transmit beamforming at the BS. This choice is motivated by two primary reasons. First, the ZF-based beamforming offers a low implementation complexity, particularly for the large N [44], and can also achieve favorable fairness when combined with adaptive power allocations. Second, based on the ZF-based beamforming, the objective can be simplified into a form that depends only on tmov and Atmov , thereby facilitating analytical insights.1”
+#76 p6 Highlight color=(0.98, 0.92, 0.34) y=675 x=108
+   TEXT: next
+   NOTE: in what follows.
+#77 p8 StrikeOut color=(1.0, 0.28, 0.11) y=484 x=467
+   TEXT: Q
+#78 p8 StrikeOut color=(1.0, 0.28, 0.11) y=69 x=457
+   TEXT: Q,
+#79 p8 Highlight color=(0.98, 0.92, 0.34) y=473 x=312
+   TEXT: The power allocation, which requires O(QIbM) operations per AO iteration with Ib bisection iterations, is negligible in comparison
+   NOTE: It is advisable not to ignore this. Please include it in the algorithm complexity.
+#80 p8 Highlight color=(0.98, 0.92, 0.34) y=228 x=49
+   TEXT: Since ∥tn −ti∥2 is convex with respect to tn, its first-order n in
+Taylor expansion at t(k)
+n
+is a global lower bound on it [19]. Replacing ∥tn −ti∥2 by this lower bound yields the linear constraints
+   NOTE: There is no explanation here as to why the first-order Taylor expansion is used. It should refer to the original expression to provide the reason.
+#81 p9 StrikeOut color=(1.0, 0.28, 0.11) y=129 x=312
+   TEXT: 0.84 and 0.58 bps/Hz
+#82 p9 StrikeOut color=(1.0, 0.28, 0.11) y=129 x=313
+   TEXT: after 20 iterations
+#83 p9 StrikeOut color=(1.0, 0.28, 0.11) y=189 x=342
+   TEXT: does not depend on |G| and
+#84 p9 Highlight color=(0.98, 0.92, 0.34) y=225 x=312
+   TEXT: once the grid spacing decreases to λ/4, i.e., |G| = 289
+   NOTE: Replaced with "as the number of grid points increases"
+#85 p9 StrikeOut color=(1.0, 0.28, 0.11) y=237 x=312
+   TEXT: this spacing samples each period of the phases in (31) and (32) at least twice
+   NOTE: xxx
+#86 p9 StrikeOut color=(1.0, 0.28, 0.11) y=333 x=312
+   TEXT: Hence, a spacing of at most λ/4 suffices to attain the saturated objective value, and the spacing λ/10 adopted in this section, i.e., |G| = 1681, is a conservative choice.
+#87 p9 Highlight color=(0.98, 0.92, 0.34) y=249 x=312
+   TEXT: For finer grids, the objective value varies by less than 0.02 bps/Hz for both N = 8 and N = 12, whereas the complexity of Stage 1 grows linearly with |G|. Although coarser grids reduce this complexity, they attain lower objective values, and the coarsest grids also require more AO iterations. For instance, the 3×3 grid requires about 13 and 22 iterations for N = 8 and N = 12, respectively, compared with fewer than 10 for the spacing λ/10
+   NOTE: "Coarse grids reduce the computational cost of Stage 1 but yield lower objective values. The coarsest grids also require more AO iterations to converge. For example, with a \(3\times3\) grid, the number of iterations is approximately 13 and 22 for \(N=8\) and \(N=12\), respectively, whereas fewer than 10 iterations are required in both cases with a grid spacing of \(\lambda/10\). For finer grids, the objective value varies by less than 0.02 bps/Hz for both \(N=8\) and \(N=12\), while the computational complexity of Stage 1 increases linearly with \(|\mathcal G|\)." as a reference for you. In addition, "\(\lambda/10\)" should be replaced with grid number  to make it more intuitive.
+#88 p10 Highlight color=(0.98, 0.92, 0.34) y=257 x=324
+   TEXT: (b) Ergodic sum rates of the LUs and Eve versus the Rician factor
+   NOTE: This graph shows a significant disparity (if it fails to provide any useful insights, then) - should it be deleted? Please analyze the feasibility.
+total 88
