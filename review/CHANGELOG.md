@@ -1147,3 +1147,18 @@ The plan is review/rev35a_figure_style_plan.md (decisions E1-E4). Previews are i
 | I736-I738 | review/rev35a_figure_style_plan.md; review/rev35a_previews/ | plan and previews: Fig. 3 single-column options A/B with trial pages (13 pages each); scheme candidates C1-C4 on Fig. 6 in color and grayscale with color metrics; star options S1-S4; Fig. 5(b) line removal with its text consequence | items 1-4: decisions E1-E4 before implementation |
 | - | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | quick start (KEEP_OPEN, save_figure re-export, MATLAB window behavior); rows of replot_all, new_figure/style_axes, save_figure; axes color | documentation |
 | - | manuscript/main_preview.pdf | rebuilt with the replotted figures: 13 pages, 0 errors, 0 undefined references, 0 overfull boxes | deliverable |
+
+## Round rev-35b — Fig. 3 corrected in its original one-column layout (panels side by side); main.tex unchanged until the author chooses V1 or V2
+
+The author clarified that Fig. 3 keeps two panels side by side in one column and that its defect is to be corrected first: the 3.5-in panels were reduced to 49%, which printed the text and legends at about 4.4 pt. The stacked options of rev-35a are withdrawn. The other figures of the paper are unchanged (byte-identical PNGs).
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I736 | manuscript/ma_secrecy_matlab/functions/plot_fig4_column.m (new) | Fig. 3 for one column: (a) and (b) drawn at their final size of 0.48 columnwidth (1.68 x 1.75 in) with 8-pt text, the size of the captions; one legend strip (3.5 in) above both panels; variants 'grid' (2 x 2 legend; files fig4a_convergence_col, fig4b_grid_col, fig4_legend_col) and 'direct' (N labeled on the curves, one-row line-style legend; files *_col_dir); markers of Algorithm 1 every second iteration in (a); axis labels shortened to fit 1.3-in axes at 8 pt ('Objective value (bps/Hz)'; (b) 'Number of grid points'); data and curves as before | correct the 4.4-pt text of the side-by-side layout |
+| I736 | functions/fig_style.m:46-59 | preset MA_FIG_PRESET = 'column' (drawn at twice the final size for Octave's qt toolkit: fonts 2 x 8 pt, lines 2 x 1 pt, markers 2 x 3.6 pt, margins 2 x [0.36 0.32 0.08 0.06] in) | the panels are drawn at their final size |
+| I736 | functions/place_legend.m:29-33, manual_legend.m:29-30 | legend paddings scale with s.scale (0.06 in x s.scale); identical output for all other figures (s.scale = 1, PNGs byte-identical) | correct paddings for presets drawn enlarged |
+| I736 | fig4_redesign_replot.m | also draws the one-column version (both variants) | replot_all and MATLAB reproduce it |
+| I736 | manuscript/ma_secrecy_matlab/results/fig4a_convergence_col, fig4b_grid_col, fig4_legend_col and *_col_dir (.png, new) | produced by replot_all (Octave 8.4); not yet included by main.tex | deliverable for the author's choice |
+| I736 | review/rev35b_fig3_column/ | comparison at print size (before, V1, V2), page 9 of trial builds of V1 and V2 (13 pages, 0 errors, 0 undefined references, 0 overfull boxes; Fig. 3 on p. 9), the six PNGs, and the LaTeX of the figure (fig3_column_latex.tex: legend strip, \subfloat panels at 0.48 columnwidth separated by \hfill, farskip 2 pt) | evaluation |
+| - | review/rev35a_figure_style_plan.md (Sec. 1) | marked as superseded by rev-35b | author's clarification |
+| - | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | plot_fig4_column.m and the 'column' preset | documentation |

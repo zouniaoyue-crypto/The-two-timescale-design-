@@ -22,6 +22,8 @@ All previews are in `review/rev35a_previews/`. Every panel is drawn at its print
 
 ## 1. Fig. 3 in a single column at original size
 
+> **Superseded by rev-35b.** The author clarified that Fig. 3 keeps its original layout, with two panels side by side in one column, and that only the defect is to be corrected. The corrected figure (panels drawn at their final size, 8-pt text, shared legend strip; variants V1 and V2) is in `review/rev35b_fig3_column/`. The stacked options A and B below are no longer proposed.
+
 **Constraint.**
 - An IEEE column is 3.5 in wide, which is exactly the width of one panel.
 - At original size (100%, 9-pt text, 8-pt legends), the two panels can only be stacked. Side by side, they would need 7 in.

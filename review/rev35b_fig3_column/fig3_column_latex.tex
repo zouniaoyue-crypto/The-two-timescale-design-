@@ -1,0 +1,12 @@
+% rev-35b: Fig. 3 for one column (panels side by side at their final size, 8-pt text).
+% Variant V1 (recommended): shared 2 x 2 legend. For V2, replace the suffix _col by _col_dir.
+% Replaces the figure* of rev-34 in main.tex (only after the author's choice).
+\begin{figure}[t]
+\centering
+\captionsetup[subfloat]{farskip=2pt}
+\includegraphics[width=\columnwidth]{fig4_legend_col}\\
+\subfloat[Objective value versus the number of iterations]{\includegraphics[width=0.48\columnwidth]{fig4a_convergence_col}\label{fig:conv_it}}\hfill
+\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=0.48\columnwidth]{fig4b_grid_col}\label{fig:conv_grid}}
+\caption{Convergence of Algorithm~\ref{alg:ao} and impact of the grid resolution in Stage~1 for $\Ptot/\sigma^2=20$~dB.}
+\label{fig:conv}
+\end{figure}

@@ -26,7 +26,8 @@ tok = s.legTok;                                     % length of the line samples
 nr = numel(items);
 nc = max(cellfun(@numel, items));
 if isscalar(colW), colW = repmat(colW, 1, nc); end
-x0 = pos(1) + 0.06 + [0, cumsum(colW(1:end-1))];   % left edge of each column
+pad = 0.06*s.scale;                                 % paddings scale with presets drawn enlarged
+x0 = pos(1) + pad + [0, cumsum(colW(1:end-1))];    % left edge of each column
 y0 = pos(2) + pos(4)/2 + (nr - 1)*rowH/2;           % center of the first row
 for r = 1:nr
     y = y0 - (r - 1)*rowH;
@@ -45,7 +46,7 @@ for r = 1:nr
         % baseline alignment (cap height centered on the row), so that entries with and
         % without descenders line up in multi-column legends (Octave centers 'middle' on
         % the extent of the actual glyphs)
-        text(x + tok + 0.06, y - 0.33*s.fsLegend/72, it.name, 'Parent', lax, 'FontName', s.font, ...
+        text(x + tok + pad, y - 0.33*s.fsLegend/72, it.name, 'Parent', lax, 'FontName', s.font, ...
              'FontSize', s.fsLegend, 'Color', s.text, 'VerticalAlignment', 'baseline');
     end
 end

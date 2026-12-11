@@ -43,8 +43,21 @@ s.legGap    = 0.10;                % horizontal gap between legend columns (in)
 % Octave's qt toolkit does not render figures lower than about 2.4 in correctly, such a panel
 % is drawn at s.scale = 2 times its final size (all lengths, fonts, lines and markers scaled)
 % and included at half the drawn width, e.g., \includegraphics[width=0.49\columnwidth].
+% Preset 'column' (rev-35b; plot_fig4_column.m): Fig. 3 for one column, i.e., panels (a) and (b)
+% side by side, each at its final size of 0.48\columnwidth (1.68 x 1.75 in, leaving a 0.14-in gap
+% between the two-line subcaptions) with 8-pt text, the size of the captions, instead of a 3.5-in
+% panel reduced to 49% (about 4.4-pt text in rev-32/33), and one legend strip for both panels.
+% Also drawn at s.scale = 2 times the final size.
 s.scale = 1;
-if strcmpi(getenv('MA_FIG_PRESET'), 'compact')
+preset = getenv('MA_FIG_PRESET');
+if strcmpi(preset, 'column')
+    k = 2;  s.scale = k;
+    s.width = k*1.68;  s.height = k*1.75;
+    s.fsTick = k*8;  s.fsLabel = k*8;  s.fsLegend = k*8;
+    s.lw = k*1.0;  s.ms = k*3.6;  s.axLw = k*0.5;
+    s.margins = k*[0.36 0.32 0.08 0.06];
+    s.legRow = k*0.14;  s.legTok = k*0.22;  s.legGap = k*0.16;
+elseif strcmpi(preset, 'compact')
     k = 2;  s.scale = k;
     s.width = k*1.72;  s.height = k*1.60;
     s.fsTick = k*7;  s.fsLabel = k*7;  s.fsLegend = k*7;

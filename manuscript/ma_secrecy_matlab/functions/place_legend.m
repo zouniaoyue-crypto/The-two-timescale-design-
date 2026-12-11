@@ -26,10 +26,11 @@ for r = 1:numel(items)
         end
     end
 end
-colW = s.legTok + 0.06 + w + s.legGap;          % sample, gap, text, gap to the next column
-width = 0.06 + sum(colW) - s.legGap + 0.06;
-width = max(width, 0.06 + s.legTok + 0.06 + wSpan + 0.06);
-height = numel(items)*s.legRow + 0.06;
+pad = 0.06*s.scale;                               % paddings scale with presets drawn enlarged
+colW = s.legTok + pad + w + s.legGap;           % sample, gap, text, gap to the next column
+width = pad + sum(colW) - s.legGap + pad;
+width = max(width, pad + s.legTok + pad + wSpan + pad);
+height = numel(items)*s.legRow + pad;
 p = get(ax, 'Position');                          % axes position (in)
 switch where(2)
     case 'w', x = p(1) + dx;

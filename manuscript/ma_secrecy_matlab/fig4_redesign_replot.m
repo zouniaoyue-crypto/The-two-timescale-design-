@@ -1,7 +1,9 @@
 function fig4_redesign_replot(mmStyleA, mmStyleB)
 %FIG4_REDESIGN_REPLOT  Fig. 3 of main.tex (rev-32): draws both panels from the stored results
 %   as one-column panels with their own legends (fig4a_convergence, fig4b_grid), which main.tex
-%   places side by side at full size in a two-column figure (rev-34), and writes the numbers of the
+%   places side by side at full size in a two-column figure (rev-34), the one-column version of
+%   rev-35b (plot_fig4_column.m: panels side by side at their final size with a shared legend
+%   strip, variants 'grid' and 'direct'), and writes the numbers of the
 %   text of Sec. V-B to results/fig4_redesign_numbers.txt (checked by verify_numbers.m).
 %   mmStyleA, mmStyleB: styles of the MM-only curves in (a) and (b) (see plot_fig4a.m and
 %   plot_fig4b.m; default 'dashed' for both, the style of main.tex).
@@ -18,6 +20,11 @@ B8 = load(fullfile(d, 'fig4b_grid_N8.mat'));    b8 = B8.res;
 B12 = load(fullfile(d, 'fig4b_grid_N12.mat'));  b12 = B12.res;
 plot_fig4a(conv, mm, 'full', mmStyleA);
 plot_fig4b(b8, b12, 'full', mmStyleB);
+% rev-35b: Fig. 3 for one column, panels side by side at their final size (8-pt text) with a
+% shared legend strip; two variants for the author: 2 x 2 legend ('grid', files *_col) and N
+% written on the curves with a one-row legend ('direct', files *_col_dir)
+plot_fig4_column(conv, mm, b8, b12, 'grid');
+plot_fig4_column(conv, mm, b8, b12, 'direct');
 % ------------------------------ numbers of the draft text ------------------------------
 fid = fopen(fullfile(d, 'fig4_redesign_numbers.txt'), 'w');
 out = @(varargin) cellfun(@(h) fprintf(h, varargin{:}), {1, fid});
