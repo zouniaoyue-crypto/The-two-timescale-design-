@@ -111,7 +111,10 @@ for iN = 1:2
     show('V-B', ['AO iterations of the 3 x 3 and 5 x 5 grids above those of all grids with |G| >= 289 (1 = yes), ' lab], ...
          tf(min(it(1:2)) > max(it(r.G >= 289))), 'the coarsest grids also require more AO iterations');
     show('V-B', ['AO iterations for the default grid |G| = 1681, ' lab], it(r.G == 1681), 'fewer than 10 in both cases');
+    show('V-B', ['MM only: mean AO iterations until termination, ' lab], mean(r.itmm), 'rev-34: termination occurs after more than 30 iterations on average');
+    show('V-B', ['default grid |G| = 1681 minus MM only at termination (bps/Hz), ' lab], a(r.G == 1681) - m, 'rev-34: gaps of 0.56 (N = 8) and 0.37 (N = 12)');
 end
+show('V-B', 'ratio of the grid sizes 1681/289 (complexity of Stage 1 is linear in |G|)', 1681/289, 'rev-34: |G| = 289 with about one sixth of the complexity of Stage 1');
 % ---------------- Section V-B: accuracy (Fig. 4) ----------------
 eP = acc.vsP(:, 4) - acc.vsP(:, 3);  eK = acc.vsK(:, 4) - acc.vsK(:, 3);
 show('V-B', 'max |Eve approx. - MC| in Fig. 4(a) (bps/Hz)', max(abs(eP)), 'closely matches in Fig. 4(a)');

@@ -39,7 +39,10 @@ for sweep = 1:2
         plot(ax, [x0 x0], [y1 y2], '-', 'Color', c.blue, 'LineWidth', 0.6);
         plot(ax, x0, y2, 'Marker', '^', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
         plot(ax, x0, y1, 'Marker', 'v', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
-        text(ax, x0 + 0.2, Y(end, 2) - 1.4, {'LUs: gap \rightarrow {\itM} log_2({\itN}/({\itN}−{\itM}))', ...
+        % minus sign U+2212, built from its code point so that the source file stays ASCII
+        % (MATLAB before R2020a reads .m files in the system encoding; Octave strings are UTF-8)
+        if exist('OCTAVE_VERSION', 'builtin'), mn = char([226 136 146]); else, mn = char(8722); end
+        text(ax, x0 + 0.2, Y(end, 2) - 1.4, {['LUs: gap \rightarrow {\itM} log_2({\itN}/({\itN}' mn '{\itM}))'], ...
              sprintf('= %.2f bps/Hz', res.luLimit)}, 'HorizontalAlignment', 'right', ...
              'VerticalAlignment', 'top', 'FontName', s.font, 'FontSize', s.fsLegend, 'Color', c.blue);
     end

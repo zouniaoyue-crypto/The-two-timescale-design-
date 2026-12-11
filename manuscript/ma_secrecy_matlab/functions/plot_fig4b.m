@@ -6,9 +6,9 @@ function plot_fig4b(b8, b12, mode, mmStyle, name)
 %   (res of fig4b_grid_N8.mat and fig4b_grid_N12.mat). The MM-only variant does not use the
 %   grid; its converged values are drawn as horizontal reference lines in the color of N.
 %   The grid-search-only data (res.Fgrid) are not drawn.
-%   mode    : 'full' (default; one-column panel with its own legend, which main.tex scales to
-%             half the column width) or 'compact' (half-column panel without legend; layout
-%             candidate of rev-32c, not used by main.tex).
+%   mode    : 'full' (default; one-column panel with its own legend, which main.tex includes
+%             at full size, \columnwidth, in the two-column Fig. 3 since rev-34) or 'compact'
+%             (half-column panel without legend; layout candidate of rev-32c, not used by main.tex).
 %   mmStyle : style of the MM-only lines: 'dashed' (default; plain dashed line), 'dotted'
 %             (plain dotted line), or 'dotcirc' (dotted line with hollow circles placed at the
 %             geometric midpoints between the grid sizes, rev-32c).

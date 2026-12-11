@@ -5,9 +5,9 @@ function plot_fig4a(conv, mm, mode, mmStyle, name)
 %   (res.histMM of fig4a_mm_only.mat) with N = 8 and N = 12 (2 x 2 design). Encoding shared
 %   with Fig. 3(b): color = N (red: 8, navy: 12); Algorithm 1 solid with hollow up-triangles
 %   at every iteration 0-20.
-%   mode    : 'full' (default; one-column panel with its own legend, which main.tex scales to
-%             half the column width) or 'compact' (half-column panel without legend; layout
-%             candidate of rev-32c, not used by main.tex).
+%   mode    : 'full' (default; one-column panel with its own legend, which main.tex includes
+%             at full size, \columnwidth, in the two-column Fig. 3 since rev-34) or 'compact'
+%             (half-column panel without legend; layout candidate of rev-32c, not used by main.tex).
 %   mmStyle : style of the MM-only curves: 'dashed' (default; plain dashed line), 'dashcirc'
 %             (dashed with hollow circles at every iteration), 'dotted' (plain dotted line), or
 %             'dotcirc' (dotted with hollow circles at every iteration, rev-32c).

@@ -12,8 +12,9 @@ function s = fig_style()
 %   Every series has its own color, marker, and line style, so that the figures remain
 %   readable in grayscale.
 s.width     = 3.5;                 % inches (one IEEE column)
-s.height    = 2.6;                 % inches (aspect ratio 1.35; Octave's qt toolkit does
-                                   % not render figures lower than about 2.4 in correctly)
+s.height    = 2.75;                % inches (rev-34: aspect ratio 1.27, plotting area
+                                   % 2.90 x 2.23 in; Octave's qt toolkit does not render
+                                   % figures lower than about 2.4 in correctly)
 s.font      = 'Times New Roman';
 % Optional family override for headless renderers; numerical data are unchanged.
 plotFont = getenv('MA_PLOT_FONT');
@@ -32,8 +33,8 @@ s.margins   = [0.48 0.44 0.12 0.08];   % axes margins [left bottom right top] (i
 s.legRow    = 0.15;                % legend row height (in)
 s.legTok    = 0.22;                % length of the line samples in legends (in)
 s.legGap    = 0.10;                % horizontal gap between legend columns (in)
-% Optional preset (rev-32c), off by default and not used by main.tex (rev-32 places the one-column
-% panels of Fig. 3 at 0.49\columnwidth instead): MA_FIG_PRESET = 'compact' gives panels for two
+% Optional preset (rev-32c), off by default and not used by main.tex (since rev-34, Fig. 3 is a
+% two-column figure with full-size panels, like Figs. 4 and 5): MA_FIG_PRESET = 'compact' gives panels for two
 % subfigures side by side within one column (final size 1.72 x 1.6 in, 7-pt text). Since
 % Octave's qt toolkit does not render figures lower than about 2.4 in correctly, such a panel
 % is drawn at s.scale = 2 times its final size (all lengths, fonts, lines and markers scaled)

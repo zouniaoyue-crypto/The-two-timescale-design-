@@ -1,7 +1,7 @@
 function fig4_redesign_replot(mmStyleA, mmStyleB)
 %FIG4_REDESIGN_REPLOT  Fig. 3 of main.tex (rev-32): draws both panels from the stored results
 %   as one-column panels with their own legends (fig4a_convergence, fig4b_grid), which main.tex
-%   places side by side at half the column width (layout S2), and writes the numbers of the
+%   places side by side at full size in a two-column figure (rev-34), and writes the numbers of the
 %   text of Sec. V-B to results/fig4_redesign_numbers.txt (checked by verify_numbers.m).
 %   mmStyleA, mmStyleB: styles of the MM-only curves in (a) and (b) (see plot_fig4a.m and
 %   plot_fig4b.m; default 'dashed' for both, the style of main.tex).
