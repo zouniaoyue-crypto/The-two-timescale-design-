@@ -27,8 +27,12 @@ s.ms        = 5.5;                   % marker size (hollow markers)
 s.axLw      = 0.5;                 % axes and legend box line width (pt)
 s.gridAlpha = 1;                   % grid drawn in a light gray (s.gridColor)
 s.gridColor = [225 226 227]/255;    % faint solid grid
-s.legEdge   = [76 77 78]/255;      % legend box color
-s.edge      = [76 77 78]/255;      % axes color
+s.legEdge   = [0 0 0];             % legend box color (rev-35a: pure black, was #4C4D4E)
+s.edge      = [0 0 0];             % axes lines, ticks and tick labels (rev-35a: pure black, was
+                                   % #4C4D4E, which MATLAB also applies to the tick labels and
+                                   % axis labels, so that they looked gray next to the black
+                                   % legend text)
+s.text      = [0 0 0];             % axis labels, legend text and in-plot labels
 s.margins   = [0.48 0.44 0.12 0.08];   % axes margins [left bottom right top] (in)
 s.legRow    = 0.15;                % legend row height (in)
 s.legTok    = 0.22;                % length of the line samples in legends (in)

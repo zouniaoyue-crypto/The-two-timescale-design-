@@ -50,6 +50,5 @@ if ~compact
     end
     place_legend(ax, items, 'se');
 end
-save_figure(name);
-close(gcf);
+save_figure(name);                                % rev-35a: the window stays open for inspection
 end

@@ -39,4 +39,5 @@ end
 if where(1) == 'n', y = p(2) + p(4) - dy - height; else, y = p(2) + dy; end
 pos = [x, y, width, height];
 manual_legend(fig, pos, items, colW);
+set(fig, 'CurrentAxes', ax);                      % gca returns the data axes, not the legend overlay
 end

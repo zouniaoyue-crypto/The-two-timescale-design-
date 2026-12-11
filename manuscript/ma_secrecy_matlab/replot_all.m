@@ -5,8 +5,12 @@
 %   Set SUPPLEMENTARY = true to also redraw the supplementary figures (AoD offset, power
 %   allocation versus the fading spread, and the rev-8 candidate comparisons of
 %   plot_candidates.m: number of LUs, AoD error and large-scale fading of Eve, AN ablation).
+%   Set KEEP_OPEN = true to keep the figure windows open for inspection (rev-35a; in MATLAB
+%   they can be resized, zoomed and edited; save_figure(name) exports an edited figure again
+%   at its design size). By default, each window is closed after its files are written.
 
 if ~exist('SUPPLEMENTARY', 'var'), SUPPLEMENTARY = false; end
+if ~exist('KEEP_OPEN', 'var'), KEEP_OPEN = false; end   % rev-35a: true keeps all figure windows open
 here = fileparts(mfilename('fullpath'));
 if isempty(here), here = pwd; end
 addpath(here);  addpath(fullfile(here, 'functions'));
@@ -16,32 +20,32 @@ for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig6_an_fraction', 'f
          'extra_num_users', 'extra_eve_aod_error', 'extra_eve_beta', 'extra_no_an'}
     R.(f{1}) = load_results(f{1});
 end
-if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    close all; disp('replotted Fig. 4'); end
+if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    if ~KEEP_OPEN, close all; end; disp('replotted Fig. 4'); end
 if ~isempty(R.fig4_convergence) && exist(fullfile(results_dir(), 'fig4a_mm_only.mat'), 'file') ...
         && exist(fullfile(results_dir(), 'fig4b_grid_N12.mat'), 'file')
-    fig4_redesign_replot();  close all;  disp('replotted Fig. 3 (files fig4a_convergence, fig4b_grid)');
+    fig4_redesign_replot();  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 3 (files fig4a_convergence, fig4b_grid)');
 end
 if ~isempty(R.fig5_snr)
-    plot_fig5(R.fig5_snr);  close all;  disp('replotted Fig. 5');
-    if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  close all;  disp('replotted the equal-power figure'); end
+    plot_fig5(R.fig5_snr);  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 5');
+    if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  if ~KEEP_OPEN, close all; end;  disp('replotted the equal-power figure'); end
 end
-if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); close all; disp('replotted Fig. 6'); end
+if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); if ~KEEP_OPEN, close all; end; disp('replotted Fig. 6'); end
 if ~isempty(R.fig7_region)
-    plot_fig7(R.fig7_region, R.extra_num_antennas);  close all;  disp('replotted Figs. 7 and 8 (files fig7*)');
+    plot_fig7(R.fig7_region, R.extra_num_antennas);  if ~KEEP_OPEN, close all; end;  disp('replotted Figs. 7 and 8 (files fig7*)');
 end
 if ~isempty(R.fig8_rician_b)                   % rev-30: Fig. 9 (the figure on M was removed)
-    plot_fig8([], R.fig8_rician_b);  close all;  disp('replotted Fig. 9 (file fig8b_essr_kappae)');
+    plot_fig8([], R.fig8_rician_b);  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 9 (file fig8b_essr_kappae)');
 end
 if SUPPLEMENTARY && ~isempty(R.extra_num_users)
-    plot_fig8(R.extra_num_users, []);  close all;  disp('replotted the figure on M (not in main.tex since rev-30)');
+    plot_fig8(R.extra_num_users, []);  if ~KEEP_OPEN, close all; end;  disp('replotted the figure on M (not in main.tex since rev-30)');
 end
 if SUPPLEMENTARY && ~isempty(R.extra_single_user)
-    plot_offset(R.extra_single_user);  close all;  disp('replotted the AoD-offset figure');
+    plot_offset(R.extra_single_user);  if ~KEEP_OPEN, close all; end;  disp('replotted the AoD-offset figure');
 end
 if SUPPLEMENTARY && ~isempty(R.extra_pa_spread_10dB)
-    plot_pa_spread(R.extra_pa_spread_10dB);  close all;  disp('replotted the fading-spread figure');
+    plot_pa_spread(R.extra_pa_spread_10dB);  if ~KEEP_OPEN, close all; end;  disp('replotted the fading-spread figure');
 end
 if SUPPLEMENTARY
     plot_candidates(R.extra_num_users, R.extra_eve_aod_error, R.extra_eve_beta, R.extra_no_an, R.fig5_snr);
-    close all;  disp('replotted the candidate comparisons');
+    if ~KEEP_OPEN, close all; end;  disp('replotted the candidate comparisons');
 end

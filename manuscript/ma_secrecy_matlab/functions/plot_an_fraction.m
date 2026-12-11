@@ -8,7 +8,10 @@ function plot_an_fraction(res)
 %   star in the color of the scheme, explained by one black legend entry.
 s = fig_style();  c = fig_palette();
 keys = res.schemes;
-star = char([226 139 134]);                     % UTF-8 of U+22C6 (as \star in main.tex)
+% star U+22C6 (as \star in main.tex), built from its code point so that the source stays
+% ASCII: Octave strings are UTF-8, MATLAB strings are UTF-16 (rev-35a: the UTF-8 bytes alone
+% gave three wrong characters in MATLAB)
+if exist('OCTAVE_VERSION', 'builtin'), star = char([226 139 134]); else, star = char(8902); end
 ax = new_figure();
 onGrid = abs(res.fr/0.1 - round(res.fr/0.1)) < 1e-9;
 for k = numel(keys):-1:1                         % reverse order: the proposed design on top

@@ -53,8 +53,7 @@ if ~compact
     dy = (20.62 - yl(1))/(yl(2) - yl(1))*p(4);     % (<= 20.33) and the N = 12 MM-only line (22.54)
     place_legend(ax, items, 'se', 0.05, dy);
 end
-save_figure(name);
-close(gcf);
+save_figure(name);                                % rev-35a: the window stays open for inspection
 end
 
 function [ls, mk] = mm_style(st)

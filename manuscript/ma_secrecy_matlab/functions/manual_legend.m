@@ -10,11 +10,16 @@ function manual_legend(fig, pos, items, colW, rowH)
 %   colW  : width of each column (inches), a scalar or one value per column
 %   rowH  : height of each row (default s.legRow)
 %   place_legend.m measures the text and computes pos and colW automatically.
+%   rev-35a: the overlay axes (tag 'maLegendOverlay') passes all mouse clicks to the axes
+%   below it, so that zoom, pan, data tips and the property editor of MATLAB act on the
+%   plot; save_figure.m hides it from gca and findobj after the export (HandleVisibility
+%   off; it stays visible while printing, since Octave's print does not lay out hidden
+%   axes), so that commands such as ylim(...) act on the data axes.
 s = fig_style();
 if nargin < 5 || isempty(rowH), rowH = s.legRow; end
 fp = get(fig, 'Position');  W = fp(3);  H = fp(4);
 lax = axes('Parent', fig, 'Units', 'inches', 'Position', [0 0 W H], 'Visible', 'off', ...
-           'XLim', [0 W], 'YLim', [0 H]);
+           'XLim', [0 W], 'YLim', [0 H], 'Tag', 'maLegendOverlay');
 hold(lax, 'on');
 rectangle('Parent', lax, 'Position', pos, 'EdgeColor', s.legEdge, 'LineWidth', s.axLw, 'FaceColor', 'w');
 tok = s.legTok;                                     % length of the line samples (in)
@@ -41,7 +46,13 @@ for r = 1:nr
         % without descenders line up in multi-column legends (Octave centers 'middle' on
         % the extent of the actual glyphs)
         text(x + tok + 0.06, y - 0.33*s.fsLegend/72, it.name, 'Parent', lax, 'FontName', s.font, ...
-             'FontSize', s.fsLegend, 'VerticalAlignment', 'baseline');
+             'FontSize', s.fsLegend, 'Color', s.text, 'VerticalAlignment', 'baseline');
     end
 end
+k = findall(lax);                                   % the overlay and everything drawn in it
+for j = 1:numel(k)
+    try, set(k(j), 'HitTest', 'off', 'PickableParts', 'none'); catch, end %#ok<CTCH>
+end
+try, disableDefaultInteractivity(lax); catch, end %#ok<CTCH>   MATLAB R2019a+
+try, set(get(lax, 'Toolbar'), 'Visible', 'off'); catch, end %#ok<CTCH>   MATLAB R2018b+
 end

@@ -4,6 +4,6 @@ function h = axes_note(ax, x, y, str, halign, valign)
 s = fig_style();
 if nargin < 5, halign = 'left'; end
 if nargin < 6, valign = 'top'; end
-h = text(x, y, str, 'Units', 'normalized', 'Parent', ax, 'FontName', s.font, ...
+h = text(x, y, str, 'Units', 'normalized', 'Parent', ax, 'FontName', s.font, 'Color', s.text, ...
          'FontSize', s.fsLegend, 'HorizontalAlignment', halign, 'VerticalAlignment', valign);
 end
