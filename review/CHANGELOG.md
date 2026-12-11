@@ -1171,3 +1171,18 @@ The author prefers the curve presentation of the original Fig. 3 (rev-32/33: leg
 |---|---|---|---|
 | I736 | review/rev35c_previews/fig3_original_vs_O1_O2_print.png, fig3_O1_O2_page9.png, fig4a/fig4b_*_o1/_o2.png | Fig. 3 in the original design, fine-tuned for 0.48 columnwidth: O1 keeps the 3.5 x 2.75-in panel shape (text 12 pt drawn = 5.8 pt printed, legend 10.5 pt = 5.0 pt; was 4.4/3.9 pt); O2 uses 3.5 x 3.2-in panels (13.5 pt = 6.5 pt printed, legend 12 pt = 5.8 pt); full axis labels kept in both; y-axis of (a) 14-24 (was 16-24) so that the larger legend fits below the curves; bottom margin for the superscripted tick labels of (b); panels at 0.48 columnwidth separated by \hfill with farskip 2 pt (subcaptions no longer touch); trial builds: 13 pages, 0 errors, 0 overfull boxes | author: targeted fine-tuning of the original scheme |
 | I737 | review/rev35c_previews/fig6_custom_scheme_sample.png, fig6_custom_scheme_before_after.png, fig6_star_size_8_9_10pt_zoom.png | reference sample on Fig. 6: MA with isotropic AN in standard magenta #FF00FF (MATLAB 'm'); other colors, line styles, markers and line widths unchanged; stars filled in the curve color with a 0.5-pt white edge, 10 pt (with the white edge an 8-pt star looks about 20% smaller than the current black-edged one; zoom of 8/9/10 pt attached); curve markers under the stars kept | author: preview before applying the scheme to all figures |
+
+## Round rev-35d — author's choices applied: Fig. 3 version O2 in one column; scheme: magenta kept, smaller squares, white-edged stars
+
+No text change (the red marks of rev-34 stay; review/rev34_marked.pdf remains the latest marked version). No simulation was re-run; data and numbers are unchanged.
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I736 | manuscript/main.tex:580-586 | Fig. 3: figure* -> figure; panels at 0.48\columnwidth separated by \hfill, \captionsetup[subfloat]{farskip=2pt}; captions and labels unchanged; Fig. 3 on p. 9 (Figs. 4-5 p. 10, 6-8 p. 11, 9 p. 12) | author: O2 (typesetting-only) |
+| I736 | functions/fig_style.m:40-60 | preset 'fig3' (3.5 x 3.2 in, 13.5-pt ticks/labels, 12-pt legend, margins [0.55 0.62 0.16 0.12], legend paddings x1.5) replaces the rejected 'column' preset of rev-35b | O2 |
+| I736 | functions/plot_fig4a.m, plot_fig4b.m | full mode uses the preset 'fig3'; (a) y-axis 14-24 (was 16-24) for the larger legend below the curves; (b) legend centered between the N = 8 curve and the N = 12 MM-only line (computed from the data); curves, lines (1.2 pt) and markers unchanged | O2 |
+| I736 | functions/plot_fig4_column.m, results/*_col*.png (deleted); fig4_redesign_replot.m | V1/V2 of rev-35b removed (kept as record in review/rev35b_fig3_column/) | author chose O2 |
+| I737 | functions/scheme_style.m:18 | squares of "MA with isotropic AN" 4.5 pt (all other markers 5.5 pt); color #B94D9D kept | author: squares one size smaller; #FF00FF too bright |
+| I737 | functions/plot_an_fraction.m; manual_legend.m:37-38 | stars 10 pt, filled in the curve color, 0.5-pt white edge (was 8 pt, black edge); legend star 10 pt with white edge (manual_legend accepts an optional marker edge color 'mec'); curve markers under the stars kept | author |
+| - | results/fig4a_convergence, fig4b_grid, fig5a/5b, fig6, fig7a/7b, fig8b (.png) | replotted by replot_all (Octave 8.4); Fig. 3(a) identical to the O2 preview | - |
+| - | readme.tex/pdf; main_preview.pdf | documentation; clean build 13 pages, 0 errors, 0 undefined references, 0 overfull boxes | - |

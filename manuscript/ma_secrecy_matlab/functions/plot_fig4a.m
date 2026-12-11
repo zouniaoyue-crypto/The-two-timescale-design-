@@ -5,8 +5,9 @@ function plot_fig4a(conv, mm, mode, mmStyle, name)
 %   (res.histMM of fig4a_mm_only.mat) with N = 8 and N = 12 (2 x 2 design). Encoding shared
 %   with Fig. 3(b): color = N (red: 8, navy: 12); Algorithm 1 solid with hollow up-triangles
 %   at every iteration 0-20.
-%   mode    : 'full' (default; one-column panel with its own legend, which main.tex includes
-%             at full size, \columnwidth, in the two-column Fig. 3 since rev-34) or 'compact'
+%   mode    : 'full' (default; panel with its own legend; since rev-35d drawn with the preset
+%             'fig3' of fig_style.m (3.5 x 3.2 in, 13.5-pt text, 12-pt legend, y-axis 14-24),
+%             which main.tex places side by side with (b) at 0.48\columnwidth) or 'compact'
 %             (half-column panel without legend; layout candidate of rev-32c, not used by main.tex).
 %   mmStyle : style of the MM-only curves: 'dashed' (default; plain dashed line), 'dashcirc'
 %             (dashed with hollow circles at every iteration), 'dotted' (plain dotted line), or
@@ -16,7 +17,8 @@ if nargin < 3 || isempty(mode), mode = 'full'; end
 if nargin < 4 || isempty(mmStyle), mmStyle = 'dashed'; end
 compact = strcmpi(mode, 'compact');
 if nargin < 5 || isempty(name), name = 'fig4a_convergence';  if compact, name = 'fig4a_convergence_sc'; end, end
-if compact, setenv('MA_FIG_PRESET', 'compact');  cl = onCleanup(@() setenv('MA_FIG_PRESET', '')); end
+if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'fig3');  end   % rev-35d: O2
+cl = onCleanup(@() setenv('MA_FIG_PRESET', ''));
 s = fig_style();  c = fig_palette();
 col = {c.red, c.blue};  lab = {'8', '12'};
 iP = find(conv.Plist == 20);  K = 20;  it = 0:K;
@@ -40,7 +42,9 @@ for iN = 1:2                                      % Algorithm 1
     plot(ax, it, h, '-', 'Color', col{iN}, 'LineWidth', lw, 'Marker', '^', 'MarkerSize', ms, 'MarkerFaceColor', 'w');
 end
 xlim(ax, [0 K]);  set(ax, 'XTick', 0:5:K);
-set(ax, 'YLim', [16 24], 'YTick', 16:2:24);
+if compact, set(ax, 'YLim', [16 24], 'YTick', 16:2:24);
+else, set(ax, 'YLim', [14 24], 'YTick', 14:2:24);       % rev-35d: room for the legend below the curves
+end
 label_axes(ax, 'Number of iterations', 'Objective value of (P3) (bps/Hz)');
 if ~compact
     items = cell(1, 4);
@@ -48,7 +52,7 @@ if ~compact
         items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, {\itN} = ' lab{iN}])};
         items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, {\itN} = ' lab{iN}])};
     end
-    place_legend(ax, items, 'se');
+    place_legend(ax, items, 'se', 0.05*s.scale, 0.05*s.scale);
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end

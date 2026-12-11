@@ -36,12 +36,13 @@ for r = 1:nr
         if isempty(it), continue; end
         x = x0(c);
         [lw, mfc, ms] = curve_style(it, s);
+        mec = it.color;  if isfield(it, 'mec') && ~isempty(it.mec), mec = it.mec; end   % marker edge (rev-35d)
         if ~strcmp(it.ls, 'none')
             plot(lax, x + [0 tok], [y y], 'LineStyle', it.ls, 'Color', it.color, 'LineWidth', lw);
         end
         if ~strcmp(it.marker, 'none')
             plot(lax, x + tok/2, y, 'LineStyle', 'none', 'Marker', it.marker, 'Color', it.color, ...
-                 'MarkerSize', ms, 'LineWidth', lw, 'MarkerFaceColor', mfc, 'MarkerEdgeColor', it.color);
+                 'MarkerSize', ms, 'LineWidth', lw, 'MarkerFaceColor', mfc, 'MarkerEdgeColor', mec);
         end
         % baseline alignment (cap height centered on the row), so that entries with and
         % without descenders line up in multi-column legends (Octave centers 'middle' on

@@ -37,26 +37,25 @@ s.margins   = [0.48 0.44 0.12 0.08];   % axes margins [left bottom right top] (i
 s.legRow    = 0.15;                % legend row height (in)
 s.legTok    = 0.22;                % length of the line samples in legends (in)
 s.legGap    = 0.10;                % horizontal gap between legend columns (in)
-% Optional preset (rev-32c), off by default and not used by main.tex (since rev-34, Fig. 3 is a
-% two-column figure with full-size panels, like Figs. 4 and 5): MA_FIG_PRESET = 'compact' gives panels for two
+% Optional preset (rev-32c), off by default and not used by main.tex (Fig. 3 uses the preset
+% 'fig3' below since rev-35d): MA_FIG_PRESET = 'compact' gives panels for two
 % subfigures side by side within one column (final size 1.72 x 1.6 in, 7-pt text). Since
 % Octave's qt toolkit does not render figures lower than about 2.4 in correctly, such a panel
 % is drawn at s.scale = 2 times its final size (all lengths, fonts, lines and markers scaled)
 % and included at half the drawn width, e.g., \includegraphics[width=0.49\columnwidth].
-% Preset 'column' (rev-35b; plot_fig4_column.m): Fig. 3 for one column, i.e., panels (a) and (b)
-% side by side, each at its final size of 0.48\columnwidth (1.68 x 1.75 in, leaving a 0.14-in gap
-% between the two-line subcaptions) with 8-pt text, the size of the captions, instead of a 3.5-in
-% panel reduced to 49% (about 4.4-pt text in rev-32/33), and one legend strip for both panels.
-% Also drawn at s.scale = 2 times the final size.
+% Preset 'fig3' (rev-35d, author's choice O2; plot_fig4a.m and plot_fig4b.m): the 3.5-in panels of
+% Fig. 3, which main.tex places side by side at 0.48\columnwidth, with text enlarged for that
+% reduction (13.5-pt ticks and labels and 12-pt legend, i.e., 6.5 and 5.8 pt in print, instead of
+% 9/8 pt, i.e., 4.4/3.9 pt) and a taller panel (3.2 in) so that the full axis labels and the legends
+% inside the panels fit; lines and markers are set in the plot functions (as before).
 s.scale = 1;
 preset = getenv('MA_FIG_PRESET');
-if strcmpi(preset, 'column')
-    k = 2;  s.scale = k;
-    s.width = k*1.68;  s.height = k*1.75;
-    s.fsTick = k*8;  s.fsLabel = k*8;  s.fsLegend = k*8;
-    s.lw = k*1.0;  s.ms = k*3.6;  s.axLw = k*0.5;
-    s.margins = k*[0.36 0.32 0.08 0.06];
-    s.legRow = k*0.14;  s.legTok = k*0.22;  s.legGap = k*0.16;
+if strcmpi(preset, 'fig3')
+    k = 12/8;  s.scale = k;                      % legend paddings relative to the 8-pt legend
+    s.height = 3.2;
+    s.fsTick = 13.5;  s.fsLabel = 13.5;  s.fsLegend = 12;
+    s.margins = [0.55 0.62 0.16 0.12];
+    s.legRow = 1.3*s.fsLegend/72;  s.legTok = 0.22*k;  s.legGap = 0.10*k;
 elseif strcmpi(preset, 'compact')
     k = 2;  s.scale = k;
     s.width = k*1.72;  s.height = k*1.60;

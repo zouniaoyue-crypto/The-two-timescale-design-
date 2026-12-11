@@ -577,13 +577,14 @@ where the first inequality is ensured by the backtracking, and the second holds 
 \section{Simulation Results}\label{sec:sim}
 In this section, we first verify the convergence of Algorithm~\ref{alg:ao} and the accuracy of the derived approximations, and then compare the proposed design with the benchmark schemes for different transmit SNRs and system parameters.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\subfloat[Objective value versus the number of iterations]{\includegraphics[width=\columnwidth]{fig4a_convergence}\label{fig:conv_it}}\hfil
-\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=\columnwidth]{fig4b_grid}\label{fig:conv_grid}}
+\captionsetup[subfloat]{farskip=2pt}
+\subfloat[Objective value versus the number of iterations]{\includegraphics[width=0.48\columnwidth]{fig4a_convergence}\label{fig:conv_it}}\hfill
+\subfloat[Converged objective value versus the number of grid points]{\includegraphics[width=0.48\columnwidth]{fig4b_grid}\label{fig:conv_grid}}
 \caption{Convergence of Algorithm~\ref{alg:ao} and impact of the grid resolution in Stage~1 for $\Ptot/\sigma^2=20$~dB.}
 \label{fig:conv}
-\end{figure*}
+\end{figure}
 
 \begin{figure*}[t]
 \centering

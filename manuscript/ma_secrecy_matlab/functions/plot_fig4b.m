@@ -6,8 +6,10 @@ function plot_fig4b(b8, b12, mode, mmStyle, name)
 %   (res of fig4b_grid_N8.mat and fig4b_grid_N12.mat). The MM-only variant does not use the
 %   grid; its converged values are drawn as horizontal reference lines in the color of N.
 %   The grid-search-only data (res.Fgrid) are not drawn.
-%   mode    : 'full' (default; one-column panel with its own legend, which main.tex includes
-%             at full size, \columnwidth, in the two-column Fig. 3 since rev-34) or 'compact'
+%   mode    : 'full' (default; panel with its own legend centered between the curve groups;
+%             since rev-35d drawn with the preset 'fig3' of fig_style.m (3.5 x 3.2 in, 13.5-pt
+%             text, 12-pt legend), which main.tex places side by side with (a) at
+%             0.48\columnwidth) or 'compact'
 %             (half-column panel without legend; layout candidate of rev-32c, not used by main.tex).
 %   mmStyle : style of the MM-only lines: 'dashed' (default; plain dashed line), 'dotted'
 %             (plain dotted line), or 'dotcirc' (dotted line with hollow circles placed at the
@@ -17,7 +19,8 @@ if nargin < 3 || isempty(mode), mode = 'full'; end
 if nargin < 4 || isempty(mmStyle), mmStyle = 'dashed'; end
 compact = strcmpi(mode, 'compact');
 if nargin < 5 || isempty(name), name = 'fig4b_grid';  if compact, name = 'fig4b_grid_sc'; end, end
-if compact, setenv('MA_FIG_PRESET', 'compact');  cl = onCleanup(@() setenv('MA_FIG_PRESET', '')); end
+if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'fig3');  end   % rev-35d: O2
+cl = onCleanup(@() setenv('MA_FIG_PRESET', ''));
 s = fig_style();  c = fig_palette();
 col = {c.red, c.blue};  lab = {'8', '12'};  R = {b8, b12};
 assert(b8.N == 8 && b12.N == 12 && isequal(b8.G, b12.G));
@@ -49,9 +52,11 @@ if ~compact
         items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, {\itN} = ' lab{iN}])};
         items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, {\itN} = ' lab{iN}])};
     end
-    p = get(ax, 'Position');                       % legend in the band between the N = 8 curve
-    dy = (20.62 - yl(1))/(yl(2) - yl(1))*p(4);     % (<= 20.33) and the N = 12 MM-only line (22.54)
-    place_legend(ax, items, 'se', 0.05, dy);
+    p = get(ax, 'Position');                       % legend centered in the band between the N = 8
+    lo = max(mean(b8.F, 2));  hi = mean(b12.Fmm);  % curve (max 20.33) and the N = 12 MM-only line (22.54)
+    hL = numel(items)*s.legRow + 0.06*s.scale;
+    yc = ((lo + hi)/2 - yl(1))/(yl(2) - yl(1))*p(4);
+    place_legend(ax, items, 'se', 0.05*s.scale, yc - hL/2);
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end
