@@ -1104,3 +1104,10 @@ Deletions and typesetting-only changes are not shown in the marked PDF (review/r
 | - | manuscript/ma_secrecy_matlab/readme.tex, readme.pdf | notes on the Fig. 5 ranges and the Fig. 4 candidate option | documentation |
 | - | manuscript/main_preview.pdf, review/rev33_marked.pdf | clean and red-marked builds (\revisionmarktrue): 13 pages, 0 errors, 0 undefined references, 0 overfull boxes, 0 underfull hboxes; 2 underfull vboxes from column balancing (pre-existing) | deliverables, hard rule 5 |
 
+## Round rev-34a — analysis of the simulation figures (grid default, MM-only display, Fig. 3 legibility, aspect ratios); no manuscript, figure or code changes
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I735 | review/rev34a_figure_plan.md | evidence from stored results and scratch trial builds (current, figure*, figure* with 2.75-in panels, stacked: all 13 pages, 0 errors, 0 overfull boxes); recommendations D1-D4 with alternatives and an implementation plan | author asked for analysis before any change |
+| I735 | review/rev34a_previews/ | print-size comparison of the Fig. 3 layouts, Fig. 3(a) with 40 and 50 iterations (replotted from the stored 50-iteration trajectories in the scratchpad; results/ unchanged), trial pages of layouts A and B | visual basis for the decisions |
+
