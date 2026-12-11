@@ -24,6 +24,8 @@ s.fsLabel   = 9;                   % axis labels
 s.fsLegend  = 8;                   % legends and in-plot labels
 s.lw        = 1.0;                 % default line width of the curves (pt)
 s.ms        = 5.5;                   % marker size (hollow markers)
+s.squareScale = 4.5/5.5;            % rev-35d: square markers one size smaller (4.5 pt), since they
+                                   % look larger than triangles and circles of the same size
 s.axLw      = 0.5;                 % axes and legend box line width (pt)
 s.gridAlpha = 1;                   % grid drawn in a light gray (s.gridColor)
 s.gridColor = [225 226 227]/255;    % faint solid grid

@@ -1186,3 +1186,11 @@ No text change (the red marks of rev-34 stay; review/rev34_marked.pdf remains th
 | I737 | functions/plot_an_fraction.m; manual_legend.m:37-38 | stars 10 pt, filled in the curve color, 0.5-pt white edge (was 8 pt, black edge); legend star 10 pt with white edge (manual_legend accepts an optional marker edge color 'mec'); curve markers under the stars kept | author |
 | - | results/fig4a_convergence, fig4b_grid, fig5a/5b, fig6, fig7a/7b, fig8b (.png) | replotted by replot_all (Octave 8.4); Fig. 3(a) identical to the O2 preview | - |
 | - | readme.tex/pdf; main_preview.pdf | documentation; clean build 13 pages, 0 errors, 0 undefined references, 0 overfull boxes | - |
+
+## Round rev-35e — square rule made central (all figures); star settings stay in Fig. 6; only the paper figures redrawn
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I737 | manuscript/ma_secrecy_matlab/functions/fig_style.m:27-28, curve_style.m:3-11, scheme_style.m:18 | square markers one size smaller for every scheme that uses them (s.squareScale = 4.5/5.5 in curve_style.m, also in legends) instead of a per-scheme setting for "MA with isotropic AN"; the star settings (10 pt, curve color, 0.5-pt white edge, legend star likewise) remain hard-coded in plot_an_fraction.m (Fig. 6 only) | author: synchronize the square rule for all figures |
+| - | manuscript/ma_secrecy_matlab/results/ (paper figures) | redrawn by replot_all (paper figures only): byte-identical to rev-35d; supplementary figures, their scripts and review/rev33_fig4/ unchanged (an attempt to redraw them in this round was reverted at the author's request) | author: redraw only the figures in the paper |
+| - | manuscript/main_preview.pdf | rebuilt: 13 pages, 0 errors, 0 undefined references, 0 overfull boxes; no text change | deliverable |

@@ -15,7 +15,7 @@ c = fig_palette();
 switch key
     % schemes of main.tex (rev-27)
     case 'MA_ean',    st = mk('Proposed',               c.red,    '-',  '^', 1.3);
-    case 'MA_full',   st = mk('MA with isotropic AN',   c.magenta, '-.', 's', 1.0);  st.ms = 4.5;  % rev-35d: squares 1 pt smaller (look larger than triangles at the same size)
+    case 'MA_full',   st = mk('MA with isotropic AN',   c.magenta, '-.', 's', 1.0);
     case 'MA_rate_ean', st = mk('Rate-oriented MA',     c.blue,   '--', 'v', 1.0);
     case 'FPA_ean',   st = mk('FPA',                    c.gray,   ':',  'o', 1.0);
     case 'MA_eq_ean', st = mk('MA with equal power',    c.red,    ':',  'o', 1.0);  st.mfc = c.red;
