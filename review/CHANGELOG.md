@@ -1194,3 +1194,11 @@ No text change (the red marks of rev-34 stay; review/rev34_marked.pdf remains th
 | I737 | manuscript/ma_secrecy_matlab/functions/fig_style.m:27-28, curve_style.m:3-11, scheme_style.m:18 | square markers one size smaller for every scheme that uses them (s.squareScale = 4.5/5.5 in curve_style.m, also in legends) instead of a per-scheme setting for "MA with isotropic AN"; the star settings (10 pt, curve color, 0.5-pt white edge, legend star likewise) remain hard-coded in plot_an_fraction.m (Fig. 6 only) | author: synchronize the square rule for all figures |
 | - | manuscript/ma_secrecy_matlab/results/ (paper figures) | redrawn by replot_all (paper figures only): byte-identical to rev-35d; supplementary figures, their scripts and review/rev33_fig4/ unchanged (an attempt to redraw them in this round was reverted at the author's request) | author: redraw only the figures in the paper |
 | - | manuscript/main_preview.pdf | rebuilt: 13 pages, 0 errors, 0 undefined references, 0 overfull boxes; no text change | deliverable |
+
+## Round rev-35f — MATLAB fixes reported by the author (replot_all)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| - | manuscript/ma_secrecy_matlab/fig4_redesign_replot.m:24-59 | the screen-and-file printing through cellfun(@(h) fprintf(h, ...), {1, fid}) replaced by the subfunction say(fid, ...) | MATLAB stopped with "UniformOutput" at Fig. 3, so Figs. 3, 5-9 were not exported (works in Octave) |
+| - | manuscript/ma_secrecy_matlab/replot_all.m:7-15 | KEEP_OPEN defaults to true in MATLAB (windows stay open after export), false in Octave | the windows closed right after export |
+| - | results | Octave replot: figures and fig4_redesign_numbers.txt unchanged | check |

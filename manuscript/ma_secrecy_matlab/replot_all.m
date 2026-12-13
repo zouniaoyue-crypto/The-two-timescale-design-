@@ -5,12 +5,14 @@
 %   Set SUPPLEMENTARY = true to also redraw the supplementary figures (AoD offset, power
 %   allocation versus the fading spread, and the rev-8 candidate comparisons of
 %   plot_candidates.m: number of LUs, AoD error and large-scale fading of Eve, AN ablation).
-%   Set KEEP_OPEN = true to keep the figure windows open for inspection (rev-35a; in MATLAB
-%   they can be resized, zoomed and edited; save_figure(name) exports an edited figure again
-%   at its design size). By default, each window is closed after its files are written.
+%   KEEP_OPEN: true (default in MATLAB since rev-35f) keeps the figure windows open after their
+%   files are written, so that they can be resized, zoomed and edited; save_figure(name)
+%   exports an edited figure again at its design size. false (default in Octave) closes them.
 
 if ~exist('SUPPLEMENTARY', 'var'), SUPPLEMENTARY = false; end
-if ~exist('KEEP_OPEN', 'var'), KEEP_OPEN = false; end   % rev-35a: true keeps all figure windows open
+if ~exist('KEEP_OPEN', 'var')               % rev-35f: MATLAB keeps the windows open by default
+    KEEP_OPEN = ~exist('OCTAVE_VERSION', 'builtin');   % (Octave batch runs close them)
+end
 here = fileparts(mfilename('fullpath'));
 if isempty(here), here = pwd; end
 addpath(here);  addpath(fullfile(here, 'functions'));
