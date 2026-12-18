@@ -1,0 +1,60 @@
+--- manuscript/code_matlab/functions/evaluate_schemes.m	2026-12-18 11:19:21.065334624 +0000
++++ functions/evaluate_schemes.m	2026-12-18 11:45:11.822971584 +0000
+@@ -167,6 +167,35 @@
+         case 'SPA_full'
+             T = upa_positions(N, prm.upaRows, prm.upaCols, sc.A/(prm.upaCols - 1), sc.A/(prm.upaRows - 1));
+             [p, q] = power_opt(sc, T, prm, 'full');
++        case 'APS_ean'      % rev36a scratch: APS (lambda/2 grid, Stage 1 only) with steered AN
++            prA = prm;  prA.gridStep = prm.apsStep;  prA.mmMaxIter = 0;
++            scObj = sc;  scObj.anDir = true;
++            best = -inf;
++            for i = 1:numel(inits)
++                [Ti, pi_, qi, hi] = ao_optimize(scObj, snap_to_grid(inits{i}, sc, prA.gridStep), prA, 'full');
++                if hi(end) > best
++                    best = hi(end);  T = Ti;  p = pi_;  q = qi;  hist = hi;
++                end
++            end
++            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
++        case 'AS_ean'       % rev36a scratch: AS (N of 2N, 4x4 lambda/2 UPA) with steered AN
++            scObj = sc;  scObj.anDir = true;
++            T = as_select(scObj, prm);
++            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
++            [p, q] = power_opt(scObj, T, prm, 'full');
++        case 'SPA_ean'      % rev36a scratch: sparse UPA spanning C with steered AN
++            T = upa_positions(N, prm.upaRows, prm.upaCols, sc.A/(prm.upaCols - 1), sc.A/(prm.upaRows - 1));
++            scObj = sc;  scObj.anDir = true;
++            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
++            [p, q] = power_opt(scObj, T, prm, 'full');
++        case 'MA_rand_ean'  % rev36a scratch: random feasible positions with steered AN
++            T = inits{end};
++            scObj = sc;  scObj.anDir = true;
++            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
++            [p, q] = power_opt(scObj, T, prm, 'full');
++        case 'MA_rate_noAN' % rev36a scratch: rate-oriented positions, no AN (secrecy PA with q = 0)
++            T = rate_oriented_positions(sc, inits, prm);
++            [p, q] = power_opt(sc, T, prm, 'noan');
+         otherwise
+             error('unknown scheme %s', name);
+     end
+--- manuscript/code_matlab/functions/as_metric.m	2026-12-18 11:19:21.065209342 +0000
++++ functions/as_metric.m	2026-12-18 11:45:11.807670800 +0000
+@@ -46,7 +46,7 @@
+ d   = (n - vOv) .* (n - M) ./ (n - M + n*tr);   % d, main.tex eq:d
+ eta = repmat(sc.zeta, 1, S) * (n - M) ./ (n*om);
+ xi  = sc.kappa_e*c + 1;
+-psi = sc.kappa_e*d + n - M;
++if isfield(sc, 'anDir') && sc.anDir, psi = (n - M).*(sc.kappa_e*d + 1); else, psi = sc.kappa_e*d + n - M; end   % rev36a scratch: steered AN
+ % best approximate ESSR of each subset over a coarse grid of q
+ best = -inf(1, S);
+ for q = linspace(0, sc.P/(n - M), prm.asGrid)
+--- manuscript/code_matlab/functions/mmcmp_parts_n.m	2026-12-18 11:19:21.065334624 +0000
++++ functions/mmcmp_parts_n.m	2026-12-18 11:45:11.809341202 +0000
+@@ -34,7 +34,7 @@
+ d   = (N - vOv).*(N - M)./(N - M + N*tr);                                % d
+ eta = repmat(sc.zeta*(N - M), 1, K)./(N*om);
+ xi  = sc.kappa_e*c + 1;
+-psi = sc.kappa_e*d + N - M;
++if isfield(sc, 'anDir') && sc.anDir, psi = (N - M)*(sc.kappa_e*d + 1); else, psi = sc.kappa_e*d + N - M; end   % rev36a scratch: steered AN
+ Rb  = log2(1 + eta.*repmat(p, 1, K));
+ Re  = log2(1 + xi.*repmat(p, 1, K)./repmat(q*psi + sc.sbe, M, 1));
+ if plusFlag

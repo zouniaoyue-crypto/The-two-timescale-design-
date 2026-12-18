@@ -1202,3 +1202,11 @@ No text change (the red marks of rev-34 stay; review/rev34_marked.pdf remains th
 | - | manuscript/ma_secrecy_matlab/fig4_redesign_replot.m:24-59 | the screen-and-file printing through cellfun(@(h) fprintf(h, ...), {1, fid}) replaced by the subfunction say(fid, ...) | MATLAB stopped with "UniformOutput" at Fig. 3, so Figs. 3, 5-9 were not exported (works in Octave) |
 | - | manuscript/ma_secrecy_matlab/replot_all.m:7-15 | KEEP_OPEN defaults to true in MATLAB (windows stay open after export), false in Octave | the windows closed right after export |
 | - | results | Octave replot: figures and fig4_redesign_numbers.txt unchanged | check |
+
+## Round rev-36a — simulation review (report only; no change to main.tex or code_matlab)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I740–I747 | review/rev36a_simulation_report.html (new) | Chinese HTML report on items I–IV of the author's request: code checks, new experiments, representative ESSR-vs-SNR preview (7 curves), MM-only comparison figure, final revision plan with decisions D1–D6 | author request (rev-36a) |
+| I740–I744 | review/rev36a_experiments/ (new) | scratch experiment code (patch of evaluate_schemes.m with APS_ean, AS_ean, SPA_ean, MA_rand_ean, MA_rate_noAN; steered-AN ψ in as_metric.m and mmcmp_parts_n.m), job scripts, analysis and plot scripts, result files (E1–E6, E8) | reproducibility; results reusable in the implementation round |
+| I740–I747 | review/ISSUES.md | rows I740–I747 added (needs-decision / open) | rule 1 |
