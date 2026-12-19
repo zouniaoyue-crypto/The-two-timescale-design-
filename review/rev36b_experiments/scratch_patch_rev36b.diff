@@ -1,0 +1,39 @@
+--- rev36a/functions/evaluate_schemes.m	2026-12-18 11:45:11.822971584 +0000
++++ functions/evaluate_schemes.m	2026-12-19 11:50:51.474923486 +0000
+@@ -196,6 +196,17 @@
+         case 'MA_rate_noAN' % rev36a scratch: rate-oriented positions, no AN (secrecy PA with q = 0)
+             T = rate_oriented_positions(sc, inits, prm);
+             [p, q] = power_opt(sc, T, prm, 'noan');
++        case 'MA_mm_ean'    % rev36b scratch: Algorithm 1 without Stage 1 (pure MM with backtracking)
++            prM = prm;  prM.gridStep = 0;
++            scObj = sc;  scObj.anDir = true;
++            best = -inf;
++            for i = 1:numel(inits)
++                [Ti, pi_, qi, hi] = ao_optimize(scObj, inits{i}, prM, 'full');
++                if hi(end) > best
++                    best = hi(end);  T = Ti;  p = pi_;  q = qi;  hist = hi;
++                end
++            end
++            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+         otherwise
+             error('unknown scheme %s', name);
+     end
+--- rev36a/functions/mmcmp_sweep.m	2026-12-18 11:45:01.923984858 +0000
++++ functions/mmcmp_sweep.m	2026-12-19 11:50:51.460970334 +0000
+@@ -7,6 +7,7 @@
+ %   curvature over C for the Eve terms, mmcmp_hess_sup.m; the concave subproblem is solved
+ %   numerically, by sqp in Octave or fmincon in MATLAB), or 'none' (Stage 1 only).
+ N = sc.N;
++if isfield(opt, 'cmult'), cm = opt.cmult; else, cm = 1; end   % rev36b scratch: conservative curvature factor
+ if isempty(deltaLast), deltaLast = prm.delta0*ones(N,1); end
+ xs = -sc.A/2 : prm.gridStep : sc.A/2;  [X, Y] = meshgrid(xs, xs);  G = [X(:).'; Y(:).'];
+ for n = 1:N
+@@ -54,7 +55,7 @@
+                 if accepted && Fnew >= Fcur, st.step(end+1) = norm(tnew - tn);  T = Tn;  Fcur = Fnew;  deltaLast(n) = delta; end
+             case 's1best'
+                 g = grad_F_n(sc, T, p, q, n, []);
+-                tnew = proj_polygon(tn + g/LF, Acon, bcon, tn);  st.evals = st.evals + 1;
++                tnew = proj_polygon(tn + g/(cm*LF), Acon, bcon, tn);  st.evals = st.evals + 1;   % rev36b: cm*LF
+                 Tn = T;  Tn(n,:) = tnew.';  Fnew = objective_F(sc, Tn, p, q, false);
+                 if Fnew >= Fcur, st.step(end+1) = norm(tnew - tn);  T = Tn;  Fcur = Fnew;  else, st.viol = st.viol + 1;  break; end
+             case 's1zheng'

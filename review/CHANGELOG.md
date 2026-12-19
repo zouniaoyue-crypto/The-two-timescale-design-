@@ -1210,3 +1210,11 @@ No text change (the red marks of rev-34 stay; review/rev34_marked.pdf remains th
 | I740–I747 | review/rev36a_simulation_report.html (new) | Chinese HTML report on items I–IV of the author's request: code checks, new experiments, representative ESSR-vs-SNR preview (7 curves), MM-only comparison figure, final revision plan with decisions D1–D6 | author request (rev-36a) |
 | I740–I744 | review/rev36a_experiments/ (new) | scratch experiment code (patch of evaluate_schemes.m with APS_ean, AS_ean, SPA_ean, MA_rand_ean, MA_rate_noAN; steered-AN ψ in as_metric.m and mmcmp_parts_n.m), job scripts, analysis and plot scripts, result files (E1–E6, E8) | reproducibility; results reusable in the implementation round |
 | I740–I747 | review/ISSUES.md | rows I740–I747 added (needs-decision / open) | rule 1 |
+
+## Round rev-36b — seven simulation questions (report only; no change to main.tex or code_matlab)
+
+| ID | File:line | What | Why |
+|---|---|---|---|
+| I748–I756 | review/rev36b_seven_issues_report.html (new) | Chinese HTML report on items 1–7 of the author's request: APS/RAP and the position-update options, MA without AN, Fig. 5(a) axes and layout, FPA trend in Fig. 8, Fig. 5(c) star legend, benchmark naming, relocation of fig:acc with draft text; decisions B1–B7 | author request (rev-36b) |
+| I748–I754 | review/rev36b_experiments/ (new) | scratch experiment code, patch, results and preview figures | reproducibility |
+| I748–I756 | review/ISSUES.md | rows I748–I756 added | rule 1 |

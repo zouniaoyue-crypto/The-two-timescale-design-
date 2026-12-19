@@ -1,0 +1,27 @@
+% rev36b: mechanism behind the FPA curve versus kappa_e (Fig. 8): per-LU secrecy rates and power split
+s = load('out/ana_kd.mat'); K = s.K; F = s.D.FPA_ean; Pm = s.D.MA_ean;
+hex = @(h) [hex2dec(h(1:2)) hex2dec(h(3:4)) hex2dec(h(5:6))]/255;
+red = hex('ED1C24'); blu = hex('2151A3'); gry = hex('231F20');
+figure('visible', 'off', 'units', 'inches', 'position', [0 0 7.2 2.75], 'paperunits', 'inches', 'paperposition', [0 0 7.2 2.75], 'papersize', [7.2 2.75], 'color', 'w');
+ax = axes('position', [0.07 0.17 0.41 0.74]); hold on; box on; grid on;
+h1 = plot(K, F(:,1) - F(1,1), '-o', 'color', gry, 'linewidth', 1.2, 'markersize', 4.5, 'markerfacecolor', 'w');
+h2 = plot(K, F(:,2) - F(1,2), '--v', 'color', red, 'linewidth', 1.1, 'markersize', 4.5, 'markerfacecolor', 'w');
+h3 = plot(K, F(:,3) - F(1,3), '-.^', 'color', blu, 'linewidth', 1.1, 'markersize', 4.5, 'markerfacecolor', 'w');
+plot([-10 20], [0 0], 'k-', 'linewidth', 0.5);
+xlim([-10 20]); ylim([-2.5 2.5]); set(ax, 'xtick', -10:5:20, 'ytick', -2.5:0.5:2.5, 'fontname', 'Times', 'fontsize', 9, 'linewidth', 0.5, 'xcolor', 'k', 'ycolor', 'k', 'gridalpha', 0.15);
+xlabel('Rician factor of Eve \kappa_e (dB)', 'fontname', 'Times', 'fontsize', 9); ylabel('Change w.r.t. \kappa_e = -10 dB (bps/Hz)', 'fontname', 'Times', 'fontsize', 9);
+text(11, 0.75, 'ESSR', 'color', gry, 'fontname', 'Times', 'fontsize', 8);
+text(-9.5, 2.25, 'Secrecy rates of LUs 2 and 3', 'color', blu, 'fontname', 'Times', 'fontsize', 8);
+text(5.5, -1.85, 'Secrecy rate of LU 1', 'color', red, 'fontname', 'Times', 'fontsize', 8);
+title('(a) FPA: secrecy rates', 'fontname', 'Times', 'fontsize', 9, 'fontweight', 'normal');
+ax2 = axes('position', [0.57 0.17 0.41 0.74]); hold on; box on; grid on;
+g1 = plot(K, F(:,8), '--v', 'color', red, 'linewidth', 1.1, 'markersize', 4.5, 'markerfacecolor', 'w');
+g2 = plot(K, F(:,9), '-.^', 'color', blu, 'linewidth', 1.1, 'markersize', 4.5, 'markerfacecolor', 'w');
+g3 = plot(K, F(:,10), ':s', 'color', gry, 'linewidth', 1.1, 'markersize', 4.5, 'markerfacecolor', 'w');
+xlim([-10 20]); ylim([0 0.7]); set(ax2, 'xtick', -10:5:20, 'ytick', 0:0.1:0.7, 'fontname', 'Times', 'fontsize', 9, 'linewidth', 0.5, 'xcolor', 'k', 'ycolor', 'k', 'gridalpha', 0.15);
+xlabel('Rician factor of Eve \kappa_e (dB)', 'fontname', 'Times', 'fontsize', 9); ylabel('Fraction of P_{tot}', 'fontname', 'Times', 'fontsize', 9);
+text(-9, 0.62, 'Power of LUs 2 and 3', 'color', blu, 'fontname', 'Times', 'fontsize', 8);
+text(7.5, 0.405, 'AN power', 'color', gry, 'fontname', 'Times', 'fontsize', 8);
+text(-9, 0.25, 'Power of LU 1', 'color', red, 'fontname', 'Times', 'fontsize', 8);
+title('(b) FPA: power allocation', 'fontname', 'Times', 'fontsize', 9, 'fontweight', 'normal');
+print('out/kd_mech.png', '-dpng', '-r250'); disp('kd plot done');
