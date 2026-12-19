@@ -64,7 +64,6 @@ if ~compact
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end
-
 function [ls, mk] = mm_style(st)
 switch lower(st)
     case 'dashed',  ls = '--';  mk = 'none';
