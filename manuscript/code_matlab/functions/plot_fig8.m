@@ -1,3 +1,4 @@
+
 function plot_fig8(resU, resB)
 %PLOT_FIG8  Since rev-29, Figs. 9 and 10 of main.tex (two single-column figures; before rev-29,
 %   Fig. 7(a)(b)); files fig8a_essr_users and fig8b_essr_kappae (schemes of main_schemes.m, default SNR):
@@ -16,6 +17,9 @@ if nargin >= 1 && ~isempty(resU)
     set(ax, 'XLim', resU.values([1 end]), 'XTick', resU.values, 'YLim', [0 45], 'YTick', 0:5:45);
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'nw');
+    fig = ancestor(ax, 'figure');                  % R29: LaTeX legend text, as in plot_fig4a/plot_fig4b
+    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
+    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
     save_figure('fig8a_essr_users');
 end
 if nargin >= 2 && ~isempty(resB)
@@ -26,6 +30,9 @@ if nargin >= 2 && ~isempty(resB)
     set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 24], 'YTick', 12:2:24);   % rev-27
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'se');                  % rev-27
+    fig = ancestor(ax, 'figure');                  % R29: LaTeX legend text, as in plot_fig4a/plot_fig4b
+    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
+    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
     save_figure('fig8b_essr_kappae');
 end
 end
