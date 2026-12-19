@@ -60,3 +60,4 @@ if ~compact
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end
+
