@@ -1296,3 +1296,11 @@ Text changes are marked with \redfive{} (red); the red marks of rounds 3 and 4 (
 | I746, I761–I767 | review/ISSUES.md | statuses updated; I767 (page budget, 14 printed pages) added | rule 1 |
 | - | review/rev38_marked.pdf (new), manuscript/main.pdf, main_preview.pdf | marked build: 14 pages (13.87 pages of content), 0 errors, 0 undefined references, 0 overfull boxes | deliverable |
 
+## Round rev-39a — report on the SNR range of Fig. 5 and the legend, quantity and order of Fig. 3 (report only; main.tex and code_matlab unchanged)
+
+| ID | file:line | What | Why |
+|---|---|---|---|
+| I768, I769 | review/rev39a_fig5_fig3_report.html (new) | Chinese HTML report: Fig. 5 axis options F0-F3 with print-size gaps and text drafts; Fig. 3 options P0-P4 (legend in both panels, sum vs per-LU rate, panel order) with caption and paragraph drafts; decisions G1-G3 | author request rev-39a |
+| - | review/rev39a_experiments/ (new) | preview scripts (stored results only, no simulation) | reproducibility |
+| I768, I769 | review/ISSUES.md | rows added | rule 1 |
+
