@@ -17,7 +17,7 @@ if nargin < 3 || isempty(mode), mode = 'full'; end
 if nargin < 4 || isempty(mmStyle), mmStyle = 'dashed'; end
 compact = strcmpi(mode, 'compact');
 if nargin < 5 || isempty(name), name = 'fig4a_convergence';  if compact, name = 'fig4a_convergence_sc'; end, end
-if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'fig3');  end   % rev-35d: O2
+if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'pair');  end   % rev-35d: O2 (preset 'pair' since rev-37)
 cl = onCleanup(@() setenv('MA_FIG_PRESET', ''));
 s = fig_style();  c = fig_palette();
 col = {c.red, c.blue};  lab = {'8', '12'};
@@ -46,17 +46,13 @@ if compact, set(ax, 'YLim', [16 24], 'YTick', 16:2:24);
 else, set(ax, 'YLim', [14 24], 'YTick', 14:2:24);       % rev-35d: room for the legend below the curves
 end
 label_axes(ax, 'Number of iterations', 'Objective value of (P3) (bps/Hz)');
-set([ax.XLabel, ax.YLabel], 'Interpreter', 'latex');
 if ~compact
     items = cell(1, 4);
     for iN = 1:2
-        items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, $N = ' lab{iN} '$'])};
-        items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, $N = ' lab{iN} '$'])};
+        items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, {\itN} = ' lab{iN}])};
+        items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, {\itN} = ' lab{iN}])};
     end
     place_legend(ax, items, 'se', 0.05*s.scale, 0.05*s.scale);
-    fig = ancestor(ax, 'figure');
-    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
-    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end

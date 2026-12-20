@@ -2,7 +2,8 @@ function best = as_metric(sc, prm, Tc, idx)
 %AS_METRIC  Selection metric of the AS benchmark: approximate ESSR (P3) of every antenna
 %   subset in the rows of idx (S x n indices into the candidate positions Tc), maximized
 %   over prm.asGrid uniformly spaced AN powers q in [0, P_tot/(n - M)], where the power
-%   allocation for each q is given by secrecy water-filling (Proposition 2). The
+%   allocation for each q is given by secrecy water-filling (main.tex eq:wf). With
+%   sc.anDir = true, the AN is steered toward the LoS component of Eve (psi_dir). The
 %   computation is vectorized over the subsets and processed in chunks of at most
 %   prm.asChunk subsets (default 2e5) to limit the memory.
 
@@ -46,7 +47,11 @@ c   = (abs(w).^2 + n*o2) ./ om;                 % c_m, main.tex eq:cm
 d   = (n - vOv) .* (n - M) ./ (n - M + n*tr);   % d, main.tex eq:d
 eta = repmat(sc.zeta, 1, S) * (n - M) ./ (n*om);
 xi  = sc.kappa_e*c + 1;
-psi = sc.kappa_e*d + n - M;
+if isfield(sc, 'anDir') && sc.anDir
+    psi = (n - M).*(sc.kappa_e*d + 1);          % steered AN (rate_coeffs.m), rev-37
+else
+    psi = sc.kappa_e*d + n - M;                 % isotropic null-space AN
+end
 % best approximate ESSR of each subset over a coarse grid of q
 best = -inf(1, S);
 for q = linspace(0, sc.P/(n - M), prm.asGrid)

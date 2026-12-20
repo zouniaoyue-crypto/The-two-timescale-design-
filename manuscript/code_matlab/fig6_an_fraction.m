@@ -1,6 +1,6 @@
-function res = fig6_an_fraction(prm, drops)
+function res = fig6_an_fraction(prm, drops, schemesRun)
 %FIG6_AN_FRACTION  Fig. 6 of main.tex (rev-29): ESSR versus the AN power fraction q/P_tot
-%   at P_tot/sigma^2 = 20 dB for the four schemes of Fig. 5 (main_schemes()).
+%   at P_tot/sigma^2 = 20 dB for the schemes of Fig. 5 (main_schemes(), six since rev-37).
 %   For every drop, each scheme is first designed exactly as in fig5_snr.m (same drops,
 %   seeds, and evaluate_schemes.m call). Then its antenna positions are kept fixed, and for
 %   each AN power fraction in res.fr the powers of the LUs are given by secrecy
@@ -18,13 +18,18 @@ function res = fig6_an_fraction(prm, drops)
 %   results/fig6_an_fraction_part<first drop>.mat and merged by fig6_an_fraction_merge.m.
 %   In code units, q is the AN power per null-space dimension, so the AN power fraction
 %   is (N - M) q / P_tot (see power_opt.m).
+%   schemesRun (optional, rev-37): subset of main_schemes() to compute, e.g.,
+%   fig6_an_fraction([], [], {'RAP_ean', 'AS_ean'}); the new columns are merged into the
+%   stored results/fig6_an_fraction.mat (or into the part file of the given drops). Since the
+%   drops and seeds are the same for every scheme, the merged columns are identical to those
+%   of a joint run.
 
 if nargin < 1 || isempty(prm), prm = default_params(); end
 if nargin < 2 || isempty(drops), drops = 1:prm.numDrops; end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
 pr = prm;  pr.P_dB = 20;
-schemes = main_schemes();
-steeredSet = {'MA_ean', 'MA_rate_ean', 'FPA_ean'};      % schemes with the steered AN
+if nargin < 3 || isempty(schemesRun), schemesRun = main_schemes(); end
+schemes = schemesRun;
 fr = 0:0.025:0.8;
 K = numel(schemes);  D = numel(drops);
 res.fr = fr;  res.schemes = schemes;  res.P_dB = pr.P_dB;  res.drops = drops;
@@ -40,7 +45,7 @@ for ii = 1:D
     for k = 1:K
         r = out.(schemes{k});  T = r.T;
         scObj = scD;  scEval = sc;
-        if any(strcmp(schemes{k}, steeredSet))
+        if ~strcmp(schemes{k}, 'MA_full')               % all schemes but MA_full steer the AN
             scObj.anDir = true;
             scEval.anDirG = exp(1j*2*pi/scD.lambda*(T*scD.ae));
         end
@@ -59,9 +64,26 @@ end
 res.essr = mean(res.essrDrops, 3);
 res.opt = mean(res.optDrops, 3);
 if isequal(drops, 1:prm.numDrops)
-    save(fullfile(results_dir(), 'fig6_an_fraction.mat'), 'res', 'prm', '-v7');
-    plot_an_fraction(res);
+    f = fullfile(results_dir(), 'fig6_an_fraction.mat');
 else
-    save(fullfile(results_dir(), sprintf('fig6_an_fraction_part%d.mat', drops(1))), 'res', 'prm', '-v7');
+    f = fullfile(results_dir(), sprintf('fig6_an_fraction_part%d.mat', drops(1)));
 end
+if exist(f, 'file') && ~isequal(schemes, main_schemes())  % merge into the stored schemes
+    S = load(f);  res = merge_columns(S.res, res);
+end
+save(f, 'res', 'prm', '-v7');
+if isequal(drops, 1:prm.numDrops), plot_an_fraction(res); end
+end
+
+function r = merge_columns(r, rn)
+% adds (or replaces) the schemes of rn in r (same AN power fractions and drops)
+assert(isequal(r.fr, rn.fr) && isequal(r.drops, rn.drops), 'fig6: different fractions or drops');
+for k = 1:numel(rn.schemes)
+    j = find(strcmp(r.schemes, rn.schemes{k}), 1);
+    if isempty(j), j = numel(r.schemes) + 1;  r.schemes{j} = rn.schemes{k}; end
+    r.essrDrops(:, j, :) = rn.essrDrops(:, k, :);
+    r.optDrops(:, j, :) = rn.optDrops(:, k, :);
+end
+r.essr = mean(r.essrDrops, 3);
+r.opt = mean(r.optDrops, 3);
 end

@@ -48,7 +48,8 @@ for r = 1:nr
         % without descenders line up in multi-column legends (Octave centers 'middle' on
         % the extent of the actual glyphs)
         text(x + tok + pad, y - 0.33*s.fsLegend/72, it.name, 'Parent', lax, 'FontName', s.font, ...
-             'FontSize', s.fsLegend, 'Color', s.text, 'VerticalAlignment', 'baseline');
+             'FontSize', s.fsLegend, 'Color', s.text, 'VerticalAlignment', 'baseline', ...
+             'Interpreter', s.interp);
     end
 end
 k = findall(lax);                                   % the overlay and everything drawn in it

@@ -1,4 +1,4 @@
-%RUN_ALL  Reproduces all numerical results of main.tex (Figs. 3-8 and the numbers quoted in
+%RUN_ALL  Reproduces all numerical results of main.tex (Figs. 3-9 and the numbers quoted in
 %   Section V; see readme.pdf for the run times). Set SUPPLEMENTARY = true to also run the
 %   supplementary results that are not reported in main.tex (Eve treating interference as
 %   noise, AoDs of Eve independent of the LUs for M = 1, the AoD-offset and power-allocation
@@ -9,7 +9,8 @@
 %   written to ./results. To re-draw the figures without re-running, use replot_all.
 %   The scripts are independent and can be run in parallel MATLAB sessions.
 %   Since rev-27, the proposed design is the MA with steered AN ('MA_ean'); the benchmark
-%   schemes are listed in main_schemes.m (Figs. 5, 7, 8) and pa_schemes.m (Fig. 6). The former
+%   schemes are listed in main_schemes.m (Figs. 5-9; rev-37 adds RAP and AS). To add schemes to
+%   stored results without re-running the others, see extra_add_schemes.m. The former
 %   Fig. 6(b) (without AN) and the text checks of the isotropic-AN design (grid spacing, Eve
 %   independent of the LUs, mechanisms) moved to the supplementary part.
 
@@ -24,19 +25,21 @@ if QUICK
     prm.numDrops = 3;  prm.S = 2000;  prm.numInit = 2;  prm.aoMaxIter = 20;
 end
 t0 = tic;
-fig3_accuracy(prm);                 % Fig. 4: accuracy of the closed-form rates (proposed design)
-fig4_convergence(prm);              % Fig. 3(a): Algorithm 1 trajectories (proposed design)
-fig4a_mm_only(prm);                 % Fig. 3(a): MM-only trajectories, N = 8 and 12 (rev-32)
-fig4b_grid(prm, 8);  fig4b_grid(prm, 12);   % Fig. 3(b): objective vs. number of grid points (rev-32)
-fig4_redesign_replot();             % Fig. 3: draws both panels (files fig4a_convergence, fig4b_grid)
-fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR, AN power, and equal power vs. SNR
+fig3_accuracy(prm);                 % Fig. 3 (rev-37): accuracy of the closed-form rates, random positions
+accuracy_proposed(prm);             % Sec. V-B text: accuracy at the designs of the proposed scheme
+fig4_convergence(prm);              % Fig. 4(a): Algorithm 1 trajectories (proposed design)
+fig4a_mm_only(prm);                 % Fig. 4(a): MM-only trajectories, N = 8 and 12 (rev-32)
+fig4b_grid(prm, 8);  fig4b_grid(prm, 12);   % Fig. 4(b): objective vs. number of grid points (rev-32)
+fig4_redesign_replot();             % Fig. 4: draws both panels (files fig4a_convergence, fig4b_grid)
+fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR and AN power fraction vs. SNR
+extra_rap_budget(prm);              % Sec. V-C text (rev-37): RAP with 100 and 1000 random placements, 20 dB
 fig6_an_fraction(prm);              % Fig. 6 (rev-29): ESSR vs. the AN power fraction at 20 dB (same drops as Fig. 5;
                                     %   parallel parts: fig6_an_fraction(prm, 1:25), ..., then fig6_an_fraction_merge)
 fig7_region(prm);                   % Fig. 7 (file fig7a_essr_region): ESSR vs. region size
 extra_num_antennas(prm);            % Fig. 8 (file fig7b_essr_antennas): ESSR vs. number of MAs
-extra_num_users(prm);               % Fig. 9 (file fig8a_essr_users): ESSR vs. the number of LUs
-fig8_rician(prm, 'b');              % Fig. 10 (file fig8b_essr_kappae): ESSR vs. the Rician factor of Eve
+fig8_rician(prm, 'b');              % Fig. 9 (file fig8b_essr_kappae): ESSR vs. the Rician factor of Eve
 if SUPPLEMENTARY                    % not reported in main.tex (isotropic-AN design before rev-27)
+    extra_num_users(prm);           %   ESSR vs. the number of LUs (file fig8a_essr_users; not in main.tex since rev-30)
     extra_grid_check(prm);          %   Stage-1 grid spacing halved (20 drops)
     extra_mm_compare(prm);          %   Stage 2 vs. the surrogate of [ZhengTCOM2025]
     extra_no_an(prm);               %   former Fig. 6(b): ESSR without AN vs. SNR

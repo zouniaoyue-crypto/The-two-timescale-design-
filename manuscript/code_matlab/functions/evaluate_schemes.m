@@ -7,7 +7,8 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %
 %   schemes : cell array with entries among
 %     (rev-27: the proposed design of main.tex is 'MA_ean'; its benchmarks are 'MA_full',
-%      'MA_rate_ean', 'FPA_ean', 'MA_eq_ean', and 'FPA_eq_ean')
+%      'MA_rate_ean', 'FPA_ean', 'MA_eq_ean', and 'FPA_eq_ean'; rev-37 adds 'RAP_ean' and
+%      'AS_ean')
 %     'MA_full'  - MA with isotropic AN (proposed design before rev-27): MA positions +
 %                  long-term power allocation {p_m}, q (Algorithm 1 with the isotropic AN,
 %                  best of prm.numInit initializations)
@@ -16,10 +17,11 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %     'MA_null'  - Eve-nulling MA (rev-8e, not in main.tex): positions minimize the LoS
 %                  correlations between Eve and the LUs (eve_nulling_positions.m), then
 %                  the Sec. IV-A power allocation
-%     'APS'      - alternating position selection [HuTVT2025] (rev-8e, not in main.tex,
-%                  nearly identical to MA_full in the 2-D region): Algorithm 1 with the MAs
-%                  restricted to the grid over C with spacing prm.apsStep (lambda/2),
-%                  i.e., Stage 1 only, no MM refinement
+%     'APS'      - discrete-position ablation (rev-8e, not in main.tex; nearly identical
+%                  to MA_full in the 2-D region): Algorithm 1 with the MAs restricted to the
+%                  grid over C with spacing prm.apsStep (lambda/2), i.e., Stage 1 only, no MM
+%                  refinement (rev-37: the earlier attribution to [HuTVT2025] was wrong; that
+%                  work uses projected gradient ascent)
 %     'MA_noAN'  - MA positions + {p_m}, no AN (q = 0)
 %     'MA_EPA'   - MA positions + equal user power, power-splitting factor alpha optimized
 %     'MA_fix'   - MA positions + equal user power, fixed alpha = prm.alphaFix
@@ -51,6 +53,14 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %                  then {p_m}, q optimized by the Sec. IV-A power allocation
 %     'AS_region'- antenna selection as 'AS', but the 2N candidate antennas form a UPA that
 %                  spans the movable region C (spacing A/(asCols-1) x A/(asRows-1))
+%     'RAP_ean'  - random antenna positions (RAP) [HuTMC2024], benchmark of main.tex (rev-37):
+%                  prm.rapK feasible placements are generated at random (random_positions.m,
+%                  fixed stream seed + 104729), each with the steered AN and the Sec. IV-A power
+%                  allocation, and the placement with the largest objective value of (P3) is kept
+%     'AS_ean'   - antenna selection (AS), benchmark of main.tex (rev-37): N of the 2N antennas
+%                  of a centered prm.asRows x prm.asCols UPA with lambda/2 spacing are selected
+%                  by the swap search on the objective of (P3) with the steered AN (as_select.m,
+%                  as_metric.m), then the Sec. IV-A power allocation with the steered AN
 %   out.<scheme> has fields essr (Monte Carlo ESSR, worst-case Eve), essr_tin (Eve treating
 %   the other LUs' signals as noise), Rb, Re, F (approximate ESSR),
 %   anfrac ((N-M) q / P_tot), anpred (high-SNR prediction 1 - alpha* of the AN power
@@ -129,9 +139,8 @@ for k = 1:numel(schemes)
             T = eve_nulling_positions(sc, inits, prm);
             [p, q] = power_opt(sc, T, prm, 'full');
         case 'APS'
-            % alternating position selection [HuTVT2025]: Algorithm 1 restricted to the
-            % lambda/2 grid over C (Stage 1 only, no MM refinement), initializations
-            % snapped to the grid
+            % discrete-position ablation: Algorithm 1 restricted to the lambda/2 grid over C
+            % (Stage 1 only, no MM refinement), initializations snapped to the grid
             prA = prm;  prA.gridStep = prm.apsStep;  prA.mmMaxIter = 0;
             best = -inf;
             for i = 1:numel(inits)
@@ -159,6 +168,28 @@ for k = 1:numel(schemes)
         case 'AS'
             T = as_select(sc, prm);
             [p, q] = power_opt(sc, T, prm, 'full');
+        case 'AS_ean'
+            % antenna selection with the steered AN: swap search on the objective of (P3)
+            % (as_metric.m uses psi_dir for scObj.anDir = true; as_swap.m uses a fixed stream)
+            scObj = sc;  scObj.anDir = true;
+            T = as_select(scObj, prm);
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
+            [p, q] = power_opt(scObj, T, prm, 'full');
+        case 'RAP_ean'
+            % random antenna positions [HuTMC2024]: best of prm.rapK random feasible
+            % placements by the objective value of (P3) after the Sec. IV-A power allocation
+            scObj = sc;  scObj.anDir = true;
+            st = rng;  rng(seed + 104729);         % own stream: independent of the scheme order
+            best = -inf;
+            for i = 1:prm.rapK
+                Ti = random_positions(sc);
+                [pi_, qi, Fi] = power_opt(scObj, Ti, prm, 'full');
+                if Fi > best
+                    best = Fi;  T = Ti;  p = pi_;  q = qi;
+                end
+            end
+            rng(st);
+            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
         case 'AS_region'
             Tc = upa_positions(prm.asRows*prm.asCols, prm.asRows, prm.asCols, ...
                                sc.A/(prm.asCols - 1), sc.A/(prm.asRows - 1));

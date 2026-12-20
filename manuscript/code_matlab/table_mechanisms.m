@@ -1,4 +1,4 @@
-function res = table_mechanisms(prm)
+function res = table_mechanisms(prm, schemesRun)
 %TABLE_MECHANISMS  Section V-C of main.tex (text; rev-30: rho1 of the FPA, the rate-oriented MA, and the
 %   proposed design is quoted): secrecy mechanisms of the designs at the default
 %   point (N = 8, M = 3, A = 4 lambda, 20 dB; the same drops as fig5_snr.m; the text quotes
@@ -19,10 +19,14 @@ function res = table_mechanisms(prm)
 %   The Monte Carlo ESSR of each drop is stored as well (res.essr) and compared with
 %   fig5_snr.mat at 20 dB as a consistency check (identical designs). Saved in
 %   results/table_mechanisms.mat (about 12 min in Octave).
+%   schemesRun (optional, rev-37): subset of main_schemes() to compute, e.g.,
+%   table_mechanisms([], {'RAP_ean', 'AS_ean'}); the new columns are merged into the stored
+%   results/table_mechanisms.mat (same drops and seeds, identical to a joint run).
 
 if nargin < 1 || isempty(prm), prm = default_params(); end
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));
-schemes = main_schemes();
+if nargin < 2 || isempty(schemesRun), schemesRun = main_schemes(); end
+schemes = schemesRun;
 D = prm.numDrops;  K = numel(schemes);  M = prm.M;
 res.schemes = schemes;
 res.rho1 = zeros(D, K);  res.etaN = zeros(D, K);  res.psi = zeros(D, K);
@@ -36,7 +40,7 @@ for dI = 1:D
     k0 = 2*pi/sc.lambda;
     for k = 1:K
         r = out.(schemes{k});  T = r.T;  N = size(T, 1);
-        scK = sc;  if any(strcmp(schemes{k}, {'MA_ean', 'MA_rate_ean', 'FPA_ean'})), scK.anDir = true; end   % steered AN: psi_dir
+        scK = sc;  if ~strcmp(schemes{k}, 'MA_full'), scK.anDir = true; end   % steered AN (all but MA_full): psi_dir
         [eta, xi, psi] = rate_coeffs(scK, T);
         res.rho1(dI, k) = abs(exp(1j*k0*(T*sc.au(:, 1)))' * exp(1j*k0*(T*sc.ae))) / N;
         res.etaN(dI, k) = mean(eta(:) ./ (sc.zeta(:) * (N - M) .* (sc.kappa(:) + 1)));
@@ -47,7 +51,20 @@ for dI = 1:D
     end
 end
 fprintf('table_mechanisms: %d drops (%.1f min)\n', D, toc(t0)/60);
-save(fullfile(results_dir(), 'table_mechanisms.mat'), 'res', 'prm', '-v7');
+f = fullfile(results_dir(), 'table_mechanisms.mat');
+if exist(f, 'file') && ~isequal(schemes, main_schemes())     % merge into the stored schemes
+    S = load(f);  r0 = S.res;
+    for k = 1:K
+        j = find(strcmp(r0.schemes, schemes{k}), 1);
+        if isempty(j), j = numel(r0.schemes) + 1;  r0.schemes{j} = schemes{k}; end
+        for fld = {'rho1', 'etaN', 'psi', 'essr', 'anfrac', 'ReMC', 'ReApprox', 'F'}
+            r0.(fld{1})(:, j) = res.(fld{1})(:, k);
+        end
+        r0.xi(:, j, :) = res.xi(:, k, :);  r0.Xi(:, j, :) = res.Xi(:, k, :);
+    end
+    res = r0;  schemes = res.schemes;  K = numel(schemes);
+end
+save(f, 'res', 'prm', '-v7');
 fprintf('%-18s %7s %7s %7s %7s %7s %7s %7s %7s\n', 'scheme', 'rho1', 'etaN', 'xi1', 'xi', 'psi', 'Xi1', 'Xi', 'ESSR');
 for k = 1:K
     fprintf('%-18s %7.3f %7.3f %7.2f %7.2f %7.2f %7.3f %7.3f %7.2f\n', schemes{k}, mean(res.rho1(:, k)), ...

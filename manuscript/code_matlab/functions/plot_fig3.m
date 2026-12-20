@@ -1,53 +1,54 @@
-function plot_fig3(res, variant)
-%PLOT_FIG3  Fig. 4: accuracy of the closed-form ergodic rates at the designs of the proposed
-%   scheme, (a) versus the transmit SNR and (b) versus the Rician factor. Each panel shows
-%   the ergodic sum rate of the LUs (blue, main.tex eq:Rm) and the ergodic wiretap sum rate of Eve
-%   (red, eq:Re); hollow markers without lines: Monte Carlo simulation; lines: the approximations
-%   eq:Rm and eq:Re of main.tex. R26 (2026-12-17): the legend names carry no equation numbers, which
-%   appear only in the caption via \eqref, so renumbering main.tex requires no new figure.
-%   R29 (2026-12-17): the legend uses the LaTeX interpreter, as in plot_fig4a/plot_fig4b.
-%   res.vsP / res.vsK columns: [LU MC, LU closed form, Eve MC, Eve closed form, ...].
-%   variant: '' (default; the files of main.tex) or 'gapnote' (rev-33 candidate for the author, not
-%   used by main.tex): panel (b) additionally marks the gap of the LUs at the largest Rician factor
-%   with a double arrow and its high-SNR limit M log2(N/(N-M)) of Section III-B; axes unchanged;
-%   saved as fig3a/fig3b_..._gapnote. The limit is passed as res.luLimit (bps/Hz).
-if nargin < 2 || isempty(variant), variant = ''; end
-note = strcmpi(variant, 'gapnote');
+function plot_fig3(res, Psel)
+%PLOT_FIG3  Fig. 3 of main.tex (rev-37, Section III-D): accuracy of the closed-form ergodic
+%   rates for random feasible antenna positions, equal LU powers, and the AN power fraction
+%   res.anFrac (fig3_accuracy.m). Two panels drawn with the preset 'pair' of fig_style.m, which
+%   main.tex places side by side in one column at 0.48\columnwidth (as Fig. 4):
+%     file fig3a_accuracy_lu : ergodic sum rate of the LUs (main.tex eq:Rm)
+%     file fig3b_accuracy_eve: ergodic wiretap sum rate of Eve (main.tex eq:Re)
+%   both versus kappa = kappa_m = kappa_e for the transmit SNRs Psel (default [10 20] dB).
+%   Lines: closed-form approximations; hollow circles: Monte Carlo estimates. Color = SNR
+%   (navy: 10 dB, red: 20 dB), labeled next to the curves in the same color (the label of the
+%   upper curve above it, that of the lower curve below it, centered at kappa = 2.5 dB); the
+%   legend below the curves has one black entry per line type (a four-entry legend would cover
+%   the curves of the LUs). The legend names carry no equation numbers (main.tex cites the
+%   equations in the caption).
+if nargin < 2 || isempty(Psel), Psel = [10 20]; end
+setenv('MA_FIG_PRESET', 'pair');
+cl = onCleanup(@() setenv('MA_FIG_PRESET', ''));
 s = fig_style();  c = fig_palette();
-xl = {'Transmit SNR $P_{\mathrm{tot}}/\sigma^2$ (dB)', 'Rician factor $\kappa$ (dB)'};
-data = {res.vsP, res.vsK};  xv = {res.Pvec, res.Kvec};
-files = {'fig3a_accuracy_snr', 'fig3b_accuracy_kappa'};
-ylims = {[0 40], [0 25]};  yt = {0:5:40, 0:5:25};
-lu  = struct('name', 'LUs: Monte Carlo',  'color', c.blue, 'ls', 'none', 'marker', 'v',    'lw', 1.0, 'mfc', 'w');
-luA = struct('name', 'LUs: approximation', 'color', c.blue, 'ls', '-',    'marker', 'none', 'lw', 1.0, 'mfc', 'w');
-ev  = struct('name', 'Eve: Monte Carlo',  'color', c.red,  'ls', 'none', 'marker', '^',    'lw', 1.0, 'mfc', 'w');
-evA = struct('name', 'Eve: approximation', 'color', c.red,  'ls', '--',   'marker', 'none', 'lw', 1.0, 'mfc', 'w');
-for sweep = 1:2
-    X = xv{sweep};  Y = data{sweep};
+col = {c.blue, c.red};
+lw = 1.2;  ms = 5;                                % lines as in Fig. 4 (plot_fig4a.m)
+X = res.Kvec;
+qty   = {res.lu, res.eve};
+files = {'fig3a_accuracy_lu', 'fig3b_accuracy_eve'};
+ylab  = {'Ergodic sum rate (bps/Hz)', 'Ergodic wiretap sum rate (bps/Hz)'};
+ylims = {[0 25], [0 4]};  ytk = {0:5:25, 0:1:4};
+xLab = 2.5;                                       % kappa (dB) at which the SNR labels are centered
+for k = 1:2
     ax = new_figure();
-    plot_curve(ax, X, Y(:,2), luA);  plot_curve(ax, X, Y(:,1), lu);
-    plot_curve(ax, X, Y(:,4), evA);  plot_curve(ax, X, Y(:,3), ev);
-    set(ax, 'XLim', [X(1) X(end)], 'XTick', X, 'YLim', ylims{sweep}, 'YTick', yt{sweep});
-    label_axes(ax, xl{sweep}, 'Ergodic sum rate (bps/Hz)');
-    set([ax.XLabel, ax.YLabel], 'Interpreter', 'latex');
-    if sweep == 1                                  % one-column legend in the empty upper-left area
-        place_legend(ax, {{lu}, {luA}, {ev}, {evA}}, 'nw');
-    else                                           % between the curves of the LUs and Eve
-        place_legend(ax, {{lu}, {luA}, {ev}, {evA}}, 'sw', 0.05, 0.42);
+    lo = inf(1, numel(Psel));  hi = -inf(1, numel(Psel));
+    for j = 1:numel(Psel)
+        jj = find(res.Pvec == Psel(j), 1);
+        assert(~isempty(jj), 'plot_fig3: SNR %g dB not in res.Pvec', Psel(j));
+        Yj = [qty{k}(:, jj, 2), qty{k}(:, jj, 1)];   % closed form, Monte Carlo
+        plot_curve(ax, X, Yj(:, 1), struct('color', col{j}, 'ls', '-', 'marker', 'none', 'lw', lw));
+        plot_curve(ax, X, Yj(:, 2), struct('color', col{j}, 'ls', 'none', 'marker', 'o', 'lw', lw, 'ms', ms, 'mfc', 'w'));
+        near = abs(X - xLab) <= 2.5 + 1e-9;           % the two Rician factors next to the label
+        lo(j) = min(min(Yj(near, :)));  hi(j) = max(max(Yj(near, :)));
     end
-    fig = ancestor(ax, 'figure');                  % R29: LaTeX legend text, as in plot_fig4a/plot_fig4b
-    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
-    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
-    if note && sweep == 2                         % rev-33 candidate: gap of the LUs and its limit
-        x0 = X(end) - 0.04*(X(end) - X(1));  y1 = Y(end, 2) + 0.12;  y2 = Y(end, 1) - 0.12;
-        plot(ax, [x0 x0], [y1 y2], '-', 'Color', c.blue, 'LineWidth', 0.6);
-        plot(ax, x0, y2, 'Marker', '^', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
-        plot(ax, x0, y1, 'Marker', 'v', 'MarkerSize', 3, 'MarkerFaceColor', c.blue, 'Color', c.blue, 'LineStyle', 'none');
-        text(ax, x0 + 0.2, Y(end, 2) - 1.4, {'LUs: gap $\rightarrow M \log_2(N/(N - M))$', ...
-             sprintf('$= %.2f$ bps/Hz', res.luLimit)}, 'HorizontalAlignment', 'right', ...
-             'VerticalAlignment', 'top', 'FontSize', s.fsLegend, 'Color', c.blue, ...
-             'Interpreter', 'latex');
+    set(ax, 'XLim', [X(1) X(end)], 'XTick', X, 'YLim', ylims{k}, 'YTick', ytk{k});
+    dy = 0.07*diff(ylims{k});
+    [~, top] = max(hi);                               % upper curve: label above, lower curve: below
+    for j = 1:numel(Psel)
+        if j == top, y = hi(j) + dy;  va = 'bottom';  else, y = lo(j) - dy;  va = 'top'; end
+        text(ax, xLab, y, sprintf('%d dB', Psel(j)), 'Color', col{j}, 'FontName', s.font, ...
+             'FontSize', s.fsLegend, 'HorizontalAlignment', 'center', 'VerticalAlignment', va, ...
+             'Interpreter', s.interp);
     end
-    if note, save_figure([files{sweep} '_gapnote']); else, save_figure(files{sweep}); end
+    label_axes(ax, 'Rician factor {\it\kappa} (dB)', ylab{k});
+    items = {{struct('name', 'Approximation', 'color', c.black, 'ls', '-', 'marker', 'none', 'lw', lw)}, ...
+             {struct('name', 'Monte Carlo', 'color', c.black, 'ls', 'none', 'marker', 'o', 'lw', lw, 'ms', ms, 'mfc', 'w')}};
+    place_legend(ax, items, 'se', 0.05*s.scale, 0.05*s.scale);
+    save_figure(files{k});
 end
 end

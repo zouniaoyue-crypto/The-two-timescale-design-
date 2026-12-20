@@ -16,6 +16,10 @@ s.height    = 2.75;                % inches (rev-34: aspect ratio 1.27, plotting
                                    % 2.90 x 2.23 in; Octave's qt toolkit does not render
                                    % figures lower than about 2.4 in correctly)
 s.font      = 'Times New Roman';
+s.interp    = 'tex';               % rev-37: the only text interpreter of all figures (tick labels,
+                                   % axis labels, legends, in-plot labels; TeX markup for math,
+                                   % e.g. '{\itP}_{tot}/{\it\sigma}^2'), so that all text is set in
+                                   % Times, as the text of the IEEE article, in MATLAB and Octave
 % Optional family override for headless renderers; numerical data are unchanged.
 plotFont = getenv('MA_PLOT_FONT');
 if ~isempty(plotFont), s.font = plotFont; end
@@ -39,20 +43,21 @@ s.margins   = [0.48 0.44 0.12 0.08];   % axes margins [left bottom right top] (i
 s.legRow    = 0.15;                % legend row height (in)
 s.legTok    = 0.22;                % length of the line samples in legends (in)
 s.legGap    = 0.10;                % horizontal gap between legend columns (in)
-% Optional preset (rev-32c), off by default and not used by main.tex (Fig. 3 uses the preset
-% 'fig3' below since rev-35d): MA_FIG_PRESET = 'compact' gives panels for two
+% Optional preset (rev-32c), off by default and not used by main.tex (Figs. 3 and 4 use the preset
+% 'pair' below): MA_FIG_PRESET = 'compact' gives panels for two
 % subfigures side by side within one column (final size 1.72 x 1.6 in, 7-pt text). Since
 % Octave's qt toolkit does not render figures lower than about 2.4 in correctly, such a panel
 % is drawn at s.scale = 2 times its final size (all lengths, fonts, lines and markers scaled)
 % and included at half the drawn width, e.g., \includegraphics[width=0.49\columnwidth].
-% Preset 'fig3' (rev-35d, author's choice O2; plot_fig4a.m and plot_fig4b.m): the 3.5-in panels of
-% Fig. 3, which main.tex places side by side at 0.48\columnwidth, with text enlarged for that
+% Preset 'pair' (named 'fig3' before rev-37; author's choice O2 of rev-35d; plot_fig3.m, plot_fig4a.m
+% and plot_fig4b.m): the 3.5-in panels of Figs. 3 and 4 of main.tex (accuracy and convergence), which
+% main.tex places side by side at 0.48\columnwidth, with text enlarged for that
 % reduction (13.5-pt ticks and labels and 12-pt legend, i.e., 6.5 and 5.8 pt in print, instead of
 % 9/8 pt, i.e., 4.4/3.9 pt) and a taller panel (3.2 in) so that the full axis labels and the legends
 % inside the panels fit; lines and markers are set in the plot functions (as before).
 s.scale = 1;
 preset = getenv('MA_FIG_PRESET');
-if strcmpi(preset, 'fig3')
+if any(strcmpi(preset, {'pair', 'fig3'}))     % rev-37: 'pair' (Figs. 3 and 4); 'fig3' kept as alias
     k = 12/8;  s.scale = k;                      % legend paddings relative to the 8-pt legend
     s.height = 3.2;
     s.fsTick = 13.5;  s.fsLabel = 13.5;  s.fsLegend = 12;

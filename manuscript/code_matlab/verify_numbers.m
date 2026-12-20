@@ -14,7 +14,13 @@ function verify_numbers()
 %   AN fractions and gains at A = 2, 6 lambda) were removed; new checks: the ordering of the
 %   AN fractions, the high-SNR approximation of the proposed design (line in Fig. 5(b)), the
 %   LoS correlation rho1 of Eve and LU 1 and the ordering of Xi (table_mechanisms.mat).
-%   Part 1 prints the complete tables of Figs. 3-8 (for drafting and review); Part 2 prints
+%   rev-37: six schemes (main_schemes.m adds RAP and AS); the accuracy figure is Fig. 3 of
+%   Section III-D (random positions, fig3_accuracy.mat), and the accuracy at the designs of the
+%   proposed scheme (accuracy_proposed.mat, former Fig. 4) is quoted in Section V-B; the
+%   convergence figure is Fig. 4; the ESSR versus the AN power fraction is Fig. 6; region,
+%   antennas, and kappa_e are Figs. 7-9; extra_rap_budget.mat gives RAP with 100 and 1000 random
+%   placements (Section V-C).
+%   Part 1 prints the complete tables of Figs. 3-9 (for drafting and review); Part 2 prints
 %   every number and every comparison quoted in the text.
 
 here = fileparts(mfilename('fullpath'));
@@ -25,14 +31,16 @@ ld  = @(f) getfield(load(fullfile(R, [f '.mat'])), 'res');
 col = @(res, key) find(strcmp(res.schemes, key), 1);
 row = @(res, v) find(abs(res.values - v) < 1e-9, 1);
 E   = @(res, v, key) res.essr(row(res, v), col(res, key));
+En  = @(res, v, key) essr_or_nan(res, row(res, v), col(res, key));   % NaN for a scheme missing from res
 dd  = @(res, v, a, b) squeeze(res.essrDrops(row(res, v), col(res, a), :) - res.essrDrops(row(res, v), col(res, b), :));
 show = @(sec, what, x, txt) fprintf('%-5s %-70s %10.4f   text: %s\n', sec, what, x, txt);
 prm = default_params();
 
 f5 = ld('fig5_snr');  f7a = ld('fig7_region');  f7b = ld('extra_num_antennas');
-f8a = ld('extra_num_users');  f8b = ld('fig8_rician_b');  tm = ld('table_mechanisms');
-acc = ld('fig3_accuracy');  cv = ld('fig4_convergence');  f6 = ld('fig6_an_fraction');
-sw = {f5, 'P_tot/sigma^2 (dB)'; f7a, 'A/lambda'; f7b, 'N'; f8a, 'M'; f8b, 'kappa_e (dB)'};
+f8b = ld('fig8_rician_b');  tm = ld('table_mechanisms');
+acc = ld('fig3_accuracy');  accP = ld('accuracy_proposed');  cv = ld('fig4_convergence');
+f6 = ld('fig6_an_fraction');  rb = ld('extra_rap_budget');
+sw = {f5, 'P_tot/sigma^2 (dB)'; f7a, 'A/lambda'; f7b, 'N'; f8b, 'kappa_e (dB)'};
 keys = main_schemes();
 
 % =============================== Part 1: tables ===============================
@@ -42,7 +50,7 @@ for i = 1:size(sw, 1)
     fprintf('\n%s\n%10s', sw{i, 2}, 'value');  fprintf('%14s', keys{:});
     fprintf('%14s%14s%14s\n', 'Prop-iso', '(SE, wins)', 'Prop-FPA');
     for v = r.values(:).'
-        fprintf('%10g', v);  fprintf('%14.3f', cellfun(@(k) E(r, v, k), keys));
+        fprintf('%10g', v);  fprintf('%14.3f', cellfun(@(k) En(r, v, k), keys));
         d = dd(r, v, 'MA_ean', 'MA_full');
         fprintf('%14.3f   (%.3f, %3d)%14.3f\n', mean(d), std(d)/sqrt(numel(d)), nnz(d > 1e-9), ...
                 E(r, v, 'MA_ean') - E(r, v, 'FPA_ean'));
@@ -64,10 +72,18 @@ fprintf('\nEqual power (text of Sec. V-C, no figure)\n%10s', 'SNR');  fprintf('%
 for v = f5.values(:).'
     fprintf('%10g', v);  fprintf('%14.3f', cellfun(@(k) E(f5, v, k), pk));  fprintf('\n');
 end
-fprintf('\nFig. 4 (accuracy; columns: LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF)\n');
-fprintf('versus SNR:\n');    disp([acc.Pvec(:), acc.vsP]);
-fprintf('versus kappa:\n');  disp([acc.Kvec(:), acc.vsK]);
-fprintf('Fig. 3 (convergence): mean objective after 0, 1, 2, 3, 5, 10, 15, 30, 50 iterations\n');
+fprintf('\nFig. 3 (accuracy, random positions, equal LU powers, AN fraction %.2f; rows: kappa (dB))\n', acc.anFrac);
+for j = 1:numel(acc.Pvec)
+    fprintf('%g dB: kappa | LU MC, LU CF | Eve MC, Eve CF, Eve with MC means\n', acc.Pvec(j));
+    disp([acc.Kvec(:), acc.lu(:, j, 1), acc.lu(:, j, 2), acc.eve(:, j, 1), acc.eve(:, j, 2), acc.eveMean(:, j)]);
+end
+fprintf('average AN gain d(t) of the random positions versus kappa: %s\n', mat2str(acc.d(:).', 4));
+fprintf('Accuracy at the designs of the proposed scheme (accuracy_proposed.mat; LU MC, LU CF, Eve MC, Eve CF, ESSR MC, ESSR CF)\n');
+fprintf('versus SNR:\n');    disp([accP.Pvec(:), accP.vsP]);
+fprintf('versus kappa:\n');  disp([accP.Kvec(:), accP.vsK]);
+fprintf('RAP with K random placements at %g dB (extra_rap_budget.mat): K = %s, ESSR = %s, F = %s\n', ...
+        rb.P_dB, mat2str(rb.Kvals), mat2str(rb.essr, 4), mat2str(rb.F, 4));
+fprintf('Fig. 4 (convergence): mean objective after 0, 1, 2, 3, 5, 10, 15, 30, 50 iterations\n');
 its = [0 1 2 3 5 10 15 30 50];
 for iN = 1:numel(cv.Nlist)
     for iP = 1:numel(cv.Plist)
@@ -115,15 +131,30 @@ for iN = 1:2
     show('V-B', ['default grid |G| = 1681 minus MM only at termination (bps/Hz), ' lab], a(r.G == 1681) - m, 'rev-34: gaps of 0.56 (N = 8) and 0.37 (N = 12)');
 end
 show('V-B', 'ratio of the grid sizes 1681/289 (complexity of Stage 1 is linear in |G|)', 1681/289, 'rev-34: |G| = 289 with about one sixth of the complexity of Stage 1');
-% ---------------- Section V-B: accuracy (Fig. 4) ----------------
-eP = acc.vsP(:, 4) - acc.vsP(:, 3);  eK = acc.vsK(:, 4) - acc.vsK(:, 3);
-show('V-B', 'max |Eve approx. - MC| in Fig. 4(a) (bps/Hz)', max(abs(eP)), 'closely matches in Fig. 4(a)');
-show('V-B', 'max |Eve approx. - MC| in Fig. 4(b) for kappa >= 10 dB (bps/Hz)', max(abs(eK(acc.Kvec >= 10))), 'closely matches for kappa >= 10 dB');
-show('V-B', 'Eve approx. below MC and gap decreasing in kappa (1 = yes)', tf([eK < 0; diff(eK) > 0]), 'increasingly underestimates as kappa decreases');
-show('V-B', 'largest underestimation of the wiretap sum rate (kappa = -5 dB) (bps/Hz)', max(-eK), 'up to 0.69');
-gLU = acc.vsK(:, 1) - acc.vsK(:, 2);
-show('V-B', 'LU sum-rate gap of (20) increasing in kappa (1 = yes)', tf(diff(gLU) > 0), 'grows with the Rician factor');
-show('V-B', 'limit M log2(N/(N-M)) (bps/Hz)', prm.M*log2(prm.N/(prm.N - prm.M)), '2.03');
+% ---------------- Section III-D: accuracy for random positions (Fig. 3, rev-37) ----------------
+j20 = find(acc.Pvec == 20);  j10 = find(acc.Pvec == 10);
+gE = acc.eve(:, :, 1) - acc.eve(:, :, 2);          % Monte Carlo minus closed form (Eve), kappa x SNR
+gL = acc.lu(:, :, 1) - acc.lu(:, :, 2);            % Monte Carlo minus closed form (LUs)
+show('III-D', 'Fig. 3: SNRs plotted (10 and 20 dB available; 1 = yes)', tf(~isempty(j10) && ~isempty(j20)), 'Fig. 3: 10 and 20 dB');
+show('III-D', 'Fig. 3: AN power fraction', acc.anFrac, 'q/P_tot = 0.2');
+show('III-D', 'Fig. 3: Monte Carlo realizations per drop', acc.S, '10^4');
+show('III-D', 'Eve: closed form below Monte Carlo at all kappa, 10 and 20 dB (1 = yes)', tf(gE(:, [j10 j20]) > 0), '(Re) underestimates the ergodic wiretap sum rate');
+show('III-D', 'Eve gap at 20 dB, kappa = -5 dB (bps/Hz)', gE(acc.Kvec == -5, j20), '0.69');
+show('III-D', 'Eve gap at 20 dB, kappa = 20 dB (bps/Hz)', gE(acc.Kvec == 20, j20), '0.06');
+show('III-D', 'Eve gap decreasing in kappa at 20 dB (1 = yes)', tf(diff(gE(:, j20)) < 0), 'decreases as kappa increases');
+show('III-D', 'max |(Remean) with MC means - (Re)| over kappa and all SNRs (bps/Hz)', max(max(abs(acc.eveMean - acc.eve(:, :, 2)))), 'less than 0.1');
+show('III-D', 'Eve gap larger at 20 dB than at 10 dB for every kappa (1 = yes)', tf(gE(:, j20) > gE(:, j10)), 'stronger impact at high SNR');
+show('III-D', 'LUs: closed form below Monte Carlo at all kappa and SNRs (1 = yes)', tf(gL > 0), '(Rm) remains below the Monte Carlo ergodic sum rate');
+show('III-D', 'LU gap increasing in kappa at 10 and 20 dB (1 = yes)', tf(diff(gL(:, [j10 j20])) > 0), 'this gap widens with kappa');
+% ---------------- Section V-B: accuracy at the designs of Algorithm 1 (accuracy_proposed.mat) ----------------
+iK = find(accP.Kvec == 10);
+show('V-B', 'Eve gap at the designs of Algorithm 1, default parameters (bps/Hz)', accP.vsK(iK, 3) - accP.vsK(iK, 4), '0.04');
+show('V-B', 'Eve gap for the random positions of Fig. 3, default parameters (bps/Hz)', gE(acc.Kvec == 10, j20), '0.27');
+show('V-B', 'approximate ESSR of the proposed design, default parameters (bps/Hz)', accP.vsK(iK, 6), '20.37');
+show('V-B', 'Monte Carlo ESSR of the proposed design, default parameters (bps/Hz)', accP.vsK(iK, 5), '22.10');
+show('V-B', 'same Monte Carlo ESSR as Fig. 5 at 20 dB, |difference| (bps/Hz)', abs(accP.vsK(iK, 5) - E(f5, 20, 'MA_ean')), '(consistency; ~0 up to the sample size)');
+show('V-B', 'LU gap at the designs of Algorithm 1 (bps/Hz)', accP.vsK(iK, 1) - accP.vsK(iK, 2), 'difference mainly from the LU approximation (Rm)');
+show('V-B', 'limit M log2(N/(N-M)) of the LU gap (bps/Hz)', prm.M*log2(prm.N/(prm.N - prm.M)), '(not quoted)');
 % ---------------- Section V-C: Fig. 5 ----------------
 best = true;
 for v = f5.values(:).'
@@ -137,10 +168,24 @@ show('V-C', 'gain over the FPA at 20, 25, 30 dB: max - min (bps/Hz)', max(gF(f5.
 gR = arrayfun(@(v) E(f5, v, 'MA_rate_ean') - E(f5, v, 'FPA_ean'), f5.values);
 gP = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'FPA_ean'), f5.values);
 show('V-C', 'gain of the rate-oriented MA over the FPA below that of the proposed (1 = yes)', tf(gR < gP), 'smaller than that of the proposed design');
+% rev-37: RAP and AS
+eS = @(k) arrayfun(@(v) E(f5, v, k), f5.values);
+show('V-C', 'RAP above the rate-oriented MA at every SNR (1 = yes)', tf(eS('RAP_ean') > eS('MA_rate_ean')), 'RAP outperforms the rate-oriented MA');
+show('V-C', 'proposed minus RAP at 20 dB (bps/Hz)', E(f5, 20, 'MA_ean') - E(f5, 20, 'RAP_ean'), '1.54');
+show('V-C', 'RAP with K = 100 in extra_rap_budget equals Fig. 5 at 20 dB, |difference| (bps/Hz)', abs(rb.essr(rb.Kvals == 100) - E(f5, 20, 'RAP_ean')), '(consistency, 0)');
+show('V-C', 'proposed minus RAP with 10^3 random placements at 20 dB (bps/Hz)', E(f5, 20, 'MA_ean') - rb.essr(rb.Kvals == 1000), '1.23');
+show('V-C', 'AS above the FPA at every SNR (1 = yes)', tf(eS('AS_ean') > eS('FPA_ean')), 'AS outperforms the FPA');
+show('V-C', 'AS below every MA scheme (proposed, isotropic AN, rate-oriented, RAP) at every SNR (1 = yes)', ...
+     tf([eS('AS_ean') < eS('MA_ean'), eS('AS_ean') < eS('MA_full'), eS('AS_ean') < eS('MA_rate_ean'), eS('AS_ean') < eS('RAP_ean')]), 'it remains below all MA schemes');
+inc30 = cellfun(@(k) E(f5, 30, k) - E(f5, 25, k), keys);
+show('V-C', 'smallest increase of the six ESSRs from 25 to 30 dB (bps/Hz)', min(inc30), '4.91');
+show('V-C', 'largest increase of the six ESSRs from 25 to 30 dB (bps/Hz)', max(inc30), '4.97');
+show('V-C', '(M/2) log2(10) (bps/Hz)', prm.M/2*log2(10), '4.98');
 aP = f5.anfrac(:, col(f5, 'MA_ean'));  aI = f5.anfrac(:, col(f5, 'MA_full'));
 aR = f5.anfrac(:, col(f5, 'MA_rate_ean'));  aF = f5.anfrac(:, col(f5, 'FPA_ean'));
 hi = f5.values(:) >= 10;
-show('V-C', 'proposed smallest AN fraction for SNR >= 10 dB (1 = yes)', tf(aP(hi) < min([aI(hi), aR(hi), aF(hi)], [], 2)), 'less power to the AN than the other schemes');
+aAll = cell2mat(cellfun(@(k) f5.anfrac(:, col(f5, k)), keys(2:end), 'UniformOutput', false));
+show('V-C', 'proposed smallest AN fraction among the six schemes for SNR >= 10 dB (1 = yes)', tf(aP(hi) < min(aAll(hi, :), [], 2)), 'the proposed design requires the smallest AN power fraction');
 show('V-C', 'AN fractions increasing in the SNR, all schemes (1 = yes)', tf(diff([aP, aI, aR, aF]) >= 0), 'increases with the SNR and saturates');
 show('V-C', 'order proposed < isotropic AN < rate-oriented < FPA for SNR >= 10 dB (1 = yes)', tf([aP(hi) < aI(hi); aI(hi) < aR(hi); aR(hi) < aF(hi)]), 'smallest fraction, followed by ...');
 aHi = f5.anpred(end, col(f5, 'MA_ean'));                   % 1 - alpha* (eq:alphastar) at 30 dB: the line in Fig. 5(b)
@@ -155,6 +200,11 @@ show('V-C', 'mean LoS correlation |hbar_1^H gbar|/N at 20 dB: proposed', rho(1),
 show('V-C', 'table_mechanisms ESSR = Fig. 5 at 20 dB, max |difference| (bps/Hz)', max(abs(mean(tm.essr, 1) - cellfun(@(k) E(f5, 20, k), tm.schemes))), 'same designs (~0)');
 xi = cellfun(@(k) mean(mean(tm.Xi(:, col(tm, k), :), 3)), k4);
 show('V-C', 'mean Xi order proposed < isotropic < rate-oriented < FPA at 20 dB (1 = yes)', tf(diff(xi) > 0), 'owing to its smaller Xi_m');
+xi6 = cellfun(@(k) mean(mean(tm.Xi(:, col(tm, k), :), 3)), keys);
+show('V-C', 'proposed lowest mean Xi among the six schemes at 20 dB (1 = yes)', tf(xi6(1) < xi6(2:end)), 'it achieves the lowest Xi_m (rev-37: incl. RAP and AS)');
+show('V-C', 'mean LoS correlation |hbar_1^H gbar|/N at 20 dB: RAP', mean(tm.rho1(:, col(tm, 'RAP_ean'))), '0.79');
+show('V-C', 'table_mechanisms ESSR = Fig. 5 at 20 dB for RAP and AS, max |difference| (bps/Hz)', ...
+     max(abs(mean(tm.essr(:, [col(tm, 'RAP_ean'), col(tm, 'AS_ean')]), 1) - [E(f5, 20, 'RAP_ean'), E(f5, 20, 'AS_ean')])), 'same designs (0)');
 % ---------------- Section V-C: Fig. 6 (ESSR versus the AN power fraction, rev-29) ----------------
 c6 = @(k) find(strcmp(f6.schemes, k), 1);
 e6 = @(k, x) f6.essr(abs(f6.fr - x) < 1e-9, c6(k));
@@ -164,7 +214,9 @@ show('V-C', 'Fig. 6: max |optimized ESSR - curve maximum| over the schemes (bps/
 drop = arrayfun(@(k) f6.opt(2, k) - f6.essr(abs(f6.fr) < 1e-9, k), 1:numel(f6.schemes));
 show('V-C', 'Fig. 6: smallest ESSR loss without AN over the schemes (bps/Hz)', min(drop), 'the ESSRs of all schemes drop sharply (rev-33)');
 show('V-C', 'Fig. 6: proposed minus FPA without AN (bps/Hz)', e6('MA_ean', 0) - e6('FPA_ean', 0), '3.40');
-show('V-C', 'Fig. 6: rate-oriented MA minus FPA without AN (bps/Hz)', e6('MA_rate_ean', 0) - e6('FPA_ean', 0), 'performs similarly to the FPA');
+show('V-C', 'Fig. 6: rate-oriented MA minus FPA without AN (bps/Hz)', e6('MA_rate_ean', 0) - e6('FPA_ean', 0), 'differs from the FPA by less than 0.8');
+show('V-C', 'Fig. 6: max |ESSR - ESSR of the FPA| without AN over the rate-oriented MA, RAP, AS (bps/Hz)', ...
+     max(abs(cellfun(@(k) e6(k, 0), {'MA_rate_ean', 'RAP_ean', 'AS_ean'}) - e6('FPA_ean', 0))), 'less than 0.8');
 decr = true;
 for k = 1:numel(f6.schemes)
     y = f6.essr(f6.fr > f6.opt(1, k), k);  decr = decr && all(diff(y) < 0);
@@ -174,9 +226,13 @@ show('V-C', 'Fig. 6: range of the optimized AN fractions over the schemes', max(
 show('V-C', 'Fig. 6: proposed and FPA are the extremes of the optimized fractions (1 = yes)', tf(f6.opt(1, c6('MA_ean')) == min(f6.opt(1, :)) && f6.opt(1, c6('FPA_ean')) == max(f6.opt(1, :))), 'ranges from 0.17 to 0.35');
 % ---------------- Section V-D: Fig. 7 (side length of the region; Fig. 6(a) before rev-29) ----------------
 r = f7a;
-inc = cellfun(@(k) tf(diff(r.essr(:, col(r, k))) > 0), {'MA_ean', 'MA_full', 'MA_rate_ean'});
-show('V-D', 'ESSRs of the three MA schemes increasing in A (1 = yes)', min(inc), 'grow with A');
+inc = cellfun(@(k) tf(diff(r.essr(:, col(r, k))) > 0), {'MA_ean', 'MA_full', 'MA_rate_ean', 'RAP_ean'});
+show('V-D', 'ESSRs of the proposed, isotropic-AN, rate-oriented MA, and RAP increasing in A (1 = yes)', min(inc), 'the other schemes increase monotonically with A');
 show('V-D', 'FPA ESSR constant in A: max - min (bps/Hz)', max(r.essr(:, col(r, 'FPA_ean'))) - min(r.essr(:, col(r, 'FPA_ean'))), 'constant');
+show('V-D', 'AS ESSR constant in A: max - min (bps/Hz)', max(r.essr(:, col(r, 'AS_ean'))) - min(r.essr(:, col(r, 'AS_ean'))), 'constant');
+dAS = squeeze(r.essrDrops(row(r, 1.5), col(r, 'MA_ean'), :) - r.essrDrops(row(r, 1.5), col(r, 'AS_ean'), :));
+show('V-D', 'A = 1.5 lambda: proposed minus AS (bps/Hz)', mean(dAS), 'AS performs close to the proposed design');
+show('V-D', 'A = 1.5 lambda: standard error of this difference (bps/Hz)', std(dAS)/sqrt(numel(dAS)), '(proposed still highest)');
 up = @(k) r.essr(end, col(r, k)) - r.essr(1, col(r, k));
 show('V-D', 'increase over A of the rate-oriented MA below those of the other two MAs (1 = yes)', double(up('MA_rate_ean') < min(up('MA_ean'), up('MA_full'))), 'increases more slowly');
 rr = arrayfun(@(v) E(r, v, 'MA_rate_ean') > E(r, v, 'MA_full'), r.values);
@@ -200,6 +256,11 @@ rr = arrayfun(@(v) E(r, v, 'MA_rate_ean') > E(r, v, 'MA_full'), r.values);
 show('V-D', 'rate-oriented MA above MA with isotropic AN exactly for N >= 12 (1 = yes)', tf(rr == (r.values >= 12)), 'for N >= 12');
 gF = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'FPA_ean'), r.values);
 show('V-D', 'gain over the FPA decreasing in N (1 = yes)', tf(diff(gF) < 0), 'decreases with N');
+gAS = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'AS_ean'), r.values);
+show('V-D', 'gain over AS decreasing in N (1 = yes)', tf(diff(gAS) < 0), 'the gain over AS narrows');
+strong = arrayfun(@(v) E(r, v, 'RAP_ean') > max(cellfun(@(k) E(r, v, k), {'MA_full', 'MA_rate_ean', 'AS_ean', 'FPA_ean'})), r.values);
+show('V-D', 'RAP the strongest benchmark exactly for N >= 10 (1 = yes)', tf(strong == (r.values >= 10)), 'RAP becomes the strongest benchmark for N >= 10');
+show('V-D', 'smallest gain of the proposed design over RAP over N (bps/Hz)', min(arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'RAP_ean'), r.values)), '1.11');
 show('V-D', 'proposed (N = 6) minus FPA (N = 12) (bps/Hz)', E(r, 6, 'MA_ean') - E(r, 12, 'FPA_ean'), 'comparable (rev-33, D2)');
 d612 = squeeze(r.essrDrops(r.values == 6, col(r, 'MA_ean'), :) - r.essrDrops(r.values == 12, col(r, 'FPA_ean'), :));
 show('V-D', 'paired difference N = 6 MA vs N = 12 FPA: standard error over the drops (bps/Hz)', std(d612)/sqrt(numel(d612)), 'comparable: |mean| below two standard errors');
@@ -210,8 +271,15 @@ show('V-VI', 'proposed (N = 8) minus FPA (N = 16) (bps/Hz)', E(r, 8, 'MA_ean') -
 r = f8b;  ep = arrayfun(@(v) E(r, v, 'MA_ean'), r.values);
 show('V-D', 'proposed ESSR increasing in kappa_e (1 = yes)', tf(diff(ep) > 0), 'increases');
 show('V-D', 'increase of the proposed ESSR from -10 dB to 20 dB (bps/Hz)', ep(end) - ep(1), '2.64');
-rng_ = cellfun(@(k) max(r.essr(:, col(r, k))) - min(r.essr(:, col(r, k))), keys(2:end));
-show('V-D', 'largest range of a benchmark ESSR over kappa_e (bps/Hz)', max(rng_), '1.21');
+gain_ = cellfun(@(k) r.essr(end, col(r, k)) - r.essr(1, col(r, k)), keys(2:end));
+show('V-D', 'largest ESSR gain of a benchmark from -10 dB to 20 dB (RAP) (bps/Hz)', max(gain_), '1.81');
+eF = r.essr(:, col(r, 'FPA_ean'));  [~, iF] = min(eF);
+show('V-D', 'FPA: ESSR decreasing up to its minimum, then increasing (1 = yes)', tf([diff(eF(1:iF)) < 0; diff(eF(iF:end)) > 0]), 'first decreases and then increases');
+show('V-D', 'FPA: kappa_e of the minimum (dB)', r.values(iF), '(not quoted)');
+eA = r.essr(:, col(r, 'AS_ean'));  [~, iA] = min(eA);
+show('V-D', 'AS: ESSR decreasing up to its minimum, then increasing (1 = yes)', tf([diff(eA(1:iA)) < 0; diff(eA(iA:end)) > 0]), 'a similar but weaker trend');
+show('V-D', 'AS: depth of the dip below kappa_e = -10 dB (bps/Hz)', eA(1) - min(eA), 'weaker');
+show('V-D', 'FPA: depth of the dip below kappa_e = -10 dB (bps/Hz)', eF(1) - min(eF), '(for comparison)');
 gR = arrayfun(@(v) E(r, v, 'MA_ean') - E(r, v, 'MA_rate_ean'), r.values);
 show('V-D', 'gain over the rate-oriented MA at kappa_e = -10 dB (bps/Hz)', gR(1), '0.54');
 show('V-D', 'this gain increasing in kappa_e up to 5 dB (1 = yes)', tf(diff(gR(r.values <= 5)) > 0), 'decreases as kappa_e decreases');
@@ -219,4 +287,9 @@ show('V-D', 'MA with isotropic AN minus proposed at kappa_e = -10 dB (bps/Hz)', 
 ok = true;
 for v = r.values(r.values >= -5).', ok = ok && all(E(r, v, 'MA_ean') > cellfun(@(k) E(r, v, k), keys(2:end))); end
 show('V-D', 'proposed above all benchmark schemes for kappa_e >= -5 dB (1 = yes)', double(ok), 'outperforms all benchmark schemes for kappa_e >= -5 dB');
+end
+
+function y = essr_or_nan(res, i, k)
+% ESSR of row i and column k of a sweep, or NaN if the scheme is missing (k empty)
+if isempty(k), y = NaN; else, y = res.essr(i, k); end
 end

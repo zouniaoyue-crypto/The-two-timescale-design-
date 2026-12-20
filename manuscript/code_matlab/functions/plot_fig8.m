@@ -12,27 +12,19 @@ function plot_fig8(resU, resB)
 if nargin >= 1 && ~isempty(resU)
     [Y, keys] = pick_schemes(resU, 'essr');
     ax = plot_schemes(resU.values, Y, keys);
-    label_axes(ax, 'Number of LUs $M$', 'Ergodic secrecy sum rate (bps/Hz)');
-    set([ax.XLabel, ax.YLabel], 'Interpreter', 'latex');
+    label_axes(ax, 'Number of LUs {\itM}', 'Ergodic secrecy sum rate (bps/Hz)');
     set(ax, 'XLim', resU.values([1 end]), 'XTick', resU.values, 'YLim', [0 45], 'YTick', 0:5:45);
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'nw');
-    fig = ancestor(ax, 'figure');                  % R29: LaTeX legend text, as in plot_fig4a/plot_fig4b
-    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
-    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
     save_figure('fig8a_essr_users');
 end
 if nargin >= 2 && ~isempty(resB)
     [Y, keys] = pick_schemes(resB, 'essr');
     ax = plot_schemes(resB.values, Y, keys);
-    label_axes(ax, 'Rician factor of Eve $\kappa_{\mathrm{e}}$ (dB)', 'Ergodic secrecy sum rate (bps/Hz)');
-    set([ax.XLabel, ax.YLabel], 'Interpreter', 'latex');
-    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 24], 'YTick', 12:2:24);   % rev-27
+    label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'Ergodic secrecy sum rate (bps/Hz)');
+    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [10 24], 'YTick', 10:2:24);   % rev-37: six-row legend clears the FPA curve
     items = cellfun(@scheme_style, keys, 'UniformOutput', false);
     place_legend(ax, legend_rows(items, 1), 'se');                  % rev-27
-    fig = ancestor(ax, 'figure');                  % R29: LaTeX legend text, as in plot_fig4a/plot_fig4b
-    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
-    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
     save_figure('fig8b_essr_kappae');
 end
 end

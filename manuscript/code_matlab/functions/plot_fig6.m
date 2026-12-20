@@ -6,7 +6,7 @@ function plot_fig6(res, ~)
 %   steered AN), file fig6_essr_power_eq. The former Fig. 6(b) (without AN) was removed in
 %   rev-27. The y-axis extends to 40 bps/Hz (as in Fig. 5(a)), so that the legend clears the
 %   curves.
-xl = 'Transmit SNR $P_{\mathrm{tot}}/\sigma^2$ (dB)';
+xl = 'Transmit SNR {\itP}_{tot}/{\it\sigma}^2 (dB)';
 keys = pa_schemes();
 x = res.values;
 Y = zeros(numel(x), numel(keys));
@@ -17,7 +17,6 @@ for k = 1:numel(keys)
 end
 ax = plot_schemes(x, Y, keys);
 label_axes(ax, xl, 'ESSR (bps/Hz)');
-set(ax.XLabel, 'Interpreter', 'latex');
 set(ax, 'XLim', [x(1) x(end)], 'XTick', x, 'YLim', [0 40], 'YTick', 0:5:40);
 items = cellfun(@scheme_style, keys, 'UniformOutput', false);
 place_legend(ax, legend_rows(items, 1), 'nw');

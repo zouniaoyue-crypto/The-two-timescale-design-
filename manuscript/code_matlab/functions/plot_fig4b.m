@@ -19,7 +19,7 @@ if nargin < 3 || isempty(mode), mode = 'full'; end
 if nargin < 4 || isempty(mmStyle), mmStyle = 'dashed'; end
 compact = strcmpi(mode, 'compact');
 if nargin < 5 || isempty(name), name = 'fig4b_grid';  if compact, name = 'fig4b_grid_sc'; end, end
-if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'fig3');  end   % rev-35d: O2
+if compact, setenv('MA_FIG_PRESET', 'compact');  else, setenv('MA_FIG_PRESET', 'pair');  end   % rev-35d: O2 (preset 'pair' since rev-37)
 cl = onCleanup(@() setenv('MA_FIG_PRESET', ''));
 s = fig_style();  c = fig_palette();
 col = {c.red, c.blue};  lab = {'8', '12'};  R = {b8, b12};
@@ -46,21 +46,17 @@ end
 xlim(ax, xl);  set(ax, 'XTick', 10.^(1:4));
 set(ax, 'YLim', yl, 'YTick', yl(1):1:yl(2));
 label_axes(ax, 'Number of grid points in Stage 1', 'Objective value of (P3) (bps/Hz)');
-set([ax.XLabel, ax.YLabel], 'Interpreter', 'latex');
 if ~compact
     items = cell(1, 4);
     for iN = 1:2
-        items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, $N = ' lab{iN} '$'])};
-        items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, $N = ' lab{iN} '$'])};
+        items{iN}     = {struct('color', col{iN}, 'ls', '-', 'marker', '^', 'lw', lw, 'ms', ms, 'name', ['Algorithm 1, {\itN} = ' lab{iN}])};
+        items{2 + iN} = {struct('color', col{iN}, 'ls', mls, 'marker', mmk, 'lw', lw, 'ms', ms, 'name', ['MM only, {\itN} = ' lab{iN}])};
     end
     p = get(ax, 'Position');                       % legend centered in the band between the N = 8
     lo = max(mean(b8.F, 2));  hi = mean(b12.Fmm);  % curve (max 20.33) and the N = 12 MM-only line (22.54)
     hL = numel(items)*s.legRow + 0.06*s.scale;
     yc = ((lo + hi)/2 - yl(1))/(yl(2) - yl(1))*p(4);
     place_legend(ax, items, 'se', 0.05*s.scale, yc - hL/2);
-    fig = ancestor(ax, 'figure');
-    set(findall(fig, 'Type', 'text'), 'Interpreter', 'latex');
-    set(findall(fig, 'Type', 'legend'), 'Interpreter', 'latex');
 end
 save_figure(name);                                % rev-35a: the window stays open for inspection
 end
