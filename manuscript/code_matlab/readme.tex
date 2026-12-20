@@ -83,10 +83,16 @@ replot_all;                      % 全部结果就绪后重画 Fig. 3--9
 % -----------------------------------------------------------------------------
 \section{文件说明}
 % -----------------------------------------------------------------------------
-\subsection{rev-39 更新摘要（优先于下文所有较早的说明）}
+\subsection{rev-40 更新摘要（优先于下文所有较早的说明）}
+\begin{itemize}
+\item \textbf{Fig.~3 的图例（作者选择 L2，并去掉椭圆）：}两个子图右下角都只有说明线型的两行图例（Monte Carlo 为实线、Approximation 为虚线）；每组曲线的 SNR 用同色文字直接标在该组旁边（上方一组标 ``$P_{\rm tot}/\sigma^2$ = 20 dB''，下方一组标 ``= 10 dB''），一个标注同时对应该颜色的实线与虚线。标注在 $\kappa$ = 7.5 dB（LU 子图）与 10 dB（Eve 子图）处居中，并按标注宽度内曲线的最高（最低）点自动放在曲线上方（下方）。不用 ``20 dB'' 这样的简写，以免与同为 dB 的横轴 $\kappa$ 混淆。\code{plot\_fig3.m} 只保留这一种写法；rev-39 的其他图例写法与 \code{table\_legend.m} 已删除（见 git 历史）。
+\item \textbf{正文第~III-D 节：}Fig.~3 的讨论分为两段（LU 一段、Eve 一段）并重新润色，数值不变，仍由 \code{verify\_numbers} 核对。
+\end{itemize}
+
+\subsection{rev-39 更新摘要}
 \begin{itemize}
 \item \textbf{Fig.~5（作者选择 F2）：}\code{plot\_fig5.m} 只画 10--30 dB（结果文件仍含 0 与 5 dB），纵轴 8--34 bps/Hz（刻度 10--30），最近两条曲线（各向同性 AN 的 MA 与速率导向 MA）的印刷间距由约 1.0 mm 增至 1.4 mm。正文相应改为：所提方案相对各向同性 AN 的 MA 的增益从 10 dB 的 1.02 bps/Hz 增至 30 dB 的 1.40 bps/Hz（\code{verify\_numbers} 核对）。
-\item \textbf{Fig.~3（作者选择 P2）：}(a) 为 LU 的遍历和速率（文件 \code{fig3a\_accuracy\_lu}），(b) 为 Eve 的遍历窃听和速率（\code{fig3b\_accuracy\_eve}）；两个子图在右下角有相同的图例。图例写法由 \code{plot\_fig3(res, Psel, style)} 的第三个参数选择：\code{'factorized'}（默认，P2 的 2$\times$2 写法：黑色线型 + 彩色 SNR）、\code{'table'}（表格式：行为方法、列为 SNR，新函数 \code{table\_legend.m}）、\code{'ellipse'}（线型图例 + 每个 SNR 一对曲线的同色椭圆与标注）、\code{'single'}（只画 20 dB）。后三种供作者比较（\code{review/rev39\_fig3\_legend\_options.html}），选定后改默认值并删去其余写法。
+\item \textbf{Fig.~3（作者选择 P2）：}(a) 为 LU 的遍历和速率（文件 \code{fig3a\_accuracy\_lu}），(b) 为 Eve 的遍历窃听和速率（\code{fig3b\_accuracy\_eve}）；两个子图在右下角有相同的图例（rev-39 曾提供四种图例写法供比较，rev-40 起只保留作者选定的写法，见上）。
 \item \textbf{正文第~III-D 节：}Fig.~3 的段落已重写；新增数值（LU 至多低估 1.98 bps/Hz 即 9\%、极限 $M\log_2(N/(N-M))=2.03$ bps/Hz、10 dB 时 Eve 的误差不超过 0.17 bps/Hz、近似与蒙特卡洛随 $\kappa$ 的变化方向一致）均由 \code{verify\_numbers} 核对。
 \end{itemize}
 

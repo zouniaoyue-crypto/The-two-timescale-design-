@@ -62,9 +62,12 @@
 % \newcommand{\redsix}[1]{{\color{red}#1}} and \newenvironment{redsixblock}{\color{red}}{}
 \newcommand{\redsix}[1]{#1}
 \newenvironment{redsixblock}{}{}
-% Revisions of 2026-12-20 (round 7, rev-39) are highlighted in red; to remove the color, use
-% \newcommand{\redseven}[1]{#1}
-\newcommand{\redseven}[1]{{\color{red}#1}}
+% Revisions of 2026-12-20 (round 7, rev-39) are no longer highlighted; to show them in red again, use
+% \newcommand{\redseven}[1]{{\color{red}#1}}
+\newcommand{\redseven}[1]{#1}
+% Revisions of 2026-12-20 (round 8, rev-40) are highlighted in red; to remove the color, use
+% \newcommand{\redeight}[1]{#1}
+\newcommand{\redeight}[1]{{\color{red}#1}}
 \begin{document}
 	
 	\title{Two-Timescale Secure Transmission for Movable Antenna-Enabled Multiuser Downlink With Statistical Eavesdropper CSI}
@@ -556,7 +559,9 @@ which depends on $\bt$ only through the LoS correlations among the LUs.
 		\label{fig:acc}
 	\end{figure}
 
-	\redseven{Fig.~\ref{fig:acc} compares the approximations in~\eqref{eq:Rm} and~\eqref{eq:Re} with Monte Carlo estimates of the ergodic rates for random feasible antenna positions, equal LU powers, and $q/\Ptot=0.2$, where $\kappa\triangleq\kappa_m=\kappa_{\mathrm e}$ and the other parameters are given in Section~\ref{sec:sim_setup}. As shown in Fig.~\ref{fig:acc}(a), \eqref{eq:Rm} slightly underestimates the ergodic sum rate of the LUs, by at most $1.98$~bps/Hz ($9\%$) at $\Ptot/\sigma^2=20$~dB, which is consistent with~\cite{ZhengTCOM2025}. This gap widens with $\kappa$ toward $M\log_2\big(N/(N-M)\big)=2.03$~bps/Hz, since the factor $(N-M)/N$ in~\eqref{eq:eta}, introduced by the central Wishart approximation, makes $\eta_m(\bt)$ smaller than the actual ZF beamforming gain by a factor approaching $N/(N-M)$ as the LoS components dominate. As shown in Fig.~\ref{fig:acc}(b), \eqref{eq:Re} follows the variation of the ergodic wiretap sum rate with $\kappa$. At $\Ptot/\sigma^2=20$~dB, its error decreases from $0.69$ to $0.06$~bps/Hz as $\kappa$ increases from $-5$ to $20$~dB, whereas it remains below $0.17$~bps/Hz at $10$~dB. The closed-form means contribute little to this error, since evaluating~\eqref{eq:Remean} with the Monte Carlo means of $X_m$ and $Y$ changes the result by less than $0.1$~bps/Hz. Instead, the error mainly results from replacing the received AN power $qY$ with its mean in~\eqref{eq:Remean}: since the instantaneous wiretap rate is convex in $qY$, the fluctuations of $Y$ raise the ergodic wiretap rate above~\eqref{eq:Remean}. These fluctuations matter more at high SNR, where the AN dominates the noise at Eve, and they vanish as the LoS component of Eve dominates. Hence, \eqref{eq:Re} is most accurate in LoS-dominant channels, where the MAs suppress the wiretap rate by decorrelating the LoS components of Eve and the LUs.}
+	\redeight{Fig.~\ref{fig:acc} compares the approximations in~\eqref{eq:Rm} and~\eqref{eq:Re} with Monte Carlo estimates of the ergodic rates for random feasible antenna positions, equal LU powers, $q/\Ptot=0.2$, and $\Ptot/\sigma^2=10$ and $20$~dB, where $\kappa\triangleq\kappa_m=\kappa_{\mathrm e}$ and the other parameters are given in Section~\ref{sec:sim_setup}. As shown in Fig.~\ref{fig:acc}(a), \eqref{eq:Rm} underestimates the ergodic sum rate of the LUs by at most $1.98$~bps/Hz ($9\%$) at $20$~dB, consistent with~\cite{ZhengTCOM2025}. This gap widens with $\kappa$ and approaches $M\log_2\big(N/(N-M)\big)=2.03$~bps/Hz, because the central Wishart approximation underlying~\eqref{eq:eta} underestimates the ZF beamforming gain by a factor approaching $N/(N-M)$ as the LoS components dominate.}
+
+	\redeight{As shown in Fig.~\ref{fig:acc}(b), \eqref{eq:Re} captures how the ergodic wiretap sum rate varies with $\kappa$. For $\Ptot/\sigma^2=20$~dB, its error decreases from $0.69$ to $0.06$~bps/Hz as $\kappa$ increases from $-5$ to $20$~dB, and for $10$~dB, it remains below $0.17$~bps/Hz. This error stems mainly from the mean-value step in~\eqref{eq:Remean} rather than from the closed-form means, since evaluating~\eqref{eq:Remean} with the Monte Carlo means of $X_m$ and $Y$ changes the result by less than $0.1$~bps/Hz. Because the instantaneous wiretap rate is convex in the received AN power $qY$, the fluctuations of $Y$ raise the ergodic wiretap rate above~\eqref{eq:Remean}. These fluctuations are stronger at high SNR, where the AN dominates the noise at Eve, and become negligible as the LoS component of Eve dominates. Consequently, \eqref{eq:Re} is most accurate in LoS-dominant channels, where the MAs suppress the wiretap rate by decorrelating the LoS components of Eve and the LUs.}
 
 	In contrast to (P2), (P3) has a closed-form objective, which allows $\bt$, $\bp$, and $q$ to be optimized deterministically.  We therefore adopt (P3) as a tractable surrogate for (P2).
 	
