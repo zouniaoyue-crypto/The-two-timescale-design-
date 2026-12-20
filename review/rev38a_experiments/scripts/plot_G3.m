@@ -1,0 +1,17 @@
+CM = '/home/user/The-two-timescale-design-/manuscript/code_matlab';  R = '/tmp/claude-0/s/991760004660/scratchpad/rev38';
+addpath(CM);  addpath(fullfile(CM, 'functions'));
+setenv('MA_RESULTS_DIR', fullfile(R, 'accfig'));  setenv('MA_FIG_PRESET', 'pair');
+s = fig_style();  c = fig_palette();  O = load(fullfile(R, 'out', 'accEeq.mat'));
+lw = 1.2;  ms = 6.5;
+A_ = @(name, col) struct('name', name, 'color', col, 'ls', '-', 'marker', 'none', 'lw', lw);
+M_ = @(name, col, mk) struct('name', name, 'color', col, 'ls', 'none', 'marker', mk, 'lw', lw, 'ms', ms, 'mfc', 'w');
+E = O.Q20;  fr = E.fr;  on = abs(fr/0.05 - round(fr/0.05)) < 1e-9;  mc = mean(E.mc, 2);  cf = mean(E.cf, 2);  [~, ic] = max(cf);
+ax = new_figure();
+plot(ax, fr(ic)*[1 1], [0 mc(ic)], ':', 'Color', c.gray, 'LineWidth', 0.9);
+plot_curve(ax, fr, cf, A_('', c.red));
+plot_curve(ax, fr(on), mc(on), M_('', c.red, 'o'));
+set(ax, 'XLim', [0 0.8], 'XTick', 0:0.2:0.8, 'YLim', [0 20], 'YTick', 0:4:20);
+label_axes(ax, 'AN power fraction {\itq}/{\itP}_{tot}', 'Ergodic secrecy sum rate (bps/Hz)');
+place_legend(ax, {{A_('Approximation, 20 dB', c.red)}, {M_('Monte Carlo, 20 dB', c.red, 'o')}}, 'se', 0.05*s.scale, 0.05*s.scale);
+save_figure('G3_b');  close all;
+disp('G2 DONE');

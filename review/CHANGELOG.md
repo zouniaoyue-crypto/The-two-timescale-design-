@@ -1255,3 +1255,12 @@ Text changes are marked with \redfive{} (red); the red marks of rounds 3 and 4 (
 | - | code_matlab/replot_all.m, run_all.m, verify_numbers.m, readme.tex/.pdf | new figure numbers and scripts; checks for every new number and comparison | rule 3 |
 | I740–I760 | review/ISSUES.md | statuses updated; rows I757–I760 added | rule 1 |
 | - | review/rev37_experiments/ (new), review/rev37_marked.pdf (new), manuscript/main.pdf, main_preview.pdf | run scripts of the parallel parts and the B7 diagnostics; marked build (15 pages, 0 errors, 0 undefined references, 0 overfull boxes) | reproducibility; deliverable |
+
+## Round rev-38a — report on six figure and length questions (report only; main.tex and code_matlab unchanged)
+
+| ID | file:line | What | Why |
+|---|---|---|---|
+| I761–I766 | review/rev38a_six_issues_report.html (new) | Chinese HTML report: RAP benchmark, accuracy figure (six options), Fig. 6 stars, Algorithm 1 initializations and the Fig. 4 array, length of Appendix B / Fig. 5(b) / Proposition 3, legend names and layout; decisions E1–E6 | author request rev-38a |
+| I744, I746 | review/ISSUES.md | I744 decided (keep three initializations); I746 linked to the 2 x 6 rerun (I764); rows I761–I766 added | rule 1 |
+| - | review/rev38a_experiments/ (new) | scripts, result files and preview images of this round | reproducibility |
+
