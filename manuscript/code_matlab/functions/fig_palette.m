@@ -5,13 +5,13 @@ function c = fig_palette()
 %   one hollow marker (scheme_style.m), as in [24], so that every curve stays distinguishable
 %   in grayscale print: proposed design (red, solid, triangle up), rate-oriented MA (navy,
 %   dashed, triangle down), FPA (near-black, dotted, circle), MA with isotropic AN (magenta,
-%   dash-dotted, square). The benchmarks added in rev-37 use teal (RAP) and ochre (AS). In the
+%   dash-dotted, square). The benchmark AS (added in rev-37) uses ochre. In the
 %   accuracy figure (fig3_accuracy.m) the transmit SNRs are navy and red. Purple and dark gray
 %   are used only by the supplementary scripts, which are not in main.tex.
 c.red    = hex('ED1C24');     % proposed design, Eve (Fig. 4), 20 dB (Fig. 3)
 c.blue   = hex('2151A3');     % navy: rate-oriented MA, LUs (Fig. 4), 10 dB (Fig. 3)
-c.magenta = hex('B94D9D');    % MA with isotropic AN
-c.teal   = hex('2A9D8F');     % RAP (rev-37); supplementary scripts (APS, AS with isotropic AN)
+c.magenta = hex('B94D9D');    % isotropic-AN MA
+c.teal   = hex('2A9D8F');     % supplementary scripts (APS, AS with isotropic AN)
 c.ochre  = hex('C7852B');     % AS (rev-37); supplementary scripts (Eve-nulling MA, sparse FPA)
 c.gray   = hex('231F20');     % near-black: FPA, legend samples of Fig. 3
 c.black  = [0 0 0];           % marker edges and the legend star (Fig. 6)

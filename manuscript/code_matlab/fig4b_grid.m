@@ -25,7 +25,7 @@ res.P_dB  = 20;
 res.steps = [2 1 1/2 1/4 1/8 1/10 1/16 4/99];
 D = prm.numDrops;  S = numel(res.steps);
 pr = prm;  pr.N = N;  pr.P_dB = res.P_dB;
-rc = [ceil(N/4), 4];                                             % 2 x 4 or 3 x 4 UPA
+rc = [2, N/2];                                                   % 2 x (N/2) UPA = FPA (rev-38)
 res.G = zeros(1, S);
 [res.F, res.it, res.time, res.Fgrid, res.itgrid, res.timegrid] = deal(zeros(S, D));
 [res.Fmm, res.itmm, res.timemm] = deal(zeros(1, D));

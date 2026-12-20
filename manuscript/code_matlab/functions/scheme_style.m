@@ -4,8 +4,9 @@ function st = scheme_style(key)
 %   schemes of main.tex follow the color, line-style, and marker pairs of reference [24]
 %   (fig_palette.m): proposed design (red, solid 1.3 pt, hollow triangle up), MA with
 %   isotropic AN (magenta, dash-dotted, hollow square), rate-oriented MA (navy, dashed,
-%   hollow triangle down), and FPA (near-black, dotted, hollow circle). The two benchmarks
-%   added in rev-37 are RAP (teal, dashed, hollow diamond) and AS (ochre, dash-dotted, cross).
+%   hollow triangle down), and FPA (near-black, dotted, hollow circle). The benchmark added in
+%   rev-37 is AS (ochre, dash-dotted, cross). Legend names since rev-38: 'Proposed design' and
+%   'Isotropic-AN MA' (the MA with isotropic AN).
 %   The remaining keys keep their earlier styles and are used only by the supplementary scripts.
 %   Since rev-27, the proposed design is the MA with steered AN ('MA_ean'); the benchmark
 %   schemes of main.tex are 'MA_full' (MA with isotropic AN, the proposed design before
@@ -15,10 +16,9 @@ function st = scheme_style(key)
 c = fig_palette();
 switch key
     % schemes of main.tex (rev-27)
-    case 'MA_ean',    st = mk('Proposed',               c.red,    '-',  '^', 1.3);
-    case 'MA_full',   st = mk('MA with isotropic AN',   c.magenta, '-.', 's', 1.0);
+    case 'MA_ean',    st = mk('Proposed design',        c.red,    '-',  '^', 1.3);   % rev-38 name
+    case 'MA_full',   st = mk('Isotropic-AN MA',        c.magenta, '-.', 's', 1.0);   % rev-38 name
     case 'MA_rate_ean', st = mk('Rate-oriented MA',     c.blue,   '--', 'v', 1.0);
-    case 'RAP_ean',   st = mk('RAP',                    c.teal,   '--', 'd', 1.0);   % rev-37
     case 'AS_ean',    st = mk('AS',                     c.ochre,  '-.', 'x', 1.0);   % rev-37
     case 'FPA_ean',   st = mk('FPA',                    c.gray,   ':',  'o', 1.0);
     case 'MA_eq_ean', st = mk('MA with equal power',    c.red,    ':',  'o', 1.0);  st.mfc = c.red;

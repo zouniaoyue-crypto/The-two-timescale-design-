@@ -1,0 +1,15 @@
+CM = '/home/user/The-two-timescale-design-/manuscript/code_matlab';  cd(CM);  addpath(CM);  addpath(fullfile(CM, 'functions'));
+ld = @(f) getfield(load(fullfile('results', [f '.mat'])), 'res');
+f5 = ld('fig5_snr');  f6 = ld('fig6_an_fraction');  tm = ld('table_mechanisms');
+keys = main_schemes();  col = @(r, k) find(strcmp(r.schemes, k), 1);
+i25 = find(f5.values == 25);  i30 = find(f5.values == 30);  i20 = find(f5.values == 20);
+inc = arrayfun(@(j) f5.essr(i30, col(f5, keys{j})) - f5.essr(i25, col(f5, keys{j})), 1:numel(keys));
+fprintf('Fig5 25->30 dB increase per scheme: %s\n', mat2str(inc, 4));
+fprintf('Fig5 anfrac at 20 dB: %s | at 30 dB: %s\n', mat2str(arrayfun(@(j) f5.anfrac(i20, col(f5, keys{j})), 1:numel(keys)), 3), mat2str(arrayfun(@(j) f5.anfrac(i30, col(f5, keys{j})), 1:numel(keys)), 3));
+fprintf('Fig5 anpred (1-alpha*) at 20 dB: %s | at 30 dB: %s\n', mat2str(arrayfun(@(j) f5.anpred(i20, col(f5, keys{j})), 1:numel(keys)), 3), mat2str(arrayfun(@(j) f5.anpred(i30, col(f5, keys{j})), 1:numel(keys)), 3));
+q0 = find(abs(f6.fr) < 1e-12);
+e0 = arrayfun(@(j) f6.essr(q0, col(f6, keys{j})), 1:numel(keys));
+fprintf('Fig6 ESSR at q=0: %s; minus FPA: %s\n', mat2str(e0, 4), mat2str(e0 - e0(end), 3));
+fprintf('Fig6 opt q/P: %s ; opt ESSR: %s ; curve max: %s\n', mat2str(arrayfun(@(j) f6.opt(1, col(f6, keys{j})), 1:numel(keys)), 3), mat2str(arrayfun(@(j) f6.opt(2, col(f6, keys{j})), 1:numel(keys)), 4), mat2str(arrayfun(@(j) max(f6.essr(:, col(f6, keys{j}))), 1:numel(keys)), 4));
+xi = arrayfun(@(j) mean(mean(tm.Xi(:, col(tm, keys{j}), :), 3), 1), 1:numel(keys));
+fprintf('table_mechanisms mean Xi: %s\n', mat2str(xi, 3));

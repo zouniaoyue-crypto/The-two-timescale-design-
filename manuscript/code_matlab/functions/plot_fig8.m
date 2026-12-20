@@ -14,17 +14,15 @@ if nargin >= 1 && ~isempty(resU)
     ax = plot_schemes(resU.values, Y, keys);
     label_axes(ax, 'Number of LUs {\itM}', 'Ergodic secrecy sum rate (bps/Hz)');
     set(ax, 'XLim', resU.values([1 end]), 'XTick', resU.values, 'YLim', [0 45], 'YTick', 0:5:45);
-    items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-    place_legend(ax, legend_rows(items, 1), 'nw');
+    place_legend(ax, scheme_legend_rows(keys), 'nw');
     save_figure('fig8a_essr_users');
 end
 if nargin >= 2 && ~isempty(resB)
     [Y, keys] = pick_schemes(resB, 'essr');
     ax = plot_schemes(resB.values, Y, keys);
     label_axes(ax, 'Rician factor of Eve {\it\kappa}_e (dB)', 'Ergodic secrecy sum rate (bps/Hz)');
-    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [10 24], 'YTick', 10:2:24);   % rev-37: six-row legend clears the FPA curve
-    items = cellfun(@scheme_style, keys, 'UniformOutput', false);
-    place_legend(ax, legend_rows(items, 1), 'se');                  % rev-27
+    set(ax, 'XLim', resB.values([1 end]), 'XTick', resB.values, 'YLim', [12 24], 'YTick', 12:2:24);   % rev-38: three-row legend
+    place_legend(ax, scheme_legend_rows(keys), 'se');               % rev-38: MA schemes | fixed arrays
     save_figure('fig8b_essr_kappae');
 end
 end

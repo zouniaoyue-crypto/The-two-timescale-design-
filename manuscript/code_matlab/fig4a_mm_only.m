@@ -20,7 +20,7 @@ res.time   = zeros(numel(res.Nlist), D);
 for iN = 1:numel(res.Nlist)
     pr = prm;  pr.N = res.Nlist(iN);  pr.P_dB = res.P_dB;
     pr.aoTol = 0;  pr.aoMaxIter = res.nIt;  pr.gridStep = 0;     % complete MM-only trajectories
-    rc = [ceil(pr.N/4), 4];                                      % 2 x 4 or 3 x 4 UPA
+    rc = [2, pr.N/2];                                            % 2 x (N/2) UPA = FPA (rev-38)
     t0 = tic;
     for dI = 1:D
         sc = gen_scenario(pr, prm.seed + dI);

@@ -20,7 +20,7 @@ function res = table_mechanisms(prm, schemesRun)
 %   fig5_snr.mat at 20 dB as a consistency check (identical designs). Saved in
 %   results/table_mechanisms.mat (about 12 min in Octave).
 %   schemesRun (optional, rev-37): subset of main_schemes() to compute, e.g.,
-%   table_mechanisms([], {'RAP_ean', 'AS_ean'}); the new columns are merged into the stored
+%   table_mechanisms([], {'AS_ean'}); the new columns are merged into the stored
 %   results/table_mechanisms.mat (same drops and seeds, identical to a joint run).
 
 if nargin < 1 || isempty(prm), prm = default_params(); end

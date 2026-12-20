@@ -18,7 +18,8 @@ function res = fig4_convergence(prm)
 %                   numDrops x (nIt + 1) array; extra_fig4_mm10.m adds the 10 dB ones).
 %   (Result files of rev-7 also contain res.essrIt, the Monte Carlo ESSR of the iterates for
 %   N = 8, 20 dB, which was removed from Fig. 3 in rev-8 and is no longer computed.)
-%   For N = 12, the UPA initialization is a 3 x 4 UPA with lambda/2 spacing.
+%   The UPA initialization is the centered 2 x (N/2) UPA with lambda/2 spacing, i.e., the FPA
+%   positions (2 x 6 for N = 12 since rev-38; a 3 x 4 UPA before).
 %   Since rev-27, all runs use the objective of the proposed design with steered AN
 %   (sc.anDir = true).
 
@@ -36,7 +37,7 @@ for iN = 1:numel(res.Nlist)
     for iP = 1:numel(res.Plist)
         pr = prm;  pr.N = res.Nlist(iN);  pr.P_dB = res.Plist(iP);
         pr.aoTol = 0;  pr.aoMaxIter = res.nIt;                 % complete trajectories
-        rc = [ceil(pr.N/4), 4];                                % 2 x 4 or 3 x 4 UPA
+        rc = [2, pr.N/2];                                      % 2 x (N/2) UPA = FPA (rev-38)
         t0 = tic;
         for dI = 1:D
             sc = gen_scenario(pr, prm.seed + dI);

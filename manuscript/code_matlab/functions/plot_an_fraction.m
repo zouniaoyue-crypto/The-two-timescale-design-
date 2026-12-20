@@ -9,7 +9,8 @@ function plot_an_fraction(res)
 %   (0.5 pt) instead of 8 pt with a black edge; the curve markers under the stars are kept.
 %   rev-37 (decision B5, option V2): the legend has no entry for the stars, since a single black
 %   star could be read as the optimum of the near-black FPA only; the caption of main.tex
-%   explains the stars. The legend lists the six schemes of main_schemes.m.
+%   explains the stars. rev-38: five schemes (RAP removed), five stars, and the two-column
+%   legend of scheme_legend_rows.m (MA schemes | fixed arrays).
 s = fig_style();  c = fig_palette();
 [~, keys] = pick_schemes(res, 'opt');            % rev-37: order of main_schemes.m (legend order)
 idx = cellfun(@(k) find(strcmp(res.schemes, k), 1), keys);
@@ -32,7 +33,6 @@ for k = numel(keys):-1:1
 end
 label_axes(ax, 'AN power fraction {\itq}/{\itP}_{tot}', 'Ergodic secrecy sum rate (bps/Hz)');
 set(ax, 'XLim', [0 0.8], 'XTick', 0:0.1:0.8, 'YLim', [4 24], 'YTick', 4:4:24);
-items = cellfun(@scheme_style, keys, 'UniformOutput', false);      % rev-37: no star entry (B5)
-place_legend(ax, legend_rows(items, 1), 'se');
+place_legend(ax, scheme_legend_rows(keys), 'se');                  % no star entry (rev-37, B5)
 save_figure('fig6_an_fraction');
 end

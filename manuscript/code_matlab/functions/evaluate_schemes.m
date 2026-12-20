@@ -7,8 +7,7 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %
 %   schemes : cell array with entries among
 %     (rev-27: the proposed design of main.tex is 'MA_ean'; its benchmarks are 'MA_full',
-%      'MA_rate_ean', 'FPA_ean', 'MA_eq_ean', and 'FPA_eq_ean'; rev-37 adds 'RAP_ean' and
-%      'AS_ean')
+%      'MA_rate_ean', 'FPA_ean', 'MA_eq_ean', and 'FPA_eq_ean'; rev-37 adds 'AS_ean')
 %     'MA_full'  - MA with isotropic AN (proposed design before rev-27): MA positions +
 %                  long-term power allocation {p_m}, q (Algorithm 1 with the isotropic AN,
 %                  best of prm.numInit initializations)
@@ -53,10 +52,6 @@ function out = evaluate_schemes(sc, prm, schemes, seed, scTrue)
 %                  then {p_m}, q optimized by the Sec. IV-A power allocation
 %     'AS_region'- antenna selection as 'AS', but the 2N candidate antennas form a UPA that
 %                  spans the movable region C (spacing A/(asCols-1) x A/(asRows-1))
-%     'RAP_ean'  - random antenna positions (RAP) [HuTMC2024], benchmark of main.tex (rev-37):
-%                  prm.rapK feasible placements are generated at random (random_positions.m,
-%                  fixed stream seed + 104729), each with the steered AN and the Sec. IV-A power
-%                  allocation, and the placement with the largest objective value of (P3) is kept
 %     'AS_ean'   - antenna selection (AS), benchmark of main.tex (rev-37): N of the 2N antennas
 %                  of a centered prm.asRows x prm.asCols UPA with lambda/2 spacing are selected
 %                  by the swap search on the objective of (P3) with the steered AN (as_select.m,
@@ -175,21 +170,6 @@ for k = 1:numel(schemes)
             T = as_select(scObj, prm);
             scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
             [p, q] = power_opt(scObj, T, prm, 'full');
-        case 'RAP_ean'
-            % random antenna positions [HuTMC2024]: best of prm.rapK random feasible
-            % placements by the objective value of (P3) after the Sec. IV-A power allocation
-            scObj = sc;  scObj.anDir = true;
-            st = rng;  rng(seed + 104729);         % own stream: independent of the scheme order
-            best = -inf;
-            for i = 1:prm.rapK
-                Ti = random_positions(sc);
-                [pi_, qi, Fi] = power_opt(scObj, Ti, prm, 'full');
-                if Fi > best
-                    best = Fi;  T = Ti;  p = pi_;  q = qi;
-                end
-            end
-            rng(st);
-            scEval.anDirG = exp(1j*2*pi/sc.lambda*(T*sc.ae));
         case 'AS_region'
             Tc = upa_positions(prm.asRows*prm.asCols, prm.asRows, prm.asCols, ...
                                sc.A/(prm.asCols - 1), sc.A/(prm.asRows - 1));

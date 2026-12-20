@@ -11,9 +11,11 @@ function extra_add_schemes(prm, which, schemes)
 %     'fig8b' results/fig8_rician_b.mat   (kappa_e; Fig. 8(b))
 %     'kappa' results/fig8_rician_a.mat   (common Rician factor; Section V-D, text)
 %   Example (parallel sessions): extra_add_schemes([], {'fig5', 'fig7a'}).
-%   rev-37: the benchmarks RAP and AS of main.tex were added to the stored results with
-%   extra_add_schemes([], {'fig5', 'fig7a', 'fig7b', 'fig8b'}, {'RAP_ean', 'AS_ean'}) and
-%   fig6_an_fraction([], [], {'RAP_ean', 'AS_ean'}) (run here in parallel parts per value).
+%   rev-37: the benchmark AS of main.tex was added to the stored results with
+%   extra_add_schemes([], {'fig5', 'fig7a', 'fig7b', 'fig8b'}, {'AS_ean'}) and
+%   fig6_an_fraction([], [], {'AS_ean'}) (run here in parallel parts per value). The RAP
+%   benchmark added in the same way in rev-37 was removed from main.tex, the code and the
+%   stored results in rev-38.
 
 if nargin < 1 || isempty(prm), prm = default_params(); end
 if nargin < 2 || isempty(which), which = {'fig5', 'fig7a', 'fig7b', 'fig8a', 'fig8b', 'kappa'}; end

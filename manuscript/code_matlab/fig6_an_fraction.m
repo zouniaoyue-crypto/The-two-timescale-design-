@@ -19,7 +19,7 @@ function res = fig6_an_fraction(prm, drops, schemesRun)
 %   In code units, q is the AN power per null-space dimension, so the AN power fraction
 %   is (N - M) q / P_tot (see power_opt.m).
 %   schemesRun (optional, rev-37): subset of main_schemes() to compute, e.g.,
-%   fig6_an_fraction([], [], {'RAP_ean', 'AS_ean'}); the new columns are merged into the
+%   fig6_an_fraction([], [], {'AS_ean'}); the new columns are merged into the
 %   stored results/fig6_an_fraction.mat (or into the part file of the given drops). Since the
 %   drops and seeds are the same for every scheme, the merged columns are identical to those
 %   of a joint run.

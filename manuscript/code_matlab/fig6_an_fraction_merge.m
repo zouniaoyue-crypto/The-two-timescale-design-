@@ -2,7 +2,7 @@ function res = fig6_an_fraction_merge(parts)
 %FIG6_AN_FRACTION_MERGE  Merges the parallel parts of fig6_an_fraction.m (rev-29), saved as
 %   results/fig6_an_fraction_part<first drop>.mat, into results/fig6_an_fraction.mat and
 %   draws Fig. 6 (plot_an_fraction.m). parts: first drop indices of the parts in order.
-%   If the parts hold only some schemes (rev-37, e.g., {'RAP_ean', 'AS_ean'}), their columns
+%   If the parts hold only some schemes (rev-37, e.g., {'AS_ean'}), their columns
 %   are added to the stored results/fig6_an_fraction.mat. The part files are deleted.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'functions'));

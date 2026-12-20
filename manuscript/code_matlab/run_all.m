@@ -9,7 +9,7 @@
 %   written to ./results. To re-draw the figures without re-running, use replot_all.
 %   The scripts are independent and can be run in parallel MATLAB sessions.
 %   Since rev-27, the proposed design is the MA with steered AN ('MA_ean'); the benchmark
-%   schemes are listed in main_schemes.m (Figs. 5-9; rev-37 adds RAP and AS). To add schemes to
+%   schemes are listed in main_schemes.m (Figs. 5-9; rev-37 adds AS). To add schemes to
 %   stored results without re-running the others, see extra_add_schemes.m. The former
 %   Fig. 6(b) (without AN) and the text checks of the isotropic-AN design (grid spacing, Eve
 %   independent of the LUs, mechanisms) moved to the supplementary part.
@@ -31,8 +31,7 @@ fig4_convergence(prm);              % Fig. 4(a): Algorithm 1 trajectories (propo
 fig4a_mm_only(prm);                 % Fig. 4(a): MM-only trajectories, N = 8 and 12 (rev-32)
 fig4b_grid(prm, 8);  fig4b_grid(prm, 12);   % Fig. 4(b): objective vs. number of grid points (rev-32)
 fig4_redesign_replot();             % Fig. 4: draws both panels (files fig4a_convergence, fig4b_grid)
-fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR and AN power fraction vs. SNR
-extra_rap_budget(prm);              % Sec. V-C text (rev-37): RAP with 100 and 1000 random placements, 20 dB
+fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR (and AN power fraction) vs. SNR
 fig6_an_fraction(prm);              % Fig. 6 (rev-29): ESSR vs. the AN power fraction at 20 dB (same drops as Fig. 5;
                                     %   parallel parts: fig6_an_fraction(prm, 1:25), ..., then fig6_an_fraction_merge)
 fig7_region(prm);                   % Fig. 7 (file fig7a_essr_region): ESSR vs. region size

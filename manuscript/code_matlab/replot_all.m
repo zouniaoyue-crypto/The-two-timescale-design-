@@ -8,10 +8,11 @@
 %   KEEP_OPEN: true (default in MATLAB since rev-35f) keeps the figure windows open after their
 %   files are written, so that they can be resized, zoomed and edited; save_figure(name)
 %   exports an edited figure again at its design size. false (default in Octave) closes them.
-%   rev-37: Figs. 3-9 of main.tex = files fig3a_accuracy_lu, fig3b_accuracy_eve (Fig. 3),
-%   fig4a_convergence, fig4b_grid (Fig. 4), fig5a_essr_snr, fig5b_an_fraction (Fig. 5),
-%   fig6_an_fraction (Fig. 6), fig7a_essr_region (Fig. 7), fig7b_essr_antennas (Fig. 8), and
-%   fig8b_essr_kappae (Fig. 9); main.tex includes them from its folder Figures.
+%   rev-38: Figs. 3-9 of main.tex = files fig3a_accuracy_eve, fig3b_accuracy_lu (Fig. 3),
+%   fig4a_convergence, fig4b_grid (Fig. 4), fig5_essr_snr (Fig. 5), fig6_an_fraction (Fig. 6),
+%   fig7a_essr_region (Fig. 7), fig7b_essr_antennas (Fig. 8), and fig8b_essr_kappae (Fig. 9);
+%   main.tex includes them from its folder Figures. With SUPPLEMENTARY = true, the former
+%   Fig. 5(b) (AN power fraction versus the SNR) is drawn as file supp_an_fraction_snr.
 
 if ~exist('SUPPLEMENTARY', 'var'), SUPPLEMENTARY = false; end
 if ~exist('KEEP_OPEN', 'var')               % rev-35f: MATLAB keeps the windows open by default
@@ -26,13 +27,13 @@ for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig6_an_fraction', 'f
          'extra_num_users', 'extra_eve_aod_error', 'extra_eve_beta', 'extra_no_an'}
     R.(f{1}) = load_results(f{1});
 end
-if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    if ~KEEP_OPEN, close all; end; disp('replotted Fig. 3 (files fig3a_accuracy_lu, fig3b_accuracy_eve)'); end
+if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    if ~KEEP_OPEN, close all; end; disp('replotted Fig. 3 (files fig3a_accuracy_eve, fig3b_accuracy_lu)'); end
 if ~isempty(R.fig4_convergence) && exist(fullfile(results_dir(), 'fig4a_mm_only.mat'), 'file') ...
         && exist(fullfile(results_dir(), 'fig4b_grid_N12.mat'), 'file')
     fig4_redesign_replot();  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 4 (files fig4a_convergence, fig4b_grid)');
 end
 if ~isempty(R.fig5_snr)
-    plot_fig5(R.fig5_snr);  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 5 (files fig5a_essr_snr, fig5b_an_fraction)');
+    plot_fig5(R.fig5_snr, SUPPLEMENTARY);  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 5 (file fig5_essr_snr)');
     if SUPPLEMENTARY, plot_fig6(R.fig5_snr);  if ~KEEP_OPEN, close all; end;  disp('replotted the equal-power figure'); end
 end
 if ~isempty(R.fig6_an_fraction), plot_an_fraction(R.fig6_an_fraction); if ~KEEP_OPEN, close all; end; disp('replotted Fig. 6 (file fig6_an_fraction)'); end
