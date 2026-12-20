@@ -24,6 +24,10 @@ function verify_numbers()
 %   in (a) and the LUs in (b); Fig. 4 for N = 12 starts from the 2 x 6 UPA (the FPA positions;
 %   checked below); the former Fig. 5(b) and Appendix B were removed, and the optimized AN power
 %   fractions are quoted from the stars of Fig. 6 together with 1 - alpha* of (48) at 20 dB.
+%   rev-39: Fig. 3 shows the LUs in (a) and Eve in (b) again; new checks for the rewritten
+%   paragraph of Section III-D (relative LU gap, its limit M log2(N/(N-M)), Eve gap at 10 dB,
+%   same trend of the approximation and Monte Carlo); Fig. 5 is drawn for 10-30 dB (gains over
+%   the isotropic-AN MA at 10 and 30 dB).
 %   Part 1 prints the complete tables of Figs. 3-9 (for drafting and review); Part 2 prints
 %   every number and every comparison quoted in the text.
 
@@ -144,18 +148,26 @@ gL = acc.lu(:, :, 1) - acc.lu(:, :, 2);            % Monte Carlo minus closed fo
 show('III-D', 'Fig. 3: SNRs plotted (10 and 20 dB available; 1 = yes)', tf(~isempty(j10) && ~isempty(j20)), 'Fig. 3: 10 and 20 dB');
 show('III-D', 'Fig. 3: AN power fraction', acc.anFrac, 'q/P_tot = 0.2');
 show('III-D', 'Fig. 3: Monte Carlo realizations per drop', acc.S, '10^4');
-show('III-D', 'Fig. 3(a), Eve: closed form below Monte Carlo at all kappa, 10 and 20 dB (1 = yes)', tf(gE(:, [j10 j20]) > 0), '(Re) underestimates the ergodic wiretap sum rate');
+show('III-D', 'Fig. 3(b), Eve: closed form below Monte Carlo at all kappa, 10 and 20 dB (1 = yes)', tf(gE(:, [j10 j20]) > 0), '(Re) underestimates the ergodic wiretap sum rate');
+show('III-D', 'Fig. 3(b), Eve: closed form and Monte Carlo change in the same direction between all adjacent kappa, 10 and 20 dB (1 = yes)', ...
+     tf(sign(diff(acc.eve(:, [j10 j20], 1))) == sign(diff(acc.eve(:, [j10 j20], 2)))), '(Re) follows the variation of the ergodic wiretap sum rate with kappa');
+show('III-D', 'Fig. 3(b), Eve: largest gap at 10 dB (bps/Hz)', max(gE(:, j10)), 'remains below 0.17 at 10 dB');
 show('III-D', 'Eve gap at 20 dB, kappa = -5 dB (bps/Hz)', gE(acc.Kvec == -5, j20), '0.69');
 show('III-D', 'Eve gap at 20 dB, kappa = 20 dB (bps/Hz)', gE(acc.Kvec == 20, j20), '0.06');
 show('III-D', 'Eve gap decreasing in kappa at 20 dB (1 = yes)', tf(diff(gE(:, j20)) < 0), 'decreases as kappa increases');
 show('III-D', 'max |(Remean) with MC means - (Re)| over kappa and all SNRs (bps/Hz)', max(max(abs(acc.eveMean - acc.eve(:, :, 2)))), 'less than 0.1');
 show('III-D', 'Eve gap larger at 20 dB than at 10 dB for every kappa (1 = yes)', tf(gE(:, j20) > gE(:, j10)), 'stronger impact at high SNR');
-show('III-D', 'Fig. 3(b), LUs: closed form below Monte Carlo at all kappa and SNRs (1 = yes)', tf(gL > 0), '(Rm) remains below the Monte Carlo ergodic sum rate');
+show('III-D', 'Fig. 3(a), LUs: closed form below Monte Carlo at all kappa and SNRs (1 = yes)', tf(gL > 0), '(Rm) slightly underestimates the ergodic sum rate of the LUs');
+show('III-D', 'Fig. 3(a), LUs: largest relative gap at 20 dB', max(gL(:, j20)./acc.lu(:, j20, 1)), 'by at most 9% at 20 dB');
+lim = prm.M*log2(prm.N/(prm.N - prm.M));
+show('III-D', 'M log2(N/(N-M)) (bps/Hz)', lim, '2.03');
+show('III-D', 'LU gap at kappa = 20 dB and 20 dB (bps/Hz)', gL(acc.Kvec == 20, j20), 'widens toward 2.03');
+show('III-D', 'LU gap below M log2(N/(N-M)) at all kappa and SNRs (1 = yes)', tf(gL < lim), 'widens toward 2.03 (limit not exceeded)');
 show('III-D', 'LU gap increasing in kappa at 10 and 20 dB (1 = yes)', tf(diff(gL(:, [j10 j20])) > 0), 'this gap widens with kappa');
 % ---------------- Section V-B: accuracy at the designs of Algorithm 1 (accuracy_proposed.mat) ----------------
 iK = find(accP.Kvec == 10);
 show('V-B', 'Eve gap at the designs of Algorithm 1, default parameters (bps/Hz)', accP.vsK(iK, 3) - accP.vsK(iK, 4), '0.04');
-show('V-B', 'Eve gap for the random positions of Fig. 3(a), default parameters (bps/Hz)', gE(acc.Kvec == 10, j20), '0.27');
+show('V-B', 'Eve gap for the random positions of Fig. 3(b), default parameters (bps/Hz)', gE(acc.Kvec == 10, j20), '0.27');
 show('V-B', 'approximate ESSR of the proposed design, default parameters (bps/Hz)', accP.vsK(iK, 6), '20.37');
 show('V-B', 'Monte Carlo ESSR of the proposed design, default parameters (bps/Hz)', accP.vsK(iK, 5), '22.10');
 show('V-B', 'same Monte Carlo ESSR as Fig. 5 at 20 dB, |difference| (bps/Hz)', abs(accP.vsK(iK, 5) - E(f5, 20, 'MA_ean')), '(consistency; ~0 up to the sample size)');
@@ -169,6 +181,8 @@ end
 show('V-C', 'proposed design highest ESSR at every SNR (1 = yes)', double(best), 'highest ESSR over the entire SNR range');
 g = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'MA_full'), f5.values);
 show('V-C', 'gain over the isotropic-AN MA increasing in the SNR (1 = yes)', tf(diff(g) > 0), 'increases');
+show('V-C', 'gain over the isotropic-AN MA at 10 dB (bps/Hz)', g(f5.values == 10), '1.02 (Fig. 5 drawn for 10-30 dB since rev-39)');
+show('V-C', 'gain over the isotropic-AN MA at 30 dB (bps/Hz)', g(f5.values == 30), '1.40');
 gF = arrayfun(@(v) E(f5, v, 'MA_ean') - E(f5, v, 'FPA_ean'), f5.values);
 show('V-C', 'gain over the FPA at 20, 25, 30 dB: max - min (bps/Hz)', max(gF(f5.values >= 20)) - min(gF(f5.values >= 20)), 'gains approach constants at high SNR');
 gR = arrayfun(@(v) E(f5, v, 'MA_rate_ean') - E(f5, v, 'FPA_ean'), f5.values);

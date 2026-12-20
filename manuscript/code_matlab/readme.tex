@@ -83,7 +83,14 @@ replot_all;                      % 全部结果就绪后重画 Fig. 3--9
 % -----------------------------------------------------------------------------
 \section{文件说明}
 % -----------------------------------------------------------------------------
-\subsection{rev-38 更新摘要（优先于下文所有较早的说明）}
+\subsection{rev-39 更新摘要（优先于下文所有较早的说明）}
+\begin{itemize}
+\item \textbf{Fig.~5（作者选择 F2）：}\code{plot\_fig5.m} 只画 10--30 dB（结果文件仍含 0 与 5 dB），纵轴 8--34 bps/Hz（刻度 10--30），最近两条曲线（各向同性 AN 的 MA 与速率导向 MA）的印刷间距由约 1.0 mm 增至 1.4 mm。正文相应改为：所提方案相对各向同性 AN 的 MA 的增益从 10 dB 的 1.02 bps/Hz 增至 30 dB 的 1.40 bps/Hz（\code{verify\_numbers} 核对）。
+\item \textbf{Fig.~3（作者选择 P2）：}(a) 为 LU 的遍历和速率（文件 \code{fig3a\_accuracy\_lu}），(b) 为 Eve 的遍历窃听和速率（\code{fig3b\_accuracy\_eve}）；两个子图在右下角有相同的图例。图例写法由 \code{plot\_fig3(res, Psel, style)} 的第三个参数选择：\code{'factorized'}（默认，P2 的 2$\times$2 写法：黑色线型 + 彩色 SNR）、\code{'table'}（表格式：行为方法、列为 SNR，新函数 \code{table\_legend.m}）、\code{'ellipse'}（线型图例 + 每个 SNR 一对曲线的同色椭圆与标注）、\code{'single'}（只画 20 dB）。后三种供作者比较（\code{review/rev39\_fig3\_legend\_options.html}），选定后改默认值并删去其余写法。
+\item \textbf{正文第~III-D 节：}Fig.~3 的段落已重写；新增数值（LU 至多低估 1.98 bps/Hz 即 9\%、极限 $M\log_2(N/(N-M))=2.03$ bps/Hz、10 dB 时 Eve 的误差不超过 0.17 bps/Hz、近似与蒙特卡洛随 $\kappa$ 的变化方向一致）均由 \code{verify\_numbers} 核对。
+\end{itemize}
+
+\subsection{rev-38 更新摘要（优先于下文较早的说明）}
 \begin{itemize}
 \item \textbf{基准方案：}删除 RAP（随机天线位置）。\code{main\_schemes.m} 现为 5 种方案：所提方案、各向同性 AN 的 MA、速率导向 MA、AS、FPA。\code{evaluate\_schemes.m} 中的 \code{'RAP\_ean'} 分支、\code{default\_params.m} 中的 \code{prm.rapK}、\code{extra\_rap\_budget.m}、\code{extra\_rap\_budget\_merge.m} 及其结果文件均已删除；已存结果（\code{fig5\_snr}、\code{fig6\_an\_fraction}、\code{fig7\_region}、\code{extra\_num\_antennas}、\code{fig8\_rician\_b}、\code{table\_mechanisms}）中的 RAP 列已去掉，其余各列逐位不变（RAP 用独立随机数流，删去后其余方案重新运行的结果也不变）。
 \item \textbf{图例名称与排布（作者选择 L4）：}\code{scheme\_style.m} 中 \code{'MA\_ean'} 的图例名为 ``Proposed design''，\code{'MA\_full'} 为 ``Isotropic-AN MA''（正文同步改为 isotropic-AN MA）。Fig.~5--9 的图例由新函数 \code{scheme\_legend\_rows.m} 排成两栏：左栏为三种 MA 方案，右栏为两种固定阵列（AS、FPA），共三行。Fig.~7 与 Fig.~9 的纵轴恢复为 16--26 与 12--24。
@@ -390,11 +397,11 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 \toprule
 \code{results/} 中的文件 & 稿件位置 & 内容 \\ \midrule
 \endhead
-\code{fig3a\_accuracy\_eve}, \code{fig3b\_accuracy\_lu}, \code{fig3\_accuracy.mat}（rev-38 次序） & Fig.~3(a)(b)（第~III-D 节） & 随机位置下 Eve 遍历窃听和速率 / LU 遍历和速率的近似精度 vs $\kappa$ \\
+\code{fig3a\_accuracy\_lu}, \code{fig3b\_accuracy\_eve}, \code{fig3\_accuracy.mat}（rev-39 次序） & Fig.~3(a)(b)（第~III-D 节） & 随机位置下 LU 遍历和速率 / Eve 遍历窃听和速率的近似精度 vs $\kappa$ \\
 \code{accuracy\_proposed.mat}（rev-37 改名） & 第~V-B 节 & 所提设计处的近似精度（原 Fig.~4 的数据）\\
 \code{fig4a\_convergence}, \code{fig4b\_grid}（rev-32） & Fig.~4(a)(b)（rev-37 编号） & 算法~1 的收敛性 / Stage~1 网格点数的影响 \\
 \code{fig4\_convergence.mat}, \code{fig4a\_mm\_only.mat}, \code{fig4b\_grid\_N8.mat}, \code{fig4b\_grid\_N12.mat}, \code{fig4\_redesign\_numbers.txt} & Fig.~3、第~V-B 节 & 算法~1 与纯 MM 的轨迹、网格扫描（只做网格搜索的结果不画出）与正文数值 \\
-\code{fig5\_essr\_snr}（rev-38） & Fig.~5 & ESSR vs SNR（单栏）；补充图 \code{supp\_an\_fraction\_snr} 为原 Fig.~5(b) \\
+\code{fig5\_essr\_snr}（rev-38；rev-39 起只画 10--30 dB） & Fig.~5 & ESSR vs SNR（单栏）；补充图 \code{supp\_an\_fraction\_snr} 为原 Fig.~5(b) \\
 \code{fig6\_an\_fraction}, \code{fig6\_an\_fraction.mat} & Fig.~6（rev-29） & 20 dB 下 ESSR vs AN 功率占比，星形为优化工作点（rev-37：图例不含星形） \\
 \code{fig6\_essr\_power\_eq}（rev-27，补充图；正文第~V-C 节只引用其数值）；\code{fig6a\_essr\_power\_eq}, \code{fig6b\_essr\_power\_noan}（rev-26） & rev-26 的 Fig.~6(a)(b) & (a) 第~IV-A 节的功率分配 vs 等功率，(b) 有 vs 无 AN，各 $\times$ \{MA，FPA\}（\code{fig5\_snr.mat} 与 \code{extra\_no\_an.mat}）\\
 \code{fig5\_snr.mat}（字段 \code{essr\_tin}） & 补充结果 & 两种 Eve 模型下的 ESSR \\
@@ -421,7 +428,7 @@ MA\_fix & Equal power, $\alpha=0.5$ & 同上但 $\alpha=0.5$ 固定（原 Fig.~8
 % -----------------------------------------------------------------------------
 \section{各图说明}
 % -----------------------------------------------------------------------------
-\textbf{rev-38 起的稿件图（以此为准；下面的条目按当时的编号记录历史）：}Fig.~3 = 近似精度（(a) Eve，(b) LU，实线 + 标记为蒙特卡洛，虚线为近似）；Fig.~4 = 算法~1 的收敛与网格点数（从 FPA 位置出发）；Fig.~5 = ESSR vs SNR（单栏）；Fig.~6 = 20 dB 下 ESSR vs AN 功率占比（五颗星）；Fig.~7 = 区域边长（纵轴 16--26）；Fig.~8 = 天线数（纵轴 10--26）；Fig.~9 = Eve 的莱斯因子（纵轴 12--24）。Fig.~5--9 均为五种方案与两栏图例。
+\textbf{rev-39 起的稿件图（以此为准；下面的条目按当时的编号记录历史）：}Fig.~3 = 近似精度（(a) LU，(b) Eve，实线 + 标记为蒙特卡洛，虚线为近似，两个子图都有图例）；Fig.~4 = 算法~1 的收敛与网格点数（从 FPA 位置出发）；Fig.~5 = ESSR vs SNR（单栏，10--30 dB，纵轴 8--34）；Fig.~6 = 20 dB 下 ESSR vs AN 功率占比（五颗星）；Fig.~7 = 区域边长（纵轴 16--26）；Fig.~8 = 天线数（纵轴 10--26）；Fig.~9 = Eve 的莱斯因子（纵轴 12--24）。Fig.~5--9 均为五种方案与两栏图例。
 \begin{description}
 \item[Fig.~3] (rev-35d：一栏内并排，各 0.48 倍栏宽，预设 \code{fig3}；rev-34 曾为双栏图 figure*) (a) 20 dB 下 (P3) 的目标值随迭代次数的变化（100 个场景平均；横轴 0--20，纵轴 16--24）：算法~1（实线 + 空心 $\triangle$）与去掉 Stage~1 的纯 MM（无标记虚线），颜色区分 $N$（红 = 8，藏蓝 = 12），单列四行图例在右下角。(b) 收敛目标值随 Stage~1 网格点数 $|\mathcal G|$ 的变化（对数横轴 $[9,10^4]$，即 $3\times3$ 到 $100\times100$ 网格；纵轴 19--24）：算法~1 的样式同 (a)，纯 MM 与 $|\mathcal G|$ 无关，画为同色水平虚线，图例同 (a)。两个子图都按单栏宽（3.5 in $\times$ 2.75 in，9 pt）绘制，稿件中按 100\% 原尺寸插入（rev-32/33 曾缩放到 0.49 倍栏宽，成稿文字约 4.4 pt）。rev-31 及以前的单图（10/20 dB 下 $N=8,12$ 的算法~1 与 $N=8$ 的纯 MM，文件 \code{fig4\_convergence.png}）已删除。
 \item[Fig.~4] rev-30：主图题 ``Accuracy of the approximations in (20) and (30).''，子图题为完整描述；图例 ``LUs: Monte Carlo'' 等。藏蓝 = LU 的遍历和速率 $\sum_m\bar R_m$（空心倒三角 = 蒙特卡洛，实线 = 式 (20)），红色 = Eve 的遍历窃听和速率 $\sum_m\bar R_{e,m}$（空心三角 = 蒙特卡洛，虚线 = 式 (30)），均在所提设计处计算。rev-27（steered AN）：式 (30) 在 $\kappa\ge10$ dB 与蒙特卡洛几乎重合，$\kappa$ 较小时低估 Eve 的速率（单维 AN 在 Eve 处的功率起伏较大，见第~III-C 节）；rev-26 及以前（各向同性 AN）式 (29) 与蒙特卡洛几乎重合；式 (19) 偏保守，且差距随莱斯因子增大：其矩匹配近似在 LoS 主导时把 $\E\{[(\bH^H\bH)^{-1}]_{m,m}\}$ 最多高估 $N/(N-M)$ 倍。因此在所有测试场景中近似 ESSR 都低于实际 ESSR（理论上它既不是上界也不是下界）；各方案的这一差距相近，近似目标不改变方案间的比较结论。

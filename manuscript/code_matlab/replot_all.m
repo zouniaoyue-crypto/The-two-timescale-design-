@@ -8,7 +8,7 @@
 %   KEEP_OPEN: true (default in MATLAB since rev-35f) keeps the figure windows open after their
 %   files are written, so that they can be resized, zoomed and edited; save_figure(name)
 %   exports an edited figure again at its design size. false (default in Octave) closes them.
-%   rev-38: Figs. 3-9 of main.tex = files fig3a_accuracy_eve, fig3b_accuracy_lu (Fig. 3),
+%   rev-39: Figs. 3-9 of main.tex = files fig3a_accuracy_lu, fig3b_accuracy_eve (Fig. 3),
 %   fig4a_convergence, fig4b_grid (Fig. 4), fig5_essr_snr (Fig. 5), fig6_an_fraction (Fig. 6),
 %   fig7a_essr_region (Fig. 7), fig7b_essr_antennas (Fig. 8), and fig8b_essr_kappae (Fig. 9);
 %   main.tex includes them from its folder Figures. With SUPPLEMENTARY = true, the former
@@ -27,7 +27,7 @@ for f = {'fig3_accuracy', 'fig4_convergence', 'fig5_snr', 'fig6_an_fraction', 'f
          'extra_num_users', 'extra_eve_aod_error', 'extra_eve_beta', 'extra_no_an'}
     R.(f{1}) = load_results(f{1});
 end
-if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    if ~KEEP_OPEN, close all; end; disp('replotted Fig. 3 (files fig3a_accuracy_eve, fig3b_accuracy_lu)'); end
+if ~isempty(R.fig3_accuracy),    plot_fig3(R.fig3_accuracy);    if ~KEEP_OPEN, close all; end; disp('replotted Fig. 3 (files fig3a_accuracy_lu, fig3b_accuracy_eve)'); end
 if ~isempty(R.fig4_convergence) && exist(fullfile(results_dir(), 'fig4a_mm_only.mat'), 'file') ...
         && exist(fullfile(results_dir(), 'fig4b_grid_N12.mat'), 'file')
     fig4_redesign_replot();  if ~KEEP_OPEN, close all; end;  disp('replotted Fig. 4 (files fig4a_convergence, fig4b_grid)');
