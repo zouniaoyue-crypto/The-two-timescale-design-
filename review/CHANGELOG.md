@@ -1339,3 +1339,16 @@ Text changes are marked with \redfive{} (red); the red marks of rounds 3 and 4 (
 | I771–I774 | review/rev41a_simulation_issues_report.html (new) | Chinese HTML report: MM only run to 200 iterations and Algorithm 1 to 100 iterations (Fig. 4(a) previews with 50 and 100 iterations, Fig. 4(b) with the converged MM-only reference, text drafts); AN-power grid (code check, sentence draft); lambda/10 vs lambda/4 grid on the Fig. 7 drops with run times; equal-power benchmark (Fig. 5 preview from stored data, check over A, sentence draft); run-time estimates and MATLAB steps; decisions G1–G4 | author request rev-41a |
 | - | review/rev41a_experiments/ (new) | scripts, results and comparison figures of the four checks | reproducibility |
 | I771–I774 | review/ISSUES.md | rows added (needs-decision) | rule 1 |
+
+## Round rev-41 — Fig. 4 plotting code (author choice on I771); code only: no simulation run, main.tex and the paper's figure files unchanged
+
+| ID | file:line | What | Why |
+|---|---|---|---|
+| I771 | code_matlab/functions/plot_fig4a.m | x-axis 0-50 iterations (ticks every 10); hollow triangles of Algorithm 1 (and optional MM-only markers) at iterations 0, 5, ..., 50; line and markers drawn as separate objects; assertion that both files hold at least 50 iterations | author choice: more iterations, axis 0-50 |
+| I771 | code_matlab/functions/plot_fig4b.m | new optional argument `mmRef` (MM-only reference values for N = 8, 12); legend centering uses it; without it, the previous definition (res.Fmm, stopping criterion with at most 50 iterations) is kept | author choice: MM only after 100 iterations in (b) |
+| I771 | code_matlab/fig4_redesign_replot.m | passes the mean MM-only objective after 100 iterations (fig4a_mm_only.mat) to plot_fig4b; if the file holds fewer iterations, (b) is not redrawn and a warning asks for a rerun; numbers file: gap after 50 iterations, MM only after 100 iterations and the grid gaps to it; labels Fig. 3 -> Fig. 4 | consistency of figure and numbers file |
+| I771 | code_matlab/fig4a_mm_only.m | res.nIt 50 -> 100 (first 50 iterations unchanged); header and progress output | data for the new reference line; rerun needed in MATLAB |
+| I771 | code_matlab/verify_numbers.m | lines "rev-41 ..." listing the values drawn by the new Fig. 4 (gap after 50 iterations; MM only after 100 iterations; 1681-, 3 x 3- and 5 x 5-grid gaps); guarded for 50-iteration files | rule 3 (numbers of the new figure traceable before the text is updated) |
+| - | code_matlab/run_all.m; readme.tex/.pdf | comment; rev-41 summary (30 pages) | documentation |
+| I771, I773, I774 | review/ISSUES.md | statuses updated | rule 1 |
+| - | review/rev41_fig4/ (new) | previews of the new Fig. 4 at paper size (plotting only; (b) uses the rev-41a check data, identical seeds and code path), current-vs-new comparison, numbers file | author review |

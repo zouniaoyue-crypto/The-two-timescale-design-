@@ -28,7 +28,7 @@ t0 = tic;
 fig3_accuracy(prm);                 % Fig. 3 (rev-37): accuracy of the closed-form rates, random positions
 accuracy_proposed(prm);             % Sec. V-B text: accuracy at the designs of the proposed scheme
 fig4_convergence(prm);              % Fig. 4(a): Algorithm 1 trajectories (proposed design)
-fig4a_mm_only(prm);                 % Fig. 4(a): MM-only trajectories, N = 8 and 12 (rev-32)
+fig4a_mm_only(prm);                 % Fig. 4: MM-only trajectories, N = 8 and 12, 100 iterations (rev-41)
 fig4b_grid(prm, 8);  fig4b_grid(prm, 12);   % Fig. 4(b): objective vs. number of grid points (rev-32)
 fig4_redesign_replot();             % Fig. 4: draws both panels (files fig4a_convergence, fig4b_grid)
 fig5_snr(prm);                      % Fig. 5 and Sec. V-C text: ESSR (and AN power fraction) vs. SNR

@@ -83,7 +83,16 @@ replot_all;                      % 全部结果就绪后重画 Fig. 3--9
 % -----------------------------------------------------------------------------
 \section{文件说明}
 % -----------------------------------------------------------------------------
-\subsection{rev-40 更新摘要（优先于下文所有较早的说明）}
+\subsection{rev-41 更新摘要（优先于下文所有较早的说明）}
+本轮只改代码，未重新仿真，也未改动正文。
+\begin{itemize}
+\item \textbf{Fig.~4(a)：}横轴由迭代 0--20 改为 0--50（刻度每 10 次一个），算法~1 的空心三角标记改为每 5 次迭代一个（第 0, 5, \ldots, 50 次），纯 MM 仍为无标记虚线；线宽、颜色、纵轴 14--24 与图例位置不变。所需数据（50 次迭代）已在现有结果文件中，无需重算。
+\item \textbf{Fig.~4(b)：}纯 MM 的水平参考线改为其第 100 次迭代后的目标值（100 个样本的平均），取自 \code{fig4a\_mm\_only.mat}；此前取的是 \code{fig4b\_grid} 中在收敛判据与 50 次迭代上限下停止时的值（23--32\% 的样本在上限处被截断）。\code{plot\_fig4b} 新增第 6 个参数 \code{mmRef}，省略时仍按旧定义作图。
+\item \textbf{\code{fig4a\_mm\_only.m}：}迭代次数 \code{res.nIt} 由 50 改为 100（前 50 次与旧文件逐样本相同）。\textbf{需在 MATLAB 中重新运行一次}（Octave 约 13 分钟），然后运行 \code{fig4\_redesign\_replot} 或 \code{replot\_all}。若结果文件仍为 50 次迭代，\code{fig4\_redesign\_replot} 只重画 (a)，并给出警告、不重画 (b)。
+\item \textbf{\code{fig4\_redesign\_replot.m} 与 \code{verify\_numbers.m}：}数值文件 \code{fig4\_redesign\_numbers.txt} 增加第 50 次迭代的差距、纯 MM 第 100 次迭代的值以及各网格相对该值的差；\code{verify\_numbers} 增加以 ``rev-41'' 开头的几行，列出新图中的数值（正文尚未据此更新）。
+\end{itemize}
+
+\subsection{rev-40 更新摘要}
 \begin{itemize}
 \item \textbf{Fig.~3 的图例（作者选择 L2，并去掉椭圆）：}两个子图右下角都只有说明线型的两行图例（Monte Carlo 为实线、Approximation 为虚线）；每组曲线的 SNR 用同色文字直接标在该组旁边（上方一组标 ``$P_{\rm tot}/\sigma^2$ = 20 dB''，下方一组标 ``= 10 dB''），一个标注同时对应该颜色的实线与虚线。标注在 $\kappa$ = 7.5 dB（LU 子图）与 10 dB（Eve 子图）处居中，并按标注宽度内曲线的最高（最低）点自动放在曲线上方（下方）。不用 ``20 dB'' 这样的简写，以免与同为 dB 的横轴 $\kappa$ 混淆。\code{plot\_fig3.m} 只保留这一种写法；rev-39 的其他图例写法与 \code{table\_legend.m} 已删除（见 git 历史）。
 \item \textbf{正文第~III-D 节：}Fig.~3 的讨论分为两段（LU 一段、Eve 一段）并重新润色，数值不变，仍由 \code{verify\_numbers} 核对。

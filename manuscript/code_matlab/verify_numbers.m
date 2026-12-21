@@ -138,6 +138,22 @@ for iN = 1:2
     show('V-B', ['3 x 3 grid below the default grid |G| = 1681 (bps/Hz), ' lab], a(r.G == 1681) - a(1), 'about 0.4 (N = 8) and 0.3 (N = 12)');
 end
 show('V-B', 'ratio of the grid sizes 1681/289 (complexity of Stage 1 is linear in |G|)', 1681/289, 'rev-34: |G| = 289 with about one sixth of the complexity of Stage 1');
+% rev-41: values drawn by the new Fig. 4 (x-axis of (a) 0-50; MM only after 100 iterations in (b));
+% the text of Sec. V-B has not been updated to them yet (author decision pending).
+nMM = size(mo.histMM, 3) - 1;
+for iN = 1:2
+    h = squeeze(mean(cv.hist(iN, iP, :, :), 3));  hm = squeeze(mean(mo.histMM(iN, :, :), 2));
+    r = GR{iN};  a = mean(r.F, 2).';  lab = sprintf('N = %d', r.N);
+    show('V-B', ['rev-41 Fig. 4(a): Algorithm 1 minus MM only after 50 iterations (bps/Hz), ' lab], h(51) - hm(51), '(new figure; text: about 0.6 and 0.4, from Fig. 4(b) before rev-41)');
+    if nMM >= 100
+        show('V-B', ['rev-41 Fig. 4(b): MM only after 100 iterations (bps/Hz), ' lab], hm(101), '(new reference line; not in the text yet)');
+        show('V-B', ['rev-41 Fig. 4(b): default grid |G| = 1681 minus MM only after 100 iterations, ' lab], a(r.G == 1681) - hm(101), '(not in the text yet)');
+        show('V-B', ['rev-41 Fig. 4(b): 3 x 3 grid minus MM only after 100 iterations, ' lab], a(1) - hm(101), '(text: even the 3 x 3 grid outperforms MM only; to be revised)');
+        show('V-B', ['rev-41 Fig. 4(b): 5 x 5 grid above MM only after 100 iterations (1 = yes), ' lab], tf(a(2) > hm(101)), '(not in the text yet)');
+    else
+        fprintf('V-B   rev-41: fig4a_mm_only.mat holds %d iterations; rerun fig4a_mm_only for the 100-iteration reference of Fig. 4(b)\n', nMM);
+    end
+end
 F0 = arrayfun(@(iN) mean(cv.hist(iN, iP, :, 1)), 1:2);
 FF = [f7b.F(row(f7b, 8), col(f7b, 'FPA_ean')), f7b.F(row(f7b, 12), col(f7b, 'FPA_ean'))];
 show('V-B', 'Fig. 4 starts at the FPA positions: max |F(0) - objective of the FPA in Fig. 8|, N = 8, 12', max(abs(F0 - FF)), 'caption: all runs initialized at the FPA positions (0)');
