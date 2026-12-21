@@ -1331,3 +1331,11 @@ Text changes are marked with \redfive{} (red); the red marks of rounds 3 and 4 (
 | I770 | review/ISSUES.md | fixed | rule 1 |
 | - | review/rev40_fig3_labels/ (new), review/rev40_marked.pdf (new), manuscript/main_preview.pdf | label prototypes and comparison; marked build: 14 pages (13.97 pages of content), 0 errors, 0 undefined references, 0 overfull boxes; verify_numbers: all 41 yes/no checks pass | deliverables |
 
+
+## Round rev-41a — report on the convergence of MM only (Fig. 4), the AN-power grid, the default Stage-1 grid and an equal-power benchmark (report only; main.tex and code_matlab unchanged)
+
+| ID | file:line | What | Why |
+|---|---|---|---|
+| I771–I774 | review/rev41a_simulation_issues_report.html (new) | Chinese HTML report: MM only run to 200 iterations and Algorithm 1 to 100 iterations (Fig. 4(a) previews with 50 and 100 iterations, Fig. 4(b) with the converged MM-only reference, text drafts); AN-power grid (code check, sentence draft); lambda/10 vs lambda/4 grid on the Fig. 7 drops with run times; equal-power benchmark (Fig. 5 preview from stored data, check over A, sentence draft); run-time estimates and MATLAB steps; decisions G1–G4 | author request rev-41a |
+| - | review/rev41a_experiments/ (new) | scripts, results and comparison figures of the four checks | reproducibility |
+| I771–I774 | review/ISSUES.md | rows added (needs-decision) | rule 1 |
